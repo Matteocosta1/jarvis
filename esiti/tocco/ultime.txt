@@ -1,40 +1,40 @@
-1571.5704 F 274
-1571.5704 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezScanner n2 accScanner navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1571.6172 F 47
-1571.7172 F 100
-1571.8846 F 167
-1571.9341 F 50
-1572.2333 F 299
-1572.2701 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezScanner n2 accScanner navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1572.3494 F 79
-1572.5172 F 48
-1573.4676 F 932
-1573.5196 B 927 libsystem_malloc.dylib`_xzm_xzone_malloc_small < 0x5 < CoreFoundation`_CFRuntimeCreateInstance < CoreFoundation`__CFDataInit < CoreGraphics`CGDataProviderCreateWithCopyOfData < CoreGraphics`CGBitmapContextCreateImage < RenderBox`_ZNK2RB11DisplayList5Layer12make_cgimageERNS_9CGContextERNS_4RectENS1_6EffectEbPv < RenderBox`_ZNK2RB11DisplayList5Layer6renderERNS_9CGContextENS1_6EffectEb < RenderBox`_ZNK2RB11DisplayList9LayerItem6renderERNS_9CGContextE < RenderBox`_ZNK2RB11DisplayList5Layer12render_itemsERNS_9CGContextEPv < RenderBox`_ZN2RB11DisplayList6renderERKNS0_8ContentsERNS_9CGContextEPv < RenderBox`_ZN2RB11DisplayList6renderERKNS0_8ContentsERNS_9CGContextEPv < RenderBox`_ZL15render_contentsP9CGContextP12NSDictionaryRKN2RB11DisplayList8ContentsEPKNS3_3XML8DocumentE < RenderBox`-[RBMovedDisplayListContents renderInContext:options:] < RenderBox`-[RBInterpolatedDisplayListContents renderInContext:options:] < SwiftUICore`$s7SwiftUI23PlatformDrawableContentV4draw2in4size13contentsScale5stateySo12CGContextRefa_So6CGSizeV12CoreGraphics7CGFloatVAC5StateVztF < SwiftUICore`$s7SwiftUI14CGDrawingLayer33_863CCF9D49B535DAEB1C7D61BEE53B59LLC4draw2inySo12CGContextRefa_tFTo < QuartzCore`CABackingStoreUpdate_ < QuartzCore`___ZN2CA5Layer8display_Ev_block_invoke < QuartzCore`-[CALayer _display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x10243de80
-1574.0008 F 267
-1574.1927 E {"accese":"Meteo","ascolta":true,"attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Scanner","tornata":"Scanner"}
-1574.2752 F 91
-1574.2751 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1575.0493 I volo Scanner dietro 1.6: davanti Scanner
-1575.0535 F 353
-1575.0535 B 331 libsystem_kernel.dylib`__psynch_cvwait < libsystem_pthread.dylib`_pthread_cond_wait < Metal`-[_MTLCommandBuffer waitUntilScheduled] < RenderBox`_ZN2RB11RenderFrameD2Ev < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke.27 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`-[RBLayer displayWithBounds:callback:] < RenderBox`-[RBLayer display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x10243de80
-1575.0534 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezScanner n1 accScanner navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1575.0633 G orecchio scanner 3856 congedato: voluto true
-1575.1359 G orecchio via 3856
-1575.1674 F 114
-1575.1845 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezScanner n1 accScanner navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1575.2688 F 84
-1575.3175 F 49
-1575.5366 F 219
-1575.7178 F 150
-1575.8187 G orecchio scanner 3932 chiesto: voluto false dietro false chiusa false
-1575.8624 F 76
-1576.0843 F 50
-1576.4010 F 244
-1576.5842 F 167
-1576.6535 F 53
-1576.9051 F 252
-1576.9051 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1577.0353 F 130
-1577.2024 F 145
-1577.2675 F 49
-1577.3843 F 100
+1642.2839 F 50
+1642.3673 F 65
+1642.4351 F 51
+1642.5008 F 48
+1642.5674 F 48
+1642.7341 F 144
+1642.8674 F 115
+1643.0081 E {"accese":"Meteo","ascolta":true,"attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+1643.1018 F 135
+1643.1017 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1643.2007 F 67
+1643.3839 F 167
+1643.5339 F 133
+1643.5338 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 accInterprete navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1643.6715 I volo Interprete chiusa 1.1: davanti Interprete
+1643.7124 F 178
+1643.7118 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezInterprete n1 accInterprete navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1643.8505 F 100
+1643.8630 G orecchio interprete 4071 congedato: voluto true
+1644.0203 G orecchio via 4071
+1644.0683 F 218
+1644.0682 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezInterprete n1 accInterprete navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1644.1178 F 50
+1644.2007 F 67
+1644.3346 F 134
+1644.4235 F 89
+1644.5507 F 100
+1644.6124 G orecchio interprete 1163 chiesto: voluto false dietro false chiusa false
+1644.6513 F 84
+1644.7513 F 65
+1644.9007 F 133
+1644.9007 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1645.1072 F 107
+1645.2173 F 100
+1645.3180 F 74
+1645.4008 F 55
+1645.5839 F 117
+1645.5883 G orecchio interprete 1163 congedato: voluto true
+1645.7363 G orecchio via 1163
+1645.7507 F 167
