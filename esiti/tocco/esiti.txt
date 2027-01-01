@@ -114,3 +114,10 @@
 1938.9596 I prova detta
 1958.1386 E {"accesa":true,"attesa":2.5,"davanti":"Meteo","modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"app"}
 1965.3709 E {"accesa":true,"attesa":0.050000000000000003,"davanti":"Meteo","modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"app"}
+1974.0797 E {"accesa":true,"attesa":0.29999999999999999,"davanti":"Meteo","modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"app"}
+1982.8769 E {"accesa":true,"attesa":1.6000000000000001,"davanti":"Meteo","modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"app"}
+1989.9753 E {"accesa":true,"attesa":0.050000000000000003,"davanti":"-","modo":"chiusa","ok":true,"prova":"detta","resta":false,"sez":"app"}
+1998.6578 E {"accesa":true,"attesa":1.6000000000000001,"davanti":"-","modo":"chiusa","ok":true,"prova":"detta","resta":false,"sez":"app"}
+2005.6846 E {"accesa":true,"attesa":0.050000000000000003,"davanti":"Workshop","modo":"progetto","ok":false,"prova":"detta","resta":true,"sez":"app"}
+2014.2515 E {"accesa":true,"attesa":1.6000000000000001,"davanti":"Workshop","modo":"progetto","ok":false,"prova":"detta","resta":true,"sez":"app"}
+2029.4583 E {"accesa":true,"attesa":2.5,"davanti":"Meteo","modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"obiettivi"}
