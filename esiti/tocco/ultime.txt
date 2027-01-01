@@ -1,40 +1,40 @@
-2366.9838 F 50
-2367.0507 F 67
-2367.1172 F 46
-2367.2506 F 47
-2367.3673 F 50
-2367.4840 F 50
-2367.5506 F 48
-2367.7173 F 50
-2367.8673 F 47
-2367.9840 F 56
-2368.1007 F 50
-2368.2673 F 100
-2368.3674 F 48
-2368.4339 F 50
-2368.5172 F 65
-2368.5840 F 48
-2368.7342 F 100
-2368.8672 F 133
-2368.9506 F 50
-2369.0220 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (282.0, 650.0) dentro false foglio false stato 0
-2369.0223 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (282.0, 650.0) dentro false foglio false stato 0
-2368.9836 T giu 282.0 650.0 arrivato 2369.0249
-2369.0261 F 59
-2369.0503 T su 282.0 650.0 arrivato 2369.0693
-2369.0693 M 0
-2369.0707 P tick
-2369.0717 F 46
-2369.1172 F 45
-2369.2506 F 46
-2369.4608 F 144
-2369.4607 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n1 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2369.6685 F 208
-2369.6685 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2369.7173 F 49
-2369.8006 F 50
-2369.9340 F 50
-2370.0506 F 82
-2370.0762 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-2370.2839 F 63
-2371.8533 E {"accesa":true,"attesa":0.050000000000000003,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"obiettivi"}
+2444.1506 F 62
+2444.2172 F 50
+2444.2839 F 48
+2444.3506 F 67
+2444.4339 F 50
+2444.5007 F 48
+2444.9990 F 198
+2444.9988 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTelefono n1 accTelefono navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2445.1173 F 118
+2445.3345 F 94
+2445.5007 F 100
+2445.5303 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTelefono n1 accTelefono navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+2445.5839 F 54
+2445.7167 F 133
+2445.7672 F 51
+2445.8505 F 61
+2445.9673 F 50
+2446.2672 F 64
+2446.4173 F 71
+2446.4841 F 49
+2446.6672 F 50
+2446.8173 F 50
+2446.9172 F 49
+2447.0840 F 49
+2447.1508 F 49
+2447.2674 F 50
+2447.5006 F 50
+2447.6340 F 115
+2447.6847 F 51
+2447.7839 F 67
+2447.8840 F 67
+2447.9673 F 50
+2448.0173 F 50
+2448.0672 F 50
+2448.1839 F 83
+2448.2339 F 50
+2448.2839 F 50
+2448.3840 F 75
+2448.4339 F 50
+2448.5074 E {"attesa":"app","attiva":true,"chi":"app","con":"telefono","davanti":"Telefono","fermo":115,"frase":"vai in fondo","ok":true,"prova":"incrocio","resta":"Telefono","si":"","stato":""}

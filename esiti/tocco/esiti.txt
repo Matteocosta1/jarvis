@@ -181,3 +181,18 @@
 2349.7733 E {"accesa":true,"attesa":1.6000000000000001,"davanti":"Workshop","foglio":false,"modo":"progetto","ok":true,"prova":"detta","resta":false,"sez":"app"}
 2365.1881 E {"accesa":true,"attesa":2.5,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"obiettivi"}
 2371.8533 E {"accesa":true,"attesa":0.050000000000000003,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"obiettivi"}
+2378.7451 E {"accesa":true,"attesa":0.29999999999999999,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"obiettivi"}
+2387.0247 E {"accesa":true,"attesa":1.6000000000000001,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"obiettivi"}
+2393.6589 E {"accesa":true,"attesa":0.050000000000000003,"davanti":"-","foglio":false,"modo":"chiusa","ok":true,"prova":"detta","resta":false,"sez":"obiettivi"}
+2401.8192 E {"accesa":true,"attesa":1.6000000000000001,"davanti":"-","foglio":false,"modo":"chiusa","ok":true,"prova":"detta","resta":false,"sez":"obiettivi"}
+2408.4882 E {"accesa":true,"attesa":0.050000000000000003,"davanti":"Obiettivi","foglio":false,"modo":"progetto","ok":false,"prova":"detta","resta":true,"sez":"obiettivi"}
+2416.6761 E {"accesa":true,"attesa":1.6000000000000001,"davanti":"Obiettivi","foglio":false,"modo":"progetto","ok":false,"prova":"detta","resta":true,"sez":"obiettivi"}
+2416.6768 I finita detta in 146.4 s, fotogrammi 36359
+2416.6772 I prova incroci
+2419.6989 E {"attesa":"app","attiva":true,"chi":"app","con":"-","davanti":"Spesa","fermo":664,"frase":"Jarvis, apri la spesa","ok":true,"prova":"incrocio","resta":"Spesa","si":"","stato":""}
+2425.3564 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"Email","fermo":605,"frase":"Ok Jarvis, apri la posta","ok":true,"prova":"incrocio","resta":"Email","si":"","stato":""}
+2430.6987 E {"attesa":"app","attiva":true,"chi":"app","con":"cuore","davanti":"Spesa","fermo":394,"frase":"riapri la spesa","ok":true,"prova":"incrocio","resta":"Spesa","si":"","stato":""}
+2433.3825 E {"attesa":"app","attiva":true,"chi":"app","con":"-","davanti":"Telefono","fermo":348,"frase":"apri la rubrica","ok":true,"prova":"incrocio","resta":"Telefono","si":"","stato":"Sezione Telefono. pagina Rubrica"}
+2438.6631 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"Telefono","fermo":238,"frase":"apri le chiamate recenti","ok":true,"prova":"incrocio","resta":"Telefono","si":"","stato":"Sezione Telefono. pagina Recenti"}
+2443.5811 E {"attesa":"app","attiva":true,"chi":"app","con":"telefono","davanti":"Telefono","fermo":161,"frase":"apri la rubrica","ok":true,"prova":"incrocio","resta":"Telefono","si":"","stato":"Sezione Telefono. pagina Rubrica"}
+2448.5074 E {"attesa":"app","attiva":true,"chi":"app","con":"telefono","davanti":"Telefono","fermo":115,"frase":"vai in fondo","ok":true,"prova":"incrocio","resta":"Telefono","si":"","stato":""}
