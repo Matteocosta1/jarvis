@@ -1,0 +1,155 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination id=F7C4005F-9F45-4C5F-9625-686D121A285D -derivedDataPath ddRobot
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:F7C4005F-9F45-4C5F-9625-686D121A285D, OS:18.6, name:Tocco }
+{ platform:iOS Simulator, arch:x86_64, id:F7C4005F-9F45-4C5F-9625-686D121A285D, OS:18.6, name:Tocco }
+2027-01-01 21:16:34.592867+0000 Dito-Runner[6601:23665] [Default] Running tests...
+2027-01-01 21:16:34.631985+0000 Dito-Runner[6601:24195] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2027-01-01 21:16:34.674156+0000 Dito-Runner[6601:24189] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2027-01-01 21:16:40.622.
+Test Suite 'Dito.xctest' started at 2027-01-01 21:16:40.623.
+Test Suite 'DitoRobot' started at 2027-01-01 21:16:40.623.
+Test Case '-[DitoRobot testRobot]' started.
+    t =     0.00s Start Test at 2027-01-01 21:16:40.624
+    t =     0.49s Set Up
+    t =     0.67s Open it.discosizer.jarvis
+    t =     0.67s     Launch it.discosizer.jarvis
+    t =     1.23s         Setting up automation session
+    t =    10.24s Waiting 1.5s for Alert (First Match) to exist
+    t =    11.31s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    11.31s         Checking existence of `Alert (First Match)`
+    t =    11.58s Find the Alert (First Match)
+    t =    12.76s Waiting 0.8s for Alert (First Match) to exist
+    t =    13.56s     Checking existence of `Alert (First Match)`
+    t =    13.73s Collecting debug information to assist test failure triage
+    t =    13.73s     Requesting snapshot of accessibility hierarchy for app with pid 1706
+    t =    17.82s Waiting 1.5s for Alert (First Match) to exist
+    t =    18.86s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    18.86s         Checking existence of `Alert (First Match)`
+    t =    19.04s Find the Alert (First Match)
+    t =    20.35s Waiting 0.8s for Alert (First Match) to exist
+    t =    21.15s     Checking existence of `Alert (First Match)`
+    t =    21.35s Collecting debug information to assist test failure triage
+    t =    21.35s     Requesting snapshot of accessibility hierarchy for app with pid 1706
+    t =    24.48s Waiting 1.5s for Alert (First Match) to exist
+    t =    25.56s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    25.56s         Checking existence of `Alert (First Match)`
+    t =    25.65s         Capturing element debug description
+    t =    25.99s     Checking existence of `Alert (First Match)`
+    t =    26.05s Collecting debug information to assist test failure triage
+    t =    26.05s     Requesting snapshot of accessibility hierarchy for app with pid 1706
+    t =    28.17s Waiting 1.5s for Alert (First Match) to exist
+    t =    29.21s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    29.21s         Checking existence of `Alert (First Match)`
+    t =    29.35s         Capturing element debug description
+    t =    29.67s     Checking existence of `Alert (First Match)`
+    t =    29.77s Collecting debug information to assist test failure triage
+    t =    29.77s     Requesting snapshot of accessibility hierarchy for app with pid 1706
+    t =    32.92s Waiting 1.5s for Alert (First Match) to exist
+    t =    33.99s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    33.99s         Checking existence of `Alert (First Match)`
+    t =    34.15s         Capturing element debug description
+    t =    34.43s     Checking existence of `Alert (First Match)`
+    t =    34.61s Collecting debug information to assist test failure triage
+    t =    34.61s     Requesting snapshot of accessibility hierarchy for app with pid 1706
+    t =    36.85s Waiting 1.5s for Alert (First Match) to exist
+    t =    37.91s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    37.91s         Checking existence of `Alert (First Match)`
+    t =    37.97s Find the Alert (First Match)
+    t =    38.96s Waiting 0.8s for Alert (First Match) to exist
+    t =    39.81s     Checking existence of `Alert (First Match)`
+    t =    39.92s Find the Alert (First Match)
+    t =    40.96s Waiting 0.8s for Alert (First Match) to exist
+    t =    41.81s     Checking existence of `Alert (First Match)`
+    t =    42.03s Collecting debug information to assist test failure triage
+    t =    42.03s     Requesting snapshot of accessibility hierarchy for app with pid 1706
+    t =    45.48s Waiting 1.5s for Alert (First Match) to exist
+    t =    46.54s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    46.54s         Checking existence of `Alert (First Match)`
+    t =    46.80s         Capturing element debug description
+    t =    47.00s     Checking existence of `Alert (First Match)`
+    t =    47.19s Collecting debug information to assist test failure triage
+    t =    47.19s     Requesting snapshot of accessibility hierarchy for app with pid 1706
+    t =    49.42s Waiting 1.5s for Alert (First Match) to exist
+    t =    50.48s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    50.48s         Checking existence of `Alert (First Match)`
+    t =    50.66s         Capturing element debug description
+    t =    50.93s     Checking existence of `Alert (First Match)`
+    t =    51.13s Collecting debug information to assist test failure triage
+    t =    51.13s     Requesting snapshot of accessibility hierarchy for app with pid 1706
+    t =    54.24s Waiting 1.5s for Alert (First Match) to exist
+    t =    55.31s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    55.31s         Checking existence of `Alert (First Match)`
+    t =    55.41s         Capturing element debug description
+    t =    55.75s     Checking existence of `Alert (First Match)`
+    t =    55.86s Collecting debug information to assist test failure triage
+    t =    55.86s     Requesting snapshot of accessibility hierarchy for app with pid 1706
+    t =    57.44s Waiting 1.5s for Alert (First Match) to exist
+    t =    58.49s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    58.50s         Checking existence of `Alert (First Match)`
+    t =    58.60s         Capturing element debug description
+    t =    58.95s     Checking existence of `Alert (First Match)`
+    t =    59.06s Collecting debug information to assist test failure triage
+    t =    59.06s     Requesting snapshot of accessibility hierarchy for app with pid 1706
+    t =    62.16s Waiting 1.5s for Alert (First Match) to exist
+    t =    63.23s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    63.23s         Checking existence of `Alert (First Match)`
+    t =    63.28s         Capturing element debug description
+    t =    63.67s     Checking existence of `Alert (First Match)`
+    t =    63.75s Collecting debug information to assist test failure triage
+    t =    63.75s     Requesting snapshot of accessibility hierarchy for app with pid 1706
+    t =   139.79s Waiting 1.5s for Alert (First Match) to exist
+    t =   140.89s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   140.90s         Checking existence of `Alert (First Match)`
+    t =   141.11s         Capturing element debug description
+    t =   141.33s     Checking existence of `Alert (First Match)`
+    t =   141.53s Collecting debug information to assist test failure triage
+    t =   141.53s     Requesting snapshot of accessibility hierarchy for app with pid 1706
+    t =   218.16s Waiting 1.5s for Alert (First Match) to exist
+    t =   219.25s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   219.25s         Checking existence of `Alert (First Match)`
+    t =   219.38s         Capturing element debug description
+    t =   219.67s     Checking existence of `Alert (First Match)`
+    t =   219.80s Collecting debug information to assist test failure triage
+    t =   219.80s     Requesting snapshot of accessibility hierarchy for app with pid 1706
+    t =   300.20s Waiting 1.5s for Alert (First Match) to exist
+    t =   301.29s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   301.30s         Checking existence of `Alert (First Match)`
+    t =   301.81s         Capturing element debug description
+    t =   301.81s     Checking existence of `Alert (First Match)`
+    t =   301.99s Collecting debug information to assist test failure triage
+    t =   301.99s     Requesting snapshot of accessibility hierarchy for app with pid 1706
+    t =   354.73s Waiting 1.5s for Alert (First Match) to exist
+    t =   355.82s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   355.82s         Checking existence of `Alert (First Match)`
+    t =   356.02s         Capturing element debug description
+    t =   356.27s     Checking existence of `Alert (First Match)`
+    t =   356.37s Collecting debug information to assist test failure triage
+    t =   356.37s     Requesting snapshot of accessibility hierarchy for app with pid 1706
+    t =   408.08s Waiting 1.5s for Alert (First Match) to exist
+    t =   409.12s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   409.12s         Checking existence of `Alert (First Match)`
+    t =   409.21s         Capturing element debug description
+    t =   409.59s     Checking existence of `Alert (First Match)`
+    t =   409.69s Collecting debug information to assist test failure triage
+    t =   409.69s     Requesting snapshot of accessibility hierarchy for app with pid 1706
+    t =   411.44s Tear Down
+Test Case '-[DitoRobot testRobot]' passed (411.807 seconds).
+Test Suite 'DitoRobot' passed at 2027-01-01 21:23:32.433.
+	 Executed 1 test, with 0 failures (0 unexpected) in 411.807 (411.809) seconds
+Test Suite 'Dito.xctest' passed at 2027-01-01 21:23:32.436.
+	 Executed 1 test, with 0 failures (0 unexpected) in 411.807 (411.813) seconds
+Test Suite 'All tests' passed at 2027-01-01 21:23:32.437.
+	 Executed 1 test, with 0 failures (0 unexpected) in 411.807 (411.815) seconds
+2027-01-01 21:23:33.826 xcodebuild[6119:22271] [MT] IDETestOperationsObserverDebug: 425.978 elapsed -- Testing started completed.
+2027-01-01 21:23:33.826 xcodebuild[6119:22271] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 21:23:33.826 xcodebuild[6119:22271] [MT] IDETestOperationsObserverDebug: 425.978 sec, +425.978 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/jarvis/jarvis/ddRobot/Logs/Test/Test-Dito-2027.01.01_21-16-23-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
