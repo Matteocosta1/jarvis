@@ -1,40 +1,40 @@
-592.9353 F 188
-593.1009 F 166
-593.1008 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezObiettivi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-593.1963 F 53
-593.3853 F 100
-593.5340 F 110
-593.8225 F 128
-593.8751 F 53
-593.8849 E {"davanti":"Obiettivi","ok":true,"prova":"ws-obiettivi"}
-593.9478 F 47
-594.0540 F 80
-594.2141 F 59
-594.3396 F 102
-594.3969 F 57
-594.5370 F 140
-594.7784 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66665649414062, 584.0) dentro false foglio false stato 0
-594.7787 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 584.0) dentro false foglio false stato 0
-594.7062 T giu 196.7 584.0 arrivato 594.7801
-594.7866 F 105
-594.7727 T su 196.7 584.0 arrivato 594.8101
-594.8102 M 0
-595.7708 F 984
-595.7708 B 301 UIKitCore`+[TIKeyboardCandidate(UIKeyboardAdditions) textEffectsButtonCandidate] < UIKitCore`-[UIPredictionViewController _performThrottledUpdateUIWithAutocorrectionList:] < UIKitCore`-[UIPredictionViewController _throttledUpdateUIWithAutocorrectionList:] < UIKitCore`-[UIPredictionViewController _updateAutocorrectionList:] < UIKitCore`-[UIKeyboardAutocorrectionController _notifyObserversOfUpdatedAutocorrectionList:] < UIKitCore`-[UIKeyboardAutocorrectionController setTextSuggestionList:] < UIKitCore`-[_UIKeyboardStateManager clearInputWithCandidatesCleared:] < UIKitCore`-[_UIKeyboardStateManager updateForChangedSelectionWithExecutionContext:] < UIKitCore`__140-[_UIKeyboardStateManager _setupDelegate:delegateSame:hardwareKeyboardStateChanged:endingInputSessionIdentifier:force:delayEndInputSession:]_block_invoke_3 < UIKitCore`-[UIKeyboardTaskEntry execute:] < UIKitCore`-[UIKeyboardTaskQueue continueExecutionOnMainThread] < UIKitCore`-[UIKeyboardTaskQueue addTask:breadcrumb:] < UIKitCore`-[_UIKeyboardStateManager _setupDelegate:delegateSame:hardwareKeyboardStateChanged:endingInputSessionIdentifier:force:delayEndInputSession:] < UIKitCore`-[_UIKeyboardStateManager setDelegate:force:delayEndInputSession:] < UIKitCore`-[UIKeyboardSceneDelegate _reloadInputViewsForKeyWindowSceneResponder:force:fromBecomeFirstResponder:] < UIKitCore`-[UIKeyboardSceneDelegate _reloadInputViewsForResponder:force:fromBecomeFirstResponder:] < UIKitCore`-[UIResponder(UIResponderInputViewAdditions) _reloadInputViewsFromFirstResponder:] < UIKitCore`-[UIResponder becomeFirstResponder] < UIKitCore`-[UIView(Hierarchy) becomeFirstResponder] < UIKitCore`-[UITextView becomeFirstResponder] < SwiftUI`$s7SwiftUI13UIKitTextViewC20becomeFirstResponderSbyFTo < UIKitCore`-[UITextInteractionAssistant(UITextInteractionAssistant_Internal) setFirstResponderIfNecessaryActivatingSelection:] < UIKitCore`-[UITextSelectionInteraction _checkForRepeatedTap:gestureLocationOut:] < UIKitCore`-[UITextSelectionInteraction _handleMultiTapGesture:] < UIKitCore`-[UIApplication sendAction:to:from:forEvent:] < UIKitCore`-[UITextMultiTapRecognizer onStateUpdate:] < UIKitCore`-[UIGestureRecognizerTarget _sendActionWithGestureRecognizer:] < UIKitCore`_UIGestureRecognizerSendTargetActions < UIKitCore`_UIGestureRecognizerSendActions < UIKitCore`-[UIGestureRecognizer _updateGestureForActiveEvents] < UIKitCore`_UIGestureEnvironmentUpdate < UIKitCore`-[UIGestureEnvironment _deliverEvent:toGestureRecognizers:usingBlock:] < UIKitCore`-[UIGestureEnvironment _updateForEvent:window:] < UIKitCore`-[UIWindow sendEvent:] < UIKitCore`-[UIApplication sendEvent:] < UIKit`-[UIApplicationAccessibility sendEvent:] < UIKitCore`__dispatchPreprocessedEventFromEventQueue < UIKitCore`__processEventQueue < UIKitCore`updateCycleEntry < UIKitCore`_UIUpdateSequenceRun < UIKitCore`schedulerStepScheduledMainSection < UIKitCore`runloopSourceCallback < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x100c893d4 < 0x100dbeb98
-595.7708 B 703 SwiftUICore`$s7SwiftUI15TextRenderLayerC6action3for0G3KeySo8CAAction_pSgSo7CALayerC_SStFToTm < QuartzCore`-[CALayer actionForKey:] < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer12mark_visibleEPNS_11TransactionEbb < QuartzCore`_ZN2CA5Layer21update_added_sublayerEPNS_11TransactionEPS0_j < QuartzCore`_ZN2CA5Layer15insert_sublayerEPNS_11TransactionEP7CALayerm < QuartzCore`-[CALayer addSublayer:] < UIKitCore`-[UIView _backing_addSubview:] < UIKitCore`-[UIView(Internal) _addSubview:positioned:relativeTo:] < UIKitCore`-[UIInputWindowControllerHostingItem setInputAssistantView:] < UIKitCore`-[UIInputWindowController updateInputAssistantView:] < UIKitCore`-[UIInputWindowController changeToInputViewSet:] < UIKitCore`__43-[UIInputWindowController setInputViewSet:]_block_invoke_4 < UIKitCore`-[UIInputWindowController moveFromPlacement:toPlacement:starting:completion:] < UIKitCore`-[UIInputWindowController setInputViewSet:] < UIKitCore`-[UIInputWindowController performOperations:withAnimationStyle:] < UIKitCore`-[UIKeyboardSceneDelegate setKeyWindowSceneInputViews:animationStyle:] < UIKitCore`-[UIKeyboardSceneDelegate setInputViews:animationStyle:] < UIKit`-[UIKeyboardSceneDelegateAccessibility setInputViews:animationStyle:] < UIKitCore`-[UIKeyboardSceneDelegate setInputViews:animated:] < UIKitCore`-[UIKeyboardSceneDelegate setInputViews:] < UIKitCore`__102-[UIKeyboardSceneDelegate _reloadInputViewsForKeyWindowSceneResponder:force:fromBecomeFirstResponder:]_block_invoke.548 < UIKitCore`__65-[UIPeripheralHost(UIKitInternal) queueDelayedTask:forKey:delay:]_block_invoke < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_continuation_pop < libdispatch.dylib`_dispatch_source_invoke < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x100c893d4 < 0x100dbeb98
-596.0575 E {"dove":"40,565 313×38","ferma-ms":984,"ok":false,"prova":"ws-tocco","tasto":"Cosa cerco"}
-596.0677 F 297
-596.3673 F 267
-596.5006 F 133
-596.7007 F 200
-596.8007 F 100
-596.9187 F 61
-596.9901 F 49
-597.0902 F 71
-597.1844 F 50
-597.2638 F 54
-597.5070 F 54
-597.6466 F 140
-597.7840 F 137
-597.9168 E {"ok":true,"prova":"ws-obi-tastiera","sotto":253,"tastiera":516,"tasto":"Crea"}
-597.9174 E {"ok":true,"prova":"ws-obi-tastiera","sotto":253,"tastiera":516,"tasto":"Detta"}
+660.2881 E {"come":"piano","fila":"(37.0, 636.0, 331.0, 112.0)","foto-mosse":405,"ok":true,"prova":"ws-chat-foto","tolti":0}
+660.6987 F 98
+660.7640 F 65
+660.8172 F 53
+661.8878 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (320.0, 692.0) dentro false foglio false stato 0
+661.8879 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (320.0, 692.0) dentro false foglio false stato 0
+661.8718 T giu 320.0 692.0 arrivato 661.8897
+662.0712 T su 100.0 692.0 arrivato 662.0846
+662.0847 M 10
+663.2880 E {"come":"svelto","fila":"(37.0, 636.0, 331.0, 112.0)","foto-mosse":741,"ok":true,"prova":"ws-chat-foto","tolti":0}
+663.5433 F 59
+664.3944 F 277
+664.3943 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+664.5259 F 132
+664.6007 F 50
+664.6465 F 46
+664.8173 F 171
+664.8691 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
+664.9695 F 100
+665.0411 F 72
+665.1299 F 89
+665.2194 F 46
+665.5144 F 64
+665.6708 F 70
+666.0866 E {"dove":"(188.0, 174.33333333333331, 190.0, 200.0)","lunga":850,"ok":true,"prova":"ws-filo-c'è"}
+666.2734 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 198.3333282470703) dentro false foglio false stato 0
+666.2735 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 198.3333282470703) dentro false foglio false stato 0
+666.2642 T giu 283.0 198.3 arrivato 666.2759
+666.3363 F 49
+666.7475 T su 283.0 368.3 arrivato 666.7515
+666.7515 M 20
+668.4917 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":500}
+668.6862 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 358.3333282470703) dentro false foglio false stato 0
+668.6862 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 358.3333282470703) dentro false foglio false stato 0
+668.6741 T giu 283.0 358.3 arrivato 668.6879
+668.7523 F 46
+669.1575 T su 283.0 188.3 arrivato 669.1693
+669.1694 M 27
+670.2747 F 58
+670.3763 E {"come":"FILO in su","da":"283,358","fatti":325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":500}
