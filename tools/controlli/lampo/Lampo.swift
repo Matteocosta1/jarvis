@@ -101,7 +101,10 @@ final class MotoreSentinella: @unchecked Sendable {
     static func esce(_ o: AnyObject) { dentro.remove(ObjectIdentifier(o)) }
     static var occupato: Bool { !dentro.isEmpty }
 }
+@MainActor final class Contenitore { struct Voce { let id: UUID }; var voci: [Voce] = [] }
+@MainActor final class Regia { static let condivisa = Regia(); var pila: Contenitore? = Contenitore() }
 @MainActor final class OrecchioComandi {
+    var comando: ((Int) -> Void)?
     func sorveglia() {}; func smettiDiSorvegliare() {}; func accendi() {}; func spegni() {}
 //«ORECCHIO»
 }
@@ -240,6 +243,19 @@ enum CatalogoMusica { static let senzaPermesso = "permesso", nonRisponde = "no";
             ok(!MicrofonoSezioni.occupato, "Orecchio: sezione dietro dopo \(d) ms, il microfono resta suo"); o.tornaDavanti(); o.avvia()
             ok(MicrofonoSezioni.occupato, "Orecchio: tornata davanti non ascolta"); o.ferma(); ok(!MicrofonoSezioni.occupato, "Orecchio: fermato, il microfono resta suo")
         }
+        // 2 bis · la sezione chiusa resta viva finché non è scesa (`.onDisappear` arriva dopo): il suo avvio, rimasto in attesa, non accende più il microfono
+        let pila = Regia.condivisa.pila!
+        for d in [0, 5, 10, 60, 75] { for tornata in [false, true] {
+            let id = UUID(), prima = UUID(); pila.voci = [.init(id: prima), .init(id: id)]
+            let o = OrecchioComandi(); o.sezione = id; o.comando = { _ in }; if tornata { o.vaDietro(); o.tornaDavanti() }
+            let a = Task { @MainActor in await ms(35); o.avvia() }
+            await ms(d); pila.voci.removeAll { $0.id == id }; await a.value; await ms(3)
+            ok(MicrofonoSezioni.occupato == (d > 35), "Orecchio: sezione chiusa dopo \(d) ms (tornata: \(tornata)), microfono \(MicrofonoSezioni.occupato)")
+            // riaperta subito: è un'altra, la sua orecchia sente
+            let nuova = UUID(), n = OrecchioComandi(); pila.voci.append(.init(id: nuova)); n.sezione = nuova; n.avvia(); ok(n.attivo, "Orecchio: la sezione riaperta non ascolta"); n.congeda()
+            o.congeda(); ok(!MicrofonoSezioni.occupato && o.comando == nil, "Orecchio: sezione chiusa, il microfono o la sezione restano lì"); o.avvia(); ok(!MicrofonoSezioni.occupato, "Orecchio: congedato si riaccende")
+        } }
+        pila.voci = []; let sciolto = OrecchioComandi(); sciolto.avvia(); ok(sciolto.attivo, "Orecchio fuori dal contenitore: non ascolta"); sciolto.congeda()
         // 3 · l'Interprete: chiuso senza lingua non tocca l'audio del «Jarvis» in attesa
         Jarvis.attivo!.richiamoAcceso = true; try? s.setActive(true); s.spegnimenti = 0
         let vuoto = MotoreInterprete(); vuoto.ferma(); vuoto.ferma()

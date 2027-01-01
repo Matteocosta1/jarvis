@@ -582,7 +582,7 @@ struct VistaWiretap: View {
                 }
             }
         }
-        .onDisappear { chiusa = true; w.ferma(); IsolaJarvis.fineRec(); IsolaJarvis.rec = nil; WiretapAperto.lascia(ObjectIdentifier(w)) }
+        .onDisappear { chiusa = true; w.ferma(); w.comando = nil; IsolaJarvis.fineRec(); IsolaJarvis.rec = nil; WiretapAperto.lascia(ObjectIdentifier(w)) }
         // 14.0 (33): la scheda nella 3V (come la pagina di prova): REC/STOP come il tasto di qui, le ultime frasi trascritte
         // 14.0 (37) (il signore, 10 dic: «registra ma non salva niente… JARVIS ti dice: vuoi salvare nell'archivio?»): fermata con del
         // testo, JARVIS chiede e la scheda mostra SALVA · RIASSUMI · SCARTA

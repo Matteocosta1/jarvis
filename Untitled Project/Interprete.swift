@@ -53,6 +53,7 @@ struct Interprete: View {
     @AppStorage("interpreteAuto") private var automatico = true
     @State private var cambiata: Lingua?                // la lingua scelta qui dentro (nel pannello o a voce: «passa al francese»)
     @State private var scegliendo = false               // «Jarvis, cambia lingua»: il pannello LINGUA torna al posto della conversazione
+    @Environment(\.sezioneAperta) private var io
     @State private var orecchio = OrecchioComandi()     // i comandi a voce tra un turno e l'altro, sempre con «Jarvis» davanti
     @State private var chiuso = false                   // a schermata chiusa l'orecchio non si riaccende più
     private var lin: Lingua? { cambiata ?? lingua }
@@ -85,6 +86,7 @@ struct Interprete: View {
         }
         .onAppear {
             motore.automatico = automatico
+            orecchio.sezione = io
             orecchio.dentro = .interprete
             orecchio.comando = { c in comando(c) }
             motore.suComando = { c in comando(c) }          // «Jarvis, …» detto durante il suo turno: è un comando, non si traduce
@@ -109,7 +111,7 @@ struct Interprete: View {
             riaccendiOrecchio()
         }
         .seCambia(automatico) { _, v in motore.automatico = v }
-        .onDisappear { chiuso = true; orecchio.ferma(); motore.ferma(); finitoDallaTab() }
+        .onDisappear { chiuso = true; orecchio.congeda(); motore.ferma(); motore.suComando = nil; finitoDallaTab() }
         .pausaDietro(ferma: { orecchio.vaDietro(); motore.ferma() },       // MARK XI: dietro in pausa
                      riprendi: { orecchio.tornaDavanti(); accendiOrecchio() })
         // 14.0 (37) (il signore, 10 dic: «scelgo la lingua e parlo e la gestisce JARVIS, senza aprire la sezione»): nella 3V la lingua
