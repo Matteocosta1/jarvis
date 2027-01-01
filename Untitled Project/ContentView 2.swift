@@ -148,7 +148,7 @@ struct ContentView: View {
         // controlla uno alla volta: tutta insieme era troppo lunga («unable to type-check this expression in reasonable time»).
         // Stesso ordine e stesse cose di prima. MARK XVI: in mezzo c'è il palco (icone, cerchi, dita).
         colPalco
-            .onChange(of: comandi.richiesta) { eseguiComando() }
+            .seCambia(comandi.richiesta) { _, _ in eseguiComando() }
             .fullScreenCover(item: $aiutoBea) { a in VistaAiutoBea(aiuto: a) { aiutoBea = nil } }
             .overlay { FotoDallaChat() }                          // 13.9 (22): FOTO aperto toccando una foto di Occhi in chat
             .seCambia(jarvis.fase) { _, nuova in if nuova == .attesa { iconaAttiva = nil } }

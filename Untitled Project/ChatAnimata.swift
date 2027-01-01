@@ -366,7 +366,7 @@ struct SfondoChatTab: View {
 
     var body: some View {
         vetro
-            .task(id: Momento(ferma: regia.fase == .nascosta || regia.fase == .carica, nata: regia.nata, caldo: calore.caldo)) {
+            .compitoPer(Momento(ferma: regia.fase == .nascosta || regia.fase == .carica, nata: regia.nata, caldo: calore.caldo)) {
                 quieta = false
                 try? await Task.sleep(for: .milliseconds(1300))
                 if !Task.isCancelled { quieta = true }
