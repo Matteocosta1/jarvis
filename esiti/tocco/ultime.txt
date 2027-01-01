@@ -1,40 +1,40 @@
-1402.7171 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 accTrainer navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1402.7674 F 50
-1402.9507 F 183
-1403.0349 F 51
-1403.2016 F 48
-1403.2926 G orecchio allenatore 5991 chiesto: voluto false dietro false chiusa false
-1403.3340 F 132
-1403.4342 F 83
-1403.4341 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1403.5007 F 46
-1403.5878 F 87
-1403.6673 F 50
-1403.8598 F 79
-1404.0339 F 49
-1404.1242 G orecchio allenatore 5991 congedato: voluto true
-1404.1487 G orecchio via 5991
-1404.2339 F 67
-1404.5396 F 56
-1405.0677 F 50
-1405.2673 F 50
-1405.5339 F 67
-1406.0672 F 167
-1406.3646 E {"accese":"","attesa":1.1000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer"}
-1406.8227 F 472
-1406.8227 B 335 libdispatch.dylib`dispatch_release < libxpc.dylib`_xpc_serializer_dispose < libxpc.dylib`-[OS_xpc_object dealloc] < libxpc.dylib`_xpc_pipe_simpleroutine < libsystem_trace.dylib`___os_activity_stream_reflect_block_invoke_2 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_block_invoke_direct < libdispatch.dylib`dispatch_block_perform < libsystem_trace.dylib`_os_activity_stream_reflect < libsystem_trace.dylib`_os_log_impl_stream < libsystem_trace.dylib`_os_log_impl_flatten_and_send < libsystem_trace.dylib`_os_log < libsystem_trace.dylib`_os_log_impl < AudioToolbox`_ZNK14AQIONodeClient20IsNowPlayingEligibleEv < AudioToolbox`_ZN16AudioQueueObject35ShouldEnableAutomaticSpatializationEv < AudioToolbox`_ZN16AudioQueueObject19IONode_RouteChangedEv < AudioToolbox`_ZN20MEOutputStreamClient12RouteChangedEv < AudioToolbox`_ZN10AQMEDevice12RouteChangedEv < AudioToolbox`_ZN10AQMEIO_HAL25HandleDefaultDeviceChangeEjb < AudioToolbox`_ZNSt3__110__function6__funcIZN10AQMEIO_HAL4InitEvE3$_1FbjRKN15CAListenerProxy27DeviceAggregateNotificationEEEclEOjS7_ < AudioToolbox`_ZN15CAListenerProxy23DeviceAggregateListener7calloutEjRKNS_12NotificationE < AudioToolbox`_ZN15CAListenerProxy20dispatchNotificationEbRNS_8ListenerERKNS_12NotificationE < AudioToolbox`_ZNSt3__110__function6__funcIZN15CAListenerProxy23DeviceAggregateListenerC1ERS2_NS_8functionIFbjRKNS2_27DeviceAggregateNotificationEEEEE3$_0FvjEEclEOj < AudioToolbox`_ZN22DefaultDeviceAggregate13callObserversEv < AudioToolbox`_ZN22DefaultDeviceAggregate21buildDefaultAggregateEv < AudioToolbox`_ZN22DefaultDeviceAggregate39setPrimarySessionActiveAndRequiresInputEb < AudioToolbox`_ZZN5caulk15execution_queue4syncIZNS_7reactorI22DefaultDeviceAggregateE4syncIMS3_FvbEvJRbEEEDaT_DpOT1_EUlvE_EENSt3__120__invoke_result_implIvJSA_EE4typeEOSA_ENUlPvE_8__invokeESK_ < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < AudioToolbox`-[ATDefaultDeviceAggregate primarySessionIsActivatingWithInputCategory:] < AudioSession`-[AVAudioSession privateSetActive:withOptions:error:core:] < Untitled Project.debug.dylib`$s16Untitled_Project6JarvisC4dici33_DCD3275B527494AE2945936A47061B4FLL_2diySS_10Foundation4UUIDVSgtF < Untitled Project.debug.dylib`$s16Untitled_Project6JarvisC10accodaVoce33_DCD3275B527494AE2945936A47061B4FLL_5forza2diySS_Sb10Foundation4UUIDVSgtF < Untitled Project.debug.dylib`$s16Untitled_Project6JarvisC11apriReparto33_DCD3275B527494AE2945936A47061B4FLL_8annunciayAA0E0O_SbtF < Untitled Project.debug.dylib`$s16Untitled_Project6JarvisC19eseguiComandoLocale33_DCD3275B527494AE2945936A47061B4FLLySbSSF < Untitled Project.debug.dylib`$s16Untitled_Project6JarvisC13eseguiComandoySbSSF < Untitled Project.debug.dylib`$s16Untitled_Project6JarvisC14comandoScrittoySbSSF < Untitled Project.debug.dylib`$s16Untitled_Project12RegistaToccoC9provaVoloyyYaFTY13_ < libswift_Concurrency.dylib`_ZN5swift34runJobInEstablishedExecutorContextEPNS_3JobENS_17SerialExecutorRefENS_15TaskExecutorRefE < libswift_Concurrency.dylib`_ZL17swift_job_runImplPN5swift3JobENS_17SerialExecutorRefE < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x103059e80
-1406.8226 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 accTrainer navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1406.8695 I volo Trainer sua 1.1: davanti Trainer
-1406.9044 F 82
-1406.9530 F 48
-1407.0346 F 82
-1407.2339 F 175
-1407.3011 F 67
-1407.4172 F 116
-1407.4172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 accTrainer navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1407.5108 F 94
-1407.6907 F 180
-1407.8900 G orecchio allenatore 324 chiesto: voluto false dietro false chiusa false
-1408.0798 F 228
-1408.0796 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1408.3296 F 250
+1469.3268 G orecchio scanner 8213 congedato: voluto false
+1469.3470 G orecchio via 8213
+1469.4673 F 100
+1469.5840 F 100
+1469.6673 F 65
+1469.7674 F 83
+1470.0839 F 48
+1470.1506 F 50
+1470.5885 F 121
+1470.9339 F 48
+1471.0339 F 82
+1471.2672 F 48
+1471.6518 F 85
+1471.7261 E {"accese":"","attesa":0.5,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Scanner"}
+1471.8916 I volo Scanner sua 0.5: davanti Scanner
+1471.9008 F 150
+1471.9007 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezScanner n1 accScanner navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1471.9839 F 58
+1472.0841 F 82
+1472.1688 F 67
+1472.2173 F 48
+1472.2839 F 67
+1472.3839 F 67
+1472.3839 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezScanner n1 accScanner navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1472.6505 F 267
+1472.6505 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1472.7900 F 140
+1472.8236 G orecchio scanner 1638 chiesto: voluto false dietro true chiusa false
+1472.8506 F 61
+1472.9738 F 106
+1473.1341 F 116
+1473.1839 F 50
+1473.3095 F 126
+1473.3095 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1473.3673 F 58
+1473.4507 F 66
+1473.5339 F 48
+1473.8424 F 108
+1474.0445 F 144
+1474.2300 F 46
