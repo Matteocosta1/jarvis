@@ -408,6 +408,36 @@ extension RegistaTocco {
         }
     }
 
+    /// Tutte le sezioni aperte e lasciate dietro, JARVIS davanti: chi si ridisegna lo stesso lavora a vuoto.
+    func provaRiposoDietro() async {
+        guard let g = ganci else { return }
+        FintoCervello.parti()
+        FintoWorkshop.parti()
+        g.chiudiSezioni()
+        await taci()
+        await pulito()
+        for f in ["apri il meteo", "apri la spesa", "apri la posta", "apri i messaggi", "apri GitHub", "apri Supabase", "apri i costi", "apri il briefing", "apri la serata", "apri Bea",
+                  "apri il diario", "apri i vitals", "apri il sonno", "apri il cuore", "apri il satellite", "apri i ricordi", "apri gli obiettivi", "apri il workshop", "apri l'archivio", "apri il telefono",
+                  "apri la musica", "apri lo shazam", "apri il confidente", "apri Edith", "apri le impostazioni"] where !robotMuto {
+            _ = g.jarvis.comandoScritto(f)
+            _ = await aspetta(4) { self.davanti != "-" }
+            await dormi(1.2)
+        }
+        await comanda(["avvisi": 1], attesa: 30)
+        _ = g.jarvis.comandoScritto("torna alla home")
+        _ = await aspetta(4) { self.davanti == "-" }
+        await dormi(6)
+        for k in 0..<2 {
+            Self.corpi = [:]
+            Self.fermoMax = 0
+            await dormi(10)
+            let v = Self.corpi.sorted { $0.value > $1.value }.prefix(20).map { "\($0.key)×\($0.value)" }.joined(separator: " ")
+            esito("riposo-dietro", ["ok": true, "giro": k, "aperte": g.pila.voci.count, "davanti": davanti, "fermo": Int(Self.fermoMax * 1000), "corpi": v])
+        }
+        g.chiudiSezioni()
+        scarica()
+    }
+
     // MARK: aperte e chiuse al volo
 
     /// Le sezioni col microfono coperte da un'altra (o chiuse) in vari momenti dopo l'apertura: il microfono non deve restare loro; tornate davanti sì.
