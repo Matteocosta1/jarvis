@@ -1,40 +1,40 @@
-913.8853 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 198.3333282470703) dentro false foglio false stato 0
-913.8709 T giu 283.0 198.3 arrivato 913.8858
-914.0042 T su 283.0 368.3 arrivato 914.0176
-914.0176 M 6
-914.9636 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":2600}
-915.1351 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 358.3333282470703) dentro false foglio false stato 0
-915.1352 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 358.3333282470703) dentro false foglio false stato 0
-915.1258 T giu 283.0 358.3 arrivato 915.1358
-915.2591 T su 283.0 188.3 arrivato 915.2676
-915.2677 M 6
-916.2146 E {"come":"FILO in su","da":"283,358","fatti":325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":2600}
-916.3853 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 198.3333282470703) dentro false foglio false stato 0
-916.3853 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 198.3333282470703) dentro false foglio false stato 0
-916.3756 T giu 283.0 198.3 arrivato 916.3859
-916.4089 T su 283.0 368.3 arrivato 916.4177
-916.4177 M 1
-916.8544 E {"come":"FILO in giù","da":"283,198","fatti":0,"ok":false,"pan":"0 1","prima":325,"prova":"ws-colpo","velocità":4000}
-917.0354 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 358.3333282470703) dentro false foglio false stato 0
-917.0355 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 358.3333282470703) dentro false foglio false stato 0
-917.0200 T giu 283.0 358.3 arrivato 917.0362
-917.0533 T su 283.0 188.3 arrivato 917.0678
-917.0678 M 1
-917.4965 E {"come":"FILO in su","da":"283,358","fatti":0,"ok":false,"pan":"0 1","prima":325,"prova":"ws-colpo","velocità":4000}
-917.5070 I finita workshop-scorri in 332.2 s, fotogrammi 23907
-917.5072 I prova reattorino
-917.5403 F 56
-917.5402 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-917.7929 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (190.0, 785.0) dentro false foglio false stato 0
-917.7930 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (190.0, 785.0) dentro false foglio false stato 0
-917.7782 T giu 190.0 785.0 arrivato 917.7949
-917.8449 T su 190.0 785.0 arrivato 917.8509
-917.8510 M 0
-917.9475 F 113
-918.2087 F 261
-918.2086 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks1 si0 fa106,230
-918.3091 F 74
-918.3672 F 58
-918.4234 F 56
-918.4813 F 58
-918.5839 F 103
+955.3557 T giu 196.7 329.0 arrivato 955.3755
+955.3764 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+955.4224 T su 196.7 329.0 arrivato 955.4359
+955.4360 M 0
+955.4370 P reattore
+955.4384 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+956.1650 E {"chi":"_UIShapeHitTestingView","colDito":false,"dove":"196,329","giro":3,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+956.9465 F 63
+957.4079 F 461
+957.4079 B 336 Foundation`-[NSBundle bundleIdentifier] < AXRuntime`_AXPidIsSuspended < AXRuntime`_AXGetPortFromCache < AXRuntime`AXPushNotificationToSystemForBroadcast < UIAccessibility`_UIAXBroadcastMainThread < libdispatch.dylib`_dispatch_call_block_and_release < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_main_queue_drain.cold.7 < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1045bd3d4 < 0x104716b98
+957.4078 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks1 si0 fa106,230
+957.5172 F 81
+957.5966 F 79
+957.6544 F 58
+957.7424 F 88
+957.8506 F 108
+958.2505 F 81
+958.3037 G fascia -1 riceve? accesa true spenta false rett (362.85, 118.16666666666666, 38.0, 106.18465914023201) dito (222.66665649414062, 99.0) dentro false foglio false stato 0
+958.3038 G fascia 1 riceve? accesa true spenta false rett (0.0, 262.0, 64.0, 230.0) dito (222.66665649414062, 99.0) dentro false foglio false stato 0
+958.2907 T giu 222.7 99.0 arrivato 958.3044
+958.3574 T su 222.7 99.0 arrivato 958.3694
+958.3694 M 0
+958.5714 F 199
+958.5713 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+958.6673 F 66
+958.8079 F 77
+958.9202 F 84
+959.0852 F 50
+959.5012 E {"chi":"RBDrawingView","colDito":false,"dove":"222,99 19×19","giro":4,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+959.5361 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66665649414062, 329.0) dentro false foglio false stato 0
+959.5362 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (196.66665649414062, 329.0) dentro false foglio false stato 0
+959.5201 T giu 196.7 329.0 arrivato 959.5393
+959.5409 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+959.5868 T su 196.7 329.0 arrivato 959.6011
+959.6012 M 0
+959.6015 P reattore
+959.6018 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+960.3242 E {"chi":"_UIShapeHitTestingView","colDito":false,"dove":"196,329","giro":4,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+961.0450 I finita reattorino in 43.5 s, fotogrammi 25831
+961.0457 I fine

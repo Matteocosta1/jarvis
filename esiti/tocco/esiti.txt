@@ -171,3 +171,25 @@
 917.4965 E {"come":"FILO in su","da":"283,358","fatti":0,"ok":false,"pan":"0 1","prima":325,"prova":"ws-colpo","velocità":4000}
 917.5070 I finita workshop-scorri in 332.2 s, fotogrammi 23907
 917.5072 I prova reattorino
+920.7643 E {"chi":"RBDrawingView","colDito":true,"dove":"222,99 19×19","giro":0,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+921.5648 E {"chi":"_UIShapeHitTestingView","colDito":true,"dove":"196,329","giro":0,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+925.0348 E {"chi":"RBDrawingView","colDito":true,"dove":"215,99 19×19","giro":1,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+925.8435 E {"chi":"_UIShapeHitTestingView","colDito":true,"dove":"196,329","giro":1,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+929.3646 E {"chi":"RBDrawingView","colDito":true,"dove":"229,99 19×19","giro":2,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+930.1631 E {"chi":"_UIShapeHitTestingView","colDito":true,"dove":"196,329","giro":2,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+933.7574 E {"chi":"RBDrawingView","colDito":true,"dove":"222,99 19×19","giro":3,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+934.5579 E {"chi":"_UIShapeHitTestingView","colDito":true,"dove":"196,329","giro":3,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+938.2047 E {"chi":"RBDrawingView","colDito":true,"dove":"222,99 19×19","giro":4,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+938.9943 E {"chi":"_UIShapeHitTestingView","colDito":true,"dove":"196,329","giro":4,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+942.6062 E {"chi":"RBDrawingView","colDito":false,"dove":"222,99 19×19","giro":0,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+943.4384 E {"chi":"_UIShapeHitTestingView","colDito":false,"dove":"196,329","giro":0,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+946.8725 E {"chi":"RBDrawingView","colDito":false,"dove":"215,99 19×19","giro":1,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+947.6855 E {"chi":"_UIShapeHitTestingView","colDito":false,"dove":"196,329","giro":1,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+951.1656 E {"chi":"RBDrawingView","colDito":false,"dove":"229,99 19×19","giro":2,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+951.9818 E {"chi":"_UIShapeHitTestingView","colDito":false,"dove":"196,329","giro":2,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+955.3438 E {"chi":"RBDrawingView","colDito":false,"dove":"222,99 19×19","giro":3,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+956.1650 E {"chi":"_UIShapeHitTestingView","colDito":false,"dove":"196,329","giro":3,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+959.5012 E {"chi":"RBDrawingView","colDito":false,"dove":"222,99 19×19","giro":4,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+960.3242 E {"chi":"_UIShapeHitTestingView","colDito":false,"dove":"196,329","giro":4,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+961.0450 I finita reattorino in 43.5 s, fotogrammi 25831
+961.0457 I fine
