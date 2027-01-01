@@ -1,0 +1,40 @@
+1844.9672 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1845.1265 F 141
+1845.2462 F 120
+1845.2461 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 accWorkshop navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1845.4172 F 66
+1845.4338 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 accWorkshop navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1845.5011 F 50
+1845.5507 F 50
+1845.7840 F 123
+1846.0015 F 184
+1846.1007 F 99
+1846.1505 F 50
+1846.2349 F 84
+1846.2840 F 49
+1846.3677 F 84
+1846.4340 F 66
+1846.5172 F 83
+1846.5841 F 67
+1846.7006 F 117
+1846.7841 F 83
+1846.8341 F 50
+1846.9846 F 151
+1847.1006 F 116
+1847.2341 F 133
+1847.5172 F 266
+1847.7640 F 230
+1847.7640 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1847.7798 E {"accese":"Workshop","attesa":0.080000000000000002,"blocco":0.12,"chiusa":true,"davanti":"Workshop","dinuovo":true,"frasi":"- · Workshop","modo":"chiudi-apri","ok":true,"prova":"raffica","voluta":"Workshop"}
+1847.8506 F 65
+1847.9173 F 67
+1848.0340 F 117
+1848.1506 F 98
+1848.2339 F 65
+1848.3515 F 99
+1848.4340 F 62
+1848.4843 F 50
+1849.4819 I finita raffica in 136.6 s, fotogrammi 17241
+1849.4826 I fine
+1853.7247 F 56
+1855.2345 F 66
