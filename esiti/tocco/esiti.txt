@@ -46,3 +46,13 @@
 582.7435 E {"accese":"Vitals","attesa":0.080000000000000002,"blocco":0.12,"chiusa":true,"davanti":"Vitals","dinuovo":true,"frasi":"Vitals · Vitals · Vitals","modo":"tre","ok":true,"prova":"raffica","voluta":"Vitals"}
 586.2243 E {"accese":"","attesa":0.080000000000000002,"blocco":0.12,"chiusa":true,"davanti":"-","dinuovo":true,"frasi":"Ricordi · -","modo":"apri-chiudi","ok":true,"prova":"raffica","voluta":"-"}
 590.4308 E {"accese":"Workshop","attesa":0.080000000000000002,"blocco":0.12,"chiusa":true,"davanti":"Workshop","dinuovo":true,"frasi":"- · Workshop","modo":"chiudi-apri","ok":true,"prova":"raffica","voluta":"Workshop"}
+592.2289 I finita raffica in 146.1 s, fotogrammi 3910
+592.2291 I prova volo
+605.6194 E {"davanti":"Trainer","microfono":true,"ok":true,"prova":"volo-prima","sez":"Trainer"}
+614.4871 E {"davanti":"Scanner","microfono":true,"ok":true,"prova":"volo-prima","sez":"Scanner"}
+627.4491 E {"davanti":"Interprete","microfono":true,"ok":true,"prova":"volo-prima","sez":"Interprete"}
+636.4367 E {"davanti":"-","microfono":false,"ok":true,"prova":"volo-prima","sez":"Profiler"}
+644.5203 E {"davanti":"-","microfono":false,"ok":true,"prova":"volo-prima","sez":"Sentinella"}
+644.9659 I volo Trainer dietro 0.1: davanti Trainer
+651.1188 E {"accese":"Meteo","ascolta":true,"attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
+651.7778 I volo Trainer chiusa 0.1: davanti Trainer
