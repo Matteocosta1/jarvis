@@ -1,40 +1,40 @@
-1051.9172 F 45
-1052.1840 F 115
-1053.0500 F 115
-1053.0500 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1053.1005 F 51
-1053.1743 F 74
-1053.4006 F 174
-1053.5173 F 72
-1053.7370 F 220
-1053.7369 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1053.8673 F 100
-1053.9506 F 62
-1054.0722 F 97
-1054.1506 F 78
-1054.2172 F 67
-1054.3339 F 100
-1054.4339 F 80
-1054.4840 F 50
-1054.5339 F 50
-1054.6172 F 62
-1054.6817 E {"ok":true,"poi-max":219,"poi-su":119,"poi-tot":1449,"prima-max":413,"prima-su":182,"prima-tot":1449,"prova":"apertura","sez":"costi"}
-1054.7006 F 65
-1054.7839 F 67
-1054.8512 F 49
-1054.9673 F 87
-1055.0506 F 67
-1055.1679 F 96
-1055.2506 F 54
-1055.4006 F 48
-1055.7839 F 50
-1056.2173 F 57
-1056.3840 F 50
-1056.5508 F 117
-1056.5507 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1056.6341 F 50
-1056.7005 F 50
-1056.7839 F 60
-1056.8839 F 80
-1056.9505 F 49
-1057.2506 F 117
+1136.1506 F 66
+1136.2174 F 48
+1136.2418 E {"ok":true,"poi-max":292,"poi-su":98,"poi-tot":1377,"prima-max":599,"prima-su":262,"prima-tot":1605,"prova":"apertura","sez":"serata"}
+1136.4673 F 50
+1137.4006 F 50
+1137.6673 F 48
+1138.1345 F 46
+1138.4505 F 110
+1138.4505 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1138.5339 F 49
+1138.6173 F 48
+1138.7006 F 64
+1139.1339 F 115
+1139.7839 F 265
+1140.2229 F 337
+1140.2229 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMusica n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1140.2840 F 61
+1140.2841 B 325 libobjcMsgSend.dylib`objc_msgSend < CoreFoundation`-[NSMutableArray removeObject:] < AccessibilityUIUtilities`__66+[AXUIContextDrawingAnnotation addLabel:boundingRect:withContext:]_block_invoke < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_continuation_pop < libdispatch.dylib`_dispatch_source_invoke < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x102b99e80
+1140.3840 F 57
+1140.4840 F 78
+1140.6552 F 141
+1140.7006 F 45
+1140.7006 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMusica n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1140.8339 F 133
+1140.8840 F 50
+1140.9506 F 47
+1141.0350 F 66
+1141.1173 F 66
+1141.2006 F 67
+1141.2678 F 50
+1141.3339 F 48
+1141.3839 F 50
+1141.4340 F 50
+1141.4841 F 50
+1141.6505 F 148
+1141.7202 F 53
+1141.8839 F 98
+1141.8839 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1142.0172 F 133
+1142.1173 F 50

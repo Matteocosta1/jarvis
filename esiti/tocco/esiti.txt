@@ -7,3 +7,12 @@
 1037.3780 E {"ok":true,"poi-max":150,"poi-su":204,"poi-tot":980,"prima-max":367,"prima-su":398,"prima-tot":1393,"prova":"apertura","sez":"meteo"}
 1046.2252 E {"ok":true,"poi-max":356,"poi-su":316,"poi-tot":1689,"prima-max":766,"prima-su":412,"prima-tot":1738,"prova":"apertura","sez":"spesa"}
 1054.6817 E {"ok":true,"poi-max":219,"poi-su":119,"poi-tot":1449,"prima-max":413,"prima-su":182,"prima-tot":1449,"prova":"apertura","sez":"costi"}
+1063.2326 E {"ok":true,"poi-max":203,"poi-su":218,"poi-tot":1323,"prima-max":439,"prima-su":226,"prima-tot":1361,"prova":"apertura","sez":"briefing"}
+1072.7211 E {"ok":true,"poi-max":208,"poi-su":275,"poi-tot":1699,"prima-max":308,"prima-su":337,"prima-tot":1584,"prova":"apertura","sez":"email"}
+1082.8981 E {"ok":true,"poi-max":166,"poi-su":206,"poi-tot":1486,"prima-max":386,"prima-su":431,"prima-tot":1354,"prova":"apertura","sez":"messaggi"}
+1091.7975 E {"ok":true,"poi-max":795,"poi-su":213,"poi-tot":1746,"prima-max":272,"prima-su":353,"prima-tot":1460,"prova":"apertura","sez":"telefono"}
+1100.4406 E {"ok":true,"poi-max":182,"poi-su":114,"poi-tot":1425,"prima-max":938,"prima-su":310,"prima-tot":1678,"prova":"apertura","sez":"diario"}
+1109.6274 E {"ok":true,"poi-max":583,"poi-su":140,"poi-tot":2054,"prima-max":347,"prima-su":393,"prima-tot":1732,"prova":"apertura","sez":"confidente"}
+1118.4742 E {"ok":true,"poi-max":216,"poi-su":116,"poi-tot":1570,"prima-max":313,"prima-su":186,"prima-tot":1622,"prova":"apertura","sez":"ricordi"}
+1127.6243 E {"ok":true,"poi-max":363,"poi-su":299,"poi-tot":1811,"prima-max":469,"prima-su":640,"prima-tot":1787,"prova":"apertura","sez":"bea"}
+1136.2418 E {"ok":true,"poi-max":292,"poi-su":98,"poi-tot":1377,"prima-max":599,"prima-su":262,"prima-tot":1605,"prova":"apertura","sez":"serata"}
