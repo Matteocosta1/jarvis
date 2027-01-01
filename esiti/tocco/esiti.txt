@@ -128,3 +128,9 @@
 836.0847 E {"frase":"crea un'app per i lotti in magazzino","ms":331,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
 838.7066 E {"ok":true,"prova":"ws-isola-nata","quante":1,"stato":"ContentState(tipo: \"workshop\", esci: nil, sigla: nil, coloreSigla: nil, oraMezzo: nil, freccia: nil, via: nil, metri: nil, riga: \"Magazzino · leggo la richiesta\", inizio: nil, pausaSecondi: nil, fase: Optional(\"CAPISCO\"), segno: Optional(\"APP\"), male: Optional(false), passi: Optional([Untitled_Project.AttivitaJarvis.PassoIsola(t: \"CAPISCO\", s: \"fa\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"PROGETTO\", s: \"\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"CODICE\", s: \"\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"PROVA\", s: \"\"), Untitled_Project.AttivitaJarvis.PassoIsola(t: \"PRONTA\", s: \"\")]))"}
 849.0034 E {"chieste":"1","ok":true,"prova":"ws-guarda"}
+870.7624 E {"ok":true,"prova":"ws-isola-fine","stato":"nessuna"}
+871.3175 I isola del Workshop: senza gettone
+871.3817 E {"frase":"prova magazzino","ms":184,"ok":true,"prova":"ws-voce","risposta":"Provo Magazzino, Sir."}
+872.5382 E {"gettone":"[:]","ok":true,"prova":"ws-isola-nascosta"}
+873.5501 I finita workshop-isola in 39.8 s, fotogrammi 8297
+873.5527 I fine

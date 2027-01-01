@@ -1,6 +1,6 @@
-total 29552
-drwxr-xr-x  96 runner  wheel    3072 Jan  1 00:34 .
-drwxrwxrwt  18 root    wheel     576 Jan  1 00:34 ..
+total 30440
+drwxr-xr-x  98 runner  wheel    3136 Jan  1 00:34 .
+drwxrwxrwt  19 root    wheel     608 Jan  1 00:34 ..
 -rw-r--r--   1 runner  wheel   22314 Jan  1 00:30 censimento-ws-ancora.json
 -rw-r--r--   1 runner  wheel   24017 Jan  1 00:28 censimento-ws-applica.json
 -rw-r--r--   1 runner  wheel   20243 Jan  1 00:33 censimento-ws-automazione.json
@@ -30,8 +30,8 @@ drwxrwxrwt  18 root    wheel     576 Jan  1 00:34 ..
 -rw-r--r--   1 runner  wheel   19640 Jan  1 00:33 censimento-ws-spenta.json
 -rw-r--r--   1 runner  wheel   24136 Jan  1 00:30 censimento-ws-versioni.json
 -rw-r--r--   1 runner  wheel   19686 Jan  1 00:33 censimento-ws.json
--rw-r--r--   1 runner  wheel      41 Jan  1 00:34 cmd-209.json
 -rw-r--r--   1 runner  wheel   42439 Jan  1 00:33 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel       4 Jan  1 00:34 fine.txt
 -rw-r--r--   1 runner  wheel  189708 Jan  1 00:27 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  246502 Jan  1 00:34 foto-ws-a1-elenco.jpg
 -rw-r--r--   1 runner  wheel  247313 Jan  1 00:27 foto-ws-a2-scritta.jpg
@@ -89,9 +89,11 @@ drwxrwxrwt  18 root    wheel     576 Jan  1 00:34 ..
 -rw-r--r--   1 runner  wheel  268554 Jan  1 00:32 foto-ws-g-voce.jpg
 -rw-r--r--   1 runner  wheel  207186 Jan  1 00:34 foto-ws-isola-codice-aperta.jpg
 -rw-r--r--   1 runner  wheel  211911 Jan  1 00:34 foto-ws-isola-codice-piccola.jpg
+-rw-r--r--   1 runner  wheel  207186 Jan  1 00:34 foto-ws-isola-correggo-aperta.jpg
 -rw-r--r--   1 runner  wheel  211911 Jan  1 00:34 foto-ws-isola-correggo-piccola.jpg
+-rw-r--r--   1 runner  wheel  245328 Jan  1 00:34 foto-ws-isola-fine.jpg
 -rw-r--r--   1 runner  wheel  189838 Jan  1 00:33 foto-ws-z-fine.jpg
 -rw-r--r--   1 runner  wheel  352877 Jan  1 00:33 foto-ws-z-impostazioni.jpg
 -rw-r--r--   1 runner  wheel      24 Jan  1 00:21 prove.txt
--rw-r--r--   1 runner  wheel     610 Jan  1 00:27 robot.log
--rw-r--r--   1 runner  wheel  410303 Jan  1 00:34 spia.log
+-rw-r--r--   1 runner  wheel     661 Jan  1 00:34 robot.log
+-rw-r--r--   1 runner  wheel  411957 Jan  1 00:34 spia.log
