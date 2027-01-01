@@ -1,40 +1,40 @@
-2444.1506 F 62
-2444.2172 F 50
-2444.2839 F 48
-2444.3506 F 67
-2444.4339 F 50
-2444.5007 F 48
-2444.9990 F 198
-2444.9988 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTelefono n1 accTelefono navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2445.1173 F 118
-2445.3345 F 94
-2445.5007 F 100
-2445.5303 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTelefono n1 accTelefono navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-2445.5839 F 54
-2445.7167 F 133
-2445.7672 F 51
-2445.8505 F 61
-2445.9673 F 50
-2446.2672 F 64
-2446.4173 F 71
-2446.4841 F 49
-2446.6672 F 50
-2446.8173 F 50
-2446.9172 F 49
-2447.0840 F 49
-2447.1508 F 49
-2447.2674 F 50
-2447.5006 F 50
-2447.6340 F 115
-2447.6847 F 51
-2447.7839 F 67
-2447.8840 F 67
-2447.9673 F 50
-2448.0173 F 50
-2448.0672 F 50
-2448.1839 F 83
-2448.2339 F 50
-2448.2839 F 50
-2448.3840 F 75
-2448.4339 F 50
-2448.5074 E {"attesa":"app","attiva":true,"chi":"app","con":"telefono","davanti":"Telefono","fermo":115,"frase":"vai in fondo","ok":true,"prova":"incrocio","resta":"Telefono","si":"","stato":""}
+2587.7672 F 49
+2587.9172 F 117
+2588.0172 F 67
+2588.1007 F 50
+2588.2340 F 66
+2588.2841 F 50
+2588.3507 F 67
+2588.4839 F 46
+2588.8023 F 68
+2588.8022 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 accSupabase navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2588.9206 F 118
+2588.9206 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSupabase n1 accSupabase navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2589.1406 F 190
+2589.3198 F 179
+2589.4007 F 49
+2589.4674 F 67
+2589.6513 F 184
+2589.6512 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSupabase n1 accSupabase navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+2589.7839 F 133
+2589.9173 F 100
+2589.9673 F 50
+2590.0506 F 83
+2590.1006 F 50
+2590.1673 F 67
+2590.3172 F 65
+2590.7339 F 48
+2590.8006 F 46
+2591.1673 F 54
+2591.2839 F 50
+2591.4006 F 53
+2591.5443 F 94
+2591.7341 F 190
+2591.8506 F 117
+2591.9673 F 83
+2592.0173 F 50
+2592.1006 F 83
+2592.2507 F 117
+2592.3840 F 100
+2592.4339 F 50
+2592.5429 E {"attesa":"app","attiva":true,"chi":"app","con":"supabase","davanti":"Supabase","fermo":189,"frase":"ultimi 3 giorni","ok":true,"prova":"incrocio","resta":"Supabase","si":"","stato":""}
