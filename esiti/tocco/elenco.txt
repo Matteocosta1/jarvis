@@ -1,7 +1,7 @@
-total 29216
-drwxr-xr-x  71 runner  wheel    2272 Jan  1 11:57 .
+total 34800
+drwxr-xr-x  84 runner  wheel    2688 Jan  1 11:58 .
 drwxrwxrwt  20 root    wheel     640 Jan  1 11:56 ..
--rw-r--r--   1 runner  wheel   27257 Jan  1 11:55 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel   29688 Jan  1 11:58 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel  189457 Jan  1 11:53 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  262113 Jan  1 11:53 foto-tocca-impostazioni-1.jpg
 -rw-r--r--   1 runner  wheel  253676 Jan  1 11:54 foto-tocca-impostazioni-10.jpg
@@ -66,7 +66,20 @@ drwxrwxrwt  20 root    wheel     640 Jan  1 11:56 ..
 -rw-r--r--   1 runner  wheel  189977 Jan  1 11:57 foto-tocca-meteo-37.jpg
 -rw-r--r--   1 runner  wheel  190717 Jan  1 11:56 foto-tocca-meteo-9.jpg
 -rw-r--r--   1 runner  wheel  159782 Jan  1 11:56 foto-tocca-meteo.jpg
+-rw-r--r--   1 runner  wheel  194518 Jan  1 11:57 foto-tocca-spesa-10.jpg
+-rw-r--r--   1 runner  wheel  215689 Jan  1 11:58 foto-tocca-spesa-13.jpg
+-rw-r--r--   1 runner  wheel  214947 Jan  1 11:58 foto-tocca-spesa-15.jpg
+-rw-r--r--   1 runner  wheel  217810 Jan  1 11:58 foto-tocca-spesa-21.jpg
+-rw-r--r--   1 runner  wheel  217773 Jan  1 11:58 foto-tocca-spesa-22.jpg
+-rw-r--r--   1 runner  wheel  213754 Jan  1 11:58 foto-tocca-spesa-23.jpg
+-rw-r--r--   1 runner  wheel  213741 Jan  1 11:58 foto-tocca-spesa-24.jpg
+-rw-r--r--   1 runner  wheel  213699 Jan  1 11:58 foto-tocca-spesa-25.jpg
+-rw-r--r--   1 runner  wheel  214161 Jan  1 11:58 foto-tocca-spesa-26.jpg
+-rw-r--r--   1 runner  wheel  213888 Jan  1 11:58 foto-tocca-spesa-27.jpg
+-rw-r--r--   1 runner  wheel  214006 Jan  1 11:58 foto-tocca-spesa-28.jpg
+-rw-r--r--   1 runner  wheel  213933 Jan  1 11:58 foto-tocca-spesa-29.jpg
+-rw-r--r--   1 runner  wheel  193661 Jan  1 11:57 foto-tocca-spesa-9.jpg
 -rw-r--r--   1 runner  wheel  197400 Jan  1 11:57 foto-tocca-spesa.jpg
 -rw-r--r--   1 runner  wheel      18 Jan  1 11:52 prove.txt
 -rw-r--r--   1 runner  wheel     619 Jan  1 11:53 robot.log
--rw-r--r--   1 runner  wheel  366967 Jan  1 11:57 spia.log
+-rw-r--r--   1 runner  wheel  405753 Jan  1 11:58 spia.log
