@@ -1,5 +1,5 @@
-total 52376
-drwxr-xr-x  117 runner  wheel    3744 Jan  1 12:38 .
+total 54400
+drwxr-xr-x  121 runner  wheel    3872 Jan  1 12:39 .
 drwxrwxrwt   17 root    wheel     544 Jan  1 12:26 ..
 -rw-r--r--    1 runner  wheel    2514 Jan  1 12:33 controllo-blocchi.txt
 -rw-r--r--    1 runner  wheel  189699 Jan  1 12:27 foto-inizio.jpg
@@ -22,6 +22,9 @@ drwxrwxrwt   17 root    wheel     544 Jan  1 12:26 ..
 -rw-r--r--    1 runner  wheel  228537 Jan  1 12:37 foto-tocca-bea-28.jpg
 -rw-r--r--    1 runner  wheel   71283 Jan  1 12:37 foto-tocca-bea-29.jpg
 -rw-r--r--    1 runner  wheel  227400 Jan  1 12:37 foto-tocca-bea-30.jpg
+-rw-r--r--    1 runner  wheel  226442 Jan  1 12:38 foto-tocca-bea-35.jpg
+-rw-r--r--    1 runner  wheel  232036 Jan  1 12:38 foto-tocca-bea-36.jpg
+-rw-r--r--    1 runner  wheel  227571 Jan  1 12:39 foto-tocca-bea-44.jpg
 -rw-r--r--    1 runner  wheel  226666 Jan  1 12:36 foto-tocca-bea-9.jpg
 -rw-r--r--    1 runner  wheel  227683 Jan  1 12:36 foto-tocca-bea.jpg
 -rw-r--r--    1 runner  wheel  249013 Jan  1 12:32 foto-tocca-confidente-10.jpg
@@ -92,6 +95,7 @@ drwxrwxrwt   17 root    wheel     544 Jan  1 12:26 ..
 -rw-r--r--    1 runner  wheel  231571 Jan  1 12:36 foto-tocca-ricordi-43.jpg
 -rw-r--r--    1 runner  wheel  239760 Jan  1 12:34 foto-tocca-ricordi-9.jpg
 -rw-r--r--    1 runner  wheel  240471 Jan  1 12:34 foto-tocca-ricordi.jpg
+-rw-r--r--    1 runner  wheel  278346 Jan  1 12:39 foto-tocca-serata.jpg
 -rw-r--r--    1 runner  wheel  217143 Jan  1 12:28 foto-tocca-telefono-11.jpg
 -rw-r--r--    1 runner  wheel  216749 Jan  1 12:28 foto-tocca-telefono-12.jpg
 -rw-r--r--    1 runner  wheel  217804 Jan  1 12:28 foto-tocca-telefono-13.jpg
@@ -115,4 +119,4 @@ drwxrwxrwt   17 root    wheel     544 Jan  1 12:26 ..
 -rw-r--r--    1 runner  wheel  217316 Jan  1 12:27 foto-tocca-telefono.jpg
 -rw-r--r--    1 runner  wheel      18 Jan  1 12:23 prove.txt
 -rw-r--r--    1 runner  wheel     610 Jan  1 12:27 robot.log
--rw-r--r--    1 runner  wheel  377016 Jan  1 12:38 spia.log
+-rw-r--r--    1 runner  wheel  452485 Jan  1 12:39 spia.log
