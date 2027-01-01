@@ -470,13 +470,14 @@ extension RegistaTocco {
                     await pulito()
                     _ = g.jarvis.comandoScritto(c.frase)
                     let su = await aspetta(4) { self.davanti != "-" }
+                    segna("I", "volo \(c.nome) \(modo) \(attesa): davanti \(davanti)")
                     await dormi(attesa)
                     // «sua»: «Jarvis, apri il meteo» sentito dal microfono della sezione (OrecchioComandi)
-                    if modo == "dietro" { _ = g.jarvis.comandoScritto("apri il meteo") } else if modo == "sua" { ComandiSezioni.invia(.apri(.meteo)) } else { g.chiudiSezioni() }
+                    if modo == "dietro" { g.jarvis.repartoRichiesto = .meteo } else if modo == "sua" { ComandiSezioni.invia(.apri(.meteo)) } else { g.chiudiSezioni() }
                     await dormi(3)
                     let suo = MicrofonoSezioni.occupato, accesa = Sentinella.condiviso.attiva
                     var riga: [String: Any] = ["ok": su && !suo && !accesa, "sez": c.nome, "attesa": attesa, "modo": modo, "microfono": suo, "sentinella": accesa,
-                                               "davanti": davanti]
+                                               "davanti": davanti, "accese": g.accese().joined(separator: "+")]
                     if davanti != (modo == "chiusa" ? "-" : "Meteo") { riga["ok"] = false }
                     if modo != "chiusa", c.torna {
                         await taci()                                          // mentre JARVIS parla un comando scritto va al cervello
@@ -520,15 +521,15 @@ extension RegistaTocco {
                 await dormi(attesa)
                 let accesa = WiretapAperto.inRegistrazione
                 switch modo {
-                case "dietro": _ = g.jarvis.comandoScritto("apri il meteo")
+                case "dietro": g.jarvis.repartoRichiesto = .meteo
                 case "chiusa": g.chiudiSezioni()
                 default:
-                    let nome: String = (r == .app ? OfficinaApp.condivisa.progetti.first?.nome : RegistroObiettivi.condiviso.obiettivi.first?.nome) ?? ""
-                    _ = nome.isEmpty ? nil : await Regia.condivisa.subito("apri " + nome)
+                    // aperto da solo, come dopo una notifica toccata o una telefonata: il dito non passa da FINE
+                    if r == .app { OfficinaApp.condivisa.daAprire = OfficinaApp.condivisa.progetti.first(where: { $0.siApre })?.id } else { RegistroObiettivi.condiviso.daAprire = RegistroObiettivi.condiviso.obiettivi.first?.id }
                 }
                 await dormi(2.5)
                 esito("detta", ["ok": !WiretapAperto.inRegistrazione && !UIApplication.shared.isIdleTimerDisabled, "sez": r.rawValue, "modo": modo, "attesa": attesa, "accesa": accesa,
-                                "resta": WiretapAperto.inRegistrazione, "davanti": davanti])
+                                "resta": WiretapAperto.inRegistrazione, "davanti": davanti, "foglio": foglio() != nil])
             }
             scarica()
         }
@@ -542,9 +543,13 @@ extension RegistaTocco {
         guard let g = ganci else { return }
         FintoCervello.parti()
         FintoWorkshop.parti()
-        let nomi: [(frase: String, nome: String)] = [("apri il meteo", "Meteo"), ("apri la spesa", "Spesa"), ("apri GitHub", "GitHub"), ("apri i messaggi", "Messaggi"),
-                                                     ("apri il workshop", "Workshop"), ("apri il sonno", "Sonno"), ("apri i costi", "Costi"), ("apri il diario", "Diario"),
-                                                     ("apri i vitals", "Vitals"), ("apri i ricordi", "Ricordi")]
+        // per la strada che fa ogni comando a voce (`repartoRichiesto`, `chiudiChiesto`): detti davvero, il secondo lo ferma JARVIS che risponde al primo
+        let nomi: [(r: Reparto?, nome: String)] = [(.meteo, "Meteo"), (.spesa, "Spesa"), (.github, "GitHub"), (.messaggi, "Messaggi"), (.app, "Workshop"),
+                                                   (.sonno, "Sonno"), (.costi, "Costi"), (.diario, "Diario"), (.vitals, "Vitals"), (.ricordi, "Ricordi")]
+        let via: (r: Reparto?, nome: String) = (nil, "-")
+        func chiedi(_ x: (r: Reparto?, nome: String)) {
+            if let r = x.r { g.jarvis.repartoRichiesto = r } else { g.jarvis.chiudiChiesto += 1 }
+        }
         var giro = 0
         for blocco in [0.0, 0.12] {
             for attesa in [0.0, 0.004, 0.012, 0.03, 0.08] {
@@ -555,33 +560,33 @@ extension RegistaTocco {
                     await taci()
                     await pulito()
                     let a = nomi[giro % nomi.count], b = nomi[(giro * 3 + 4) % nomi.count], c = nomi[(giro * 7 + 2) % nomi.count]
-                    var frasi: [(frase: String, nome: String)] = []
+                    var fila: [(r: Reparto?, nome: String)] = []
                     switch modo {
-                    case "due": frasi = [a, b]
-                    case "tre": frasi = [a, b, c]
-                    case "apri-chiudi": frasi = [a, ("chiudi", "-")]
+                    case "due": fila = [a, b]
+                    case "tre": fila = [a, b, c]
+                    case "apri-chiudi": fila = [a, via]
                     default:
-                        _ = g.jarvis.comandoScritto(a.frase)
+                        chiedi(a)
                         _ = await aspetta(4) { self.davanti == a.nome }
                         await dormi(0.8)
-                        frasi = [("chiudi", "-"), b]
+                        fila = [via, b]
                     }
-                    for f in frasi {
-                        _ = g.jarvis.comandoScritto(f.frase)
+                    for f in fila {
+                        chiedi(f)
                         if blocco > 0 { usleep(useconds_t(blocco * 1_000_000)) }
                         if attesa > 0 { await dormi(attesa) } else { await Task.yield() }
                     }
                     await dormi(1.6)
-                    let voluta = frasi.last?.nome ?? "-", prima = davanti
+                    let voluta = fila.last?.nome ?? "-", prima = davanti, accese = g.accese().joined(separator: "+")
                     // dopo: la stessa richiesta di nuovo, poi «chiudi»
-                    let ancora = voluta == "-" ? a : (frasi.last ?? a)
-                    _ = g.jarvis.comandoScritto(ancora.frase)
+                    let ancora = voluta == "-" ? a : (fila.last ?? a)
+                    chiedi(ancora)
                     let dinuovo = await aspetta(3) { self.davanti == ancora.nome }
                     await dormi(0.7)
-                    _ = g.jarvis.comandoScritto("chiudi")
+                    chiedi(via)
                     let chiusa = await aspetta(3) { self.davanti == "-" }
-                    esito("raffica", ["ok": prima == voluta && dinuovo && chiusa, "modo": modo, "attesa": attesa, "blocco": blocco, "frasi": frasi.map(\.frase).joined(separator: " · "),
-                                      "voluta": voluta, "davanti": prima, "dinuovo": dinuovo, "chiusa": chiusa])
+                    esito("raffica", ["ok": prima == voluta && dinuovo && chiusa, "modo": modo, "attesa": attesa, "blocco": blocco, "frasi": fila.map(\.nome).joined(separator: " · "),
+                                      "voluta": voluta, "davanti": prima, "accese": accese, "dinuovo": dinuovo, "chiusa": chiusa])
                 }
             }
             await comanda(["avvisi": 1], attesa: 30)

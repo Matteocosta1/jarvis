@@ -24,6 +24,8 @@ struct GanciTocco {
     let tastiera: () -> Bool
     let scrivi: (Bool) -> Void
     let sistemi: () -> Bool
+    /// Le sezioni accese nello stato della schermata: se non è quella davanti nella pila, qualcosa è rimasto indietro (1 gen 2027).
+    let accese: () -> [String]
 }
 
 /// La guardia dei blocchi (29 dic sera: in un giro l'app è rimasta ferma 14,8 secondi chiudendo la tastiera, e non si sapeva su cosa). Un filo a parte
@@ -175,6 +177,7 @@ final class RegistaTocco: NSObject, ObservableObject {
         s.append("as" + Self.due(Double(filo.scala)))
         s.append("sez" + (g.pila.voceDavanti?.sezione.nome ?? "-"))
         s.append("n\(g.pila.voci.count)")
+        s.append("acc" + g.accese().joined(separator: "+"))
         s.append("nav\(g.naviga.modo)")
         s.append("bor" + Self.due(Double(g.naviga.bordo)))
         s.append("P" + Self.due(g.naviga.P))

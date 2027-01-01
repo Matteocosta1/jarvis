@@ -3327,7 +3327,8 @@ extension ContentView {
                                                   chiudiTendina: { chiudiTendina() },
                                                   tastiera: { tastiera },
                                                   scrivi: { si in tastiera = si },
-                                                  sistemi: { mostraSistemi })
+                                                  sistemi: { mostraSistemi },
+                                                  accese: { sezioniAccese.map(\.nome) })
         RegistaTocco.condiviso.parti()
     }
 }
