@@ -1,40 +1,40 @@
-1866.9200 F 81
-1867.0672 F 147
-1867.0672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezGitHub n1 accGitHub navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1867.1596 F 64
-1867.2055 F 46
-1867.3411 F 64
-1867.4049 F 64
-1867.4048 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezGitHub n1 accGitHub navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-1867.4892 F 50
-1867.5539 F 65
-1867.7193 F 135
-1867.8005 F 81
-1869.6672 F 65
-1869.7839 F 117
-1869.8584 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (196.66665649414062, 807.0) dentro false foglio false stato 0
-1869.8585 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 807.0) dentro false foglio false stato 0
-1869.8419 T giu 196.7 807.0 arrivato 1869.8607
-1869.9086 T su 196.7 807.0 arrivato 1869.9187
-1869.9188 M 0
-1869.9198 P tick
-1869.9723 F 51
-1870.1506 F 138
-1870.9838 F 67
-1871.0839 F 100
-1871.1518 E {"arrivato":true,"chieste":1,"davanti":"GitHub","detti":0,"dove":"15,769 362×75","fermo":138,"foglio":"","fuori":false,"nuove":84,"ok":true,"prova":"tocca","rumori":1,"sez":"github","tasto":"prova-quattro, 4 ore fa, Un commit di prova, Python, 3 issue","tipo":9,"tolte":36}
-1871.4338 F 132
-1871.4338 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1871.9028 F 80
-1872.0365 F 134
-1872.0365 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezGitHub n1 accGitHub navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1872.1517 F 81
-1872.2005 F 49
-1872.2799 F 45
-1872.3307 F 51
-1872.3305 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezGitHub n1 accGitHub navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-1872.3912 F 61
-1872.5248 F 71
-1872.5754 F 51
-1872.6736 F 98
-1872.7597 F 86
+1932.6377 F 112
+1932.6376 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSupabase n1 accSupabase navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1932.6839 F 46
+1932.7721 F 88
+1932.8686 F 96
+1932.9352 F 67
+1933.0244 F 89
+1933.1347 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSupabase n1 accSupabase navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1933.3111 F 176
+1933.4549 F 144
+1934.5042 F 53
+1934.9466 F 61
+1935.1736 F 55
+1935.7964 F 195
+1935.9672 F 148
+1936.1237 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (75.66665649414062, 352.0) dentro false foglio false stato 0
+1936.1260 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (75.66665649414062, 352.0) dentro false foglio false stato 0
+1936.1013 T giu 75.7 352.0 arrivato 1936.1292
+1936.1680 T su 75.7 352.0 arrivato 1936.1844
+1936.1844 M 0
+1936.2517 F 63
+1936.3564 F 54
+1937.2798 F 96
+1937.4839 F 182
+1937.5711 E {"arrivato":true,"chieste":1,"davanti":"Supabase","detti":0,"dove":"16,336 119×32","fermo":62,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":0,"sez":"supabase","tasto":"6 ore","tipo":9,"tolte":1}
+1937.6752 F 102
+1937.8005 F 125
+1937.8560 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (196.3333282470703, 352.0) dentro false foglio false stato 0
+1937.8561 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.3333282470703, 352.0) dentro false foglio false stato 0
+1937.8449 T giu 196.3 352.0 arrivato 1937.8588
+1937.9116 T su 196.3 352.0 arrivato 1937.9182
+1937.9182 M 0
+1937.9768 F 55
+1938.1176 F 65
+1938.7673 F 47
+1939.0376 F 119
+1939.2007 F 163
+1939.3197 E {"arrivato":true,"chieste":1,"davanti":"Supabase","detti":0,"dove":"136,336 120×32","fermo":65,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":0,"sez":"supabase","tasto":"24 ore","tipo":9,"tolte":1}
+1939.4400 F 105
+1939.5839 F 144
