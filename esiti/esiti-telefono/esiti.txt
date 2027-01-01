@@ -177,3 +177,12 @@
 2353.6523 E {"attesa":"cervello","attiva":false,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":67,"frase":"guidami passo passo","ok":false,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
 2357.2969 E {"attesa":"cervello","attiva":false,"chi":"cervello","con":"-","davanti":"-","fermo":103,"frase":"come vado vestito stasera","ok":false,"prova":"incrocio","resta":"-","si":"","stato":""}
 2360.6616 E {"attesa":"app","attiva":false,"chi":"app","con":"-","davanti":"Satellite","fermo":268,"frase":"come arrivo allo studio","ok":false,"prova":"incrocio","resta":"Satellite","si":"","stato":""}
+2367.5043 E {"attesa":"cervello","attiva":false,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":39,"frase":"rispondi alla mail di Marco","ok":false,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+2373.6210 E {"attesa":"cervello","attiva":false,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":67,"frase":"scrivile un messaggio d'auguri","ok":false,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+2380.9242 E {"attesa":"app","attiva":false,"chi":"app","con":"meteo","davanti":"Studio","fermo":808,"frase":"apri il laboratorio","ok":false,"prova":"incrocio","resta":"Studio","si":"","stato":""}
+2387.9531 E {"attesa":"app","attiva":false,"chi":"app","con":"spesa","davanti":"Ricordi","fermo":251,"frase":"vai in traccia","ok":false,"prova":"incrocio","resta":"Ricordi","si":"","stato":""}
+2391.7688 E {"attesa":"app","attiva":false,"chi":"app","con":"-","davanti":"-","fermo":234,"frase":"non ora","ok":false,"prova":"incrocio","resta":"-","si":"","stato":""}
+2397.4191 E {"attesa":"app","attiva":false,"chi":"app","con":"meteo","davanti":"-","fermo":86,"frase":"togli tutto","ok":false,"prova":"incrocio","resta":"-","si":"","stato":""}
+2402.8999 E {"attesa":"app","attiva":false,"chi":"app","con":"spesa","davanti":"-","fermo":116,"frase":"togli tutto","ok":false,"prova":"incrocio","resta":"-","si":"","stato":""}
+2403.9769 I finita incroci in 253.2 s, fotogrammi 34780
+2403.9772 I fine

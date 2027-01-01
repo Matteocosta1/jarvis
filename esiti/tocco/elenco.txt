@@ -1,16 +1,3 @@
-total 5384
-drwxr-xr-x  15 runner  wheel     480 Jan  1 15:04 .
-drwxrwxrwt  22 root    wheel     704 Jan  1 15:00 ..
--rw-r--r--   1 runner  wheel   45880 Jan  1 15:00 controllo-blocchi.txt
--rw-r--r--   1 runner  wheel  197617 Jan  1 15:02 foto-incrocio-aggiungi_il_burro.jpg
--rw-r--r--   1 runner  wheel  186681 Jan  1 15:04 foto-incrocio-apri_la_playlist_allenam.jpg
--rw-r--r--   1 runner  wheel  158831 Jan  1 15:04 foto-incrocio-apri_le_foto.jpg
--rw-r--r--   1 runner  wheel  263163 Jan  1 15:04 foto-incrocio-come_arrivo_allo_studio.jpg
--rw-r--r--   1 runner  wheel  214904 Jan  1 15:04 foto-incrocio-come_vado_vestito_staser.jpg
--rw-r--r--   1 runner  wheel  186681 Jan  1 15:04 foto-incrocio-guidami_passo_passo.jpg
--rw-r--r--   1 runner  wheel  172062 Jan  1 15:03 foto-incrocio-metti_in_pausa_la_musica.jpg
--rw-r--r--   1 runner  wheel  186677 Jan  1 15:04 foto-incrocio-vai_al_meteo.jpg
--rw-r--r--   1 runner  wheel  189430 Jan  1 14:46 foto-inizio.jpg
--rw-r--r--   1 runner  wheel      34 Jan  1 14:45 prove.txt
--rw-r--r--   1 runner  wheel    1400 Jan  1 15:02 robot.log
--rw-r--r--   1 runner  wheel  891657 Jan  1 15:04 spia.log
+total 0
+drwxr-xr-x   2 runner  wheel   64 Jan  1 15:05 .
+drwxrwxrwt  24 root    wheel  768 Jan  1 15:05 ..

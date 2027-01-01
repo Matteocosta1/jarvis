@@ -1,0 +1,40 @@
+2394.4506 F 137
+2396.5034 F 86
+2396.5033 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2397.4191 E {"attesa":"app","attiva":false,"chi":"app","con":"meteo","davanti":"-","fermo":86,"frase":"togli tutto","ok":false,"prova":"incrocio","resta":"-","si":"","stato":""}
+2399.1832 F 47
+2399.1831 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2399.3994 F 216
+2399.5351 F 84
+2399.6006 F 66
+2399.6839 F 62
+2399.7674 F 59
+2399.7967 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+2399.9185 F 122
+2399.9678 F 49
+2400.0677 F 70
+2400.2006 F 49
+2400.2673 F 48
+2400.3339 F 49
+2400.4005 F 48
+2400.4672 F 50
+2400.5839 F 48
+2400.6506 F 50
+2400.7173 F 50
+2400.7839 F 46
+2400.8505 F 48
+2400.9172 F 50
+2401.0339 F 53
+2401.1505 F 48
+2401.2173 F 48
+2401.2839 F 50
+2401.3506 F 50
+2401.4673 F 50
+2401.6341 F 48
+2401.7673 F 50
+2401.8340 F 50
+2401.9672 F 117
+2401.9672 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2402.8999 E {"attesa":"app","attiva":false,"chi":"app","con":"spesa","davanti":"-","fermo":116,"frase":"togli tutto","ok":false,"prova":"incrocio","resta":"-","si":"","stato":""}
+2403.9769 I finita incroci in 253.2 s, fotogrammi 34780
+2403.9772 I fine
