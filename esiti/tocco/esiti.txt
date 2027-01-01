@@ -154,3 +154,11 @@
 994.6645 E {"ok":true,"poi-max":146,"poi-su":112,"poi-tot":1340,"prima-max":207,"prima-su":358,"prima-tot":891,"prova":"apertura","sez":"github"}
 1007.4309 E {"ok":true,"poi-max":228,"poi-su":86,"poi-tot":765,"prima-max":204,"prima-su":147,"prima-tot":943,"prova":"apertura","sez":"supabase"}
 1016.7267 E {"ok":true,"poi-max":149,"poi-su":115,"poi-tot":666,"prima-max":255,"prima-su":227,"prima-tot":1164,"prova":"apertura","sez":"archivio"}
+1025.6142 E {"ok":true,"poi-max":131,"poi-su":118,"poi-tot":526,"prima-max":294,"prima-su":250,"prima-tot":936,"prova":"apertura","sez":"edith"}
+1035.0012 E {"ok":true,"poi-max":213,"poi-su":119,"poi-tot":931,"prima-max":1338,"prima-su":820,"prima-tot":2347,"prova":"apertura","sez":"vitals"}
+1043.8778 E {"ok":true,"poi-max":82,"poi-su":91,"poi-tot":314,"prima-max":199,"prima-su":235,"prima-tot":589,"prova":"apertura","sez":"sonno"}
+1052.5764 E {"ok":true,"poi-max":132,"poi-su":156,"poi-tot":598,"prima-max":215,"prima-su":380,"prima-tot":666,"prova":"apertura","sez":"cuore"}
+1061.8574 E {"ok":true,"poi-max":120,"poi-su":156,"poi-tot":563,"prima-max":599,"prima-su":617,"prima-tot":1077,"prova":"apertura","sez":"interprete"}
+1075.1805 E {"ok":true,"poi-max":2276,"poi-su":109,"poi-tot":2661,"prima-max":356,"prima-su":436,"prima-tot":1111,"prova":"apertura","sez":"shazam"}
+1084.3247 E {"ok":true,"poi-max":98,"poi-su":109,"poi-tot":147,"prima-max":229,"prima-su":235,"prima-tot":344,"prova":"apertura","sez":"wiretap"}
+1093.8068 E {"ok":true,"poi-max":297,"poi-su":213,"poi-tot":739,"prima-max":406,"prima-su":231,"prima-tot":1054,"prova":"apertura","sez":"scanner"}
