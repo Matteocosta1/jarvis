@@ -194,6 +194,9 @@ struct ProvaDialogo {
             ("aggiungi il latte e togli il pane", true), ("apri la spesa", false), ("aggiungi pane e latte", false),
             ("aggiungi latte, uova e pane", false), ("Bea e io andiamo al cinema", false), ("che tempo fa domani e sabato?", false),
             ("dimmi chi ha vinto e perché", false), ("apri Bea", false),
+            // 1 gen 2027: il nome e le cortesie prima della virgola non fanno un comando in fila
+            ("Jarvis, apri la spesa", false), ("Ok Jarvis, apri la spesa", false), ("Va bene, vai al meteo", false), ("Senti Jarvis, dimmi che tempo fa", false),
+            ("Jarvis, apri il meteo, fissalo", true), ("apri il meteo, fissalo", true), ("Jarvis, apri la spesa e aggiungi il latte", true),
         ]
         for (frase, atteso) in casi {
             controlla(FineFrase.comandoComposto(frase) == atteso, "comando composto «\(frase)» = \(FineFrase.comandoComposto(frase))")

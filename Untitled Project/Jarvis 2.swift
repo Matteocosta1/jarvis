@@ -1038,6 +1038,15 @@ final class Jarvis: NSObject, ObservableObject {
             .contains { t.contains($0) }
     }
 
+    /// 1 gen 2027: con gli Occhi aperti «leggi questo», «cosa c'è scritto qui?» sono per quello che ha davanti: leggeva l'ultimo messaggio
+    /// arrivato, o rispondeva senza guardare. Solo queste frasi, intere.
+    nonisolated static func chiedeLettura(_ frase: String) -> Bool {
+        let t = togliRichiamo(frase).0.lowercased().folding(options: .diacriticInsensitive, locale: Locale(identifier: "it_IT"))
+            .replacingOccurrences(of: #"[^a-z ]"#, with: " ", options: .regularExpression).split(separator: " ").joined(separator: " ")
+        return ["leggi questo", "leggimi questo", "leggi qui", "leggimi qui", "cosa c e scritto", "cosa c e scritto qui", "che c e scritto", "che c e scritto qui",
+                "che cosa c e scritto", "che cosa c e scritto qui", "leggi cosa c e scritto", "leggimi cosa c e scritto", "dimmi cosa c e scritto"].contains(t)
+    }
+
     /// 14.0 (3): con Studio, Social o Browser davanti e una frase su quello che c'è sullo schermo, il turno parte con la schermata.
     private func schermataServe(_ frase: String) -> Bool {
         guard Regia.condivisa.pila?.voceDavanti?.sezione.paginaWeb == true else { return false }
@@ -1323,7 +1332,7 @@ final class Jarvis: NSObject, ObservableObject {
         // «cosa sto guardando?», «cos'è questo?» scattano e partono con la foto nuova (prima andavano al cervello senza foto, e lui
         // rispondeva sulla foto di prima)
         // 29 dic · CIELO: col cielo acceso «cosa sto guardando?» e «cos'è quella?» sono per lui: dice cosa ha agganciato, senza foto
-        let vista = !(occhi?.cucina ?? true) && !ComandoCielo.acceso && Jarvis.chiedeVista(frase)
+        let vista = !(occhi?.cucina ?? true) && !ComandoCielo.acceso && (Jarvis.chiedeVista(frase) || Jarvis.chiedeLettura(frase))
         if let o = occhi, let scatta = OcchiAperti.scatta, o.cucina || Jarvis.chiedeScatto(frase) || vista {
             let detta = Jarvis.togliRichiamo(frase).0
             let domanda = o.cucina || vista && !Jarvis.chiedeScatto(frase) ? detta : Jarvis.senzaScatta(detta)
@@ -1687,6 +1696,17 @@ final class Jarvis: NSObject, ObservableObject {
         return fatto
     }
 
+    /// Qualcosa aspetta il sì del signore: un messaggio o una chiamata preparati, un invio o un tasto lasciati in sospeso dal cervello, un
+    /// passo del piano.
+    private var aspettaUnSi: Bool {
+        Insieme.condiviso.aspettaIlSi || Regia.condivisa.aspettaIlSi || ManiJarvis.aspettaIlSi || Piano.condiviso.passoInAttesa != nil
+    }
+
+    /// 1 gen 2027: la frase è il sì (o il no) a quello che aspetta, o a quello che JARVIS ha appena proposto («La solita playlist?»).
+    private func siOppureNo(_ frase: String, aspettaSi: Bool) -> Bool {
+        (aspettaSi && (Regia.eAssenso(frase) || Regia.eAnnulla(frase))) || (Regia.condivisa.propostaFresca && Regia.eAssenso(frase))
+    }
+
     private func eseguiComandoLocale(_ fraseIntera: String) -> Bool {
         // 12.0 (12) · B3: cambiare idea mentre parla, vale l'ultima intenzione («apri il meteo, anzi la spesa» apre la spesa);
         // «…anzi lascia stare» non apre niente (la frase va avanti e la regia risponde «lasciamo stare»)
@@ -1699,7 +1719,7 @@ final class Jarvis: NSObject, ObservableObject {
         // riunione», «chiamami tra un minuto», «annulla la chiamata delle 8»: le programma jarvis-app, gratis, senza cervello
         if ChiamataJarvis.attiva, ComandoChiamata.congedo(frase) { ChiamataJarvis.condivisa.saluta(); return true }
         // «annulla la chiamata» senza l'ora mentre JARVIS aspetta un sì (una telefonata da fare, un passo del piano) è per quello: va avanti
-        let aspettaSi: Bool = Insieme.condiviso.aspettaIlSi || Regia.condivisa.aspettaIlSi || ManiJarvis.aspettaIlSi || Piano.condiviso.passoInAttesa != nil
+        let aspettaSi = aspettaUnSi
         // 26 dic: dopo «Cosa le scrivo, Sir?» «chiamami alle 8» è il messaggio
         if !Insieme.condiviso.aspettaIlTesto, let c = ChiamateAVoce.capisci(frase, consuma: true), !(aspettaSi && c == .annulla(ora: nil, minuti: nil)) {
             Aptica.tocca(.medium)
@@ -1709,6 +1729,9 @@ final class Jarvis: NSObject, ObservableObject {
             }
             return true
         }
+        // 1 gen 2027: con qualcosa che aspetta il sì un «sì, mandala», un «va bene» o un «annulla» sono per quello, non per la sezione davanti:
+        // con la Spesa aperta «sì, mandala» mandava la lista su WhatsApp, e il messaggio preparato restava lì
+        if siOppureNo(frase, aspettaSi: aspettaSi) { return false }
         // 5 dic (il signore: «comandi che non creano conflitti»): con FOTO, il visore o gli Occhi davanti le loro frasi vengono prima
         // dei comandi generali: «indietro» è quello prima (non chiude), «chiudilo» e «chiudi la foto» chiudono il video o il visore (non
         // la sezione), «fammi vedere le foto» negli Occhi apre FOTO (non la galleria). Senza niente davanti eseguiFlusso è falso.
@@ -1789,6 +1812,8 @@ final class Jarvis: NSObject, ObservableObject {
         // 12.0 (10): «apri la spesa e aggiungi il latte» va al cervello, che fa i due passi con la regia
         switch FineFrase.comandoComposto(frase) ? nil : ComandoVocale.riconosci(frase, dentro: dentro) {
         case .apri(let reparto)?:
+            // 1 gen 2027: «apri la rubrica» da fuori apre il Telefono sulla rubrica (era la tastiera)
+            if reparto == .telefono, let p = VistaTelefono.paginaDetta(frase) { VistaTelefono.richiesta = (p, Date()) }
             apriReparto(reparto)
             return true
         case .torna?:
@@ -3164,6 +3189,8 @@ final class Jarvis: NSObject, ObservableObject {
     /// Nel dubbio vero: si fa come prima.
     private func comandoLocale(_ frase: String) -> Bool {
         if Pronunce.modalitaDelCervello(frase) { return false }     // 13.9 (29): le modalità del cervello sono sue
+        // 1 gen 2027: il sì a quello che aspetta (come in eseguiComandoLocale): lo fa la regia, o il cervello
+        if siOppureNo(FineFrase.ultimaIntenzione(frase), aspettaSi: aspettaUnSi) { return Regia.condivisa.forseLocale(frase) }
         if Dialogo.volume(frase).cambio != nil || Benvenuto.eFraseDiTony(frase) { return true }
         if ComandoDedicato.riconosci(frase) != nil || ComandoOcchi.riconosci(frase) != nil || Storpiature.cerca(frase) != nil { return true }
         if BrowserVoce.aperto || LidarAperta.aperta || lidarAperto { return true }

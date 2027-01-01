@@ -614,6 +614,7 @@ struct VistaTelefono: View {
     private let tinta = Color.ciano
     enum Pagina: String, CaseIterable, Identifiable { case tastiera = "Tastiera", rubrica = "Rubrica", recenti = "Recenti"; var id: String { rawValue } }
 
+    @Environment(\.sezioneDietro) private var dietro
     @State private var pagina: Pagina = .tastiera              // build 22: i PROTOCOLLI non stanno più qui, ma nella tendina dall'alto
     @State private var numero = ""
     @State private var contatti: [Contatto] = []
@@ -640,6 +641,8 @@ struct VistaTelefono: View {
                 .font(.system(size: 11)).foregroundStyle(Color.tenue)
         }
         .task { contatti = await Rubrica.tutti(); caricato = true }
+        .onAppear { prendiRichiesta() }
+        .onChange(of: dietro) { _, d in if !d { prendiRichiesta() } }
         .confirmationDialog(daChiamare.map { "Chiamo \($0.0)?" } ?? "", isPresented: Binding(get: { daChiamare != nil }, set: { if !$0 { daChiamare = nil } }), titleVisibility: .visible) {
             Button("Chiama") { if let d = daChiamare { chiama(nome: d.0, numero: d.1) } }
             Button("Annulla", role: .cancel) {}
@@ -666,13 +669,15 @@ struct VistaTelefono: View {
     /// numeri d'emergenza mai a voce: li chiama lui col dito).
     private var azioniRegia: [AzioneRegia] {
         [
-            AzioneRegia("pagina", "tastiera, rubrica o recenti", valore: "nome", frasi: ["vai alla *", "vai in *", "apri la *", "mostrami la *"]) { v in
-                let k = Regia.chiave(v["nome"] ?? "")
-                guard let p = Pagina.allCases.first(where: { k.contains(Regia.chiave($0.rawValue)) }) else { return .no("pagina sconosciuta") }
+            AzioneRegia("pagina", "tastiera, rubrica o recenti", valore: "nome",
+                        frasi: ["vai alla *", "vai in *", "apri la *", "mostrami la *", "apri i recenti", "vai ai recenti", "mostrami i recenti",
+                                "apri le chiamate recenti", "mostrami le chiamate recenti", "le chiamate recenti"]) { v in
+                guard let p = Self.paginaDetta(v["nome"] ?? "") else { return .no("pagina sconosciuta") }
                 Suoni.tocco()
                 pagina = p
                 return .fatto("pagina \(p.rawValue)", battuta: { Battute.lampo() })
-            },
+            }
+            .solo(conTutto: false) { Self.paginaDetta($0) != nil },      // 1 gen 2027: «vai in fondo» scorre, «apri la mappa» non è del Telefono
             AzioneRegia("componi", "scrive un numero sulla tastiera", valore: "numero", frasi: ["componi *", "fai il numero *"]) { v in
                 let n = Rubrica.pulisci(v["numero"] ?? "")
                 guard n.count >= 3 else { return .no("numero non valido") }
@@ -698,6 +703,21 @@ struct VistaTelefono: View {
                 return .fatto("chiamata a \(b.nome) (\(b.numero)): iOS chiede un tocco di conferma")
             },
         ]
+    }
+
+    /// La pagina detta («rubrica», «tastiera», «le chiamate recenti»); nil: non è una pagina del Telefono.
+    static func paginaDetta(_ detto: String) -> Pagina? {
+        let k = Regia.chiave(detto)
+        return Pagina.allCases.first { k.contains(Regia.chiave($0.rawValue)) } ?? (k.contains("chiamate") ? .recenti : nil)
+    }
+
+    /// 1 gen 2027: la pagina chiesta con l'apertura («apri la rubrica» da fuori apriva il Telefono sulla tastiera): la prende appena si apre o
+    /// torna davanti, entro 8 secondi (come CercaWeb).
+    static var richiesta: (pagina: Pagina, quando: Date)?
+    private func prendiRichiesta() {
+        guard let r = Self.richiesta else { return }
+        Self.richiesta = nil
+        if Date().timeIntervalSince(r.quando) < 8 { pagina = r.pagina }
     }
 
     /// 8 nov notte: cosa vede JARVIS del Telefono (la pagina, il numero sulla tastiera e di chi è, la ricerca, le ultime chiamate).

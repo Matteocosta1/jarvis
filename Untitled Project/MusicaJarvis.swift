@@ -575,7 +575,8 @@ struct VistaMusica: View {
             AzioneRegia("cerca", "cerca brani in Apple Music e li mostra", valore: "testo",
                         frasi: ["cerca *", "cercami *", "trova *", "trovami *"]) { v in await regiaCerca(v["testo"] ?? "") },
             AzioneRegia("scheda", "cambia scheda: oggi, radio, libreria, cerca", valore: "nome",
-                        frasi: ["scheda *", "vai alla scheda *", "vai su *", "vai in *", "apri la scheda *"]) { v in regiaScheda(v["nome"] ?? "") },
+                        frasi: ["scheda *", "vai alla scheda *", "vai su *", "vai in *", "apri la scheda *", "apri la radio", "apri la libreria"]) { v in regiaScheda(v["nome"] ?? "") }
+                .solo(conTutto: false) { Self.schedaDetta($0) != nil },  // 1 gen 2027: «vai in fondo» scorre, «vai su repubblica.it» non è della Musica
             AzioneRegia("apri", "apre una playlist o un album a schermo", valore: "quale",
                         frasi: ["apri la playlist *", "apri l album *", "apri playlist *", "apri album *"]) { v in regiaApri(v["quale"] ?? "") },
         ] + Regia.tastiMusica
@@ -625,9 +626,14 @@ struct VistaMusica: View {
         return .fatto(r.isEmpty ? "nessun risultato per «\(q)»" : "risultati per «\(q)»: \(primi)", battuta: { Battute.musicaCerca(q, trovati: r.count) })
     }
 
+    /// La scheda detta («radio», «libreria»); nil: non è una scheda della Musica.
+    private static func schedaDetta(_ detto: String) -> Scheda? {
+        let k = Regia.chiave(detto)
+        return Scheda.allCases.first { k.contains(Regia.chiave($0.rawValue)) }
+    }
+
     private func regiaScheda(_ nome: String) -> EsitoRegia {
-        let k = Regia.chiave(nome)
-        guard let s = Scheda.allCases.first(where: { k.contains(Regia.chiave($0.rawValue)) }) else { return .no("scheda «\(nome)» sconosciuta") }
+        guard let s = Self.schedaDetta(nome) else { return .no("scheda «\(nome)» sconosciuta") }
         Suoni.tocco()
         lettore.errore = nil
         scheda = s

@@ -456,7 +456,12 @@ nonisolated enum ComandoDedicato: Equatable, Sendable {
         }
         let verso: Set<String> = ["a", "al", "allo", "alla", "all", "ai", "agli", "alle", "da", "dal", "dallo", "dalla", "dai", "verso", "fino", "per"]
         // «guidami allo studio», «guidami verso il locale», «guidami fino a Piazza Duomo»
-        if t[0] == "guidami", let n = luogo(da: 1, preposizioni: verso) { return .satellite(.guida(n)) }
+        // 1 gen 2027: solo con «a», «verso», «da», «in»: «guidami passo passo», «guidami nella scelta» apriva la mappa su «Passo Passo»
+        if t[0] == "guidami" {
+            guard verso.contains(t[1]) || (t[1] == "in" && t.count >= 3 && !["questo", "questa", "tutto", "tutta", "ogni"].contains(t[2])),
+                  let n = luogo(da: 1, preposizioni: verso.union(["in"])), !eAzione(Array(t.dropFirst())) else { return nil }
+            return .satellite(.guida(n))
+        }
         // «mostrami la strada per il locale», «fammi vedere la strada per lo studio», «mostrami il percorso verso casa di Luca»
         for inizio in [["mostrami", "la", "strada"], ["fammi", "vedere", "la", "strada"], ["mostrami", "il", "percorso"]] where t.starts(with: inizio) {
             if let n = luogo(da: inizio.count, preposizioni: verso) { return .satellite(.naviga(n)) }
@@ -478,6 +483,13 @@ nonisolated enum ComandoDedicato: Equatable, Sendable {
         return nil
     }
 
+    /// «a dirglielo», «a fare la spesa», «a fine mese»: dopo la preposizione non c'è un posto («al mare» sì).
+    private static func eAzione(_ t: [String]) -> Bool {
+        guard t.count >= 2, t[0] == "a" else { return false }
+        if t[1] == "fine" || t[1] == "capo" { return true }
+        return t[1] != "mare" && t[1].range(of: ".(?:ar|er|ir)(?:lo|la|li|le|gli|mi|ti|ci|vi|ne|si|glielo|gliela|glieli|gliele)$|(?:are|ere|ire|orre|urre)$", options: .regularExpression) != nil
+    }
+
     /// MARK X · TRAVEL a voce. Il luogo detto (vuoto: quello scelto in SATELLITE) e la scheda; per VOLI al posto del luogo
     /// va il numero del volo, se è stato detto («il volo AZ 2041 è in orario?»).
     private static func travel(_ t: [String], frase: String,
@@ -489,6 +501,10 @@ nonisolated enum ComandoDedicato: Equatable, Sendable {
         for inizio in [["come", "arrivo"], ["come", "ci", "arrivo"], ["come", "vado"], ["come", "ci", "vado"], ["come", "raggiungo"],
                        ["come", "arrivo", "con", "i", "mezzi"], ["che", "mezzi", "prendo", "per", "andare"], ["che", "mezzi", "prendo"]]
             where t.starts(with: inizio) && t.count > inizio.count {
+            let resto = Array(t.dropFirst(inizio.count))
+            if resto == ["da", "qui"] || resto == ["da", "qua"] { return .satellite(.travel("", "mezzi")) }      // «come ci arrivo da qui?»: il posto scelto
+            // 1 gen 2027: «come vado vestito stasera?», «come vado a dirglielo?», «come arrivo a fine mese?» non sono una strada: la apriva
+            if inizio == ["come", "vado"] || inizio == ["come", "arrivo"] || inizio == ["come", "ci", "vado"], !verso.contains(resto[0]) || eAzione(resto) { return nil }
             if let n = luogo(inizio.count, verso, nil) { return .satellite(.travel(n, "mezzi")) }
         }
         if ["a che ora parte il treno", "quando parte il treno", "partenze dei treni", "che treni ci sono", "orari dei treni",

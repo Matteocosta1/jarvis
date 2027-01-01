@@ -27,6 +27,15 @@ enum BrowserVoce {
     static var naviga: ((Movimento) -> Bool)?
     enum Movimento { case indietro, avanti, ricarica, giu, su, inCima, svuota, apri(String) }
 
+    /// 1 gen 2027: «scrivi a Teo che arrivo», «scrivi una mail a Marco», «scrivimi una poesia» col Browser davanti sono per JARVIS, non testo per
+    /// la pagina.
+    private static func messaggioA(_ testo: String) -> Bool {
+        if Insieme.eUnoScritto(Insieme.norma(testo)) { return true }
+        let p = testo.split(separator: " ").map { String($0).trimmingCharacters(in: .punctuationCharacters) }
+        guard p.count >= 2, ["a", "ad"].contains(p[0].lowercased()) else { return false }
+        return Rubrica.chiamatoCosi(p[1]) || testo.lowercased().contains(" su whatsapp") || (p.count >= 4 && p[2].lowercased() == "che")
+    }
+
     /// Vero se la frase era un comando del Browser (ed è stato eseguito).
     static func comando(_ frase: String) -> Bool {
         let t = frase.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -65,7 +74,7 @@ enum BrowserVoce {
         // scrivere nel campo della pagina (o nella casella di Google se il cursore non è in un campo)
         for verbo in ["scrivi: ", "scrivi, ", "scrivi ", "scrivici ", "scrivimi ", "digita ", "inserisci ", "metti nel campo "] where basso.hasPrefix(verbo) {
             let r = resto(verbo)
-            guard !r.isEmpty else { return false }
+            guard !r.isEmpty, !messaggioA(r) else { return false }
             scrivi?(r); return true
         }
         return false

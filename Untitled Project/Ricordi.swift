@@ -106,19 +106,26 @@ struct VistaRicordi: View {
         }
     }
 
+    /// La scheda detta («posti», «ricordi», «traccia»); nil: non è una scheda di qui.
+    private static func schedaDetta(_ detto: String) -> Scheda? {
+        let k = Regia.chiave(detto)
+        return Scheda.allCases.first { k.contains(Regia.chiave($0.rawValue)) } ?? (k == "luoghi" ? .posti : nil)
+    }
+
     // MARK: 12.0 (10) · La regia
 
     /// Cosa sa fare Ricordi per JARVIS: le schede (Traccia, Ricordi, Posti), cercare, la guida verso un luogo, salvare il posto
     /// dove si trova, segnare fatto un ricordo, toglierne uno (col sì).
     private var azioniRegia: [AzioneRegia] {
         [
-            AzioneRegia("scheda", "traccia, ricordi o posti", valore: "nome", frasi: ["scheda *", "vai in *", "vai ai *", "vai alla *", "mostrami i *"]) { v in
-                let k = Regia.chiave(v["nome"] ?? "")
-                guard let n = Scheda.allCases.first(where: { k.contains(Regia.chiave($0.rawValue)) }) else { return .no("scheda sconosciuta") }
+            AzioneRegia("scheda", "traccia, ricordi o posti", valore: "nome",
+                        frasi: ["scheda *", "vai in *", "vai ai *", "vai alla *", "mostrami i *", "apri i ricordi", "apri i posti", "apri la traccia"]) { v in
+                guard let n = Self.schedaDetta(v["nome"] ?? "") else { return .no("scheda sconosciuta") }
                 Suoni.tocco()
                 scheda = n
                 return .fatto("scheda \(n.rawValue)", battuta: { Battute.lampo() })
-            },
+            }
+            .solo(conTutto: false) { Self.schedaDetta($0) != nil },      // 1 gen 2027: «vai in fondo» scorre, «mostrami i Vitals» non è dei Ricordi
             AzioneRegia("cerca", "cerca nei ricordi", valore: "cosa", frasi: ["cerca *", "cercami *", "trova *"]) { v in
                 scheda = .ricordi
                 cerca = v["cosa"] ?? ""

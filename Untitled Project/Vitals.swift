@@ -78,7 +78,8 @@ struct VistaVitals: View {
                 guard let g = Self.periodo(v["giorni"] ?? "") else { return .no("periodo non valido: 7, 30 o 90 giorni") }
                 withAnimation(.easeInOut(duration: 0.25)) { giorni = g }
                 return .fatto("periodo \(g) giorni", battuta: { Battute.lampo() })
-            },
+            }
+            .solo(conTutto: false) { Self.periodo($0) != nil },          // 1 gen 2027: «ultimi commit di…» non è un periodo
         ])
         // 14.0 (33): la scheda nella 3V (come la pagina di prova): «PERCHÉ 87%?» chiede a JARVIS cosa tiene giù la prontezza
         // (una risposta del cervello, come «Jarvis, come sto oggi?»)
