@@ -1,40 +1,40 @@
-635.4859 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (111.66665649414062, 480.0) dentro false foglio false stato 0
-635.4784 T giu 111.7 480.0 arrivato 635.4868
-635.5451 T su 111.7 480.0 arrivato 635.5525
-635.5526 M 0
-636.6005 F 45
-636.6327 E {"arrivato":true,"chieste":0,"davanti":"Interprete","detti":0,"dove":"29,460 163×39","fermo":31,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"interprete","tasto":"🇬🇧 Inglese","tipo":9,"tolte":0}
-637.2007 F 61
-637.2694 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (282.0, 480.0) dentro false foglio false stato 0
-637.2695 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (282.0, 480.0) dentro false foglio false stato 0
-637.2518 T giu 282.0 480.0 arrivato 637.2705
-637.3185 T su 282.0 480.0 arrivato 637.3345
-637.3346 M 0
-638.4006 F 61
-638.4363 E {"arrivato":true,"chieste":0,"davanti":"Interprete","detti":0,"dove":"200,460 163×39","fermo":32,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"interprete","tasto":"🇪🇸 Spagnolo","tipo":9,"tolte":0}
-638.8172 F 62
-638.8531 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (111.66665649414062, 526.0) dentro false foglio false stato 0
-638.8533 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (111.66665649414062, 526.0) dentro false foglio false stato 0
-638.8381 T giu 111.7 526.0 arrivato 638.8549
-638.9048 T su 111.7 526.0 arrivato 638.9181
-638.9181 M 0
-640.0505 F 66
-640.0556 E {"arrivato":true,"chieste":0,"davanti":"Interprete","detti":0,"dove":"29,506 163×39","fermo":22,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"interprete","tasto":"🇫🇷 Francese","tipo":9,"tolte":0}
-640.4505 F 64
-640.4875 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (282.0, 526.0) dentro false foglio false stato 0
-640.4877 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (282.0, 526.0) dentro false foglio false stato 0
-640.4711 T giu 282.0 526.0 arrivato 640.4904
-640.5378 T su 282.0 526.0 arrivato 640.5513
-640.5514 M 0
-641.6005 F 65
-641.6134 E {"arrivato":true,"chieste":0,"davanti":"Interprete","detti":0,"dove":"200,506 163×39","fermo":32,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"interprete","tasto":"🇩🇪 Tedesco","tipo":9,"tolte":0}
-641.9338 F 66
-641.9691 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (111.66665649414062, 572.0) dentro false foglio false stato 0
-641.9692 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (111.66665649414062, 572.0) dentro false foglio false stato 0
-641.9638 T giu 111.7 572.0 arrivato 641.9703
-642.0304 T su 111.7 572.0 arrivato 642.0344
-642.0344 M 0
-643.0990 F 65
-643.1307 E {"arrivato":true,"chieste":0,"davanti":"Interprete","detti":0,"dove":"29,552 163×39","fermo":33,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"interprete","tasto":"🇧🇷 Portoghese","tipo":9,"tolte":0}
-643.3489 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"interprete","tasti":44}
-643.5506 F 48
+705.2417 E {"arrivato":true,"chieste":0,"davanti":"Shazam","detti":0,"dove":"64,295 38×38","fermo":207,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":0,"sez":"shazam","tasto":"Meteo","tipo":9,"tolte":1}
+705.3512 F 75
+705.4365 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (106.66665649414062, 309.3333282470703) dentro false foglio false stato 0
+705.4367 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (106.66665649414062, 309.3333282470703) dentro false foglio false stato 0
+705.4198 T giu 106.7 309.3 arrivato 705.4372
+705.4865 T su 106.7 309.3 arrivato 705.5047
+705.5048 M 0
+705.7082 F 224
+705.8505 F 142
+706.0175 F 48
+706.5522 F 50
+706.7339 F 117
+706.8144 E {"arrivato":true,"chieste":0,"davanti":"Shazam","detti":0,"dove":"87,290 38×38","fermo":223,"foglio":"","fuori":false,"nuove":2,"ok":true,"prova":"tocca","rumori":0,"sez":"shazam","tasto":"Email","tipo":9,"tolte":1}
+706.8172 F 49
+706.8717 F 55
+706.9838 F 112
+707.0678 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (133.0, 309.0) dentro false foglio false stato 0
+707.0680 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (133.0, 309.0) dentro false foglio false stato 0
+707.0490 T giu 133.0 309.0 arrivato 707.0691
+707.1156 T su 133.0 309.0 arrivato 707.1355
+707.1356 M 0
+707.3076 F 169
+707.4462 F 139
+708.3673 F 92
+708.4256 E {"arrivato":true,"chieste":0,"davanti":"Shazam","detti":0,"dove":"114,290 38×38","fermo":169,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"shazam","tasto":"Messaggi","tipo":9,"tolte":1}
+708.9672 F 100
+709.0260 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (161.66665649414062, 313.6666564941406) dentro false foglio false stato 0
+709.0261 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (161.66665649414062, 313.6666564941406) dentro false foglio false stato 0
+709.0157 T giu 161.7 313.7 arrivato 709.0271
+709.0824 T su 161.7 313.7 arrivato 709.1015
+709.1016 M 0
+709.2709 F 168
+711.9005 F 2630
+711.9005 B 314 libsystem_kernel.dylib`__psynch_cvwait < libsystem_pthread.dylib`_pthread_cond_wait < libAudioToolboxUtility.dylib`_ZN12CADeprecated7CAGuard7WaitForEy < AudioToolbox`_ZN6Waiter14WaitOnFlagsForEjy < AudioToolbox`_ZN10AQMEIO_HAL10StopIO_NowEv < AudioToolbox`_ZN10AQMEIO_HAL25HandleDefaultDeviceChangeEjb < AudioToolbox`_ZNSt3__110__function6__funcIZN10AQMEIO_HAL4InitEvE3$_1NS_9allocatorIS3_EEFbjRKN15CAListenerProxy27DeviceAggregateNotificationEEEclEOjS9_ < AudioToolbox`_ZN15CAListenerProxy23DeviceAggregateListener7calloutEjRKNS_12NotificationE < AudioToolbox`_ZN15CAListenerProxy20dispatchNotificationEbRNS_8ListenerERKNS_12NotificationE < AudioToolbox`_ZNSt3__110__function6__funcIZN15CAListenerProxy23DeviceAggregateListenerC1ERS2_NS_8functionIFbjRKNS2_27DeviceAggregateNotificationEEEEE3$_0NS_9allocatorISB_EEFvjEEclEOj < AudioToolbox`_ZN22DefaultDeviceAggregate13callObserversEv < AudioToolbox`_ZN22DefaultDeviceAggregate21buildDefaultAggregateEv < AudioToolbox`_ZN22DefaultDeviceAggregate39setPrimarySessionActiveAndRequiresInputEb < AudioToolbox`_ZZN5caulk15execution_queue4syncIZNS_7reactorI22DefaultDeviceAggregateE4syncIMS3_FvbEvJbEEEDaT_DpOT1_EUlvE_EENSt3__113invoke_resultIS9_JEE4typeEOS9_ENUlPvE_8__invokeESJ_ < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < AudioToolbox`-[ATDefaultDeviceAggregate primarySessionIsDeactivating] < AudioSession`-[AVAudioSession privateSetActive:withOptions:error:accessor:] < AudioSession`-[AVAudioSession setActive:withOptions:error:] < Untitled Project.debug.dylib`$s16Untitled_Project13AscoltoShazamC15chiudiMicrofonoyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project11VistaShazamV7ascolta33_A0316E1C262ADCEC2634B5046D7087CDLLyyYaFTQ1_ < libswift_Concurrency.dylib`_ZN5swift34runJobInEstablishedExecutorContextEPNS_3JobE < libswift_Concurrency.dylib`_ZL17swift_job_runImplPN5swift3JobENS_17SerialExecutorRefE < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x10428d3d4 < 0x10442eb98
+711.9006 B 715 libsystem_kernel.dylib`__psynch_cvwait < libsystem_pthread.dylib`_pthread_cond_wait < libAudioToolboxUtility.dylib`_ZN12CADeprecated7CAGuard7WaitForEy < AudioToolbox`_ZN6Waiter14WaitOnFlagsForEjy < AudioToolbox`_ZN10AQMEIO_HAL10StopIO_NowEv < AudioToolbox`_ZN10AQMEIO_HAL25HandleDefaultDeviceChangeEjb < AudioToolbox`_ZNSt3__110__function6__funcIZN10AQMEIO_HAL4InitEvE3$_1NS_9allocatorIS3_EEFbjRKN15CAListenerProxy27DeviceAggregateNotificationEEEclEOjS9_ < AudioToolbox`_ZN15CAListenerProxy23DeviceAggregateListener7calloutEjRKNS_12NotificationE < AudioToolbox`_ZN15CAListenerProxy20dispatchNotificationEbRNS_8ListenerERKNS_12NotificationE < AudioToolbox`_ZNSt3__110__function6__funcIZN15CAListenerProxy23DeviceAggregateListenerC1ERS2_NS_8functionIFbjRKNS2_27DeviceAggregateNotificationEEEEE3$_0NS_9allocatorISB_EEFvjEEclEOj < AudioToolbox`_ZN22DefaultDeviceAggregate13callObserversEv < AudioToolbox`_ZN22DefaultDeviceAggregate21buildDefaultAggregateEv < AudioToolbox`_ZN22DefaultDeviceAggregate39setPrimarySessionActiveAndRequiresInputEb < AudioToolbox`_ZZN5caulk15execution_queue4syncIZNS_7reactorI22DefaultDeviceAggregateE4syncIMS3_FvbEvJbEEEDaT_DpOT1_EUlvE_EENSt3__113invoke_resultIS9_JEE4typeEOS9_ENUlPvE_8__invokeESJ_ < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < AudioToolbox`-[ATDefaultDeviceAggregate primarySessionIsDeactivating] < AudioSession`-[AVAudioSession privateSetActive:withOptions:error:accessor:] < AudioSession`-[AVAudioSession setActive:withOptions:error:] < Untitled Project.debug.dylib`$s16Untitled_Project13AscoltoShazamC15chiudiMicrofonoyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project11VistaShazamV7ascolta33_A0316E1C262ADCEC2634B5046D7087CDLLyyYaFTQ1_ < libswift_Concurrency.dylib`_ZN5swift34runJobInEstablishedExecutorContextEPNS_3JobE < libswift_Concurrency.dylib`_ZL17swift_job_runImplPN5swift3JobENS_17SerialExecutorRefE < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x10428d3d4 < 0x10442eb98
+711.9006 B 1515 libsystem_kernel.dylib`__psynch_cvwait < libsystem_pthread.dylib`_pthread_cond_wait < libAudioToolboxUtility.dylib`_ZN12CADeprecated7CAGuard7WaitForEy < AudioToolbox`_ZN6Waiter14WaitOnFlagsForEjy < AudioToolbox`_ZN10AQMEIO_HAL10StopIO_NowEv < AudioToolbox`_ZN10AQMEIO_HAL25HandleDefaultDeviceChangeEjb < AudioToolbox`_ZNSt3__110__function6__funcIZN10AQMEIO_HAL4InitEvE3$_1NS_9allocatorIS3_EEFbjRKN15CAListenerProxy27DeviceAggregateNotificationEEEclEOjS9_ < AudioToolbox`_ZN15CAListenerProxy23DeviceAggregateListener7calloutEjRKNS_12NotificationE < AudioToolbox`_ZN15CAListenerProxy20dispatchNotificationEbRNS_8ListenerERKNS_12NotificationE < AudioToolbox`_ZNSt3__110__function6__funcIZN15CAListenerProxy23DeviceAggregateListenerC1ERS2_NS_8functionIFbjRKNS2_27DeviceAggregateNotificationEEEEE3$_0NS_9allocatorISB_EEFvjEEclEOj < AudioToolbox`_ZN22DefaultDeviceAggregate13callObserversEv < AudioToolbox`_ZN22DefaultDeviceAggregate21buildDefaultAggregateEv < AudioToolbox`_ZN22DefaultDeviceAggregate39setPrimarySessionActiveAndRequiresInputEb < AudioToolbox`_ZZN5caulk15execution_queue4syncIZNS_7reactorI22DefaultDeviceAggregateE4syncIMS3_FvbEvJbEEEDaT_DpOT1_EUlvE_EENSt3__113invoke_resultIS9_JEE4typeEOS9_ENUlPvE_8__invokeESJ_ < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < AudioToolbox`-[ATDefaultDeviceAggregate primarySessionIsDeactivating] < AudioSession`-[AVAudioSession privateSetActive:withOptions:error:accessor:] < AudioSession`-[AVAudioSession setActive:withOptions:error:] < Untitled Project.debug.dylib`$s16Untitled_Project13AscoltoShazamC15chiudiMicrofonoyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project11VistaShazamV7ascolta33_A0316E1C262ADCEC2634B5046D7087CDLLyyYaFTQ1_ < libswift_Concurrency.dylib`_ZN5swift34runJobInEstablishedExecutorContextEPNS_3JobE < libswift_Concurrency.dylib`_ZL17swift_job_runImplPN5swift3JobENS_17SerialExecutorRefE < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x10428d3d4 < 0x10442eb98
+712.0440 F 70
+712.7514 F 62
+712.9338 F 116
+713.0181 E {"arrivato":true,"chieste":0,"davanti":"Shazam","detti":0,"dove":"142,294 38×38","fermo":2629,"foglio":"","fuori":false,"nuove":1,"ok":false,"prova":"tocca","rumori":0,"sez":"shazam","tasto":"Spesa","tipo":9,"tolte":1}

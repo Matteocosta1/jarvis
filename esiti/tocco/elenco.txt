@@ -1,6 +1,8 @@
-total 36776
-drwxr-xr-x  87 runner  wheel    2784 Jan  1 12:08 .
+total 39216
+drwxr-xr-x  97 runner  wheel    3104 Jan  1 12:10 .
 drwxrwxrwt  17 root    wheel     544 Jan  1 12:02 ..
+-rw-r--r--   1 runner  wheel       3 Jan  1 12:10 bloccato.txt
+-rw-r--r--   1 runner  wheel   16218 Jan  1 12:10 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel  189710 Jan  1 12:03 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  203112 Jan  1 12:08 foto-sordo-1.jpg
 -rw-r--r--   1 runner  wheel  266763 Jan  1 12:05 foto-tocca-cuore-10.jpg
@@ -57,6 +59,13 @@ drwxrwxrwt  17 root    wheel     544 Jan  1 12:02 ..
 -rw-r--r--   1 runner  wheel  195548 Jan  1 12:08 foto-tocca-interprete-44.jpg
 -rw-r--r--   1 runner  wheel  277834 Jan  1 12:07 foto-tocca-interprete-9.jpg
 -rw-r--r--   1 runner  wheel  277283 Jan  1 12:07 foto-tocca-interprete.jpg
+-rw-r--r--   1 runner  wheel  166130 Jan  1 12:09 foto-tocca-shazam-11.jpg
+-rw-r--r--   1 runner  wheel  166732 Jan  1 12:09 foto-tocca-shazam-13.jpg
+-rw-r--r--   1 runner  wheel  166292 Jan  1 12:09 foto-tocca-shazam-14.jpg
+-rw-r--r--   1 runner  wheel  167336 Jan  1 12:09 foto-tocca-shazam-15.jpg
+-rw-r--r--   1 runner  wheel  167756 Jan  1 12:10 foto-tocca-shazam-18.jpg
+-rw-r--r--   1 runner  wheel  166233 Jan  1 12:10 foto-tocca-shazam-19.jpg
+-rw-r--r--   1 runner  wheel  149699 Jan  1 12:09 foto-tocca-shazam.jpg
 -rw-r--r--   1 runner  wheel  185635 Jan  1 12:03 foto-tocca-sonno-10.jpg
 -rw-r--r--   1 runner  wheel  185002 Jan  1 12:03 foto-tocca-sonno-11.jpg
 -rw-r--r--   1 runner  wheel  185498 Jan  1 12:03 foto-tocca-sonno-12.jpg
@@ -83,6 +92,7 @@ drwxrwxrwt  17 root    wheel     544 Jan  1 12:02 ..
 -rw-r--r--   1 runner  wheel  184233 Jan  1 12:04 foto-tocca-sonno-36.jpg
 -rw-r--r--   1 runner  wheel  185279 Jan  1 12:03 foto-tocca-sonno-9.jpg
 -rw-r--r--   1 runner  wheel  184974 Jan  1 12:03 foto-tocca-sonno.jpg
+-rw-r--r--@  1 runner  wheel       6 Jan  1 12:10 ok-547.txt
 -rw-r--r--   1 runner  wheel      18 Jan  1 11:59 prove.txt
 -rw-r--r--   1 runner  wheel     699 Jan  1 12:08 robot.log
--rw-r--r--   1 runner  wheel  164237 Jan  1 12:08 spia.log
+-rw-r--r--   1 runner  wheel  235283 Jan  1 12:10 spia.log
