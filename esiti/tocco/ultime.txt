@@ -1,40 +1,40 @@
-512.0766 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-513.0342 E {"gesti":"di iOS","giusti":4,"in-ms":100,"lungo":74,"ok":true,"prova":"filo-svelto","su":4,"verso":"destra"}
-513.0566 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-513.4180 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
-513.9874 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (232.0, 185.3333282470703) dentro false foglio false stato 0
-513.9875 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (232.0, 185.3333282470703) dentro false foglio false stato 0
-513.9697 T giu 232.0 185.3 arrivato 513.9902
-514.0917 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
-514.1275 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-514.1697 T su 372.0 187.3 arrivato 514.1845
-514.1846 M 8
-515.2207 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-515.5785 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
-516.1375 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (232.0, 203.3333282470703) dentro false foglio false stato 0
-516.1377 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (232.0, 203.3333282470703) dentro false foglio false stato 0
-516.1239 T giu 232.0 203.3 arrivato 516.1399
-516.2412 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
-516.2734 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-516.3239 T su 372.0 205.3 arrivato 516.3343
-516.3344 M 8
-517.3732 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-517.7188 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
-518.3038 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (232.0, 221.3333282470703) dentro false foglio false stato 0
-518.3039 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (232.0, 221.3333282470703) dentro false foglio false stato 0
-518.2950 T giu 232.0 221.3 arrivato 518.3055
-518.4097 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
-518.4378 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-518.4950 T su 372.0 223.3 arrivato 518.5012
-518.5012 M 7
-519.5514 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-519.8839 F 58
-519.9009 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
-520.4889 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (232.0, 239.3333282470703) dentro false foglio false stato 0
-520.4891 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (232.0, 239.3333282470703) dentro false foglio false stato 0
-520.4754 T giu 232.0 239.3 arrivato 520.4918
-520.5915 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
-520.6247 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-520.6754 T su 372.0 241.3 arrivato 520.6867
-520.6867 M 8
-521.7249 E {"gesti":"di iOS","giusti":4,"in-ms":100,"lungo":140,"ok":true,"prova":"filo-svelto","su":4,"verso":"destra"}
+576.1737 T giu 283.0 194.3 arrivato 576.1920
+576.6237 T su 285.0 354.3 arrivato 576.6343
+576.6343 M 25
+577.3646 E {"gesti":"di iOS","mossa":-205,"ok":true,"prova":"filo-scorre","su":false,"velocità":500}
+577.7027 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 358.3333282470703) dentro false foglio false stato 0
+577.7028 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 358.3333282470703) dentro false foglio false stato 0
+577.6971 T giu 283.0 358.3 arrivato 577.7038
+577.8971 T su 285.0 198.3 arrivato 577.9180
+577.9181 M 8
+578.6421 E {"gesti":"di iOS","mossa":205,"ok":true,"prova":"filo-scorre","su":true,"velocità":1200}
+578.9707 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 194.3333282470703) dentro false foglio false stato 0
+578.9708 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 194.3333282470703) dentro false foglio false stato 0
+578.9629 T giu 283.0 194.3 arrivato 578.9727
+579.1629 T su 285.0 354.3 arrivato 579.1676
+579.1676 M 8
+579.8985 E {"gesti":"di iOS","mossa":-205,"ok":true,"prova":"filo-scorre","su":false,"velocità":1200}
+580.2186 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 358.3333282470703) dentro false foglio false stato 0
+580.2186 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 358.3333282470703) dentro false foglio false stato 0
+580.2123 T giu 283.0 358.3 arrivato 580.2192
+580.3623 T su 285.0 198.3 arrivato 580.3675
+580.3675 M 6
+581.0718 E {"gesti":"di iOS","mossa":206,"ok":true,"prova":"filo-scorre","su":true,"velocità":1900}
+581.4210 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 194.3333282470703) dentro false foglio false stato 0
+581.4210 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 194.3333282470703) dentro false foglio false stato 0
+581.4067 T giu 283.0 194.3 arrivato 581.4233
+581.5567 T su 285.0 354.3 arrivato 581.5675
+581.5675 M 7
+582.2847 E {"gesti":"di iOS","mossa":-205,"ok":true,"prova":"filo-scorre","su":false,"velocità":1900}
+582.6187 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 358.3333282470703) dentro false foglio false stato 0
+582.6187 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 358.3333282470703) dentro false foglio false stato 0
+582.6138 T giu 283.0 358.3 arrivato 582.6196
+582.7638 T su 285.0 198.3 arrivato 582.7842
+582.7843 M 6
+583.4841 E {"gesti":"di iOS","mossa":206,"ok":true,"prova":"filo-scorre","su":true,"velocità":2600}
+583.8019 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 194.3333282470703) dentro false foglio false stato 0
+583.8019 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 194.3333282470703) dentro false foglio false stato 0
+583.7974 T giu 283.0 194.3 arrivato 583.8029
+583.9474 T su 285.0 354.3 arrivato 583.9511
+583.9512 M 5
+584.6741 E {"gesti":"di iOS","mossa":-205,"ok":true,"prova":"filo-scorre","su":false,"velocità":2600}
