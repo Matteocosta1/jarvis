@@ -4,3 +4,8 @@
 1589.1397 E {"davanti":"Email","gesti":"app","gira":"90:112 -120:-570 70:-22!","male":1,"ok":false,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:202 700:197 2600:198","sezione":"email","tocchi":""}
 1595.6332 R dita mai arrivate (1)
 1605.3370 E {"davanti":"Messaggi","gesti":"app","gira":"90:0! -120:0! 70:0!","male":6,"ok":false,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":false,"scorre":"1900:0! 700:0! 2600:0!","sezione":"messaggi","tocchi":""}
+1621.0915 E {"davanti":"Confidente","gesti":"app","gira":"90:104 -120:-119 70:76","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[11,185.33333333333331,370.66666666666663,250],"resta":true,"scorre":"1900:197 700:197 2600:200","sezione":"confidente","tocchi":"1→1 1→1 1→1"}
+1633.0400 E {"davanti":"Meteo","gesti":"app","gira":"90:0! -120:0! 70:0!","male":6,"ok":false,"pagina":false,"prova":"olo","quadro":[11,1039.3333333333333,370.66666666666663,250],"resta":true,"scorre":"","sezione":"meteo","tocchi":"1→niente 1→niente 1→niente"}
+1645.9144 E {"davanti":"Spesa","gesti":"app","gira":"90:136 -120:-192 70:60","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[31,134,330.66666666666663,280],"resta":true,"scorre":"1900:615 700:265 2600:606","sezione":"spesa","tocchi":""}
+1650.0140 E {"davanti":"Costi","ok":true,"ologramma":false,"prova":"olo","sezione":"costi"}
+1672.4389 E {"davanti":"Bea","gesti":"app","gira":"90:75 -120:-219 70:27!","male":1,"ok":false,"pagina":true,"prova":"olo","quadro":[31,134,330.66666666666663,480],"resta":true,"scorre":"1900:694 700:311 2600:598","sezione":"bea","tocchi":"100→100 100→100 100→100"}
