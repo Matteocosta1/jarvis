@@ -1,12 +1,14 @@
-total 16312
-drwxr-xr-x  44 runner  wheel    1408 Jan  1 01:19 .
-drwxrwxrwt  17 root    wheel     544 Jan  1 01:06 ..
+total 16952
+drwxr-xr-x  47 runner  wheel    1504 Jan  1 01:20 .
+drwxrwxrwt  18 root    wheel     576 Jan  1 01:20 ..
+-rw-r--r--   1 runner  wheel       4 Jan  1 01:20 fine.txt
 -rw-r--r--   1 runner  wheel  190546 Jan  1 01:11 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  140104 Jan  1 01:19 foto-scorri-allenatore.jpg
 -rw-r--r--   1 runner  wheel  232941 Jan  1 01:15 foto-scorri-app.jpg
 -rw-r--r--   1 runner  wheel  135485 Jan  1 01:17 foto-scorri-archivio.jpg
 -rw-r--r--   1 runner  wheel  221949 Jan  1 01:14 foto-scorri-bea.jpg
 -rw-r--r--   1 runner  wheel  161379 Jan  1 01:12 foto-scorri-briefing.jpg
+-rw-r--r--   1 runner  wheel  130761 Jan  1 01:20 foto-scorri-browser.jpg
 -rw-r--r--   1 runner  wheel  250780 Jan  1 01:13 foto-scorri-confidente.jpg
 -rw-r--r--   1 runner  wheel  132238 Jan  1 01:11 foto-scorri-costi.jpg
 -rw-r--r--   1 runner  wheel  264640 Jan  1 01:18 foto-scorri-cuore.jpg
@@ -22,6 +24,7 @@ drwxrwxrwt  17 root    wheel     544 Jan  1 01:06 ..
 -rw-r--r--   1 runner  wheel  193740 Jan  1 01:11 foto-scorri-meteo.jpg
 -rw-r--r--   1 runner  wheel  174819 Jan  1 01:15 foto-scorri-musica.jpg
 -rw-r--r--   1 runner  wheel  226662 Jan  1 01:15 foto-scorri-obiettivi.jpg
+-rw-r--r--   1 runner  wheel  189838 Jan  1 01:20 foto-scorri-occhi.jpg
 -rw-r--r--   1 runner  wheel  134186 Jan  1 01:19 foto-scorri-profiler.jpg
 -rw-r--r--   1 runner  wheel  150737 Jan  1 01:13 foto-scorri-ricordi.jpg
 -rw-r--r--   1 runner  wheel  184240 Jan  1 01:16 foto-scorri-satellite.jpg
@@ -41,5 +44,5 @@ drwxrwxrwt  17 root    wheel     544 Jan  1 01:06 ..
 -rw-r--r--   1 runner  wheel  156496 Jan  1 01:16 foto-sordo-4.jpg
 -rw-r--r--   1 runner  wheel  226120 Jan  1 01:19 foto-sordo-5.jpg
 -rw-r--r--   1 runner  wheel      13 Jan  1 01:02 prove.txt
--rw-r--r--   1 runner  wheel     840 Jan  1 01:16 robot.log
--rw-r--r--   1 runner  wheel  539044 Jan  1 01:19 spia.log
+-rw-r--r--   1 runner  wheel     979 Jan  1 01:20 robot.log
+-rw-r--r--   1 runner  wheel  561654 Jan  1 01:20 spia.log
