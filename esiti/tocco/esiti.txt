@@ -271,3 +271,20 @@
 1073.3935 E {"arrivato":true,"chieste":0,"davanti":"Serata","detti":0,"dove":"236,768 38×38","fermo":75,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"serata","tasto":"Sentinella","tipo":9,"tolte":0}
 1075.7626 E {"arrivato":true,"chieste":0,"davanti":"Serata","detti":0,"dove":"207,791 38×38","fermo":57,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"serata","tasto":"Profiler","tipo":9,"tolte":0}
 1078.0691 E {"arrivato":true,"chieste":0,"davanti":"Serata","detti":0,"dove":"11,764 44×44","fermo":85,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"serata","tasto":"Fotocamera","tipo":9,"tolte":0}
+1080.5058 E {"arrivato":true,"chieste":0,"davanti":"Serata","detti":0,"dove":"11,764 44×44","fermo":67,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"serata","tasto":"","tipo":9,"tolte":0}
+1082.9199 E {"arrivato":true,"chieste":0,"davanti":"Serata","detti":0,"dove":"76,209 240×240","fermo":60,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"serata","tasto":"Parla con Jarvis","tipo":9,"tolte":0}
+1085.2295 E {"arrivato":true,"chieste":0,"davanti":"Serata","detti":0,"dove":"334,550 44×44","fermo":106,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"serata","tasto":"Vista a cerchi","tipo":9,"tolte":0}
+1087.5519 E {"arrivato":true,"chieste":0,"davanti":"Serata","detti":0,"dove":"16,119 85×44","fermo":94,"foglio":"","fuori":false,"nuove":0,"ok":true,"prova":"tocca","rumori":1,"sez":"serata","tasto":"Notte Uno, 25 dic 26","tipo":9,"tolte":0}
+1089.4986 E {"arrivato":true,"chieste":1,"davanti":"Serata","detti":0,"dove":"109,119 84×44","fermo":178,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"serata","tasto":"Notte Due, 18 dic 26","tipo":9,"tolte":1}
+1091.1013 E {"arrivato":true,"chieste":1,"davanti":"Serata","detti":0,"dove":"201,119 80×44","fermo":101,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"serata","tasto":"Notte Tre, 11 dic 26","tipo":9,"tolte":1}
+1092.8620 E {"arrivato":true,"chieste":1,"davanti":"Serata","detti":0,"dove":"290,119 107×44","fermo":115,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"serata","tasto":"Notte Quattro, 4 dic 26","tipo":9,"tolte":1}
+1094.8496 E {"arrivato":true,"chieste":0,"davanti":"Serata","detti":0,"dove":"30,721 107×26","fermo":68,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"serata","tasto":"FLUSSO","tipo":9,"tolte":1}
+1096.6721 E {"arrivato":true,"chieste":0,"davanti":"Serata","detti":0,"dove":"143,721 107×26","fermo":97,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"serata","tasto":"TORRI","tipo":9,"tolte":1}
+1098.6137 E {"arrivato":true,"chieste":0,"davanti":"Serata","detti":0,"dove":"256,721 107×26","fermo":43,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"serata","tasto":"REATTORE","tipo":9,"tolte":1}
+1100.6863 E {"arrivato":true,"chieste":0,"davanti":"Serata","detti":0,"dove":"360,119 38×105","fermo":60,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"serata","tasto":"FILO","tipo":9,"tolte":0}
+1101.5534 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"serata","tasti":44}
+1149.2447 R robot muto al comando 954
+1149.8512 E {"chieste":"","davanti":"Musica","ok":true,"prova":"tocca-sezione","reparto":"musica"}
+1149.8528 E {"ok":true,"prova":"tocca-finita","schermate":0,"sez":"musica","tasti":0}
+1153.9582 I finita tocca-2 in 844.9 s, fotogrammi 29986
+1153.9590 I fine
