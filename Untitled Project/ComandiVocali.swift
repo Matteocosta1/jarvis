@@ -212,6 +212,15 @@ enum ComandoVocale: Equatable {
         }
     }
 
+    /// 1 gen 2027: «Jarvis, apri il meteo» detto dentro una sezione col suo microfono: la fa la schermata principale, e la sezione va dietro viva, come
+    /// dal Wiretap e dalla Sentinella. Nel Trainer, nello Scanner, nel Profiler e nell'Interprete cadeva nel vuoto.
+    var apreUnAltra: Bool {
+        switch self {
+        case .apri, .pagina: return true
+        default: return false
+        }
+    }
+
     /// Il nome della sezione (come `Sezione.nome`) detto a voce dopo «chiudi»: «meteo» → «Meteo», «posta» → «Email»… nil: non è
     /// il nome di una sezione («app», «scheda», «sistemi», «fotocamera»…), e allora si chiude quella davanti.
     static func nomeSezione(_ p: String) -> String? {
@@ -334,7 +343,7 @@ enum ComandoVocale: Equatable {
                 return .pagina(sezione: "Social", voce: nil, scheda: "REPORT")
             }
             if c(" in programma ") || c(" calendario ") || c(" programmati ") { return .pagina(sezione: "Social", voce: nil, scheda: "CALENDARIO") }
-            if t.count <= 4, t == ["instagram"] || t == ["social"] || ["apri", "aprimi", "vai", "mostrami", "portami"].contains(primo) {
+            if t.count <= 4, t == ["instagram"] || t == ["social"] || ["apri", "aprimi", "riapri", "riaprimi", "vai", "mostrami", "portami"].contains(primo) {
                 return .pagina(sezione: "Social", voce: nil, scheda: nil)
             }
             return nil
@@ -342,7 +351,7 @@ enum ComandoVocale: Equatable {
         let verbi: Set<String> = ["crea", "creami", "fammi", "modella", "modellami", "progetta", "progettami", "stampami", "disegnami"]
         guard c(" studio ") || c(" plastico ") || verbi.contains(primo) else { return nil }
         let detta = t.joined(separator: " ")
-        if t == ["studio"] || (t.count <= 4 && ["apri", "aprimi", "mostrami"].contains(primo) && c(" studio ") && !c(" archivio ")) {   // «portami allo studio» è SATELLITE
+        if t == ["studio"] || (t.count <= 4 && ["apri", "aprimi", "riapri", "riaprimi", "mostrami"].contains(primo) && c(" studio ") && !c(" archivio ")) {   // «portami allo studio» è SATELLITE
             return .pagina(sezione: "Studio", voce: nil, scheda: nil)
         }
         if c(" studio ") && c(" archivio ") && t.count <= 7 { return .pagina(sezione: "Studio", voce: detta, scheda: nil) }
@@ -467,12 +476,15 @@ enum ComandoVocale: Equatable {
             t.remove(at: k)
             if k > 0, ["la", "le", "nella", "alla", "in"].contains(t[k - 1]) { t.remove(at: k - 1) }
         }
+        // 1 gen 2027: «apri la playlist allenamento», «fammi sentire la canzone Cuore»: è musica, non la sezione con quel nome (si aprivano il
+        // Trainer e il Cuore). La mette la Musica o il cervello. L'album delle foto resta delle Foto
+        let brano = t.contains(where: { ["playlist", "canzone", "brano", "album"].contains($0) }) && !t.contains(where: { ["foto", "fotografie", "galleria", "video"].contains($0) })
         #if os(iOS)
         let filo = soloFilo(t)                                  // 13.1: «mostrami…», «fammi vedere…» sono di FILO, non aprono
         // MARK X · STUDIO e SOCIAL (le frasi del mockup, anche lunghe: «crea una piastra 80 per 40 per 4 con 4 fori»)
-        if !filo, let p = paginaMarkX(t) { return p }
+        if !filo, !brano, let p = paginaMarkX(t) { return p }
         #else
-        if let p = paginaMarkX(t) { return p }
+        if !brano, let p = paginaMarkX(t) { return p }
         #endif
         #if os(iOS)
         // MARK X · BROWSER VIDEO: «fammi vedere dei video di Daft Punk dal vivo», «cercami i video del Milan» (RicercaVideoAVoce)
@@ -520,8 +532,14 @@ enum ComandoVocale: Equatable {
         if t.count <= 4, ["spegni", "disattiva", "ferma"].contains(t[0]) {
             // 5 dic: con gli Occhi davanti «ferma la registrazione» è il loro video (sotto), non il Wiretap
             if c(" wiretap ") || c(" wire tap ") || (c(" registrazione ") && dentro != .occhi && dentro != .cucina) { return .chiudiSezione("Wiretap") }
-            if c(" sentinella ") { return .torna }
+            if c(" sentinella ") { return dentro == .sentinella ? .torna : .chiudiSezione("Sentinella") }      // 1 gen 2027: accesa dietro, chiudeva quella davanti
         }
+
+        // 1 gen 2027: «metti in pausa la musica» nel Trainer fermava la serie, «riprendi la musica», «riprendi il discorso», «registra
+        // l'appuntamento» negli Occhi registravano un video: la frase che nomina la musica, le iniziative, il discorso o un appuntamento non è
+        // un tasto del reparto
+        let daltro = brano || uno([" musica ", " canzoni ", " brani ", " radio ", " iniziative ", " proposte ", " notifiche ", " discorso ", " dove eravamo ", " eravamo rimasti ",
+                                   " appuntamento ", " promemoria ", " memoria ", " nota ", " riunione ", " conversazione ", " timer ", " sveglia "])
 
         // i comandi che valgono solo dentro un reparto
         switch dentro {
@@ -545,8 +563,8 @@ enum ComandoVocale: Equatable {
             if c(" quante ripetizioni ") || c(" quante ne ho fatte ") || c(" a quante sono ") || c(" quante sono ") { return .allenatore(.ripetizioni) }
             if c(" schiena ") || c(" postura ") || c(" come sto andando ") || c(" come va ") { return .allenatore(.postura) }
             if c(" fotocamera ") || c(" girati ") || c(" selfie ") || c(" camera ") { return .allenatore(.camera) }
-            if c(" pausa ") || c(" aspetta un attimo ") { return .allenatore(.pausa) }
-            if c(" riprendi ") || c(" ripartiamo ") || c(" continua ") || c(" riparti ") { return .allenatore(.riprendi) }
+            if !daltro, c(" pausa ") || c(" aspetta un attimo ") { return .allenatore(.pausa) }
+            if !daltro, c(" riprendi ") || c(" ripartiamo ") || c(" continua ") || c(" riparti ") { return .allenatore(.riprendi) }
             if c(" ologramma ") { return .allenatore(.conta(.ologramma)) }    // build 23: «Jarvis, modalità ologramma» dentro il Trainer
             if c(" specchio ") { return .allenatore(.pronto) }                // «Jarvis, allenati allo specchio»: come il mockup, «Personal trainer pronto»
             if c(" conta ") || c(" conteggio ") {
@@ -602,7 +620,8 @@ enum ComandoVocale: Equatable {
                                  " buongiorno ", " partiamo ", " vai "]) {
                 return .domanda("Buongiorno Jarvis, il briefing per favore.")
             }
-            if uno([" apri mail ", " apri la mail ", " apri l app mail ", " apri posta ", " vai su mail "]), !uno([" mail di ", " mail da ", " mail del ", " mail dal "]) { return .scheda(.apriMail) }
+            if uno([" apri mail ", " apri la mail ", " apri l app mail ", " apri posta ", " vai su mail "]),
+               !uno([" mail di ", " mail da ", " mail del ", " mail dal ", " in arrivo "]) { return .scheda(.apriMail) }
         case .ricordi?:
             if uno([" ricorda dove sono ", " ricordati questo posto ", " segna questo posto ", " salva questo posto ", " ricorda questo posto ", " segnati dove sono "]) {
                 return .domanda("Ricordati questo posto: dove sono adesso.")
@@ -621,13 +640,17 @@ enum ComandoVocale: Equatable {
                 if uno([" scrivile ", " mandale un messaggio ", " mandale un sms ", " scrivi a bea "]) { return .scheda(.beaMessaggio) }
             }
         case .email?:
-            if uno([" apri mail ", " apri la mail ", " apri l app mail ", " apri l app della posta ", " apri posta ", " apri la posta ", " vai su mail "]), !uno([" mail di ", " mail da ", " mail del ", " mail dal "]) { return .scheda(.apriMail) }
+            if uno([" apri mail ", " apri la mail ", " apri l app mail ", " apri l app della posta ", " apri posta ", " apri la posta ", " vai su mail "]),
+               !uno([" mail di ", " mail da ", " mail del ", " mail dal ", " in arrivo "]) { return .scheda(.apriMail) }
             if solo(generiche) || uno([" riassumi ", " riassumimi ", " riassunto ", " cosa conta ", " qualcosa di importante ",
                     " qualcosa di urgente ", " mail importanti ", " leggimele ", " cosa mi e arrivato ", " chi mi ha scritto ", " cosa devo leggere "]) || solo([" cosa c e ", " novita "]) {
                 return .scheda(.postaRiassumi)
             }
         case .spesa?:
-            if uno([" whatsapp ", " manda la lista ", " mandala ", " condividi ", " condividila ", " mandala a qualcuno ", " inviala "]) { return .scheda(.spesaWhatsApp) }
+            // 1 gen 2027: «scrivi a Bea su WhatsApp che arrivo», «apri WhatsApp» con la Spesa davanti mandavano la lista
+            let altro = !uno([" lista ", " spesa "]) && uno([" scrivi ", " scrivile ", " scrivigli ", " rispondi ", " rispondile ", " rispondigli ", " messaggio ", " messaggi ",
+                                                             " dille ", " digli ", " chiama ", " apri ", " leggimi ", " leggi ", " chi "])
+            if !altro, uno([" whatsapp ", " manda la lista ", " mandala ", " condividi ", " condividila ", " mandala a qualcuno ", " inviala "]) { return .scheda(.spesaWhatsApp) }
             if uno([" leggimela ", " leggi la lista ", " leggimi la lista ", " cosa devo comprare ", " cosa manca ", " cosa c e in lista ", " cosa compro ",
                     " che devo prendere ", " cosa devo prendere ",  " sono al supermercato ", " sono al super ", " sono all esselunga ", " cosa prendo ", " ricordami la spesa "]) || solo(generiche) { return .scheda(.spesaLeggi) }
         case .occhi?, .cucina?:
@@ -642,7 +665,7 @@ enum ComandoVocale: Equatable {
                     " piu zoom ", " stringi "]) { return .scheda(.occhiZoomAvanti) }
             // 4 dic · VIDEO: il video vero (REC tenuto premuto) a voce, lo stop, il flash; il giro resta «fai un giro», «panoramica»…
             // 5 dic (il signore: «metti più comandi vocali»): più frasi per video, stop e flash; «registra col flash» fa le due cose
-            if t.count <= 5, uno([" stop ", " basta ", " ferma ", " fermati ", " ferma il video ", " ferma la registrazione ", " stop video ",
+            if !daltro, t.count <= 5, uno([" stop ", " basta ", " ferma ", " fermati ", " ferma il video ", " ferma la registrazione ", " stop video ",
                     " stop registrazione ", " interrompi ", " fine ", " finito ", " ho finito ", " smetti di registrare ", " basta registrare ",
                     " fine video ", " fine registrazione ", " taglia "]) { return .scheda(.occhiStop) }
             let videoOcchi = [" fai un video ", " registra un video ", " registra ", " registrare ", " registrami ", " riprendi ", " filma ", " filmami ",
@@ -657,8 +680,9 @@ enum ComandoVocale: Equatable {
                     " piu luce ", " dammi luce ", " fammi luce ", " poca luce ", " troppo buio ", " e buio "]) || solo([" flash ", " luce ", " torcia "]) {
                 return .scheda(.occhiFlashSi)
             }
-            if t.count <= 7, uno(videoOcchi) { return .scheda(.occhiVideo) }
-            if t.count <= 7, uno([" fai un giro ", " giro ", " video ", " in video ", " panoramica ",
+            if !daltro, t.count <= 7, uno(videoOcchi) { return .scheda(.occhiVideo) }
+            // 1 gen 2027: «video» e «giro» dentro un'altra frase («mandami il video di ieri», «mi prendi in giro») facevano partire il giro
+            if t.count <= 7, solo([" video ", " un video "]) || (t.count <= 3 && c(" giro ") && !c(" in giro ")) || uno([" fai un giro ", " in video ", " panoramica ",
                     " guardati intorno ", " guarda tutto intorno ", " guarda in giro ", " dai un occhiata in giro ", " fammi vedere tutto ",
                     " scorri lo scaffale ", " tutto lo scaffale ", " tutta la stanza ", " tutto il frigo ", " tutta la dispensa ", " tutto il frigorifero "]) { return .scheda(.occhiGiro) }
         case .scanner?:
@@ -681,11 +705,16 @@ enum ComandoVocale: Equatable {
             if uno([" rifai ", " riprova ", " un altra ", " rifalla ", " non va bene ", " e venuta male ", " venuta male ", " e mossa ", " mossa ", " sfocata ",
                     " ricomincia ", " da capo "]) { return .profiler(.rifai) }
             if uno([" girati ", " selfie ", " gira ", " cambia fotocamera ", " fotocamera davanti ", " fotocamera dietro ", " inquadra me ", " guarda me "]) { return .profiler(.gira) }
-            if uno([" profila ", " profilalo ", " profilala ", " dossier ", " fammi il profilo ", " fammi il dossier ", " chi e ", " dimmi chi e ", " che tipo e ",
-                    " cosa ne pensi ", " che ne pensi ", " leggilo ", " leggila ", " analizzalo ", " analizzala ", " procedi ", " vai ", " fatto ", " schedalo ", " schedala "]) {
+            // 1 gen 2027: «vai al meteo» faceva partire il profilo, «apri le foto», «cerca le foto al mare», «mandami la foto» scattavano: «vai» vale
+            // da solo, «chi è» fino a quattro parole («chi è questo qui»), «foto» quando si chiede di farla
+            let faFoto = c(" foto ") && !c(" vedere ") && (t.count <= 2 || ["fai", "fa", "fagli", "falle", "fammi", "facciamo", "facciamogli", "facciamole", "prendi", "prendigli",
+                                                                         "scattagli", "scattale", "scattami", "ora", "adesso", "ok", "dai"].contains(t[0]))
+            if uno([" profila ", " profilalo ", " profilala ", " dossier ", " fammi il profilo ", " fammi il dossier ", " che tipo e ",
+                    " cosa ne pensi ", " che ne pensi ", " leggilo ", " leggila ", " analizzalo ", " analizzala ", " procedi ", " fatto ", " schedalo ", " schedala "])
+                || (t.count <= 4 && c(" chi e ")) || solo([" vai ", " vai pure ", " dai vai ", " vai adesso ", " vai vai ", " dimmi chi e questo qui ", " dimmi chi e questa qui "]) {
                 return .profiler(.profila)       // senza la foto ancora: scatta (il Profiler sa a che punto è)
             }
-            if uno([" scatta ", " foto ", " acquisisci ", " fotografalo ", " fotografala ", " prendilo ", " prendila ", " fai la foto ", " beccato ", " eccolo ", " eccola "]) {
+            if uno([" scatta ", " acquisisci ", " fotografalo ", " fotografala ", " prendilo ", " prendila ", " fai la foto ", " beccato ", " eccolo ", " eccola "]) || faFoto {
                 return .profiler(.scatta)
             }
         default: break
@@ -725,9 +754,10 @@ enum ComandoVocale: Equatable {
         }
         // Le domande («come si registra un video?») restano a JARVIS.
         let unaDomanda = ["come", "quanto", "quanta", "quanti", "perche", "cosa", "che", "dove", "quando", "posso", "si", "puoi"].contains(t[0])
-        if dentro == nil, t.count <= 7, !unaDomanda {
+        let occhi = c(" occhi ") || c(" occhio ")
+        // 1 gen 2027: «apri gli occhi e registra» con una sezione davanti apriva soltanto (in LiDAR no: lì la fotocamera è sua)
+        if dentro == nil || (occhi && dentro != .lidar), t.count <= 7, !unaDomanda {
             let conFlash = (c(" flash ") || c(" torcia ") || c(" luce ")) && !c(" senza ")
-            let occhi = c(" occhi ") || c(" occhio ")
             let video = uno([" registra un video ", " registrami un video ", " fai un video ", " fammi un video ", " gira un video ", " girami un video ",
                              " riprendi un video ", " modalita video ", " modalita registrazione ", " apri la videocamera ", " accendi la videocamera ",
                              " attiva la videocamera ", " fai una ripresa ", " fammi una ripresa ", " inizia a filmare ", " comincia a filmare ",
@@ -746,7 +776,7 @@ enum ComandoVocale: Equatable {
         // «metti la musica», «accendi la musica», «fammi sentire la musica», «chiudi la musica», «apri la musica dei Daft Punk»
         // restano a JARVIS: la musica la mette e la ferma il cervello (musica_riproduci, musica_controllo), come sempre.
         if c(" musica "), t.count <= 7 {
-            let verbiMusica: Set<String> = ["apri", "aprimi", "mostra", "mostrami", "portami", "vai", "entra", "vediamo"]
+            let verbiMusica: Set<String> = ["apri", "aprimi", "riapri", "riaprimi", "mostra", "mostrami", "portami", "vai", "entra", "vediamo"]
             let paroleMusica: Set<String> = ["musica", "la", "l", "mia", "su", "a", "alla", "in", "nella", "pagina",
                                              "per", "favore", "sir", "grazie", "pure", "subito", "adesso", "ora"]
             let verbo = t.contains(where: { verbiMusica.contains($0) }) || (t.contains("fammi") && t.contains("vedere"))
@@ -754,9 +784,9 @@ enum ComandoVocale: Equatable {
         }
 
         // 22 dic (debug): «non aprire il meteo» lo apriva: con «non» davanti non è un ordine di aprire
-        if t.first == "non" { return nil }
+        if t.first == "non" || brano { return nil }
 
-        let verbi = ["attiva", "apri", "aprimi", "avvia", "accendi", "lancia", "metti", "vai", "passa", "fammi", "fai", "inizia", "modalita", "parti", "entra",
+        let verbi = ["attiva", "apri", "aprimi", "riapri", "riaprimi", "avvia", "accendi", "lancia", "metti", "vai", "passa", "fammi", "fai", "inizia", "modalita", "parti", "entra",
                      "mostra", "mostrami", "portami", "vediamo"]
         let comanda = t.contains(where: { verbi.contains($0) }) || t.count <= 2
 
@@ -800,7 +830,7 @@ enum ComandoVocale: Equatable {
             (.meteo, [" meteo ", " tempo "]), (.email, [" email ", " mail ", " posta "]), (.spesa, [" spesa "]),
             (.shazam, [" shazam "]), (.foto, [" foto ", " galleria "]), (.ricordi, [" ricordi "]),
             (.interprete, [" interprete ", " traduttore "]), (.browser, [" browser ", " internet ", " navigatore "]), (.serata, [" serata "]),
-            (.messaggi, [" messaggi ", " whatsapp ", " imessage "]), (.telefono, [" telefono ", " tastiera ", " rubrica "]),
+            (.messaggi, [" messaggi ", " whatsapp ", " imessage "]), (.telefono, [" telefono ", " tastiera ", " rubrica ", " chiamate recenti "]),
             (.github, [" github ", " git hub ", " ghitab ", " repository ", " cantiere "]), (.supabase, [" supabase ", " supa base ", " sala macchine ", " database "]),
             (.archivio, [" archivio ", " cloud ", " disco rigido "]),
             (.satellite, [" satellite "]),                        // build 23
@@ -818,7 +848,7 @@ enum ComandoVocale: Equatable {
         ]
         // tutti i verbi di comando valgono per ogni sezione: «attiva EDITH», «avvia i costi», «lancia le impostazioni» (22 ott)
         // («fai», «passa», «metti», «parti»… no: «fai il punto sui costi» resta una domanda per JARVIS)
-        let verbiApri = ["apri", "aprimi", "attiva", "avvia", "accendi", "lancia", "mostra", "mostrami", "vai", "entra", "fammi", "portami", "vediamo"]
+        let verbiApri = ["apri", "aprimi", "riapri", "riaprimi", "attiva", "avvia", "accendi", "lancia", "mostra", "mostrami", "vai", "entra", "fammi", "portami", "vediamo"]
         let conVerbo = t.contains(where: { verbiApri.contains($0) })
         if conVerbo { for (reparto, chiavi) in nuove where chiavi.contains(where: c) { return .apri(reparto) } }
         // «apri Bea», «vai a Bea»: solo così, corto; «chiama Bea» o «scrivi a Bea» restano a JARVIS
@@ -842,7 +872,7 @@ enum ComandoVocale: Equatable {
         // («il cuore», «i vitals», «personal trainer»; «che messaggi?» e «il cuore?» vanno a JARVIS).
         // «Tempo» apre il Meteo solo come ordine secco («mostrami il tempo», «fammi vedere che tempo fa»): «quanto tempo?»,
         // «hai tempo?» sono discorso. «Fammi controllare la posta», «fammi sentire Shazam», «fammi guardare le foto» restano ordini.
-        let verbiForti: Set<String> = ["apri", "aprimi", "attiva", "avvia", "accendi", "lancia", "inizia", "modalita", "entra", "mostra", "mostrami",
+        let verbiForti: Set<String> = ["apri", "aprimi", "riapri", "riaprimi", "attiva", "avvia", "accendi", "lancia", "inizia", "modalita", "entra", "mostra", "mostrami",
                                        "portami", "vediamo", "vedere", "aprire", "controllare", "guardare", "sentire"]
         let verbiSemplici: Set<String> = ["vai", "passa", "fammi", "fai", "metti", "parti", "controlla", "controlliamo", "guardiamo"]
         let ponteScheda: Set<String> = ["il", "lo", "la", "l", "i", "gli", "le", "al", "allo", "alla", "all", "ai", "agli", "alle", "su", "sul", "sullo",
@@ -878,6 +908,17 @@ enum ComandoVocale: Equatable {
                 if (breve && !tempo) || ordineDiAprire(chiave, secco: tempo) { return .apri(reparto) }
             }
         }
+        // 1 gen 2027: gli altri nomi delle sezioni, solo secchi («apri la mappa», «apri i file», «apri la fotocamera», «vai alle app»): verbo,
+        // articolo, nome. Li sapeva aprire solo la regia dentro una fila («apri la mappa e…»): da soli andavano al cervello, più lenti e a pagamento
+        let altriNomi: [String: Reparto] = ["mappa": .satellite, "mappe": .satellite, "file": .archivio, "documenti": .archivio, "fotocamera": .occhi, "camera": .occhi,
+                                            "app": .app, "applicazioni": .app, "chiamate": .telefono, "sms": .messaggi, "previsioni": .meteo, "lista": .spesa,
+                                            "canzoni": .musica, "fotografie": .foto, "rullino": .foto, "incassi": .serata, "conti": .serata, "battiti": .cuore,
+                                            "salute": .vitals, "opzioni": .impostazioni, "registratore": .wiretap]
+        let secca = t.filter { !cortesia.contains($0) }
+        if secca.count >= 2, secca.count <= 4, ["apri", "aprimi", "riapri", "riaprimi", "vai", "portami"].contains(secca[0]), let r = altriNomi[secca[secca.count - 1]],
+           secca.dropFirst().dropLast().allSatisfy({ ponteScheda.contains($0) }) {
+            return .apri(r)
+        }
         return nil
     }
 }
@@ -909,8 +950,20 @@ final class OrecchioComandi {
     private var ultimaRipartenza = Date.distantPast
     private var inizioFrase = Date.distantPast
 
+    /// 1 gen 2027: la sezione è andata dietro. Un'accensione rimasta in attesa (il suono d'apertura, la fotocamera che parte, la fine di un turno)
+    /// prima prendeva il microfono da lì: con le sezioni fatte girare in fretta dal bordo sentivano in due, JARVIS e la sezione nascosta, che
+    /// eseguiva i comandi detti a lui.
+    private var dietro = false
+    func vaDietro() {
+        dietro = true
+        ferma()
+    }
+    /// Di nuovo davanti: si può riaccendere (lo fa la sezione, quando è pronta).
+    func tornaDavanti() { dietro = false }
+    var attivo: Bool { voluto }
+
     func avvia() {
-        guard !voluto else { return }
+        guard !voluto, !dietro else { return }
         voluto = true
         MicrofonoSezioni.entra(self)
         sorveglia()
@@ -1044,7 +1097,7 @@ final class OrecchioComandi {
         compito = nil
         if !Pronunce.modalitaDelCervello(frase), let c = ComandoVocale.riconosci(frase, serveJarvis: true, dentro: dentro) {
             // MARK XI: «sezioni aperte», «quella di prima», «chiudi il meteo»… li esegue la schermata principale
-            if c.navigaSezioni { ComandiSezioni.invia(c) } else { comando?(c) }
+            if c.navigaSezioni || c.apreUnAltra { ComandiSezioni.invia(c) } else { comando?(c) }
         }
         guard acceso, compito == nil else { return }       // il comando ha fermato l'orecchio, o ne ha già aperta un'altra
         // una frase chiusa appena aperta (un errore del riconoscimento): la prossima tra mezzo secondo, non a raffica

@@ -27,6 +27,15 @@ enum BrowserVoce {
     static var naviga: ((Movimento) -> Bool)?
     enum Movimento { case indietro, avanti, ricarica, giu, su, inCima, svuota, apri(String) }
 
+    /// 1 gen 2027: «scrivi a Teo che arrivo», «scrivi una mail a Marco», «scrivimi una poesia» col Browser davanti sono per JARVIS, non testo per
+    /// la pagina.
+    private static func messaggioA(_ testo: String) -> Bool {
+        if Insieme.eUnoScritto(Insieme.norma(testo)) { return true }
+        let p = testo.split(separator: " ").map { String($0).trimmingCharacters(in: .punctuationCharacters) }
+        guard p.count >= 2, ["a", "ad"].contains(p[0].lowercased()) else { return false }
+        return Rubrica.chiamatoCosi(p[1]) || testo.lowercased().contains(" su whatsapp") || (p.count >= 4 && p[2].lowercased() == "che")
+    }
+
     /// Vero se la frase era un comando del Browser (ed è stato eseguito).
     static func comando(_ frase: String) -> Bool {
         let t = frase.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -65,7 +74,7 @@ enum BrowserVoce {
         // scrivere nel campo della pagina (o nella casella di Google se il cursore non è in un campo)
         for verbo in ["scrivi: ", "scrivi, ", "scrivi ", "scrivici ", "scrivimi ", "digita ", "inserisci ", "metti nel campo "] where basso.hasPrefix(verbo) {
             let r = resto(verbo)
-            guard !r.isEmpty else { return false }
+            guard !r.isEmpty, !messaggioA(r) else { return false }
             scrivi?(r); return true
         }
         return false
@@ -263,9 +272,9 @@ struct BrowserPrivato: View {
         PaginaBrowser(incognito: $incognito, conFaceID: $conFaceID, attivo: sbloccato || !conFaceID) { chiudi() }
             .id(incognito)
             .overlay { if (conFaceID && !sbloccato) || fase != .active { copertura } }
-            .onChange(of: fase) {
-                if fase == .background, conFaceID { sbloccato = false }
-                if fase == .active, conFaceID, !sbloccato { Task { await sblocca() } }
+            .seCambia(fase) { _, f in
+                if f == .background, conFaceID { sbloccato = false }
+                if f == .active, conFaceID, !sbloccato { Task { await sblocca() } }
             }
             .task { if conFaceID { await sblocca() } else { sbloccato = true } }
             .aperturaHUD("Browser", icona: "globe")
@@ -480,7 +489,7 @@ struct PaginaBrowser: View {
         .background(SfondoSezione())                    // 7 nov (il signore: «tutte uguali»): lo sfondo di tutte le sezioni, anche in incognito
         .animation(.easeInOut(duration: 0.25), value: nav.popup != nil)
         .onChange(of: nav.indirizzo) { if !scrivendo { barra = nav.indirizzo } }
-        .onChange(of: attivo) {
+        .seCambia(attivo) { _, _ in
             if attivo, let q = CercaVideo.prendiRichiesta() { barra = q; visoreVideo = q }
             if attivo, let q = CercaWeb.prendiRichiesta() { scrivendo = false; nav.vai(q) }        // 4 nov: «cerca su Google …»
         }
@@ -514,8 +523,8 @@ struct PaginaBrowser: View {
                     .transition(.opacity.combined(with: .scale(scale: 0.97)))
             }
         }
-        .onChange(of: attivo) { registraVoce() }              // Face ID dato: i comandi a voce si sbloccano
-        .onChange(of: dietro) { registraVoce() }              // 4 nov: davanti di nuovo, i comandi a voce tornano
+        .seCambia(attivo) { _, _ in registraVoce() }              // Face ID dato: i comandi a voce si sbloccano
+        .seCambia(dietro) { _, _ in registraVoce() }            // 4 nov: davanti di nuovo, i comandi a voce tornano
         .onDisappear {
             guard BrowserVoce.proprietario == idVoce else { return }
             BrowserVoce.scrivi = nil; BrowserVoce.invia = nil; BrowserVoce.naviga = nil; BrowserVoce.proprietario = nil; BrowserVoce.sbloccato = false

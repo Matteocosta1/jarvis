@@ -157,8 +157,8 @@ struct VistaObiettivi: View {
 
     var body: some View {
         conLavori
-            .onChange(of: registro.daAprire, initial: true) { _, _ in apriDaNotifica() }
-            .onChange(of: registro.obiettivi) { _, nuovi in
+            .seCambia(registro.daAprire, initial: true) { _, _ in apriDaNotifica() }
+            .seCambia(registro.obiettivi) { _, nuovi in
                 apriDaNotifica()
                 if let id = aperto, !nuovi.contains(where: { $0.id == id }) { aperto = nil }     // eliminato da un altro dispositivo
             }
@@ -221,7 +221,8 @@ struct VistaObiettivi: View {
             }
         }
         .onDisappear { dettatura.ferma() }
-        .onChange(of: dettatura.testo) { _, nuovo in
+        .chiudiFoglioDietro { dettatura.ferma() }                     // 1 gen 2027: come i Messaggi
+        .seCambia(dettatura.testo) { _, nuovo in
             guard dettatura.attivo else { return }
             desc = (baseDettatura + " " + nuovo).trimmingCharacters(in: .whitespaces)
         }
@@ -310,7 +311,7 @@ struct VistaObiettivi: View {
     /// CREA: la regola capita e il costo prima di partire (proponiObi del mockup); «Avvia» salva e fa il primo giro.
     private func capisci(_ testo: String) async {
         guard !lavoro else { return }                  // un secondo Crea mentre capisce il primo non spende due volte
-        if dettatura.attivo { dettatura.ferma() }
+        dettatura.ferma()                              // 1 gen 2027: anche se DETTA si stava ancora accendendo
         let d = testo.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !d.isEmpty else { scrive = true; return }
         scrive = false
@@ -398,7 +399,7 @@ struct VistaObiettivi: View {
     }
 
     private func apriObiettivo(_ id: Int) {
-        if dettatura.attivo { dettatura.ferma() }
+        dettatura.ferma()
         scelto = id
         aperto = id
     }
@@ -570,13 +571,14 @@ struct PaginaObiettivo: View {
             guard !Task.isCancelled, sente else { return }
             Task { await mandaVoce() }                  // a parte: mandaVoce spegne l'ascolto, che cancellerebbe questo compito a metà
         }
-        .onChange(of: dettatura.testo) { _, nuovo in if sente { detto = nuovo } }
+        .seCambia(dettatura.testo) { _, nuovo in if sente { detto = nuovo } }
         .onAppear { registraTorna() }
-        .onChange(of: dietro) { registraTorna() }
+        .seCambia(dietro) { _, _ in registraTorna() }
         .onDisappear {
             if PaginaObiettivo.tornaDi == mio { PaginaObiettivo.torna = nil; PaginaObiettivo.tornaDi = nil }
             dettatura.ferma()
         }
+        .chiudiFoglioDietro { if sente, detto.isEmpty { chiudiFoglio() } }        // 1 gen 2027: VOCE senza una parola non resta in ascolto da dietro
     }
 
     private func registraTorna() {

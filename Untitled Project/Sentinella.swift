@@ -57,9 +57,15 @@ final class Sentinella: ObservableObject {
     private var fermaAvvisata = false
     private var calore: NSObjectProtocol?
 
-    /// Accende la sentinella. Falso se manca il permesso della fotocamera.
+    /// 1 gen 2027: la schermata la vuole accesa. La fotocamera ci mette un attimo a partire: chiusa (o mandata dietro) proprio in quell'attimo,
+    /// prima si accendeva lo stesso e restava a sorvegliare, con gli allarmi, a schermata chiusa.
+    private var voluta = false
+
+    /// Accende la sentinella. Falso se manca il permesso della fotocamera (o se intanto è stata chiusa: `problema` è vuoto).
     func avvia() async -> Bool {
+        voluta = true
         guard !attiva else { return true }
+        problema = nil
         guard await AVCaptureDevice.requestAccess(for: .video) else {
             problema = "Mi serve la fotocamera, Sir: Impostazioni › Jarvis › Fotocamera."
             return false
@@ -75,6 +81,11 @@ final class Sentinella: ObservableObject {
                 },
                 pronto: { ok in c.resume(returning: ok) })
         }
+        guard voluta else {                                  // chiusa mentre si accendeva
+            if !attiva { motore.ferma() }
+            return false
+        }
+        guard !attiva else { return true }                   // chiusa e riaperta al volo: l'ha già accesa l'altra apertura
         guard ok else {
             problema = "La fotocamera non risponde, Sir. Chiuda Occhi o le altre app che la usano e riprovi."
             return false
@@ -150,6 +161,7 @@ final class Sentinella: ObservableObject {
     }
 
     func ferma() {
+        voluta = false
         guard attiva else { return }
         sorveglianza?.cancel()
         sorveglianza = nil
@@ -568,11 +580,6 @@ struct VistaSentinella: View {
         .statusBarHidden()
         .task {
             let aperta = Date()
-            if !(await s.avvia()) {
-                try? await Task.sleep(for: .seconds(3))
-                chiudi()
-                return
-            }
             orecchio.dentro = .sentinella
             orecchio.comando = { c in
                 switch c {
@@ -582,6 +589,12 @@ struct VistaSentinella: View {
                 }
                 if c == .torna { s.ferma() }
                 comando(c)
+            }
+            if !(await s.avvia()) {
+                guard !Task.isCancelled, s.problema != nil else { return }   // 1 gen 2027: chiusa o dietro mentre si accendeva, non c'è niente da dire
+                try? await Task.sleep(for: .seconds(3))
+                if !Task.isCancelled { chiudi() }
+                return
             }
             // l'ascolto dei comandi cambia la sessione audio: si accende dopo il clic di fine caricamento (0,45 s + 0,7 s),
             // altrimenti il suono si perde
@@ -596,10 +609,10 @@ struct VistaSentinella: View {
                     .background(Color.black.opacity(0.8), in: RoundedRectangle(cornerRadius: 12)).padding()
             }
         }
-        .onChange(of: oscurato) { _, nero in s.mostraImmagine(!nero) }      // 13.9 (4): con lo schermo nero l'immagine non si prepara
+        .seCambia(oscurato) { _, nero in s.mostraImmagine(!nero) }      // 13.9 (4): con lo schermo nero l'immagine non si prepara
         .onDisappear { orecchio.ferma(); s.ferma() }
-        .pausaDietro(ferma: { orecchio.ferma(); s.ferma(); registro = false },            // MARK XI: dietro in pausa (4 nov: e il Registro si chiude)
-                     riprendi: { Task { if await s.avvia() { s.mostraImmagine(!oscurato); Suoni.aperturaCamera(); orecchio.avvia() } } })
+        .pausaDietro(ferma: { orecchio.vaDietro(); s.ferma(); registro = false },         // MARK XI: dietro in pausa (4 nov: e il Registro si chiude)
+                     riprendi: { orecchio.tornaDavanti(); Task { if await s.avvia() { s.mostraImmagine(!oscurato); Suoni.aperturaCamera(); orecchio.avvia() } } })
         .aperturaHUD("Sentinella", icona: "dot.radiowaves.left.and.right", conX: true, fotocamera: true)
         // 4 nov: il Registro come nel mockup (il foglio che sale dal basso, la ✕ nel cerchio), non più la lista di iOS
         .fullScreenCover(isPresented: $registro) { RegistroSentinella() }

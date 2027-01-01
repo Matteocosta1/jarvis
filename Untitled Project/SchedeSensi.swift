@@ -89,7 +89,11 @@ struct VistaShazam: View {
             VistaShazam.salva([])
         }
         // 9 nov notte: chiusa la sezione col player aperto, l'assaggio si ferma come con «Chiudi» del player
-        .onDisappear { if aperta != nil { ascolto.chiudi() } }
+        // 1 gen 2027: chiusa mentre ascoltava, il microfono restava acceso fino a 12 s e la canzone trovata partiva da sola, a Shazam chiuso
+        .onDisappear {
+            if stato == .ascolto { Musica.ferma() }
+            if aperta != nil { ascolto.chiudi() }
+        }
         .regia("Shazam", stato: testoSchermo, azioni: azioniRegia)       // 12.0 (10): la regia
         // 14.0 (33): la scheda nella 3V (come la pagina di prova): ASCOLTA come il tocco sul logo; le ultime riconosciute, un tocco la
         // rimette (il player di Shazam)
@@ -143,7 +147,8 @@ struct VistaShazam: View {
                 guard let t = Regia.scegli(v["quale"] ?? "", fra: storico, testo: { "\($0.titolo) \($0.artista)" }) else { return .no("non è fra le riconosciute") }
                 await suona(t)
                 return .fatto("nel player: \(t.titolo) di \(t.artista)", battuta: { Battute.musicaMetti(t.titolo) })
-            },
+            }
+            .solo(conTutto: false) { detto in Regia.scegli(detto, fra: storico, testo: { "\($0.titolo) \($0.artista)" }) != nil },   // 1 gen 2027
             AzioneRegia("libreria", "aggiunge alla libreria di Apple Music la canzone nel player", frasi: ["aggiungila alla libreria", "salvala", "aggiungi alla libreria"]) { _ in
                 guard aperta != nil else { return .no("nessuna canzone nel player") }
                 await aggiungiLibreria()
@@ -491,8 +496,13 @@ struct VistaShazam: View {
         // Ora si chiude come con «Chiudi» (anteprima e video si fermano), come ASCOLTA nel mockup.
         if aperta != nil { chiudiPlayer() }
         withAnimation { stato = .ascolto }
+        // 1 gen 2027: chiesto dalla tab il «Jarvis» in attesa è acceso e resta acceso («smetti di ascoltare» vale a voce). Con Shazam davanti è spento, e
+        // non si riaccende finché l'audio non è chiuso: chiusa la sezione mentre ascolta, uno lo accendeva e l'altro lo spegneva
+        let conJarvis: Bool = Jarvis.attivo?.richiamoAcceso == true
+        if !conJarvis { Jarvis.attivo?.micOccupato = true }
         let esito = await Musica.riconosci(secondi: 12)
-        AscoltoShazam.chiudiMicrofono()        // 9 nov notte: il microfono si chiude, la canzone suona a volume pieno
+        await AscoltoShazam.chiudiMicrofono()  // 9 nov notte: il microfono si chiude, la canzone suona a volume pieno
+        if !conJarvis { Jarvis.attivo?.micOccupato = false }
         if Musica.fermata { withAnimation { stato = .fermo }; return }    // 14.0 (36): FERMA dalla scheda
         switch esito {
         case .trovato(let b):
@@ -744,14 +754,12 @@ struct VistaFotoScheda: View {
                 return .fatto("cerco «\(c)» in tutte le foto", battuta: { Battute.una("foto.cerca", ["Cerco \(c), Sir.", "Ecco le foto con \(c).", "Setaccio la galleria: \(c)."]) })
             },
             AzioneRegia("periodo", "oggi, ieri, 7 giorni, 30 giorni, tutte", valore: "quando", frasi: ["di *", "quelle di *", "periodo *"]) { v in
-                let k = Regia.chiave(v["quando"] ?? "")
-                let scelto: Periodo? = k.contains("oggi") ? .oggi : k.contains("ieri") ? .ieri : (k.contains("settiman") || k.contains("7")) ? .settimana
-                    : (k.contains("mese") || k.contains("30")) ? .mese : (k.contains("tutt") || k.contains("sempre")) ? .tutte : nil
-                guard let p = scelto else { return .no("periodo sconosciuto") }
+                guard let p = Self.periodoDetto(v["quando"] ?? "") else { return .no("periodo sconosciuto") }
                 Suoni.tocco()
                 periodo = p
                 return .fatto("periodo \(p.rawValue)", battuta: { Battute.lampo() })
-            },
+            }
+            .solo(conTutto: false) { Self.periodoDetto($0) != nil },
             AzioneRegia("apri", "apre una foto a schermo intero (per posizione: la prima, la terza, l'ultima)", valore: "quale",
                         frasi: ["apri la *", "apri l *", "mostrami la *", "ingrandisci la *"]) { v in
                 guard let f = foto, !f.isEmpty, let n = Regia.ordinale(v["quale"] ?? "") else { return .no("quale foto?") }
@@ -759,12 +767,23 @@ struct VistaFotoScheda: View {
                 guard k >= 0, k < f.count else { return .no("non ci sono tante foto") }
                 aperta = k
                 return .fatto("foto \(k + 1) di \(f.count) aperta", battuta: { Battute.lampo() })
-            },
+            }
+            .solo(conTutto: false) { Regia.ordinale($0) != nil },        // 1 gen 2027: «la prima», «l'ultima»: «apri la mappa» non è una foto
             AzioneRegia("pulisci", "toglie la ricerca", frasi: ["togli la ricerca", "pulisci la ricerca", "tutte le foto"]) { _ in
                 cerca = ""
                 return .fatto("ricerca tolta", battuta: { Battute.lampo() })
             },
         ]
+    }
+
+    /// Il periodo detto («ieri», «questa settimana»); nil: non è un periodo.
+    private static func periodoDetto(_ detto: String) -> Periodo? {
+        let k = Regia.chiave(detto)
+        if k.contains("oggi") { return .oggi }
+        if k.contains("ieri") { return .ieri }
+        if k.contains("settiman") || k.contains("7") { return .settimana }
+        if k.contains("mese") || k.contains("30") { return .mese }
+        return k.contains("tutt") || k.contains("sempre") ? .tutte : nil
     }
 
     /// 5 dic: la frase da tradurre per l'indice nuovo: quella scritta (senza «video»), se ha parole che non sono categorie di Apple.
@@ -880,11 +899,14 @@ struct VistaSerata: View {
         .regia("Serata", stato: testoSchermo, azioni: [                  // 12.0 (10): la regia
             AzioneRegia("scegli", "mostra i conti di un'altra serata (per nome, data o posizione: l'ultima, la seconda)", valore: "quale",
                         frasi: ["fammi vedere *", "mostrami *", "apri *", "scegli *"]) { v in
-                guard let s = Regia.scegli(v["quale"] ?? "", fra: serate, testo: { "\($0.nome) \($0.data)" }) else { return .no("serata non trovata") }
+                let detto = v["quale"] ?? ""
+                guard let s = serataDetta(detto) ?? Regia.scegli(detto, fra: serate, testo: { "\($0.nome) \($0.data)" }) else { return .no("serata non trovata") }
                 Suoni.tocco()
                 scelta = s
                 return .fatto("serata \(s.nome) del \(s.data): i conti arrivano", battuta: { Battute.una("serata.scegli", ["Ecco \(s.nome), Sir.", "I conti di \(s.nome).", "\(s.nome): vediamo i numeri."]) })
-            },
+            }
+            // 1 gen 2027: solo se la serata c'è davvero: «mostrami le torri» cambia la vista, «apri i file» non è della Serata
+            .solo(conTutto: false) { serataDetta($0) != nil },
         ])
         // 14.0 (33): la scheda nella 3V (come la pagina di prova): i conti della serata scelta (il testo vivo), le ultime serate (un
         // tocco la sceglie, come qui), CONFRONTA chiede a JARVIS il confronto con la serata prima (una risposta del cervello)
@@ -1020,6 +1042,17 @@ struct VistaSerata: View {
                 }
             }
         }
+    }
+
+    /// 1 gen 2027: la serata detta per nome, data o posizione («l'ultima», «Halloween»). «La serata di sabato» non ne nomina nessuna: la
+    /// trova il cervello (prima bastava la parola «serata» in un nome).
+    private func serataDetta(_ detto: String) -> Serata? {
+        var cercata = detto
+        if Regia.ordinale(detto) == nil {
+            let contorno: Set<String> = ["serata", "serate", "quella", "conti", "incassi", "di", "del", "della"]
+            cercata = FineFrase.paroleNude(detto).filter { !contorno.contains($0) }.joined(separator: " ")
+        }
+        return cercata.isEmpty ? nil : Regia.scegli(cercata, fra: serate, testo: { "\($0.nome) \($0.data)" })
     }
 
     private func caricaElenco() async {

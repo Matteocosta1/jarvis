@@ -1,0 +1,124 @@
+# frase | scena | chi deve prenderla (basta l'inizio). «cervello» = nessun comando dell'app. Ogni riga è un conflitto corretto o una regola da tenere.
+# ── il nome prima della virgola non fa un comando in fila
+Jarvis, apri la spesa | - | apre spesa
+Ok Jarvis, apri la spesa | Meteo | apre spesa
+Jarvis, apri la musica | Cuore | apre musica
+Jarvis, apri la spesa e aggiungi il latte | - | composto ["apri la spesa", "aggiungi il latte"]
+# ── un sì e un no sono per quello che aspetta, non per la sezione davanti
+sì, mandala | Spesa+si | sì
+va bene | Cuore+si | sì
+vai | Briefing+si | sì
+vai | Profiler+si | sì
+annulla | Trainer+si | no
+sì, mandala | Spesa | generale scheda
+# ── una richiesta non è il testo di un messaggio
+rispondi alla mail di Marco | - | cervello
+rispondi tu al commercialista | Email | cervello
+rispondi in inglese | - | cervello
+rispondi solo sì o no | - | cervello
+scrivile un messaggio | - | cervello
+scrivile qualcosa di carino | - | cervello
+scrivi a Bea un messaggio d'auguri | - | cervello
+rispondile tu | - | cervello
+rispondi che arrivo | - | dialogo scrivi
+rispondi alle otto | - | dialogo scrivi
+rispondi sì | - | dialogo scrivi
+scrivile arrivo | - | dialogo scrivi
+scrivile come stai | - | dialogo scrivi
+dille che la amo | - | dialogo scrivi
+scrivi a Marco che va bene | - | dialogo scrivi
+facciamo una storia | - | dialogo sessione(tema: "storia")
+pensiamo al reel | - | dialogo sessione(tema: "reel")
+# ── con una sezione davanti valgono solo le cose sue
+vai in fondo | Email | scorre
+vai in fondo | Telefono | scorre
+vai in fondo | Musica+musica | scorre
+vai in fondo | Ricordi | scorre
+mostrami i fascicoli | Email | vista FASCICOLI
+mostrami gli incassi | Satellite | cervello
+mostrami i Vitals | Ricordi | cervello
+apri i file | Serata | apre archivio
+apri la posta in arrivo | Email | Email.cartella
+apri la cartella inviata | Email | Email.cartella
+apri la mail di Bea | Email | Email.apri
+apri la seconda | Email | Email.apri
+apri la serata di sabato | Email | apre serata
+apri la rubrica | Telefono | Telefono.pagina
+vai ai posti | Ricordi | Ricordi.scheda
+apri la playlist allenamento | Musica+musica | Musica.apri
+metti in pausa | Musica+musica | musica.pausa
+costruisci ora Lavori | Workshop | Workshop.ora
+apri Rinomina foto | Workshop | Workshop.apri
+indietro | GitHub+repo | GitHub.tutti
+indietro | GitHub | chiude
+ultimi commit di JARVIS | Vitals | cervello
+# ── una ricerca che dice dove non è della sezione davanti
+cerca su internet le serate di sabato | Ricordi | cervello
+cerca nell'archivio il verbale | Foto | cervello
+cerca di capirmi | Telefono | cervello
+cerca Marco | Telefono | Telefono.cerca
+# ── la musica, il discorso e le iniziative non sono tasti del reparto
+metti in pausa la musica | Trainer | cervello
+riprendi la musica | occhi | cervello
+riprendi le iniziative | occhi | iniziative
+riprendi il discorso | occhi | cervello
+registra l'appuntamento col dentista | occhi | cervello
+pausa | Trainer | dentro allenatore
+riprendi | occhi | generale scheda
+registra un video | occhi | generale scheda
+apri la playlist allenamento | - | cervello
+fammi sentire la playlist allenamento | - | musica cerca
+# ── la Spesa
+scrivi a Bea su WhatsApp che arrivo tardi | Spesa | dialogo scrivi
+apri WhatsApp | Spesa | apre messaggi
+mandala su WhatsApp | Spesa | generale scheda
+togli l'audio del Mac | Spesa | cervello
+togli Non disturbare | Spesa | cervello
+cancella quello che hai scritto | Spesa | cervello
+aggiungi un evento | Spesa | cervello
+manca qualcosa | Spesa | cervello
+togli tutto | Spesa | chiude
+aggiungi latte e uova | Spesa | Spesa.aggiungi
+aggiungi il pane alla spesa | Meteo | Spesa.aggiungi
+# ── gli Occhi e il Profiler
+leggi questo | occhi | scatto
+cosa c'è scritto qui | occhi | scatto
+leggi questo | - | dialogo leggi
+apri gli occhi e registra | Meteo | generale rapido
+apri gli occhi e registra | lidar | apre occhi
+mandami il video di ieri | occhi | cervello
+mi prendi in giro | occhi | cervello
+fai un giro | occhi | generale scheda
+vai al meteo | Profiler | apre meteo
+apri le foto | Profiler | apre foto
+mandami la foto | Profiler | cervello
+chi è il leader del partito | Profiler | cervello
+chi è questo | Profiler | dentro profiler
+fagli una foto | Profiler | dentro profiler
+vai | Profiler | dentro profiler
+# ── il Browser scrive nella pagina, non i messaggi
+scrivi a Marco che arrivo | browser | dialogo scrivi
+scrivi una mail a Marco | browser | cervello
+scrivi buongiorno a tutti | browser | browser scrive
+# ── la guida e la strada vogliono un posto
+guidami allo studio | - | dedicato satellite
+guidami in ufficio | - | dedicato satellite
+guidami passo passo | - | cervello
+guidami nella scelta | - | cervello
+come arrivo allo studio | - | dedicato satellite
+come vado al mare | - | dedicato satellite
+come vado vestito stasera | - | cervello
+come vado a dirglielo | - | cervello
+come arrivo a fine mese | - | cervello
+come ci arrivo da qui | - | dedicato satellite(matrice.AzioneSatellite.travel("", "mezzi"))
+# ── le sezioni per nome, anche coi loro altri nomi
+apri la mappa | - | apre satellite
+apri i documenti | Meteo | apre archivio
+apri la fotocamera | - | apre occhi
+apri la fotocamera | Trainer | dentro allenatore
+apri le app | - | apre app
+apri gli incassi | - | apre serata
+riapri la spesa | - | apre spesa
+apri il rullino | - | apre foto
+spegni la sentinella | Meteo | generale chiudiSezione("Sentinella")
+spegni la sentinella | Sentinella | chiude

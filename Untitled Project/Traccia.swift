@@ -105,13 +105,14 @@ struct PannelliTraccia: View {
         }
         .onAppear { bussola.accendi() }
         .onDisappear { bussola.spegni() }
+        .pausaDietro(ferma: { bussola.gira(false) }, riprendi: { bussola.gira(true) })       // la posizione resta: «ricorda questo luogo» la vuole di adesso
         .task(id: bussola.lat != nil) {
             // «ricorda questo luogo»: appena arriva la posizione, una volta sola
             guard salvaSubito, bussola.lat != nil else { return }
             salvaSubito = false
             await salva()
         }
-        .onChange(of: salvaSubito) { _, si in
+        .seCambia(salvaSubito) { _, si in
             // 4 nov (strada B): «ricorda questo luogo» con TRACCIA già qui: la posizione c'è già, si salva subito (senza, ci pensa
             // il .task qui sopra appena arriva)
             guard si, bussola.lat != nil else { return }

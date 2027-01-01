@@ -1685,7 +1685,7 @@ struct PresaScheda: ViewModifier {
                         }
                     }
             )
-            .onChange(of: tenuta) { _, giu in
+            .seCambia(tenuta) { _, giu in
                 if !giu, presa { presa = false; Trascina.condiviso.annulla() }
             }
     }
@@ -1721,7 +1721,7 @@ private struct BoxCercaWeb: View {
         .padding(.horizontal, 8)
         .frame(height: 26)
         .overlay(RoundedRectangle(cornerRadius: 6).stroke(Olo.azzurro.opacity(0.65), lineWidth: 1))
-        .onChange(of: attivo) { _, su in Filo.condiviso.scrive = su }
+        .seCambia(attivo) { _, su in Filo.condiviso.scrive = su }
         .onDisappear { if Filo.condiviso.scrive { Filo.condiviso.scrive = false } }
     }
 }

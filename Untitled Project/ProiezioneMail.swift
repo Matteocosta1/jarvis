@@ -108,7 +108,7 @@ struct ProiezioneMail<Contenuto: View>: View {
         .onAppear(perform: apri)
         // 13.8 (5): la mail si chiude tirandola giù dalla sua barra: finché è aperta e davanti, quel gesto è suo (non chiama la
         // tendina PROTOCOLLI); con la Posta dietro nella PILA non conta
-        .onChange(of: dietro, initial: true) { _, d in
+        .seCambia(dietro, initial: true) { _, d in
             if d { TendinaOvunque.occupata.remove(idTendina) } else { TendinaOvunque.occupata.insert(idTendina) }
         }
         .onDisappear { TendinaOvunque.occupata.remove(idTendina) }

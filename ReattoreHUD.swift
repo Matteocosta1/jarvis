@@ -40,8 +40,8 @@ struct Reattore: View {
             }
         }
         .onAppear { impostaObiettivo(animato: false) }
-        .onChange(of: fase) { impostaObiettivo(animato: true) }
-        .onChange(of: piccolo) { impostaObiettivo(animato: true) }
+        .seCambia(fase) { _, _ in impostaObiettivo(animato: true) }
+        .seCambia(piccolo) { _, _ in impostaObiettivo(animato: true) }
         .accessibilityHidden(true)
     }
 
@@ -205,7 +205,7 @@ private struct RespiroHUD: ViewModifier {
         content
             .opacity(su ? 1 : 0.8)
             .animation(fermo ? nil : .easeInOut(duration: 4.5).repeatForever(autoreverses: true), value: su)
-            .onChange(of: fermo, initial: true) { _, f in su = !f }
+            .seCambia(fermo, initial: true) { _, f in su = !f }
     }
 }
 
@@ -234,7 +234,7 @@ private struct GrigliaFine: View {
         }
         .allowsHitTesting(false)
         .accessibilityHidden(true)
-        .onChange(of: ferma, initial: true) { _, f in giu = !f }
+        .seCambia(ferma, initial: true) { _, f in giu = !f }
     }
 }
 

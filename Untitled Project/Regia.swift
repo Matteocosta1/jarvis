@@ -32,6 +32,11 @@ struct AzioneRegia {
     /// 15.0 (16): per un'azione col valore libero (il nome di un progetto: «apri Rinomina foto»): il valore detto è suo? Con questo
     /// il valore può avere anche parole d'altro (foto, musica, meteo…) e la frase è dell'azione solo se il nome c'è davvero.
     var suo: (@MainActor (String) -> Bool)?
+    /// 1 gen 2027: con la prova, il valore può avere anche parole d'altro (i nomi dei progetti, «posta in arrivo»).
+    var conTutto = false
+    /// 1 gen 2027: la prova dice che il valore è proprio una delle sue cose (una cartella, una pagina): la frase viene prima dei comandi
+    /// generali. Falso: esclude soltanto («aggiungi un evento» con la Spesa), e «togli tutto» resta quello che chiude.
+    var sceglie = false
     let esegui: @MainActor (_ valori: [String: String]) async -> EsitoRegia
 
     init(_ nome: String, _ aiuto: String, valore: String? = nil, conferma: Bool = false, frasi: [String] = [],
@@ -45,18 +50,27 @@ struct AzioneRegia {
     }
 
     /// 15.0 (16): la stessa azione, sua solo quando il valore detto passa la prova (vedi `suo`).
-    func solo(se prova: @escaping @MainActor (String) -> Bool) -> AzioneRegia {
+    /// 1 gen 2027: anche per chi sceglie fra le sue cose (una cartella, una pagina, una serata, un luogo…), col filtro delle parole d'altro di
+    /// sempre (`conTutto: false`): una frase che non nomina una cosa sua non è della sezione. Prima «vai in fondo» con la Posta davanti cercava
+    /// una cartella «fondo» e non scorreva, «mostrami le torri» con la Serata cercava una serata e la vista non cambiava.
+    func solo(conTutto: Bool = true, sceglie: Bool = true, se prova: @escaping @MainActor (String) -> Bool) -> AzioneRegia {
         var a = self
         a.suo = prova
+        a.conTutto = conTutto
+        a.sceglie = sceglie
         return a
     }
 
-    /// Lo schema combacia con le parole dette, per questa azione: col valore libero (`suo`) senza il filtro delle parole d'altro,
-    /// ma solo se il valore passa la prova.
+    /// Lo schema combacia con le parole dette, per questa azione: con la prova (`suo`) solo se il valore la passa.
+    /// 1 gen 2027: una ricerca che dice dove («cerca su internet le serate», «cerca nell'archivio il verbale») non è della sezione davanti:
+    /// con i Ricordi, il Telefono, la Musica o le Foto aperti si cercavano lì dentro le parole «su internet…».
     @MainActor
     func combacia(_ parole: [String], _ schema: String) -> (valore: String, da: Int, a: Int)? {
-        guard let suo else { return Regia.combaciaDove(parole, schema) }
-        guard let m = Regia.combaciaDove(parole, schema, altro: []), suo(m.valore) else { return nil }
+        guard let suo else {
+            guard let m = Regia.combaciaDove(parole, schema) else { return nil }
+            return nome == "cerca" && Regia.cercaAltrove(m.valore) ? nil : m
+        }
+        guard let m = Regia.combaciaDove(parole, schema, altro: conTutto ? [] : nil), m.valore.isEmpty || suo(m.valore) else { return nil }
         return m
     }
 }
@@ -665,18 +679,37 @@ final class Regia {
     func davantiHaSua(_ frase: String, musica: Bool) -> Bool {
         let parole = Regia.paroleComando(frase)
         guard !parole.isEmpty, parole != ["torna", "indietro"] else { return false }
-        let l = LettoreMusica.condiviso
-        if Regia.eTastoMusica(frase) {
-            guard l.voce != nil else { return false }
-            return nomeDavanti == "Musica" || (nomeDavanti == nil && (musica || l.fermataDaJarvis))
-        }
-        guard let d = nomeDavanti else { return false }
+        let l = LettoreMusica.condiviso, tasto = Regia.eTastoMusica(frase)
+        guard let d = nomeDavanti else { return tasto && l.voce != nil && (musica || l.fermataDaJarvis) }
+        if tasto, d == "Musica" { return l.voce != nil }
+        // (1 gen 2027: anche una parola dei tasti della musica, se la sezione ce l'ha scritta: «indietro» con un repository aperto in GitHub)
         return azioni(di: d).contains { a in
             !a.conferma && a.frasi.contains { schema in
                 guard let m = a.combacia(parole, schema) else { return false }
-                return m.valore.isEmpty || (d == "Email" && a.nome == "apri" && Regia.destinazione(m.valore) == nil)
+                return Regia.eSuaDavanti(a.nome, schema: schema, valore: m.valore, sezione: d, conLaProva: a.sceglie)
             }
         }
+    }
+
+    /// 1 gen 2027: una frase che combacia con un'azione della sezione davanti è sua, prima dei comandi generali, se è scritta uguale; se il
+    /// valore è proprio uno dei suoi («apri la rubrica» nel Telefono, «apri la posta in arrivo» nella Posta, che apriva l'app Mail di Apple) e
+    /// non è il nome di un'altra sezione; nella Posta se parla di una mail («apri la mail di Marco», «apri la seconda»): «apri la serata di
+    /// sabato» resta la Serata.
+    static func eSuaDavanti(_ azione: String, schema: String, valore: String, sezione: String, conLaProva: Bool) -> Bool {
+        if valore.isEmpty { return true }
+        let altra = Regia.destinazione(valore)?.nome
+        if conLaProva { return altra == nil || altra == sezione || schema.contains("cartella") || schema.contains("scheda") }
+        return sezione == "Email" && azione == "apri" && (schema.contains("mail") || schema.contains("quella") || Regia.ordinale(valore) != nil)
+    }
+
+    /// Una ricerca che dice dove cercare: «su internet», «sul web», «in rete», «nell'archivio», «nella posta»…
+    static func cercaAltrove(_ valore: String) -> Bool {
+        let p = valore.split(separator: " ").map(String.init)
+        guard p.count >= 2 else { return false }
+        if p[0] == "di" { return true }                                  // «cerca di capirmi» non è una ricerca
+        if ["su", "sul", "sullo", "sulla", "sull", "sui", "online"].contains(p[0]) { return true }
+        guard ["in", "nel", "nello", "nella", "nell", "nei", "negli", "nelle"].contains(p[0]) else { return false }
+        return ["internet", "rete", "google", "web"].contains(p[1]) || Regia.destinazione(p[1]) != nil
     }
 
     /// 12.0 (16): un tocco su un widget FILO apre (o riporta davanti) la sua sezione.
@@ -709,6 +742,9 @@ final class Regia {
                 return await p.fai() ?? ""
             }
         }
+        // 1 gen 2027: il sì a quello che ha lasciato in sospeso il cervello (un invio, un tasto, un passo del piano) è suo: «mandala» prendeva
+        // l'ultima cosa vista nella tab e preparava un altro messaggio
+        if !Insieme.condiviso.aspettaIlSi, aspettaIlSi || ManiJarvis.aspettaIlSi || Piano.condiviso.passoInAttesa != nil, Regia.eAssenso(fraseDetta) { return nil }
         // 12.0 (16): il dialogo (Insieme.swift): «mostrami…», «leggimi quello di Bea», «rispondile che…», «mandalo anche a lei»,
         // «questa salvala», il sì (o il no) a quello che l'app ha preparato. Nil: non è una sua frase, si va avanti
         if let b = await Insieme.condiviso.prova(fraseDetta) {
@@ -762,25 +798,54 @@ final class Regia {
         // prima la sezione davanti, poi le azioni che valgono ovunque (i tasti della musica, se c'è qualcosa in coda)
         let d = nomeDavanti ?? "JARVIS"
         let davanti = nomeDavanti.map { azioni(di: $0) } ?? []
-        for a in davanti + globali where !a.conferma {
-            for schema in a.frasi {
-                guard let m = a.combacia(parole, schema) else { continue }
-                let valore = m.valore
-                // «apri la spesa» con la Posta davanti è la sezione Spesa, non una mail che parla di spesa
-                if a.nome == "apri", !valore.isEmpty, Regia.destinazione(valore) != nil { continue }
-                var valori: [String: String] = [:]
-                // i campi di testo vogliono le parole come sono state dette (maiuscole e accenti), non piegate
-                if let v = a.valore, !valore.isEmpty { valori[v] = a.nome == "scrivi_campo" ? Regia.originale(frase, da: m.da, a: m.a) : valore }
-                // 22 dic (debug): la frase fissa di un'azione con un valore («su WhatsApp», «ultimi 3 giorni») lo dice lei: prima arrivava
-                // vuoto, e «su WhatsApp» metteva iMessage, «ultimi 3 giorni» le ultime 24 ore
-                if let v = a.valore, valore.isEmpty { valori[v] = parole.joined(separator: " ") }
-                let e = await a.esegui(valori)
-                if !e.ok && e.battuta == nil { continue }         // non era per questa azione: si prova la prossima (o il cervello)
-                if e.ok { evento("\(d): \(Regia.taglia(e.dato, 80))") }
-                return e.battuta?() ?? ""
+        // 1 gen 2027: prima le frasi scritte uguali, poi quelle col valore libero: «metti in pausa» con la Musica davanti è la pausa, non un
+        // brano che si chiama «in pausa»
+        for (a, schema) in Regia.inOrdine(davanti + globali) {
+            guard let m = a.combacia(parole, schema) else { continue }
+            let valore = m.valore
+            // «apri la spesa» con la Posta davanti è la sezione Spesa, non una mail che parla di spesa (1 gen 2027: ma «apri la mail di Bea»,
+            // «apri la playlist allenamento» dicono cos'è: andavano al cervello perché Bea e Allenamento sono anche sezioni)
+            if a.nome == "apri", !valore.isEmpty, Regia.dicePocoDiSe(schema), Regia.destinazione(valore) != nil { continue }
+            var valori: [String: String] = [:]
+            // i campi di testo vogliono le parole come sono state dette (maiuscole e accenti), non piegate
+            if let v = a.valore, !valore.isEmpty { valori[v] = a.nome == "scrivi_campo" ? Regia.originale(frase, da: m.da, a: m.a) : valore }
+            // 22 dic (debug): la frase fissa di un'azione con un valore («su WhatsApp», «ultimi 3 giorni») lo dice lei: prima arrivava
+            // vuoto, e «su WhatsApp» metteva iMessage, «ultimi 3 giorni» le ultime 24 ore
+            if let v = a.valore, valore.isEmpty { valori[v] = parole.joined(separator: " ") }
+            let e = await a.esegui(valori)
+            if !e.ok && e.battuta == nil { continue }         // non era per questa azione: si prova la prossima (o il cervello)
+            if e.ok { evento("\(d): \(Regia.taglia(e.dato, 80))") }
+            return e.battuta?() ?? ""
+        }
+        if let b = await intenzione(frase) { return b }
+        // 1 gen 2027: «apri il laboratorio», «vai in traccia», «riportami la mappa»: i nomi delle sezioni che conosceva solo dentro una fila («apri la
+        // mappa e…»); da soli andavano al cervello, e senza la risposta anticipata perché `forseLocale` li credeva suoi
+        if case .apri(let n)? = riconosci(frase, davanti: nomeDavanti) {
+            let e = await apri(n)
+            if e.ok { return Regia.aperturaDi(n) }
+        }
+        return nil
+    }
+
+    /// Le azioni con le loro frasi, nell'ordine in cui si provano: le frasi scritte uguali, poi quelle col valore libero, prima le più precise
+    /// («apri la cartella *» prima di «apri *», che cercava una mail con dentro «inviata»; «costruisci ora *» prima di «costruisci *»).
+    private static func inOrdine(_ azioni: [AzioneRegia]) -> [(AzioneRegia, String)] {
+        var ordine: [(AzioneRegia, String)] = []
+        var libere: [(parole: Int, n: Int, azione: AzioneRegia, schema: String)] = []
+        for a in azioni where !a.conferma {
+            for s in a.frasi {
+                if s.contains("*") { libere.append((parole: s.split(separator: " ").count, n: libere.count, azione: a, schema: s)) } else { ordine.append((a, s)) }
             }
         }
-        return await intenzione(frase)
+        libere.sort { x, y in x.parole == y.parole ? x.n < y.n : x.parole > y.parole }
+        for l in libere { ordine.append((l.azione, l.schema)) }
+        return ordine
+    }
+
+    /// Lo schema ha solo il verbo e l'articolo («apri *», «mostrami la *»): che cosa si apre lo dice tutto il valore.
+    static func dicePocoDiSe(_ schema: String) -> Bool {
+        let povere: Set<String> = ["apri", "aprimi", "mostrami", "fammi", "vedere", "vai", "scegli", "ingrandisci", "la", "l", "il", "lo", "i", "gli", "le"]
+        return povere.isSuperset(of: FineFrase.paroleNude(schema))
     }
 
     // MARK: B1 · da qualsiasi schermata (12.0 (12))
@@ -819,7 +884,7 @@ final class Regia {
         for i in Regia.intenzioni {
             let schemi = i.frasi + ((dentro ?? nomeDavanti) == i.sezione ? i.frasiDentro : [])
             for schema in schemi {
-                guard let valore = Regia.combacia(parole, schema) else { continue }
+                guard let valore = Regia.combacia(parole, schema), i.sezione != "Spesa" || VistaSpesa.daSpesa(valore) else { continue }
                 var valori: [String: String] = [:]
                 if let v = i.valore, !valore.isEmpty { valori[v] = valore }
                 let e = await passo(Passo(sezione: i.sezione, azione: i.azione, valori: valori))
@@ -1007,11 +1072,14 @@ final class Regia {
     /// 12.0 (12): la frase la farebbe la regia da sola? (Senza fare niente: serve per non chiedere al cervello una risposta
     /// anticipata che sarebbe buttata.)
     func forseLocale(_ frase: String) -> Bool {
+        // 1 gen 2027: come in `subito`: il sì a quello che ha lasciato in sospeso il cervello è suo
+        if !propostaFresca, !Insieme.condiviso.aspettaIlSi, aspettaIlSi || ManiJarvis.aspettaIlSi || Piano.condiviso.passoInAttesa != nil, Regia.eAssenso(frase) { return false }
         if Insieme.condiviso.sua(frase) { return true }               // 12.0 (16): il dialogo
+        if Iniziativa.ordine(frase) != nil { return true }             // 1 gen 2027: «non ora», «niente notifiche»
         let f = FineFrase.ultimaIntenzione(frase)
         if f.isEmpty { return true }
         if inSospeso != nil, Regia.eAnnulla(f) { return true }
-        if let p = proposta, Date().timeIntervalSince(p.quando) < 45, Regia.eAssenso(f) { return true }
+        if propostaFresca, Regia.eAssenso(f) { return true }
         let pezzi = FineFrase.comandoComposto(f) ? Regia.pezzi(f) : [f]
         if pezzi.count >= 2 { return pianoDi(pezzi) != nil }
         return riconosci(f, davanti: nomeDavanti) != nil || davantiCapisce(f) || Regia.mandaA(Regia.paroleComando(f)) != nil
@@ -1044,7 +1112,7 @@ final class Regia {
         if Insieme.condiviso.sua(pezzo) { return .dialogo }                                 // 14 nov: la tab e il dialogo coi pronomi
         for i in Regia.intenzioni {
             let schemi = i.frasi + (davanti == i.sezione ? i.frasiDentro : [])
-            if schemi.contains(where: { Regia.combacia(parole, $0) != nil }) { return .intenzione(i.sezione) }
+            if schemi.contains(where: { s in Regia.combacia(parole, s).map { i.sezione != "Spesa" || VistaSpesa.daSpesa($0) } ?? false }) { return .intenzione(i.sezione) }
         }
         if Regia.musicaGenerica.contains(j) || Regia.frasiMetti.contains(where: { Regia.combacia(parole, $0, altro: Regia.nonMusica) != nil }) {
             return .musica
@@ -1284,13 +1352,16 @@ final class Regia {
             if parole[i].hasSuffix(","), i + 1 < parole.count, FineFrase.verbiComposti.contains(Regia.chiave(parole[i + 1])) { pezzi.append([]) }
             i += 1
         }
-        return pezzi.map { $0.joined(separator: " ").trimmingCharacters(in: CharacterSet(charactersIn: " ,;.")) }.filter { !$0.isEmpty }
+        // 1 gen 2027: «Jarvis, apri la spesa e aggiungi il latte»: il nome (o «ok») prima della virgola non è un pezzo; prima lo era, nessuno lo
+        // riconosceva e tutta la fila andava al cervello
+        return pezzi.map { $0.joined(separator: " ").trimmingCharacters(in: CharacterSet(charactersIn: " ,;.")) }.filter { !Regia.paroleComando($0).isEmpty }
     }
 
     // MARK: B6 · la proposta (12.0 (12))
 
     /// Quello che JARVIS ha appena proposto («Le metto la solita playlist?»): un sì nei 45 secondi dopo la fa, senza cervello.
     var proposta: (testo: String, quando: Date, fai: @MainActor () async -> String?)?
+    var propostaFresca: Bool { proposta.map { Date().timeIntervalSince($0.quando) < 45 } ?? false }
 
     /// Apre una sezione da fuori (la proposta di Abitudini): come «apri».
     func apriDaFuori(_ nome: String) async -> String? {
@@ -1581,8 +1652,8 @@ private struct PresentaRegia: ViewModifier {
             .environment(\.sezioneRegia, nome)                   // 12.0 (12) · B2: i campi di testo dentro sanno di chi sono
             .sulloSchermo(stato)
             .onAppear { Regia.condivisa.metti(chiave, nome: nome, stato: stato, azioni: azioni, davanti: !dietro) }
-            .onChange(of: stato) { _, nuovo in Regia.condivisa.metti(chiave, nome: nome, stato: nuovo, azioni: azioni, davanti: !dietro) }
-            .onChange(of: dietro) { _, d in Regia.condivisa.metti(chiave, nome: nome, stato: stato, azioni: azioni, davanti: !d) }
+            .seCambia(stato) { _, nuovo in Regia.condivisa.metti(chiave, nome: nome, stato: nuovo, azioni: azioni, davanti: !dietro) }
+            .seCambia(dietro) { _, d in Regia.condivisa.metti(chiave, nome: nome, stato: stato, azioni: azioni, davanti: !d) }
             .onDisappear { Regia.condivisa.togli(chiave) }
     }
 }

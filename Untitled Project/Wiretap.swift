@@ -58,6 +58,15 @@ final class Wiretap: ObservableObject {
     /// Quando è partita la frase in corso: una frase che il riconoscitore chiude subito (un errore) non riparte all'istante.
     private var inizioFrase = Date.distantPast
 
+    /// 1 gen 2027: il Wiretap e ogni DETTA sono dello stesso tipo. Finché uno ascolta, il microfono non torna a JARVIS e l'audio non si spegne: un DETTA
+    /// fermato mentre il Wiretap registra dietro gli fermava il microfono (ripartiva dopo un secondo, perdendo le parole), e JARVIS lo credeva libero.
+    private final class Debole {
+        weak var chi: Wiretap?
+        init(_ w: Wiretap) { chi = w }
+    }
+    private static var accesi: [Debole] = []
+    private var unAltroAscolta: Bool { Wiretap.accesi.contains { $0.chi !== self && $0.chi?.attivo == true } }
+
     var testo: String {
         (confermato + (parziale.isEmpty ? [] : [parziale])).joined(separator: " ")
     }
@@ -115,7 +124,7 @@ final class Wiretap: ObservableObject {
         // 14.0 (31): il microfono lo prende adesso che registra (aperto e fermo era di JARVIS): JARVIS glielo lascia, un attimo e parte
         WiretapAperto.microfono(true)
         try? await Task.sleep(for: .milliseconds(250))
-        guard mia == partenza else { if !attivo && fermataAlla == partenza { WiretapAperto.microfono(false) }; return }   // 15.0 (4): fermata mentre partiva
+        guard mia == partenza else { if !attivo && fermataAlla == partenza && !unAltroAscolta { WiretapAperto.microfono(false) }; return }   // 15.0 (4): fermata mentre partiva
         guard !attivo, WiretapAperto.inRegistrazione else { return }           // intanto chiuso (o già partito): niente
         // 14.0 (36) (il video delle 04:28: REC dalla scheda fermava lo schermo 1,1 s): la sessione audio si cambia fuori dal thread
         // dello schermo (setCategory e setActive possono aspettare l'hardware); qui resta solo l'accensione del motore
@@ -125,7 +134,7 @@ final class Wiretap: ObservableObject {
             try s.setActive(true)
         }.value
         guard mia == partenza else {                                           // 15.0 (4): fermata mentre la sessione audio partiva
-            if !attivo && fermataAlla == partenza {
+            if !attivo && fermataAlla == partenza && !unAltroAscolta {
                 WiretapAperto.microfono(false)
                 try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
             }
@@ -136,7 +145,7 @@ final class Wiretap: ObservableObject {
             try accendiMicrofono(categoria: AVAudioSession.sharedInstance().category != .playAndRecord)
         } catch {
             problema = "Il microfono non parte, Sir: riprovi tra un momento."   // 15.0 (20): niente testo di iOS
-            WiretapAperto.microfono(false)
+            if !unAltroAscolta { WiretapAperto.microfono(false) }
             return
         }
         problema = nil
@@ -149,6 +158,8 @@ final class Wiretap: ObservableObject {
         pausaDa = nil
         pause = 0
         attivo = true
+        Wiretap.accesi.removeAll { $0.chi == nil || $0.chi === self }
+        Wiretap.accesi.append(Debole(self))
         UIApplication.shared.isIdleTimerDisabled = true      // una riunione lunga: lo schermo resta acceso
         sorveglia()
         nuovaFrase()
@@ -325,6 +336,7 @@ final class Wiretap: ObservableObject {
         if !chiuso.isEmpty { confermato.append(chiuso) }
         parziale = ""
         livello = 0
+        guard !unAltroAscolta else { return }                 // 1 gen: il Wiretap registra ancora, dietro
         UIApplication.shared.isIdleTimerDisabled = false
         WiretapAperto.microfono(false)                        // 14.0 (31): fermato, il microfono torna a JARVIS
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
@@ -609,10 +621,10 @@ struct VistaWiretap: View {
                 return nil
             }
         }
-        .onChange(of: dietro, initial: true) { _, d in w.dietro = d }
+        .seCambia(dietro, initial: true) { _, d in w.dietro = d }
         // 26 ott sera: REC nella Dynamic Island. Fuori dall'app la registrazione continua e l'isola mostra il tempo, Pausa e Stop;
         // tornando in JARVIS l'isola si spegne (qui si vede tutto)
-        .onChange(of: scena) { _, f in
+        .seCambia(scena) { _, f in
             if f == .background, w.attivo { isolaRec() } else if f == .active { IsolaJarvis.fineRec() }
         }
         .aperturaHUD("Wiretap", icona: "waveform.and.mic")

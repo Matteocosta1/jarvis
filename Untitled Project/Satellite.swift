@@ -208,7 +208,7 @@ struct VistaSatellite: View {
         .chiudiFoglioDietro { if pagina != nil { apri(nil) } }  // 4 nov: Naviga, Guida, Travel o il Dossier non restano sopra a tutto
         .task { await carica() }
         .task(id: scelto?.chiave) { await caricaMeteo() }
-        .onAppear { bussola.accendi() }
+        .onAppear { bussola.accendi(direzione: false) }
         .onDisappear { bussola.spegni() }
         // 4 nov (il signore, strada B): SATELLITE già aperto (davanti o dietro) e una richiesta nuova a voce («come arrivo da
         // Bea?», «guidami allo studio», «ricognizione su…»): la fa qui, sul posto (prima tornava com'era e la richiesta si
@@ -256,7 +256,9 @@ struct VistaSatellite: View {
                 scorri += 1
                 return .fatto("sulla mappa: \(l.nome)" + (l.via.isEmpty ? "" : ", \(l.via)") + " · \(distanza(l))",
                               battuta: { Battute.una("sat.scegli", ["\(l.nome), Sir.", "In volo su \(l.nome).", "Eccolo: \(l.nome), \(distanza(l))."]) })
-            },
+            }
+            // 1 gen 2027: solo se il luogo c'è davvero: «mostrami gli incassi», «vai su repubblica.it» non sono luoghi
+            .solo(conTutto: false) { detto in Regia.scegli(detto, fra: tutti, testo: { "\($0.nome) \($0.via) \($0.persona ?? "")" }) != nil },
             AzioneRegia("ricognizione", "cerca un indirizzo o un posto nuovo e ci vola sopra (distanza, meteo)", valore: "indirizzo",
                         frasi: ["ricognizione su *", "ricognizione a *", "cerca l indirizzo *"]) { v in
                 let via = (v["indirizzo"] ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
@@ -272,7 +274,8 @@ struct VistaSatellite: View {
                 Suoni.tocco()
                 filtro = c
                 return .fatto("filtro \(c.rawValue): \(visibili.count) luoghi", battuta: { Battute.lampo() })
-            },
+            }
+            .solo(conTutto: false) { detto in CategoriaSat.allCases.contains { Regia.chiave(detto).contains(Regia.chiave($0.rawValue)) } },
             AzioneRegia("naviga", "apre NAVIGA (la strada) verso il luogo scelto", frasi: ["naviga", "portami lì", "come ci arrivo"]) { _ in
                 guard let l = scelto else { return .no("nessun luogo scelto") }
                 apri(.naviga(l))

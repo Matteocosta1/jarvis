@@ -246,18 +246,18 @@ struct VistaOrologio: View {
             if fase == .active { PonteOrologio.condiviso.mandaBatteria() }   // 13.7: la batteria del polso per la tab PAGINE
             if fase == .active { PosizioneOrologio.risveglia() } else if fase == .background { PosizioneOrologio.dormi(); jarvis.vaInSottofondo() }
         }
-        // comando vocale: «apri il meteo», «fammi vedere la spesa»
-        .onChange(of: jarvis.repartoRichiesto) { _, r in
-            guard let r else { return }
-            jarvis.repartoRichiesto = nil
-            jarvis.diciSeSoloIPhone(r)          // decisione 36: «… vive sull'iPhone, Sir.» anche a voce (le altre: niente)
-            apri(r)
-        }
-        // build 22, comando a frase esatta: «protocollo notte», «traccia il luogo», «radar pioggia», «rapporto posta»
-        .onChange(of: jarvis.polsoRichiesto) { _, s in
-            guard let s else { return }
-            jarvis.polsoRichiesto = nil
-            apriPolso(s)
+        .onChange(of: jarvis.richieste) { _, _ in
+            // comando vocale: «apri il meteo», «fammi vedere la spesa»
+            if let r = jarvis.repartoRichiesto {
+                jarvis.repartoRichiesto = nil
+                jarvis.diciSeSoloIPhone(r)      // decisione 36: «… vive sull'iPhone, Sir.» anche a voce (le altre: niente)
+                apri(r)
+            }
+            // build 22, comando a frase esatta: «protocollo notte», «traccia il luogo», «radar pioggia», «rapporto posta»
+            if let s = jarvis.polsoRichiesto {
+                jarvis.polsoRichiesto = nil
+                apriPolso(s)
+            }
         }
         .onChange(of: jarvis.fase) { vecchia, nuova in
             // vibrazioni alla Stark: risposta in arrivo e risposta finita

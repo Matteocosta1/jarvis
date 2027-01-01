@@ -268,7 +268,7 @@ struct VistaLidar: View {
             Suoni.tocco()
             avviaScansione()
         }
-        .onChange(of: jarvis.azioneLidar) { _, a in
+        .seCambia(jarvis.azioneLidar) { _, a in
             guard let a else { return }
             jarvis.azioneLidar = nil
             aVoce(a)

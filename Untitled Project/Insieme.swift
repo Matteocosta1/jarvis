@@ -142,12 +142,14 @@ final class Insieme {
         switch i {
         case .sessione: return false                                  // la sessione la propone il cervello
         case .mostra(let cosa, let pron): return mostraLocale(cosa, pron: pron, frase: frase)
-        case .togli, .richiama: return !filo.argomenti.isEmpty           // FILO vuoto: «toglilo» è forse della sezione davanti
+        case .togli: return !filo.argomenti.isEmpty                      // FILO vuoto: «toglilo» è forse della sezione davanti
+        case .richiama: return true                                   // (1 gen 2027: risponde sempre l'app, anche senza niente da riportare)
         case .togliTutti: return !filo.argomenti.isEmpty || filo.vuota || Pagine.condivisa.su   // 14.0 (27): anche la tab bassa
         case .salva(let q):
             let r = q.nome != nil ? filo.cosa(nome: q.nome) : filo.cosa(genere: q.genere, plurale: q.plurale)
             return r?.tipo == "brano" || r?.tipo == "post"
         case .manda(let q, _, _):
+            if q.nome == nil, OcchiAperti.scatta != nil { return false }
             let r = q.nome != nil ? filo.cosa(nome: q.nome, di: q.di, prima: q.prima) : filo.cosa(genere: q.genere, plurale: q.plurale)
             return r?.daMandare != nil
         default: return true
@@ -213,13 +215,18 @@ final class Insieme {
             return .leggi(di: nil, quale: QualeCosa(genere: p.genere, prima: n.hasSuffix("di prima")))
         }
         // rispondere e scrivere: «rispondile che…», «dille che…», «scrivi a Marco che…» (con «di + verbo» decide il cervello)
-        if let m = Insieme.cerca(#"^(rispondile|rispondigli|scrivile|scrivigli|dille|digli)(?: su (whatsapp|imessage))?(?: che)? (.+)$"#, n), let t = m[3], !t.hasPrefix("di ") {
+        // 1 gen 2027: «scrivile un messaggio d'auguri», «rispondi alla mail di Marco», «rispondi tu» sono richieste, non il testo da mandare: le
+        // capisce il cervello. Prima diventavano un messaggio con scritto dentro «un messaggio d'auguri» o «alla mail di Marco»
+        if let m = Insieme.cerca(#"^(rispondile|rispondigli|scrivile|scrivigli|dille|digli)(?: su (whatsapp|imessage))?(?: che)? (.+)$"#, n), let t = m[3], !t.hasPrefix("di "),
+           !Insieme.eRichiesta(t, frase: n) {
             return .scrivi(a: .genere((m[1] ?? "").hasSuffix("le") ? "f" : "m"), testo: t, whatsapp: m[2].map { $0 == "whatsapp" })
         }
-        if let m = Insieme.cerca(#"^(?:rispondi|scrivi|di|manda un messaggio|scrivi un messaggio) a (\w+)(?: su (whatsapp|imessage))?(?: che)? (.+)$"#, n), let chi = m[1], let t = m[3], !t.hasPrefix("di ") {
+        if let m = Insieme.cerca(#"^(?:rispondi|scrivi|di|manda un messaggio|scrivi un messaggio) a (\w+)(?: su (whatsapp|imessage))?(?: che)? (.+)$"#, n), let chi = m[1], let t = m[3], !t.hasPrefix("di "),
+           !Insieme.eRichiesta(t, frase: n) {
             return .scrivi(a: .nome(chi), testo: t, whatsapp: m[2].map { $0 == "whatsapp" })
         }
-        if let m = Insieme.cerca(#"^rispondi(?: su (whatsapp|imessage))?(?: che)? (.+)$"#, n), let t = m[2], !t.hasPrefix("di "), !t.hasPrefix("a ") {
+        if let m = Insieme.cerca(#"^rispondi(?: su (whatsapp|imessage))?(?: che)? (.+)$"#, n), let t = m[2], !t.hasPrefix("di "), !t.hasPrefix("a "),
+           !Insieme.eRichiesta(t, frase: n) {
             return .scrivi(a: .ultimo, testo: t, whatsapp: m[1].map { $0 == "whatsapp" })
         }
         if ["rispondile", "rispondigli", "scrivile", "scrivigli", "rispondi"].contains(n) {
@@ -257,7 +264,7 @@ final class Insieme {
         if let m = Insieme.cerca(#"^(?:chiama|chiamami|telefona a) (\w+)$"#, n), let chi = m[1], !["la", "lo", "lei", "lui"].contains(chi),
            !(n.hasPrefix("chiamami ") && (chi == "dopo" || ComandoChiamata.diTempo(chi))) { return .chiama(.nome(chi)) }      // 26 dic: «chiamami domani» non è un nome
         // lavorare insieme: «progettiamo il post di stasera», «prepariamo…», «scriviamo…»
-        if let m = Insieme.cerca(#"^(?:progettiamo|prepariamo|scriviamo|organizziamo|pensiamo|lavoriamo|impostiamo|creiamo|costruiamo|studiamo|buttiamo giu|mettiamo giu|facciamo)(?: a| al| alla| allo| ai| un| una| il| la| lo| l)? ?(.+)$"#, n),
+        if let m = Insieme.cerca(#"^(?:progettiamo|prepariamo|scriviamo|organizziamo|pensiamo|lavoriamo|impostiamo|creiamo|costruiamo|studiamo|buttiamo giu|mettiamo giu|facciamo)(?: (?:alla|allo|all|al|ai|a|una|uno|un|il|la|lo|l))? (.+)$"#, n),      // 1 gen 2027: «una storia» diventava il tema «a storia»
            let tema = m[1], Insieme.cerca(#"\b(post|reel|storia|instagram|didascalia|carosello)\b"#, tema) != nil {
             return .sessione(tema: tema)
         }
@@ -331,6 +338,8 @@ final class Insieme {
             attesaTesto = (chi.nome, chi.numero, Date())
             return "Cosa \(Filo.genere(di: chi.nome) == "f" ? "le" : "gli") scrivo, Sir?"
         case .manda(let q, let a, let wa):
+            // 1 gen 2027: con gli Occhi aperti «mandala a Bea» è la foto appena fatta, non la canzone rimasta nel filo: decide il cervello
+            if q.nome == nil, OcchiAperti.scatta != nil { return nil }
             aggiornaBrano()
             let r = q.nome != nil ? filo.cosa(nome: q.nome, di: q.di, prima: q.prima) : filo.cosa(genere: q.genere, plurale: q.plurale)
             // da riscrivere (una risposta del cervello, che parla a «Sir»): lo fa il cervello, che vede il filo
@@ -636,6 +645,27 @@ final class Insieme {
     // MARK: Le parole
 
     /// La frase per i confronti: minuscola, senza accenti, senza il nome e le cortesie (come la regia), senza «buongiorno» davanti.
+    /// 1 gen 2027: dopo «rispondi», «scrivile», «scrivi a Marco» senza «che»: quello che segue dice COME o COSA scrivere («un messaggio d'auguri»,
+    /// «qualcosa di carino», «in inglese», «alla mail di Marco», «tu», «solo sì o no»), non è il testo da mandare. Nel dubbio decide il
+    /// cervello: il testo detto («rispondi alle otto», «scrivile arrivo», «digli ok») resta dell'app.
+    static func eRichiesta(_ testo: String, frase: String) -> Bool {
+        guard !frase.hasSuffix(" che " + testo) else { return false }                       // «rispondi che…»: è il testo
+        let p = testo.split(separator: " ").map(String.init)
+        guard let prima = p.first else { return false }
+        if eUnoScritto(testo) { return true }
+        let ore: Set<String> = ["una", "due", "tre", "quattro", "cinque", "sei", "sette", "otto", "nove", "dieci", "undici", "dodici", "venti", "ventuno", "ventidue", "ventitre"]
+        if ["alle", "all"].contains(prima), let o = p.dropFirst().first, ore.contains(o) || Int(o) != nil { return false }   // «rispondi alle otto»
+        if ["tu", "al", "allo", "alla", "all", "ai", "agli", "alle", "in", "con", "per", "solo", "soltanto", "qualcosa", "subito", "adesso", "ora", "pure", "sempre", "senza"].contains(prima) { return true }
+        if p.count == 1, prima.hasSuffix("mente") { return !["certamente", "assolutamente", "ovviamente", "sicuramente", "probabilmente", "finalmente", "esattamente", "naturalmente"].contains(prima) }
+        guard frase.hasPrefix("rispondi ") else { return false }
+        return ["quando", "se", "piu", "meno", "e"].contains(prima) || ["si o no", "come vuoi", "come preferisci", "come credi", "come meglio credi"].contains(testo)
+    }
+
+    /// «un messaggio…», «una mail a Marco», «due righe», «gli auguri»: qualcosa da scrivere, non le parole da scrivere.
+    static func eUnoScritto(_ testo: String) -> Bool {
+        cerca(#"^(?:un|uno|una|due|tre|il|lo|la|l|i|gli|le)(?: \w+)? (?:messaggio|messaggino|mail|email|sms|whatsapp|vocale|lettera|risposta|poesia|frase|battuta|cosa|righe|pensiero|augurio|auguri|buongiorno|buonanotte|testo|post|didascalia)\b"#, testo) != nil
+    }
+
     static func norma(_ frase: String) -> String {
         var p = Regia.paroleComando(frase)
         while let f = p.first, ["buongiorno", "buonasera", "ciao", "salve", "veloce", "senti"].contains(f) { p.removeFirst() }

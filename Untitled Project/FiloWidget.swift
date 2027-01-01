@@ -125,17 +125,17 @@ struct StratoFilo: View {
         .ignoresSafeArea()
         .opacity(daParte ? 0 : 1)
         .allowsHitTesting(!daParte)
-        .onChange(of: daParte, initial: true) { GestoFascia.filo.spenta = daParte }   // 15.0 (1): la fascia della finestra, spenta con lui
+        .seCambia(daParte, initial: true) { _, via in GestoFascia.filo.spenta = via }   // 15.0 (1): la fascia della finestra, spenta con lui
         .animation(.easeOut(duration: 0.2), value: daParte)
         .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.3), value: visti.isEmpty)
         .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.3), value: filo.vuota)
-        .onChange(of: daParte, initial: true) { _, v in filo.daParte = v }
-        .onChange(of: !visti.isEmpty || filo.vuota, initial: true) { _, m in
+        .seCambia(daParte, initial: true) { _, v in filo.daParte = v }
+        .seCambia(!visti.isEmpty || filo.vuota, initial: true) { _, m in
             if m { pronta = true }                                       // 15.0 (5): poi resta pronta
             PizzicoAlta.condiviso.installa()
         }
         // MARK XVI: il pizzico e il palco sanno se la tab c'è
-        .onChange(of: (!visti.isEmpty || filo.vuota) && !daParte, initial: true) { _, c in
+        .seCambia((!visti.isEmpty || filo.vuota) && !daParte, initial: true) { _, c in
             PizzicoAlta.condiviso.attiva = c
             PalcoIcone.attuale?.sveglia(per: 0.8)
         }
@@ -512,18 +512,18 @@ private struct SchedaFilo: View {
             .allowsHitTesting(false)
         }
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { filo.rettScheda = $0 }
-        .task(id: Momento(nata: nata, fondo: fondoVoluto, bersaglio: filo.bersaglio, caldo: calore.caldo, vetro: vetro, nascosta: nascosta)) {
+        .compitoPer(Momento(nata: nata, fondo: fondoVoluto, bersaglio: filo.bersaglio, caldo: calore.caldo, vetro: vetro, nascosta: nascosta)) {
             quieta = false
             try? await Task.sleep(for: .milliseconds(1100))
             if !Task.isCancelled { quieta = true }
         }
-        .onChange(of: filo.bersaglio, initial: true) { _, n in
+        .seCambia(filo.bersaglio, initial: true) { _, n in
             let ora = Date()
             luceBersaglio = n == 3 ? (da: 1.6, a: 0, t0: ora, dura: 0.5)
                                    : (da: Self.luce(luceBersaglio, ora), a: n == 2 ? 1 : (n == 1 ? 0.45 : 0), t0: ora, dura: 0.18)
         }
-        .onChange(of: scalaViva, initial: true) { _, s in filo.scalaVista = s }   // la misura dentro rettScheda (che è già ingrandita)
-        .onChange(of: fondoVoluto, initial: true) { _, nuovo in
+        .seCambia(scalaViva, initial: true) { _, s in filo.scalaVista = s }   // la misura dentro rettScheda (che è già ingrandita)
+        .seCambia(fondoVoluto, initial: true) { _, nuovo in
             // il fondo riparte da dove si trova adesso verso il nuovo valore (anche a metà di un cambio)
             let p = min(1, max(0, Date().timeIntervalSince(scuro.t0) / 0.35))
             let ora = scuro.da + (scuro.a - scuro.da) * Olo.liscia(p)
@@ -540,7 +540,7 @@ private struct SchedaFilo: View {
             Suoni.tabVia()                                                 // 15.0 (4)
             withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: TempiTab.via)) { Filo.condiviso.rimandaVia() }
         })
-        .onChange(of: trascina) { _, v in
+        .seCambia(trascina) { _, v in
             Filo.condiviso.toccato(v, da: "trascina")                     // finito (o interrotto): altri 2,8 secondi
             if !v { Filo.condiviso.corsaFinita() }
             // 15.0 (8): andata via, il dito che si alza non la riporta indietro (sta scivolando fuori dallo schermo)
@@ -555,7 +555,7 @@ private struct SchedaFilo: View {
         .brightness(lampoZoom)
         .scaleEffect(scalaViva, anchor: .topTrailing)
         .onChange(of: pizzico.mag) { _, m in if let m { seguiZoom(m) } }
-        .onChange(of: pizzico.mag != nil) { _, si in
+        .seCambia(pizzico.mag != nil) { _, si in
             ZoomTab.pizzico(si)                                           // intanto i tocchi non aprono niente
             if si {
                 // piccola o vuota: il pizzico non la sveglia e non la ingrandisce (07:42)
@@ -573,7 +573,7 @@ private struct SchedaFilo: View {
         // 15.0 (8) (il signore, 11 dic 16:53–18:41: «la fai rientrare dritta… super fluida, super velocissima»): via non si chiude
         // più; intera e piena scivola dritta oltre il bordo destro, da dove l'ha lasciata il dito, in 0,16 s (TempiTab.curvaVia);
         // richiamata riparte da zero (il dito, la cornice che si accende) e nasce come la prima volta
-        .onChange(of: nascosta) { _, n in
+        .seCambia(nascosta) { _, n in
             if n {
                 withAnimation(TempiTab.curvaVia) { dx = Self.fuori }
             } else {

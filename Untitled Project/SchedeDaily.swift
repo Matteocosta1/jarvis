@@ -217,6 +217,9 @@ struct VistaMeteo: View {
 
 // MARK: - BRIEFING: la giornata su un foglio solo
 
+/// Il calendario di iOS aperto fuori dal filo dello schermo, consegnato alla scheda (da lì in poi lo usa solo lei).
+nonisolated private struct CalendarioAperto: @unchecked Sendable { let negozio: EKEventStore }
+
 struct VistaBriefing: View {
     let chiedi: (String) -> Void
     let apri: (SchedaApp) -> Void
@@ -375,8 +378,8 @@ struct VistaBriefing: View {
 
     private func carica() async {
         async let s = SaluteOggi.leggi()
-        // agenda
-        let negozio = EKEventStore()
+        // agenda. 1 gen 2027 (il robot): aprire il calendario di iOS teneva fermo lo schermo mentre il Briefing si apriva: si apre da dietro
+        let negozio = await Task.detached(priority: .userInitiated) { CalendarioAperto(negozio: EKEventStore()) }.value.negozio
         let ok = await withCheckedContinuation { (c: CheckedContinuation<Bool, Never>) in
             let fine: @Sendable (Bool, (any Error)?) -> Void = { ok, _ in c.resume(returning: ok) }
             negozio.requestFullAccessToEvents(completion: fine)
@@ -631,9 +634,12 @@ struct VistaPosta: View {
                 regiaNonLette(false)
             },
             AzioneRegia("cartella", "cambia cartella: arrivo, inviata, indesiderata, bozze, cestino, archivio", valore: "nome",
-                        frasi: ["apri la cartella *", "cartella *", "vai in *", "vai nella cartella *", "mostrami *", "apri *"]) { v in
+                        frasi: ["apri la cartella *", "cartella *", "vai in *", "vai alla *", "vai nella cartella *", "mostrami *", "apri *"]) { v in
                 regiaCartella(v["nome"] ?? "")
-            },
+            }
+            // 1 gen 2027: solo se è davvero una cartella («apri la posta in arrivo», «mostrami le bozze»): «vai in fondo» scorre, «mostrami i
+            // fascicoli» cambia la vista, «apri i file» non è della Posta
+            .solo { Self.cartellaDetta($0) != nil },
             AzioneRegia("periodo", "quanto indietro guarda Arrivo: 1, 3 o 7 giorni", valore: "giorni",
                         frasi: ["ultime 24 ore", "ultimo giorno", "ultimi 3 giorni", "ultimi tre giorni", "ultima settimana", "ultimi 7 giorni"]) { v in
                 regiaPeriodo(v["giorni"] ?? "")
@@ -651,12 +657,22 @@ struct VistaPosta: View {
         return .fatto("aperta la mail di \(m.nome): «\(m.oggetto)»", battuta: { Battute.postaAperta(m.nome, oggetto: m.oggetto) })
     }
 
+    private static let cartelleDette: [(String, String)] = [("arriv", "arrivo"), ("inbox", "arrivo"), ("ricevut", "arrivo"), ("inviat", "inviata"),
+                                                            ("spedit", "inviata"), ("indesiderat", "indesiderata"), ("spam", "indesiderata"),
+                                                            ("bozz", "bozze"), ("cestin", "cestino"), ("eliminat", "cestino"), ("archivi", "archivio")]
+
+    /// 1 gen 2027: la cartella detta a voce, solo lei («bozze», «posta in arrivo», «mail inviate»). Nil: non è una cartella («quando arriva il
+    /// pacco», «fondo»).
+    static func cartellaDetta(_ nome: String) -> String? {
+        let contorno: Set<String> = ["cartella", "posta", "mail", "email", "in", "il", "la", "le", "della", "delle", "di"]
+        let parole = FineFrase.paroleNude(nome).filter { !contorno.contains($0) }
+        guard parole.count == 1, let w = parole.first else { return nil }
+        return cartelleDette.first { w.hasPrefix($0.0) }?.1
+    }
+
     private func regiaCartella(_ nome: String) -> EsitoRegia {
         let k = Regia.chiave(nome)
-        let mappa: [(String, String)] = [("arriv", "arrivo"), ("inbox", "arrivo"), ("ricevut", "arrivo"), ("inviat", "inviata"),
-                                         ("spedit", "inviata"), ("indesiderat", "indesiderata"), ("spam", "indesiderata"), ("bozz", "bozze"),
-                                         ("cestin", "cestino"), ("eliminat", "cestino"), ("archivi", "archivio")]
-        guard let scelta = mappa.first(where: { k.contains($0.0) })?.1 else { return .no("cartella «\(nome)» sconosciuta") }
+        guard let scelta = Self.cartelleDette.first(where: { k.contains($0.0) })?.1 else { return .no("cartella «\(nome)» sconosciuta") }
         let etichetta = Self.cartelle.first { $0.chiave == scelta }?.etichetta ?? scelta
         if cartella != scelta {
             Suoni.tocco()
@@ -1117,9 +1133,11 @@ struct VistaSpesa: View {
         [
             AzioneRegia("aggiungi", "mette in lista una o più cose", valore: "cosa",
                         frasi: ["aggiungi *", "aggiungimi *", "segna *", "segnami *", "manca *", "mancano *", "metti in lista *",
-                                "devo comprare *", "compra *", "comprami *"]) { v in regiaAggiungi(v["cosa"] ?? "") },   // 12.0 (12): via «prendi *» («prendi nota…»)
+                                "devo comprare *", "compra *", "comprami *"]) { v in regiaAggiungi(v["cosa"] ?? "") }    // 12.0 (12): via «prendi *» («prendi nota…»)
+                .solo(conTutto: false, sceglie: false) { VistaSpesa.daSpesa($0) },
             AzioneRegia("togli", "toglie dalla lista", valore: "cosa",
-                        frasi: ["togli *", "toglimi *", "leva *", "levami *", "cancella *", "rimuovi *", "depenna *"]) { v in regiaTogli(v["cosa"] ?? "") },
+                        frasi: ["togli *", "toglimi *", "leva *", "levami *", "cancella *", "rimuovi *", "depenna *"]) { v in regiaTogli(v["cosa"] ?? "") }
+                .solo(conTutto: false, sceglie: false) { VistaSpesa.daSpesa($0) },
             AzioneRegia("preso", "spunta: messo nel carrello", valore: "cosa",
                         frasi: ["ho preso *", "preso *", "spunta *", "ho messo nel carrello *"]) { v in regiaPreso(v["cosa"] ?? "") },
             AzioneRegia("rimetti", "riporta in lista una cosa spuntata", valore: "cosa", frasi: ["rimetti *", "rimettimi *"]) { v in
@@ -1135,6 +1153,16 @@ struct VistaSpesa: View {
             },
         ]
     }
+
+    /// 1 gen 2027: con la Spesa davanti «aggiungi un evento», «segna una nota», «aggiungi Marco alla rubrica» entravano in lista, e «togli l'audio
+    /// del Mac», «cancella quello che hai scritto» rispondevano che non c'è in lista: con una di queste parole decide il cervello.
+    static let nonSpesa: Set<String> = ["evento", "eventi", "nota", "note", "appunto", "appunti", "contatto", "contatti", "rubrica", "agenda", "riunione",
+                                        "chiamata", "chiamate", "preferiti", "libreria", "quello", "quella", "quelli", "quelle", "questo", "questa", "questi", "queste",
+                                        "disturbare", "audio", "volume", "microfono", "notifica", "notifiche", "modalita", "schermo", "tab", "widget", "ologramma",
+                                        "flash", "torcia", "zoom", "ricordo", "ricordi", "diario", "obiettivo", "obiettivi", "progetto", "progetti", "app", "mac", "iphone",
+                                        "orologio", "silenzioso", "voce", "iniziative", "whatsapp", "allarme",
+                                        "qualcosa", "niente", "nulla", "poco", "molto", "tanto", "curiosita", "disturbo"]       // «manca qualcosa?», «manca poco»
+    static func daSpesa(_ detto: String) -> Bool { nonSpesa.isDisjoint(with: FineFrase.paroleNude(detto)) }
 
     /// Le cose dette in una frase: «latte, uova e pane» → latte · uova · pane (senza articoli né «un po' di»).
     static func cose(_ testo: String) -> [String] {
