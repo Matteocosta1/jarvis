@@ -180,3 +180,38 @@
 1974.7907 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":false,"dove":"229,99 19×19","giro":2,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
 1975.6019 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":false,"dove":"196,329","giro":2,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
 1978.9962 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":false,"dove":"222,99 19×19","giro":3,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+1979.8203 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":false,"dove":"196,329","giro":3,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+1983.3597 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":false,"dove":"222,99 19×19","giro":4,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+1984.1743 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":false,"dove":"196,329","giro":4,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+1984.8797 I finita reattorino in 45.4 s, fotogrammi 18650
+1984.8803 I prova workshop
+1984.8820 E {"ok":true,"prova":"ws-racconto","scene":9}
+1986.5774 E {"davanti":"Workshop","errore":"-","ferma-ms":314,"ms":1694,"ok":true,"presa":true,"prova":"ws-apre"}
+1988.7385 E {"dove":"40,597 313×38","ferma-ms":505,"ok":false,"prova":"ws-tocco","tasto":"Descrizione della nuova app"}
+1996.6560 E {"ok":true,"prova":"ws-capito","scritto":true}
+1996.6583 E {"ok":true,"prova":"ws-sopra-tastiera","sotto":307,"tastiera":524,"tasto":"Crea"}
+1996.6591 E {"ok":true,"prova":"ws-sopra-tastiera","sotto":307,"tastiera":524,"tasto":"Detta"}
+1996.6599 E {"ok":true,"prova":"ws-sopra-tastiera","sotto":307,"tastiera":524,"tasto":"Stanotte"}
+1997.8045 I isola del Workshop: senza gettone
+1998.3125 E {"dove":"29,268 106×39","ferma-ms":106,"ok":true,"prova":"ws-tocco","tasto":"Crea"}
+1998.3257 E {"crea":"[\"scelto\": 0, \"nome\": Lotti, \"stanotte\": 0, \"tipo\": APP, \"descrizione\": app per i lotti in magazzino, \"azione\": crea]","ok":false,"prova":"ws-richiesta"}
+2000.8129 E {"ok":true,"prova":"ws-riquadro-in-vista"}
+2002.2238 R pagina ferma dopo in cima: 712 ms, da 32 a 0 di 823
+2003.6050 E {"dove":"141,383 109×26","ferma-ms":243,"ok":true,"prova":"ws-tocco","tasto":"FUCINA"}
+2030.2869 E {"ferma-ms":383,"lavoro":"b","ok":true,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Pronta"],"prova":"ws-segui","secondi":26}
+2030.2883 E {"ok":true,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Pronta"],"prova":"ws-crea"}
+2032.6258 E {"apri":true,"ok":true,"prova":"ws-pronta"}
+2034.9312 E {"dove":"30,616 72×34","ferma-ms":1008,"ok":false,"prova":"ws-tocco","tasto":"APRI"}
+2037.5352 E {"dove":"5,756 59×52","ok":true,"prova":"ws-dock","tasto":"Voce"}
+2037.5374 E {"dove":"69,756 59×52","ok":true,"prova":"ws-dock","tasto":"Modifica"}
+2037.5395 E {"dove":"134,756 59×52","ok":true,"prova":"ws-dock","tasto":"Prove"}
+2037.5410 E {"dove":"199,756 59×52","ok":true,"prova":"ws-dock","tasto":"Versioni"}
+2037.5421 E {"dove":"263,756 59×52","ok":true,"prova":"ws-dock","tasto":"Pubblica"}
+2037.5428 E {"dove":"328,756 59×52","ok":true,"prova":"ws-dock","tasto":"Codice"}
+2038.9412 E {"dove":"134,756 59×52","ferma-ms":194,"ok":true,"prova":"ws-tocco","tasto":"Prove"}
+2040.6908 E {"correggi":false,"ok":true,"prova":"ws-foglio-prove"}
+2042.2829 E {"dove":"164,686 131×28","ferma-ms":250,"ok":true,"prova":"ws-tocco","tasto":"Somma due lotti, passata"}
+2044.5881 E {"ok":true,"prova":"ws-pillola"}
+2046.4771 I isola del Workshop: senza gettone
+2047.2012 E {"dove":"12,759 367×39","ferma-ms":318,"ok":true,"prova":"ws-tocco","tasto":"Prova"}
+2050.3166 E {"lavora":true,"ok":true,"prova":"ws-riprova"}
