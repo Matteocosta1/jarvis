@@ -1,40 +1,40 @@
-739.4939 F 55
-739.7601 F 69
-739.8584 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Diario","fermo":267,"giro":3,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"«apri il diario» · «sezioni aperte» · dal-basso · bordo-dx · «apri gli obiettivi» · bordo-sx · tocco 275,178","tab":false,"voci":0}
-739.9441 F 110
-740.1059 F 162
-740.1058 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 accMessaggi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-740.3427 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 accMessaggi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-740.4172 F 74
-740.6507 F 190
-740.6507 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-741.3207 F 103
-741.4259 F 105
-741.5338 F 108
-741.6404 F 107
-741.7469 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (390.0, 626.6666564941406) dentro false foglio false stato 0
-741.7470 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (390.0, 626.6666564941406) dentro false foglio false stato 0
-741.6539 T giu 390.0 626.7 arrivato 741.7475
-741.7485 F 108
-741.8532 T su 201.3 626.7 arrivato 741.8685
-741.8687 M 7
-744.0871 F 53
-744.1926 F 106
-744.1926 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBriefing n1 accBriefing navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-744.2962 F 104
-744.6127 F 62
-744.6719 F 59
-744.7080 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBriefing n1 accBriefing navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-744.8172 F 109
-744.8711 F 54
-745.1055 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (390.0, 458.6666564941406) dentro false foglio false stato 0
-745.1058 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (390.0, 458.6666564941406) dentro false foglio false stato 0
-745.0965 T giu 390.0 458.7 arrivato 745.1072
-745.2965 T su 193.0 458.7 arrivato 745.3048
-745.3049 M 8
-746.1082 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (174.66665649414062, 828.0) dentro false foglio false stato 0
-746.1083 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (174.66665649414062, 828.0) dentro false foglio false stato 0
-746.0859 T giu 174.7 828.0 arrivato 746.1104
-746.3859 T su 162.7 340.7 arrivato 746.4011
-746.4012 M 14
-746.4031 F 84
+804.6886 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs7 rg7.05 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+804.7174 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs7 rg7.06 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+804.8472 F 74
+805.0521 F 205
+805.0521 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg7.07 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezVitals n1 accVitals navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+805.1172 F 65
+805.1172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg6.94 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezVitals n1 accVitals navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+805.4154 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (327.6666564941406, 620.0) dentro false foglio false stato 0
+805.4154 G fascia 1 riceve? accesa false spenta false rett (0.0, 385.0, 64.0, 230.0) dito (327.6666564941406, 620.0) dentro false foglio false stato 0
+805.2019 T giu 327.7 620.0 arrivato 805.4165
+805.4019 T su 327.7 300.0 arrivato 805.4190
+805.4190 M 2
+805.4193 F 302
+805.4193 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg6.75 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezVitals n1 accVitals navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+805.4926 F 73
+805.4925 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg6.32 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezVitals n1 accVitals navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+805.5386 F 46
+805.5386 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg6.30 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezVitals n1 accVitals navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+805.6903 F 152
+805.7505 F 60
+805.7505 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg6.29 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezVitals n1 accVitals navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+805.7902 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg6.28 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezVitals n1 accVitals navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+805.9006 F 79
+807.8966 F 175
+808.0115 F 75
+808.3346 F 323
+808.3521 B 303 CoreFoundation`CFStringGetBytes < CoreFoundation`_appendString < CoreFoundation`_appendString < CoreFoundation`_appendObject < CoreFoundation`__CFBinaryPlistWriteOrPresize < CoreFoundation`CFPropertyListWrite < CoreFoundation`CFPropertyListCreateData < Foundation`+[NSPropertyListSerialization dataWithPropertyList:format:options:error:] < AXRuntime`AXSerializeCFType3 < AXRuntime`AXSerializeWrapper < AXRuntime`_AXXMIGCopyParameterizedAttributeValue < AXRuntime`_XCopyParameterizedAttributeValue < AXRuntime`mshMIGPerform < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource1 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1022313d4 < 0x10236ab98
+808.9393 F 289
+808.9392 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg6.28 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+808.9884 F 49
+809.0575 F 69
+809.1339 F 76
+809.1918 F 58
+809.2506 F 59
+809.3006 F 50
+809.3458 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Vitals","fermo":323,"giro":13,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"bordo-dx · «mandala giù» · «apri i vitals» · scorre↑","tab":false,"voci":0}
+809.4346 F 134
+809.4346 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+809.6051 F 170
+809.7056 F 61
