@@ -1,40 +1,40 @@
-1290.4894 F 220
-1290.4894 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 accWorkshop navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1290.5673 F 78
-1290.8040 F 64
-1290.9429 F 69
-1290.9935 F 51
-1290.9934 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 accWorkshop navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1291.1774 F 184
-1291.3339 F 157
-1291.4872 F 153
-1291.4871 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1291.6389 F 152
-1291.6389 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n1 accCosti navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1291.7006 F 62
-1291.8237 F 123
-1291.9370 F 58
-1292.0468 F 46
-1292.0964 F 50
-1292.0964 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n1 accCosti navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1292.1768 F 80
-1292.2901 F 113
-1292.4216 F 131
-1292.4673 F 46
-1293.2339 F 65
-1293.9818 E {"accese":"Costi","attesa":0,"blocco":0,"chiusa":true,"davanti":"Costi","dinuovo":true,"frasi":"- · Costi","modo":"chiudi-apri","ok":true,"prova":"raffica","voluta":"Costi"}
-1294.0901 F 206
-1294.0900 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSonno n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1294.3068 F 217
-1294.3068 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezRicordi n2 accRicordi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1294.4607 F 115
-1294.5587 F 98
-1294.6405 F 82
-1294.6954 F 55
-1294.7973 F 102
-1294.7973 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezRicordi n2 accRicordi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1294.9673 F 170
-1295.1137 F 147
-1295.8672 F 132
-1295.9174 F 50
-1296.5735 E {"accese":"Ricordi","attesa":0.0040000000000000001,"blocco":0,"chiusa":true,"davanti":"Ricordi","dinuovo":true,"frasi":"Sonno · Ricordi","modo":"due","ok":true,"prova":"raffica","voluta":"Ricordi"}
+1355.3918 F 48
+1355.4466 F 55
+1355.4950 F 48
+1355.6221 F 85
+1355.6839 F 62
+1355.6838 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 accWorkshop navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1355.9379 F 254
+1356.3562 F 418
+1356.3562 B 307 SwiftUICore`$s7SwiftUI17EnvironmentValuesVAAE16SymbolEffectsKey33_2975F89CBD28662DFA5DA6D958CBE343LLVAA0cG0A2aGP12defaultValue0O0QzvgZTW < SwiftUICore`$s7SwiftUI22EnvironmentPropertyKeyV12defaultValue0G0QzvgZ < SwiftUICore`$s7SwiftUI12PropertyListVy5ValueQzxmcAA0C3KeyRzluigAEyXEfU_ < SwiftUICore`$s7SwiftUI12PropertyListVy5ValueQzxmcAA0C3KeyRzluigAEyXEfU_TA < SwiftUICore`$ss20withExtendedLifetimeyq0_x_q0_yq_YKXEtq_YKs5ErrorR_Ri_zRi_0_r1_lF < SwiftUICore`$s7SwiftUI12PropertyListVy5ValueQzxmcAA0C3KeyRzluig < SwiftUICore`$s7SwiftUI12TrackedValue33_D64CE6C88E7413721C59A34C0C940F2CLLV011hasMatchingD02inSbAA12PropertyListV_tF < SwiftUICore`$s7SwiftUI7compare33_D64CE6C88E7413721C59A34C0C940F2CLL_7againstSbSDySOAA15AnyTrackedValueACLL_pG_AA12PropertyListVtF < SwiftUICore`$s7SwiftUI12PropertyListV7TrackerC22hasDifferentUsedValuesySbACF < SwiftUICore`$s7SwiftUI5ImageV0C9ViewChild33_BE2D783904D422377BBEBAC3C942583CLLV11updateValueyyF < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG8Subgraph6updateEj < SwiftUICore`$s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm < SwiftUICore`$s7SwiftUI9GraphHostC17flushTransactionsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14_renderForTest8intervalySd_tFyAA9GraphHostCXEfU_ < SwiftUICore`$s7SwiftUI17ViewGraphDelegatePAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlFqd__AA0cD0CXEfU_TA < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE06updateC5Graph4bodyqd__qd__AA0cG0CXE_tlF < SwiftUICore`$s7SwiftUI17ViewGraphDelegatePAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlF < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_yyXEfU_ < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_yyXEfU_TA < SwiftUICore`$s7SwiftUI6UpdateO6ensureyxxyKXEKlFZxyKXEfU_ < SwiftUICore`$s7SwiftUI6UpdateO6ensureyxxyKXEKlFZ < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_TA < SwiftUI`$s7SwiftUI19SubmitTriggerSourcePAAE14dispatchUpdateyyyyXEFyyXEfU_ < SwiftUI`$s7SwiftUI16UIKitUpdateCycleO20addPreCommitObserveryyyycFZySvSg_SdSPySo15_UIUpdateTimingVGtcfU_ < SwiftUI`$sSvSgSdSPySo15_UIUpdateTimingVGIegyyy_AASdADIeyByyy_TR < UIKitCore`_UIUpdateSequenceRun < UIKitCore`schedulerStepScheduledMainSection < UIKitCore`runloopSourceCallback < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x10100d3d4 < 0x100da6b98
+1356.3561 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1356.6356 F 279
+1356.6356 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n1 accCosti navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1356.7559 F 120
+1356.9012 F 56
+1356.9732 F 72
+1357.0173 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n1 accCosti navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1357.0673 F 50
+1357.1506 F 83
+1357.2942 F 144
+1357.4006 F 106
+1358.2031 F 53
+1358.9668 E {"accese":"Costi","attesa":0,"blocco":0.12,"chiusa":true,"davanti":"Costi","dinuovo":true,"frasi":"- · Costi","modo":"chiudi-apri","ok":true,"prova":"raffica","voluta":"Costi"}
+1359.3061 F 437
+1359.3062 B 336 libsystem_kernel.dylib`__semwait_signal < libsystem_c.dylib`nanosleep < libsystem_c.dylib`usleep < Untitled Project.debug.dylib`$s16Untitled_Project12RegistaToccoC12provaRafficayyYaFTY8_ < libswift_Concurrency.dylib`_ZN5swift34runJobInEstablishedExecutorContextEPNS_3JobE < libswift_Concurrency.dylib`_ZL17swift_job_runImplPN5swift3JobENS_17SerialExecutorRefE < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x10100d3d4 < 0x100da6b98
+1359.3061 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSonno n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1359.4717 F 166
+1359.4717 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezRicordi n2 accRicordi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1359.5339 F 62
+1359.6183 F 84
+1359.7041 F 86
+1359.7791 F 75
+1359.8259 F 47
+1359.8802 F 54
+1359.9242 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezRicordi n2 accRicordi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1360.0211 F 97
+1360.1529 F 132
+1360.2358 F 83
+1361.0506 F 98
+1361.0964 F 46
+1361.8256 E {"accese":"Ricordi","attesa":0.0040000000000000001,"blocco":0.12,"chiusa":true,"davanti":"Ricordi","dinuovo":true,"frasi":"Sonno · Ricordi","modo":"due","ok":true,"prova":"raffica","voluta":"Ricordi"}
