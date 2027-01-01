@@ -891,7 +891,9 @@ final class OrecchioComandi {
     var dentro: Reparto?                  // il reparto in cui ascolta, per i suoi comandi («Jarvis, chi è passato?»)
 
     private var motore = AVAudioEngine()
-    private let riconoscitore = SFSpeechRecognizer(locale: Locale(identifier: "it-IT"))
+    /// 1 gen 2027: uno per tutte le sezioni che ascoltano, e resta (vedi Wiretap: liberarlo ferma l'app sul servizio vocale di iOS).
+    private static let italiano = SFSpeechRecognizer(locale: Locale(identifier: "it-IT"))
+    private let riconoscitore = OrecchioComandi.italiano
     private let presa = PresaRichiesta()
     private var compito: SFSpeechRecognitionTask?
     private var turno = 0

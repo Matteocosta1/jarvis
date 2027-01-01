@@ -35,11 +35,11 @@ struct SwipeSinistra: UIGestureRecognizerRepresentable {
     let muove: (CGFloat) -> Void
     let fine: (CGPoint?) -> Void
 
-    func makeUIGestureRecognizer(context: Context) -> DitoSinistra { DitoSinistra() }
-    func updateUIGestureRecognizer(_ g: DitoSinistra, context: Context) {
+    func makeUIGestureRecognizer(context: Context) -> DitoDiLato { DitoDiLato() }
+    func updateUIGestureRecognizer(_ g: DitoDiLato, context: Context) {
         if g.isEnabled != attivo { g.isEnabled = attivo }
     }
-    func handleUIGestureRecognizerAction(_ g: DitoSinistra, context: Context) {
+    func handleUIGestureRecognizerAction(_ g: DitoDiLato, context: Context) {
         let s = g.spostamento(da: g.partenza, in: nil)
         switch g.state {
         case .began, .changed: muove(s.x)
@@ -50,14 +50,56 @@ struct SwipeSinistra: UIGestureRecognizerRepresentable {
     }
 }
 
-/// Comincia solo se il dito va a sinistra, almeno il doppio di quanto va in su o in giù (contato da dove si è appoggiato: `direzione`, qui
-/// sopra). Con gli altri gesti convive.
-final class DitoSinistra: UIPanGestureRecognizer, UIGestureRecognizerDelegate {
+/// 1 gen (FILO, la mappa del Satellite, gli ologrammi): lo stesso swipe verso destra o da tutt'e due le parti. `verso`: -1 a sinistra, 1 a destra, 0 tutt'e
+/// due; `rapporto`: quante volte più di lato che in su o in giù; `fine`: lo spostamento (nil se iOS l'ha interrotto) e la velocità, in punti al secondo.
+@available(iOS 18.0, *)
+struct SwipeDiLato: UIGestureRecognizerRepresentable {
+    let verso: CGFloat
+    let rapporto: CGFloat
+    let muove: (CGPoint) -> Void
+    let fine: (CGPoint?, CGPoint) -> Void
+
+    func makeUIGestureRecognizer(context: Context) -> DitoDiLato { DitoDiLato(verso: verso, rapporto: rapporto) }
+    func handleUIGestureRecognizerAction(_ g: DitoDiLato, context: Context) {
+        let s = g.spostamento(da: g.partenza, in: nil)
+        switch g.state {
+        case .began, .changed: muove(s)
+        case .ended: fine(s, g.velocity(in: nil))
+        case .cancelled, .failed: fine(nil, .zero)
+        default: break
+        }
+    }
+}
+
+/// Un trascinamento di lato dentro una pagina che scorre: fino a iOS 18 quello di sempre, dopo lo swipe di iOS (`SwipeDiLato`).
+struct TrascinaDiLato<Sempre: Gesture>: ViewModifier {
+    let verso: CGFloat
+    let rapporto: CGFloat
+    let diSempre: Sempre
+    let muove: (CGPoint) -> Void
+    let fine: (CGPoint?, CGPoint) -> Void
+
+    func body(content: Content) -> some View {
+        if #available(iOS 26.0, *) {
+            content.gesture(SwipeDiLato(verso: verso, rapporto: rapporto, muove: muove, fine: fine))
+        } else {
+            content.simultaneousGesture(diSempre)
+        }
+    }
+}
+
+/// Comincia solo se il dito va dalla sua parte (di suo a sinistra), almeno `rapporto` volte più che in su o in giù (contato da dove si è appoggiato:
+/// `direzione`, qui sopra). Con gli altri gesti convive.
+final class DitoDiLato: UIPanGestureRecognizer, UIGestureRecognizerDelegate {
     private(set) var partenza = CGPoint.zero
     private var appoggiato = false
     private weak var sotto: UIView?
+    private let verso: CGFloat
+    private let rapporto: CGFloat
 
-    init() {
+    init(verso: CGFloat = -1, rapporto: CGFloat = 2) {
+        self.verso = verso
+        self.rapporto = rapporto
         super.init(target: nil, action: nil)
         maximumNumberOfTouches = 1
         delegate = self
@@ -74,7 +116,7 @@ final class DitoSinistra: UIPanGestureRecognizer, UIGestureRecognizerDelegate {
 
     func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
         let d = direzione(da: partenza, in: nil)
-        guard d.x < 0, abs(d.x) > abs(d.y) * 2 else { return false }
+        guard verso == 0 || d.x * verso > 0, abs(d.x) > abs(d.y) * rapporto else { return false }
         // sotto il dito c'è qualcosa che scorre di lato (le foto di una risposta): lo swipe è suo
         var v = sotto
         while let q = v {

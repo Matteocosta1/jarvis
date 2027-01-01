@@ -3035,7 +3035,7 @@ struct ImpostazioniView: View {
             })
             .background(SfondoSezione())                     // dietro anche alla riga di «Fatto», come nelle altre sezioni
             .navigationBarTitleDisplayMode(.inline)
-            .onAppear { voci = Jarvis.vociItaliane() }
+            .task { voci = await Jarvis.vociPronte() }               // 1 gen: l'elenco da dietro: sul filo principale, su iOS 27, poteva fermare la pagina
         }
         // 4 nov (il signore: «ciano come il resto, mai il blu di iOS»): interruttori, «Fatto», il ritorno da «La mia voce» e il
         // cursore in ciano, come nel mockup

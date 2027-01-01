@@ -204,7 +204,7 @@ extension GestoFascia { var trackpadProva: UIPanGestureRecognizer? { nil } }
   // ferma la pagina; conta il primo dito; sopra le foto che scorrono di lato no; dopo `reset` si riparte da dove il dito si appoggia. Come contano iOS 18 e iOS 27
   let pagina = UIScrollView(), riga = UIView(), fila = UIScrollView(), foto = UIView()
   pagina.contentSize = CGSize(width: 393, height: 2000); riga.superview = pagina; fila.contentSize = CGSize(width: 1080, height: 112); fila.superview = riga; foto.superview = fila
-  for da27 in [false, true] { let s = da27 ? " (iOS 27)" : " (iOS 18)", g = DitoSinistra()
+  for da27 in [false, true] { let s = da27 ? " (iOS 27)" : " (iOS 18)", g = DitoDiLato()
     func parte(_ da: CGPoint, _ di: CGPoint, passi: Int = 4, su: UIView? = nil, secondo: CGFloat? = nil) -> Bool {
       let d = UITouch(da); d.view = su ?? riga; g.reset(); g.tocchi = [d]; g.touchesBegan([d], with: UIEvent())
       if let k = secondo { let u = UITouch(CGPoint(x: da.x + k, y: da.y)); u.view = riga; g.touchesBegan([u], with: UIEvent()) }

@@ -1904,6 +1904,7 @@ private struct MiniLidar: View {
     let apri: () -> Void
     @State private var giro: Double = -0.6
     @GestureState private var gira: Double = 0
+    @State private var giraOra: Double = 0                  // dopo iOS 18 (TrascinaDiLato)
     private static let testo = Color(red: 230 / 255, green: 244 / 255, blue: 248 / 255)
 
     var body: some View {
@@ -1912,14 +1913,14 @@ private struct MiniLidar: View {
         // al posto dell'ologramma (66 × 46) e i dati accanto. Si gira col dito di lato; in su e in giù la lista scorre; mentre gira, lo
         // swipe che chiude l'argomento e quello che manda via la tab non valgono (GiraModello); un tocco apre LiDAR.
         HStack(alignment: .top, spacing: 8) {
-            Canvas { ctx, size in MiniLidar.disegna(stanza, angolo: giro + gira, in: &ctx, size: size) }
+            Canvas { ctx, size in MiniLidar.disegna(stanza, angolo: giro + gira + giraOra, in: &ctx, size: size) }
                 .frame(width: 66, height: 46)
                 .background(Color(red: 2 / 255, green: 9 / 255, blue: 11 / 255))
                 .clipShape(RoundedRectangle(cornerRadius: 3))
                 .overlay(RoundedRectangle(cornerRadius: 3).strokeBorder(Olo.azzurro.opacity(0.38), lineWidth: 1))
                 .shadow(color: Olo.azzurro.opacity(0.18), radius: 4)
                 .contentShape(Rectangle())
-                .simultaneousGesture(
+                .modifier(TrascinaDiLato(verso: 0, rapporto: 1, diSempre:
                     DragGesture(minimumDistance: 4)
                         .updating($gira) { v, stato, _ in
                             guard abs(v.translation.width) > abs(v.translation.height) else { return }
@@ -1930,8 +1931,16 @@ private struct MiniLidar: View {
                             guard abs(v.translation.width) > abs(v.translation.height) else { return }
                             GiraModello.segna()
                             giro += Double(v.translation.width) * MiniLidar.passo
-                        }
-                )
+                        },
+                    muove: { s in
+                        GiraModello.segna()
+                        giraOra = Double(s.x) * MiniLidar.passo
+                    },
+                    fine: { s, _ in
+                        GiraModello.segna()
+                        giro += Double(s?.x ?? 0) * MiniLidar.passo
+                        giraOra = 0
+                    }))
                 .onTapGesture { apri() }
                 .accessibilityLabel("La stanza \(stanza.nome) in 3D: un tocco apre LiDAR")
             VStack(alignment: .leading, spacing: 1) {
