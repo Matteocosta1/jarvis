@@ -142,3 +142,41 @@
 1902.9591 E {"colpi":1,"come":"corto","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":0}
 1904.7606 E {"colpi":1,"come":"lungo","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":1}
 1906.2658 E {"colpi":1,"come":"svelto","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":1}
+1909.1592 E {"colpi":1,"come":"piano","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":1}
+1910.9067 E {"colpi":1,"come":"in diagonale","mossa":-234,"ok":true,"prova":"ws-chat-swipe","tolti":0}
+1912.7185 E {"colpi":1,"come":"a destra","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":0}
+1914.5365 E {"colpi":1,"come":"lungo, ancora","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":1}
+1917.9988 E {"come":"piano","fila":"(37.0, 636.0, 331.0, 112.0)","foto-mosse":406,"ok":true,"prova":"ws-chat-foto","tolti":0}
+1920.9984 E {"come":"svelto","fila":"(37.0, 636.0, 331.0, 112.0)","foto-mosse":741,"ok":true,"prova":"ws-chat-foto","tolti":0}
+1923.6284 E {"dove":"(188.0, 174.33333333333331, 190.0, 200.0)","lunga":850,"ok":true,"prova":"ws-filo-c'è"}
+1925.4780 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":500}
+1927.3172 E {"come":"FILO in su","da":"283,358","fatti":325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":500}
+1928.7978 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":800}
+1930.2488 E {"come":"FILO in su","da":"283,358","fatti":325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":800}
+1931.6727 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":1200}
+1933.0401 E {"come":"FILO in su","da":"283,358","fatti":325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":1200}
+1934.2941 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":1800}
+1935.5383 E {"come":"FILO in su","da":"283,358","fatti":325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":1800}
+1936.8403 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":2600}
+1938.1529 E {"come":"FILO in su","da":"283,358","fatti":325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":2600}
+1938.8013 E {"come":"FILO in giù","da":"283,198","fatti":0,"ok":false,"pan":"0 1","prima":325,"prova":"ws-colpo","velocità":4000}
+1939.4407 E {"come":"FILO in su","da":"283,358","fatti":0,"ok":false,"pan":"0 1","prima":325,"prova":"ws-colpo","velocità":4000}
+1939.4677 I finita workshop-scorri in 319.4 s, fotogrammi 17009
+1939.4680 I prova reattorino
+1943.0042 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":true,"dove":"222,99 19×19","giro":0,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+1943.8251 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":true,"dove":"196,329","giro":0,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+1947.6806 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":true,"dove":"215,99 19×19","giro":1,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+1948.4799 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":true,"dove":"196,329","giro":1,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+1952.4416 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":true,"dove":"229,99 19×19","giro":2,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+1953.2433 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":true,"dove":"196,329","giro":2,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+1957.0413 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":true,"dove":"222,99 19×19","giro":3,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+1957.8408 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":true,"dove":"196,329","giro":3,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+1961.7642 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":true,"dove":"222,99 19×19","giro":4,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+1962.5633 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":true,"dove":"196,329","giro":4,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+1966.2548 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":false,"dove":"222,99 19×19","giro":0,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+1967.0723 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":false,"dove":"196,329","giro":0,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+1970.6005 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":false,"dove":"215,99 19×19","giro":1,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+1971.4138 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":false,"dove":"196,329","giro":1,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+1974.7907 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":false,"dove":"229,99 19×19","giro":2,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+1975.6019 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":false,"dove":"196,329","giro":2,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+1978.9962 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":false,"dove":"222,99 19×19","giro":3,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}

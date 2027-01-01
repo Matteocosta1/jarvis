@@ -1,40 +1,40 @@
-1899.4349 M 1
-1899.8656 E {"come":"chat in su","da":"200,724","fatti":0,"ok":false,"pan":"0 1","prima":453,"prova":"ws-colpo","velocità":4000}
-1900.0545 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 671.6666666666666) dentro false foglio false stato 0
-1900.0546 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (200.0, 671.6666666666666) dentro false foglio false stato 0
-1900.0418 T giu 200.0 671.7 arrivato 1900.0551
-1900.0751 T su 200.0 821.7 arrivato 1900.0842
-1900.0842 M 1
-1900.5184 E {"come":"chat in giù","da":"200,671","fatti":0,"ok":false,"pan":"0 1","prima":453,"prova":"ws-colpo","velocità":4000}
-1900.7052 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 724.0) dentro false foglio false stato 0
-1900.7052 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (200.0, 724.0) dentro false foglio false stato 0
-1900.6924 T giu 200.0 724.0 arrivato 1900.7057
-1900.7257 T su 200.0 574.0 arrivato 1900.7342
-1900.7342 M 1
-1901.1692 E {"come":"chat in su","da":"200,724","fatti":0,"ok":false,"pan":"0 1","prima":453,"prova":"ws-colpo","velocità":4000}
-1901.3713 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 692.6666666666666) dentro false foglio false stato 0
-1901.3714 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (330.0, 692.6666666666666) dentro false foglio false stato 0
-1901.3619 T giu 330.0 692.7 arrivato 1901.3718
-1901.5851 F 51
-1901.8119 T su 260.0 692.7 arrivato 1901.8175
-1901.8176 M 18
-1902.9591 E {"colpi":1,"come":"corto","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":0}
-1903.1546 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 692.6666666666666) dentro false foglio false stato 0
-1903.1547 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (330.0, 692.6666666666666) dentro false foglio false stato 0
-1903.1385 T giu 330.0 692.7 arrivato 1903.1551
-1903.6385 T su 100.0 692.7 arrivato 1903.6514
-1903.6514 M 28
-1903.9458 F 62
-1904.0173 F 72
-1904.7606 E {"colpi":1,"come":"lungo","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":1}
-1904.9592 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 692.6666666666666) dentro false foglio false stato 0
-1904.9593 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (330.0, 692.6666666666666) dentro false foglio false stato 0
-1904.9443 T giu 330.0 692.7 arrivato 1904.9599
-1905.1443 T su 90.0 692.7 arrivato 1905.1518
-1905.1518 M 7
-1906.2658 E {"colpi":1,"come":"svelto","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":1}
-1906.4924 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 692.6666666666666) dentro false foglio false stato 0
-1906.4926 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (330.0, 692.6666666666666) dentro false foglio false stato 0
-1906.4806 T giu 330.0 692.7 arrivato 1906.4942
-1908.0306 T su 110.0 692.7 arrivato 1908.0509
-1908.0509 M 70
+1974.0672 F 67
+1974.1839 F 117
+1974.3173 F 133
+1974.3839 F 67
+1974.7907 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":false,"dove":"229,99 19×19","giro":2,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+1974.8225 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66666666666666, 329.0) dentro false foglio false stato 0
+1974.8227 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (196.66666666666666, 329.0) dentro false foglio false stato 0
+1974.8054 T giu 196.7 329.0 arrivato 1974.8236
+1974.8263 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1974.8721 T su 196.7 329.0 arrivato 1974.8844
+1974.8844 M 0
+1974.8858 P reattore
+1974.8863 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1975.1840 F 45
+1975.6019 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":false,"dove":"196,329","giro":2,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+1976.3990 F 98
+1976.8221 F 423
+1976.8221 B 320 AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph9value_refENS_11AttributeIDEjPK15AGSwiftMetadataRh < AttributeGraph`AGGraphGetWeakValue < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtFyyXEfU_ < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtF < UIKitCore`__swift_closure_destructor.55 < SwiftUI`$s7SwiftUI14_UIHostingViewC14layoutSubviewsyyFTm < SwiftUI`$s7SwiftUI14_UIHostingViewC14layoutSubviewsyyFTo < UIKitCore`block_destroy_helper < UIKitCore`block_destroy_helper < UIKitCore`-[UIView(CALayerDelegate) layoutSublayersOfLayer:] < QuartzCore`-[CALayer layoutSublayers] < QuartzCore`_ZN2CA5Layer15perform_update_EPS0_P7CALayerjNS_17LayerUpdateReasonEPNS_11TransactionE < QuartzCore`_ZN2CA5Layer17update_if_needed_EPNS_11TransactionENS_17LayerUpdateReasonE < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x102255e80
+1976.8221 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks1 si0 fa106,230
+1976.8757 F 54
+1976.9673 F 92
+1977.1007 F 133
+1977.3187 F 218
+1977.4339 F 115
+1977.6505 F 82
+1977.7172 F 67
+1977.7883 G fascia -1 riceve? accesa true spenta false rett (362.85, 118.16666666666666, 38.0, 106.18465914023201) dito (222.66666666666666, 99.0) dentro false foglio false stato 0
+1977.7884 G fascia 1 riceve? accesa true spenta false rett (0.0, 270.0, 64.0, 230.0) dito (222.66666666666666, 99.0) dentro false foglio false stato 0
+1977.7773 T giu 222.7 99.0 arrivato 1977.7888
+1977.8440 T su 222.7 99.0 arrivato 1977.8520
+1977.8520 M 0
+1978.0363 F 183
+1978.0363 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1978.1674 F 83
+1978.2340 F 67
+1978.3198 F 86
+1978.3672 F 47
+1978.5412 F 174
+1978.6006 F 59
+1978.9962 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":false,"dove":"222,99 19×19","giro":3,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
