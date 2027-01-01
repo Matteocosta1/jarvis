@@ -1,0 +1,125 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination id=48CEDB4F-B7BF-466F-BAFF-5A9E4860AF26 -derivedDataPath ddRobot
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:48CEDB4F-B7BF-466F-BAFF-5A9E4860AF26, OS:18.6, name:Tocco }
+{ platform:iOS Simulator, arch:x86_64, id:48CEDB4F-B7BF-466F-BAFF-5A9E4860AF26, OS:18.6, name:Tocco }
+2027-01-01 02:22:20.080009+0000 Dito-Runner[6585:23785] [Default] Running tests...
+2027-01-01 02:22:20.143111+0000 Dito-Runner[6585:24338] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2027-01-01 02:22:20.186743+0000 Dito-Runner[6585:24338] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2027-01-01 02:22:26.598.
+Test Suite 'Dito.xctest' started at 2027-01-01 02:22:26.599.
+Test Suite 'DitoRobot' started at 2027-01-01 02:22:26.600.
+Test Case '-[DitoRobot testRobot]' started.
+    t =     0.00s Start Test at 2027-01-01 02:22:26.601
+    t =     0.56s Set Up
+    t =     0.75s Open it.discosizer.jarvis
+    t =     0.75s     Launch it.discosizer.jarvis
+    t =     1.89s         Setting up automation session
+    t =    11.17s Waiting 1.5s for Alert (First Match) to exist
+    t =    12.23s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    12.24s         Checking existence of `Alert (First Match)`
+    t =    12.45s Find the Alert (First Match)
+    t =    13.70s Waiting 0.8s for Alert (First Match) to exist
+    t =    14.50s     Checking existence of `Alert (First Match)`
+    t =    14.63s Collecting debug information to assist test failure triage
+    t =    14.63s     Requesting snapshot of accessibility hierarchy for app with pid 1588
+    t =    19.48s Find the Application 'it.discosizer.jarvis'
+    t =    28.03s Find the Application 'it.discosizer.jarvis'
+    t =    28.74s Find the Application 'it.discosizer.jarvis'
+    t =    31.67s Find the Application 'it.discosizer.jarvis'
+    t =    33.20s Find the Application 'it.discosizer.jarvis'
+    t =    64.02s Find the Application 'it.discosizer.jarvis'
+    t =    64.96s Find the Application 'it.discosizer.jarvis'
+    t =    68.74s Find the Application 'it.discosizer.jarvis'
+    t =    70.96s Find the Application 'it.discosizer.jarvis'
+    t =    75.97s Find the Application 'it.discosizer.jarvis'
+    t =    76.70s Find the Application 'it.discosizer.jarvis'
+    t =    78.55s Find the Application 'it.discosizer.jarvis'
+    t =    79.62s Find the Application 'it.discosizer.jarvis'
+    t =    82.78s Find the Application 'it.discosizer.jarvis'
+    t =    96.45s Find the Application 'it.discosizer.jarvis'
+    t =   101.68s Find the Application 'it.discosizer.jarvis'
+    t =   103.08s Find the Application 'it.discosizer.jarvis'
+    t =   107.22s Find the Application 'it.discosizer.jarvis'
+    t =   109.85s Find the Application 'it.discosizer.jarvis'
+    t =   123.79s Find the Application 'it.discosizer.jarvis'
+    t =   128.36s Find the Application 'it.discosizer.jarvis'
+    t =   131.95s Find the Application 'it.discosizer.jarvis'
+    t =   161.57s Find the Application 'it.discosizer.jarvis'
+    t =   166.02s Find the Application 'it.discosizer.jarvis'
+    t =   166.98s Find the Application 'it.discosizer.jarvis'
+    t =   170.39s Find the Application 'it.discosizer.jarvis'
+    t =   172.87s Find the Application 'it.discosizer.jarvis'
+    t =   175.35s Find the Application 'it.discosizer.jarvis'
+    t =   177.11s Find the Application 'it.discosizer.jarvis'
+    t =   216.26s Find the Application 'it.discosizer.jarvis'
+    t =   217.28s Find the Application 'it.discosizer.jarvis'
+    t =   220.96s Find the Application 'it.discosizer.jarvis'
+    t =   224.77s Find the Application 'it.discosizer.jarvis'
+    t =   228.06s Find the Application 'it.discosizer.jarvis'
+    t =   232.59s Find the Application 'it.discosizer.jarvis'
+    t =   234.85s Find the Application 'it.discosizer.jarvis'
+    t =   250.56s Find the Application 'it.discosizer.jarvis'
+    t =   260.92s Find the Application 'it.discosizer.jarvis'
+    t =   262.91s Find the Application 'it.discosizer.jarvis'
+    t =   263.52s Find the Application 'it.discosizer.jarvis'
+    t =   265.35s Find the Application 'it.discosizer.jarvis'
+    t =   288.77s Find the Application 'it.discosizer.jarvis'
+    t =   292.50s Find the Application 'it.discosizer.jarvis'
+    t =   293.86s Find the Application 'it.discosizer.jarvis'
+    t =   310.81s Find the Application 'it.discosizer.jarvis'
+    t =   314.12s Find the Application 'it.discosizer.jarvis'
+    t =   316.97s Find the Application 'it.discosizer.jarvis'
+    t =   317.43s Find the Application 'it.discosizer.jarvis'
+    t =   322.00s Find the Application 'it.discosizer.jarvis'
+    t =   322.67s Find the Application 'it.discosizer.jarvis'
+    t =   325.00s Find the Application 'it.discosizer.jarvis'
+    t =   329.13s Find the Application 'it.discosizer.jarvis'
+    t =   331.56s Find the Application 'it.discosizer.jarvis'
+    t =   334.71s Find the Application 'it.discosizer.jarvis'
+    t =   337.66s Find the Application 'it.discosizer.jarvis'
+    t =   339.79s Find the Application 'it.discosizer.jarvis'
+    t =   340.86s Find the Application 'it.discosizer.jarvis'
+    t =   342.86s Find the Application 'it.discosizer.jarvis'
+    t =   343.54s Find the Application 'it.discosizer.jarvis'
+    t =   345.35s Find the Application 'it.discosizer.jarvis'
+    t =   345.91s Find the Application 'it.discosizer.jarvis'
+    t =   347.78s Find the Application 'it.discosizer.jarvis'
+    t =   348.29s Find the Application 'it.discosizer.jarvis'
+    t =   349.90s Find the Application 'it.discosizer.jarvis'
+    t =   351.00s Find the Application 'it.discosizer.jarvis'
+    t =   354.47s Find the Application 'it.discosizer.jarvis'
+    t =   355.59s Find the Application 'it.discosizer.jarvis'
+    t =   359.65s Find the Application 'it.discosizer.jarvis'
+    t =   360.40s Find the Application 'it.discosizer.jarvis'
+    t =   363.90s Find the Application 'it.discosizer.jarvis'
+    t =   367.97s Find the Application 'it.discosizer.jarvis'
+    t =   372.24s Find the Application 'it.discosizer.jarvis'
+    t =   373.76s Find the Application 'it.discosizer.jarvis'
+    t =   377.83s Find the Application 'it.discosizer.jarvis'
+    t =   379.32s Find the Application 'it.discosizer.jarvis'
+    t =   381.95s Find the Application 'it.discosizer.jarvis'
+    t =   384.36s Find the Application 'it.discosizer.jarvis'
+    t =   389.76s Find the Application 'it.discosizer.jarvis'
+    t =   407.23s Find the Application 'it.discosizer.jarvis'
+    t =   409.79s Find the Application 'it.discosizer.jarvis'
+    t =   414.28s Tear Down
+Test Case '-[DitoRobot testRobot]' passed (417.771 seconds).
+Test Suite 'DitoRobot' passed at 2027-01-01 02:29:24.380.
+	 Executed 1 test, with 0 failures (0 unexpected) in 417.771 (417.780) seconds
+Test Suite 'Dito.xctest' passed at 2027-01-01 02:29:24.419.
+	 Executed 1 test, with 0 failures (0 unexpected) in 417.771 (417.820) seconds
+Test Suite 'All tests' passed at 2027-01-01 02:29:24.420.
+	 Executed 1 test, with 0 failures (0 unexpected) in 417.771 (417.823) seconds
+2027-01-01 02:29:27.192 xcodebuild[5739:21166] [MT] IDETestOperationsObserverDebug: 437.141 elapsed -- Testing started completed.
+2027-01-01 02:29:27.193 xcodebuild[5739:21166] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 02:29:27.193 xcodebuild[5739:21166] [MT] IDETestOperationsObserverDebug: 437.141 sec, +437.141 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/jarvis/jarvis/ddRobot/Logs/Test/Test-Dito-2027.01.01_02-22-01-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
