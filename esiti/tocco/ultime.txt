@@ -1,40 +1,40 @@
-530.1791 T giu 312.3 416.0 arrivato 530.1896
-530.2458 T su 312.3 416.0 arrivato 530.2554
-530.2556 M 0
-530.2571 P tick
-530.6673 F 87
-530.7552 F 54
-530.8006 F 45
-531.3839 F 122
-531.4361 E {"arrivato":true,"chieste":0,"davanti":"Diario","detti":0,"dove":"257,403 109×26","fermo":86,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"diario","tasto":"ORBITA","tipo":9,"tolte":1}
-531.5505 F 62
-531.6427 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66665649414062, 543.0) dentro false foglio false stato 0
-531.6430 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 543.0) dentro false foglio false stato 0
-531.6215 T giu 196.7 543.0 arrivato 531.6453
-531.6881 T su 196.7 543.0 arrivato 531.7067
-531.7067 M 0
-531.7072 P tick
-531.8413 F 133
-531.8413 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-532.3506 F 67
-532.8172 F 133
-532.9211 F 104
-532.9672 F 46
-532.9824 E {"arrivato":true,"chieste":0,"davanti":"-","detti":1,"dove":"30,519 333×48","fermo":133,"foglio":"","fuori":false,"nuove":9,"ok":true,"prova":"tocca","rumori":1,"sez":"diario","tasto":"Aggiungi a oggi","tipo":9,"tolte":44}
-533.7609 F 84
-533.7609 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezDiario n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-533.8744 F 56
-534.1524 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezDiario n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-534.3752 F 89
-534.4416 F 66
-536.4839 F 91
-536.5735 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66665649414062, 725.3333282470703) dentro false foglio false stato 0
-536.5736 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 725.3333282470703) dentro false foglio false stato 0
-536.5595 T giu 196.7 725.3 arrivato 536.5772
-536.6261 T su 196.7 725.3 arrivato 536.6360
-536.6361 M 0
-536.8016 F 48
-536.8742 F 73
-537.7481 F 48
-537.8506 F 93
-537.8968 E {"arrivato":true,"chieste":0,"davanti":"Diario","detti":0,"dove":"16,678 361×93","fermo":72,"foglio":"","fuori":false,"nuove":21,"ok":true,"prova":"tocca","rumori":0,"sez":"diario","tasto":"venerdì 1 gennaio, Sereno, Una giornata di prova, numero 1.","tipo":9,"tolte":18}
+596.5784 E {"arrivato":true,"chieste":0,"davanti":"Confidente","detti":0,"dove":"64,295 38×38","fermo":55,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"confidente","tasto":"Meteo","tipo":9,"tolte":0}
+597.1172 F 132
+597.3211 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (106.66665649414062, 309.3333282470703) dentro false foglio false stato 0
+597.3213 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (106.66665649414062, 309.3333282470703) dentro false foglio false stato 0
+597.3144 T giu 106.7 309.3 arrivato 597.3220
+597.3811 T su 106.7 309.3 arrivato 597.4020
+597.4020 M 0
+598.4362 F 52
+598.5516 F 99
+598.6173 E {"arrivato":true,"chieste":0,"davanti":"Confidente","detti":0,"dove":"87,290 38×38","fermo":34,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"confidente","tasto":"Email","tipo":9,"tolte":0}
+599.1389 F 55
+599.2339 F 95
+599.2885 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (133.0, 309.0) dentro false foglio false stato 0
+599.2892 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (133.0, 309.0) dentro false foglio false stato 0
+599.2741 T giu 133.0 309.0 arrivato 599.2911
+599.3407 T su 133.0 309.0 arrivato 599.3517
+599.3518 M 0
+599.5718 F 53
+600.4075 F 50
+600.5005 F 93
+600.5301 E {"arrivato":true,"chieste":0,"davanti":"Confidente","detti":0,"dove":"114,290 38×38","fermo":53,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"confidente","tasto":"Messaggi","tipo":9,"tolte":0}
+600.5848 F 49
+600.9506 F 72
+601.0435 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (161.66665649414062, 313.6666564941406) dentro false foglio false stato 0
+601.0436 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (161.66665649414062, 313.6666564941406) dentro false foglio false stato 0
+601.0372 T giu 161.7 313.7 arrivato 601.0449
+601.1036 T su 161.7 313.7 arrivato 601.1184
+601.1185 M 0
+602.1184 F 50
+602.3006 F 132
+602.3254 E {"arrivato":true,"chieste":0,"davanti":"Confidente","detti":0,"dove":"142,294 38×38","fermo":35,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"confidente","tasto":"Spesa","tipo":9,"tolte":0}
+602.8172 F 100
+602.8861 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (231.3333282470703, 328.0) dentro false foglio false stato 0
+602.8862 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (231.3333282470703, 328.0) dentro false foglio false stato 0
+602.8765 T giu 231.3 328.0 arrivato 602.8876
+602.9432 T su 231.3 328.0 arrivato 602.9515
+602.9515 M 0
+603.9801 F 46
+604.0672 F 87
+604.0911 E {"arrivato":true,"chieste":0,"davanti":"Confidente","detti":0,"dove":"212,309 38×38","fermo":42,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"confidente","tasto":"Occhi","tipo":9,"tolte":0}
