@@ -223,6 +223,37 @@ extension GestoFascia { var trackpadProva: UIPanGestureRecognizer? { nil } }
       let deve = (verso == 0 || di.x * verso > 0) && abs(di.x) > abs(di.y) * rapporto
       ck("di lato dalla parte giusta, \(Int(gradi))° \(l)" + s, g.gestureRecognizerShouldBegin(g) == deve) } } } }
 
+  // 1 gen: il dito su un ologramma dentro una pagina che scorre (DitoOlo con la ManoOlo vera): in su e in giù si tira fuori al primo movimento, così la pagina
+  // scorre; di lato gira e alzato fermo sceglie, esattamente come il trascinamento di SwiftUI di prima (`vecchia`: gli stessi punti, a mano)
+  do { let g = DitoOlo(), M = ManoOlo(), vecchia = ManoOlo(); var scelti = 0
+    g.segue = { M.muove(inizio: $0, punto: $1) }; g.perso = { M.perde() }
+    for m in [M, vecchia] { m.zona(200, 300, 30, 7); m.zona(90, 330, 20, 8) }
+    func consegna() { if g.state == .ended, let p = M.lascia(inizio: g.partenza, punto: g.punto) { ck("il tocco è dov'è il dito", g.location(in: nil) == p); if M.tocca(p) != .niente { scelti += 1 } } }
+    func finisce() { g.reset(); g.state = .possible }
+    /// un dito: gli stati uno per uno; `come` 0 alzato, 1 annullato da iOS, 2 preso da un altro gesto (reset senza altro)
+    func dito(_ da: CGPoint, _ di: CGPoint, passi: Int, come: Int = 0) -> [UIGestureRecognizer.State] {
+      let d = UITouch(da); var stati: [UIGestureRecognizer.State] = []; g.touchesBegan([d], with: UIEvent())
+      for i in 1...passi { d.p = CGPoint(x: da.x + di.x * CGFloat(i) / CGFloat(passi), y: da.y + di.y * CGFloat(i) / CGFloat(passi)); g.touchesMoved([d], with: UIEvent()); stati.append(g.state); if g.state == .failed { finisce(); return stati } }
+      if come == 2 { finisce(); return stati }
+      if come == 1 { g.touchesCancelled([d], with: UIEvent()) } else { g.touchesEnded([d], with: UIEvent()) }
+      stati.append(g.state); consegna(); finisce(); return stati }
+    func prima(_ da: CGPoint, _ di: CGPoint, passi: Int) { vecchia.muove(inizio: da, punto: da)
+      for i in 1...passi { vecchia.muove(inizio: da, punto: CGPoint(x: da.x + di.x * CGFloat(i) / CGFloat(passi), y: da.y + di.y * CGFloat(i) / CGFloat(passi))) }
+      if let p = vecchia.lascia(inizio: da, punto: CGPoint(x: da.x + di.x, y: da.y + di.y)) { _ = vecchia.tocca(p) } }
+    for p in [CGPoint(x: 200, y: 300), CGPoint(x: 90, y: 330), CGPoint(x: 330, y: 420)] { for passi in [1, 2, 4, 20] { for l in [12.0, 40, 170, 300] { for gradi in stride(from: 2.5, to: 360, by: 7) {
+      let u = gradi * .pi / 180, di = CGPoint(x: l * cos(u), y: l * sin(u)), lato = abs(di.x) > abs(di.y); let s0 = M.scelta; let st = dito(p, di, passi: passi); prima(p, di, passi: passi)
+      ck("ologramma, \(Int(gradi))° \(Int(l)) punti in \(passi)", lato ? st.last == .ended && st.contains(.began) : (!st.contains(.began) && !st.contains(.changed) && st.last == .failed), "\(st)")
+      ck("ologramma: gira come prima", abs(M.giro - vecchia.giro) < 1e-9 && abs(M.dx - vecchia.dx) < 1e-6, "\(M.giro) \(vecchia.giro)"); ck("ologramma: trascinare non sceglie", M.scelta == s0 && vecchia.scelta == s0); ck("ologramma: il dito è libero", !M.dito) } } } }
+    // un tocco, anche subito dopo lo scorrere: sceglie, e di nuovo chiude
+    M.scelta = nil; vecchia.scelta = nil
+    for (k, di) in [CGPoint.zero, CGPoint(x: 3, y: 2), CGPoint(x: -5, y: 4), CGPoint(x: 1, y: 6)].enumerated() { _ = dito(CGPoint(x: 200, y: 300), CGPoint(x: 4, y: -200), passi: 5); let n = scelti; let st = dito(CGPoint(x: 200, y: 300), di, passi: 2)
+      ck("ologramma: un tocco dopo lo scorrere \(k)", st.last == .ended && scelti == n + 1 && M.scelta == (k % 2 == 0 ? 7 : nil), "\(st) \(String(describing: M.scelta))") }
+    // interrotto da iOS o preso da un altro gesto: il dito resta libero e quello dopo vale
+    for come in [1, 2] { for di in [CGPoint(x: 60, y: 3), CGPoint(x: 2, y: 3)] { _ = dito(CGPoint(x: 200, y: 300), di, passi: 3, come: come); ck("ologramma: interrotto, libero", !M.dito); M.scelta = nil; _ = dito(CGPoint(x: 200, y: 300), .zero, passi: 1); ck("ologramma: il tocco dopo vale", M.scelta == 7) } }
+    // il secondo dito non conta, e appoggiare il dito ferma lo slancio
+    M.scelta = nil; do { let d = UITouch(CGPoint(x: 200, y: 300)), e = UITouch(CGPoint(x: 90, y: 330)); g.touchesBegan([d], with: UIEvent()); g.touchesBegan([e], with: UIEvent()); e.p = CGPoint(x: 90, y: 500); g.touchesMoved([e], with: UIEvent()); ck("ologramma: il secondo dito non conta", g.state == .possible); g.touchesEnded([d], with: UIEvent()); consegna(); finisce(); ck("ologramma: vale il primo", M.scelta == 7) }
+    M.vel = 3; do { let d = UITouch(CGPoint(x: 200, y: 300)); g.touchesBegan([d], with: UIEvent()); ck("ologramma: appoggiato, lo slancio si ferma", M.vel == 0 && M.dito); g.touchesCancelled([d], with: UIEvent()); finisce(); ck("ologramma: libero", !M.dito) } }
+
   b.ordineInverso = false
   b.casa(); b.passa(4); ck("a riposo il tempo si ferma", CADisplayLink.vivi.isEmpty, "\(CADisplayLink.vivi.count)")
   print(ko == 0 ? "TUTTE VERDI" : "KO \(ko)", tot)
