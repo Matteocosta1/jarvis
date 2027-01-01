@@ -1,8 +1,9 @@
-total 792
-drwxr-xr-x   7 runner  wheel     224 Jan  1 18:46 .
+total 936
+drwxr-xr-x   8 runner  wheel     256 Jan  1 18:47 .
 drwxrwxrwt  17 root    wheel     544 Jan  1 18:43 ..
--rw-r--r--   1 runner  wheel      12 Jan  1 18:46 cmd-6.json
+-rw-r--r--   1 runner  wheel       3 Jan  1 18:47 bloccato.txt
+-rw-r--r--   1 runner  wheel    5603 Jan  1 18:47 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel  189696 Jan  1 18:44 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel      27 Jan  1 18:40 prove.txt
--rw-r--r--   1 runner  wheel     785 Jan  1 18:46 robot.log
--rw-r--r--   1 runner  wheel  190423 Jan  1 18:46 spia.log
+-rw-r--r--   1 runner  wheel     967 Jan  1 18:46 robot.log
+-rw-r--r--   1 runner  wheel  222522 Jan  1 18:47 spia.log
