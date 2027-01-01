@@ -1,40 +1,40 @@
-1834.7672 F 117
-1834.7672 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1834.9341 F 100
-1835.1006 F 124
-1835.2342 F 86
-1835.3339 F 100
-1835.3841 F 50
-1835.4340 F 50
-1835.4840 F 50
-1835.5672 F 65
-1835.6173 F 50
-1835.6531 E {"attesa":0.10000000000000001,"davanti":"-","microfono":false,"modo":"dietro","ok":false,"prova":"volo","sentinella":false,"sez":"Profiler"}
-1835.7036 F 86
-1835.8676 F 164
-1835.8676 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1836.0421 F 174
-1836.0420 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1836.1672 F 50
-1836.2674 F 100
-1836.3340 F 67
-1836.4486 F 115
-1836.5344 F 50
-1836.6507 F 50
-1836.7173 F 48
-1836.8674 F 45
-1837.1839 F 66
-1837.3339 F 49
-1837.6173 F 50
-1839.0148 E {"attesa":0.10000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
-1839.1081 F 89
-1839.1081 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1839.1681 F 60
-1839.2506 F 83
-1839.4405 F 190
-1839.4404 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1839.5840 F 143
-1839.8033 F 219
-1839.8673 F 64
-1839.8672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1840.0007 F 133
+1900.0257 F 58
+1900.0256 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1900.4980 E {"attesa":0.5,"davanti":"-","microfono":false,"modo":"dietro","ok":false,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+1900.6004 F 96
+1900.6004 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1900.6572 F 57
+1900.8340 F 146
+1900.9173 F 55
+1900.9172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1901.0505 F 133
+1901.2551 F 205
+1901.2551 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1901.3347 F 80
+1901.4506 F 116
+1901.5672 F 87
+1901.7007 F 100
+1901.7672 F 67
+1901.8340 F 67
+1902.0340 F 67
+1902.1840 F 82
+1902.4675 F 50
+1904.1290 E {"attesa":0.5,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+1904.2340 F 115
+1904.2340 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1904.4006 F 109
+1904.4505 F 50
+1904.5672 F 117
+1904.6340 F 67
+1904.7174 F 83
+1904.7174 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1904.8752 F 158
+1904.8752 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1904.9677 F 92
+1905.0205 F 53
+1905.1672 F 83
+1905.2839 F 90
+1905.3339 F 50
+1905.5177 F 184
+1905.5457 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1905.6507 F 48
