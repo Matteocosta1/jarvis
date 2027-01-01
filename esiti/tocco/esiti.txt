@@ -225,3 +225,28 @@
 1235.3372 E {"attesa":"app","attiva":false,"chi":"app","con":"meteo","davanti":"Meteo","fermo":98,"frase":"spegni la sentinella","ok":false,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
 1242.8755 E {"attesa":"app","attiva":false,"chi":"app","con":"meteo","davanti":"Meteo","fermo":22,"frase":"chiudi la sentinella","ok":false,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
 1249.3805 E {"attesa":"app","attiva":false,"chi":"app","con":"github","davanti":"-","fermo":162,"frase":"indietro","ok":false,"prova":"incrocio","resta":"-","si":"","stato":""}
+1255.5865 E {"attesa":"app","attiva":false,"chi":"app","con":"github","davanti":"GitHub","fermo":734,"frase":"apri la prima","ok":false,"prova":"incrocio","resta":"GitHub","si":"","stato":"Sezione GitHub. repository aperto: prova-uno · dettaglio a schermo: {\"attivita\":[{\"commit\":0,\"giorno\":\"2027-01-01\"},{\"commit\":2,\"giorno\":\"2026-12-31\"},{\"commit\""}
+1262.7047 E {"attesa":"cervello","attiva":false,"chi":"cervello","con":"supabase","davanti":"Supabase","fermo":311,"frase":"ultimi commit","ok":false,"prova":"incrocio","resta":"Supabase","si":"","stato":""}
+1269.7731 E {"attesa":"app","attiva":false,"chi":"app","con":"supabase","davanti":"Supabase","fermo":240,"frase":"ultimi 3 giorni","ok":false,"prova":"incrocio","resta":"Supabase","si":"","stato":""}
+1276.4115 E {"attesa":"cervello","attiva":false,"chi":"cervello","con":"vitals","davanti":"Vitals","fermo":424,"frase":"ultimi commit di JARVIS","ok":false,"prova":"incrocio","resta":"Vitals","si":"","stato":""}
+1283.6340 E {"attesa":"cervello","attiva":false,"chi":"cervello","con":"allenatore","davanti":"Trainer","fermo":133,"frase":"metti in pausa la musica","ok":false,"prova":"incrocio","resta":"Trainer","si":"","stato":""}
+1290.2177 E {"attesa":"app","attiva":false,"chi":"app","con":"profiler","davanti":"Meteo","fermo":231,"frase":"vai al meteo","ok":false,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1297.1960 E {"attesa":"app","attiva":false,"chi":"app","con":"profiler","davanti":"Foto","fermo":442,"frase":"apri le foto","ok":false,"prova":"incrocio","resta":"Foto","si":"","stato":""}
+1303.4421 E {"attesa":"cervello","attiva":false,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":81,"frase":"apri la playlist allenamento","ok":false,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1309.8066 E {"attesa":"cervello","attiva":false,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":64,"frase":"guidami passo passo","ok":false,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1313.4084 E {"attesa":"cervello","attiva":false,"chi":"cervello","con":"-","davanti":"-","fermo":69,"frase":"come vado vestito stasera","ok":false,"prova":"incrocio","resta":"-","si":"","stato":""}
+1320.5593 E {"attesa":"app","attiva":false,"chi":"app","con":"-","davanti":"Satellite","fermo":3026,"frase":"come arrivo allo studio","ok":false,"prova":"incrocio","resta":"Satellite","si":"","stato":""}
+1328.2087 E {"attesa":"cervello","attiva":false,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":89,"frase":"rispondi alla mail di Marco","ok":false,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1334.7644 E {"attesa":"cervello","attiva":false,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":74,"frase":"scrivile un messaggio d'auguri","ok":false,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1342.0999 E {"attesa":"app","attiva":false,"chi":"app","con":"meteo","davanti":"Studio","fermo":590,"frase":"apri il laboratorio","ok":false,"prova":"incrocio","resta":"Studio","si":"","stato":""}
+1354.0209 E {"attesa":"app","attiva":false,"chi":"app","con":"spesa","davanti":"Ricordi","fermo":195,"frase":"vai in traccia","ok":false,"prova":"incrocio","resta":"Ricordi","si":"","stato":""}
+1358.0919 E {"attesa":"app","attiva":false,"chi":"app","con":"-","davanti":"-","fermo":535,"frase":"non ora","ok":false,"prova":"incrocio","resta":"-","si":"","stato":""}
+1364.1489 E {"attesa":"app","attiva":false,"chi":"app","con":"meteo","davanti":"-","fermo":108,"frase":"togli tutto","ok":false,"prova":"incrocio","resta":"-","si":"","stato":""}
+1369.8425 E {"attesa":"app","attiva":false,"chi":"app","con":"spesa","davanti":"-","fermo":277,"frase":"togli tutto","ok":false,"prova":"incrocio","resta":"-","si":"","stato":""}
+1370.9231 I finita incroci in 285.4 s, fotogrammi 30405
+1370.9234 I prova scimmia-2
+1375.5070 R dita mai arrivate (1)
+1386.7645 E {"attiva":false,"casa":true,"chiudi":true,"davanti":"Spesa","fermo":501,"giro":0,"libero":true,"modo":"normale","ok":false,"prova":"scimmia","storia":"«apri la spesa» · «apri il briefing» · «apri le impostazioni»✗ · «apri i costi»✗ · «apri Supabase» · bordo-dx · bordo-dx · scorre↑","tab":true,"voci":0}
+1389.5898 R dita mai arrivate (2)
+1401.6094 R dita mai arrivate (3)
+1414.0328 R dita mai arrivate (4)

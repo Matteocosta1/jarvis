@@ -1,40 +1,40 @@
-1242.8755 E {"attesa":"app","attiva":false,"chi":"app","con":"meteo","davanti":"Meteo","fermo":22,"frase":"chiudi la sentinella","ok":false,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
-1244.4700 F 203
-1244.4699 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1245.0176 F 67
-1245.0937 F 76
-1245.6646 F 212
-1245.6645 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezGitHub n1 accGitHub navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1245.8506 F 186
-1246.0459 F 140
-1246.0922 F 46
-1246.1422 F 50
-1246.2294 F 61
-1246.3174 F 88
-1246.3172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezGitHub n1 accGitHub navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1246.4832 F 166
-1246.6356 F 152
-1246.7674 F 113
-1247.1351 F 60
-1247.2800 F 112
-1247.3935 F 76
-1247.4873 F 68
-1247.5641 F 77
-1247.7236 F 78
-1247.9903 F 50
-1248.0451 F 55
-1248.1371 F 92
-1248.2099 F 51
-1248.3727 F 163
-1248.3727 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1248.4209 F 48
-1248.5173 F 82
-1248.6676 F 89
-1248.7458 F 78
-1249.0530 F 117
-1249.1643 F 111
-1249.2734 F 109
-1249.3805 E {"attesa":"app","attiva":false,"chi":"app","con":"github","davanti":"-","fermo":162,"frase":"indietro","ok":false,"prova":"incrocio","resta":"-","si":"","stato":""}
-1249.3839 F 111
-1249.4961 F 112
-1251.2466 F 62
+1423.6508 S lib1 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.44,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,242
+1423.6689 S lib1 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.29,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,242
+1423.7131 S lib1 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.24,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,242
+1423.7357 S lib1 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.12,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,242
+1423.7855 F 50
+1423.7854 S lib1 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.09,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,242
+1423.8016 S lib1 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.04,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,242
+1423.8269 S lib1 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.03,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,242
+1423.8811 S lib1 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.02,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,242
+1424.1219 F 238
+1424.1193 S lib1 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.01,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,242
+1424.1675 F 48
+1424.1674 S lib1 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,242
+1424.3202 F 52
+1424.4259 F 106
+1424.7271 F 69
+1425.1523 F 51
+1425.2633 F 62
+1425.3374 F 52
+1425.5006 F 163
+1425.5674 F 67
+1425.7099 F 143
+1425.8353 F 81
+1425.9021 F 67
+1426.0339 F 48
+1426.3268 F 115
+1426.4544 F 47
+1426.6033 F 86
+1426.6836 R dita mai arrivate (5)
+1426.7601 F 54
+1426.9298 F 100
+1427.1032 F 68
+1427.1839 F 48
+1427.3506 F 71
+1427.6548 F 87
+1427.7019 F 47
+1427.7757 F 74
+1428.5761 F 100
+1428.6909 F 72
+1429.1235 F 82
