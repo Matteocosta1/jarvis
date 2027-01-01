@@ -1,40 +1,40 @@
-1900.0257 F 58
-1900.0256 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1900.4980 E {"attesa":0.5,"davanti":"-","microfono":false,"modo":"dietro","ok":false,"prova":"volo","sentinella":false,"sez":"Sentinella"}
-1900.6004 F 96
-1900.6004 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1900.6572 F 57
-1900.8340 F 146
-1900.9173 F 55
-1900.9172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1901.0505 F 133
-1901.2551 F 205
-1901.2551 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1901.3347 F 80
-1901.4506 F 116
-1901.5672 F 87
-1901.7007 F 100
-1901.7672 F 67
-1901.8340 F 67
-1902.0340 F 67
-1902.1840 F 82
-1902.4675 F 50
-1904.1290 E {"attesa":0.5,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
-1904.2340 F 115
-1904.2340 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1904.4006 F 109
-1904.4505 F 50
-1904.5672 F 117
-1904.6340 F 67
-1904.7174 F 83
-1904.7174 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1904.8752 F 158
-1904.8752 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1904.9677 F 92
-1905.0205 F 53
-1905.1672 F 83
-1905.2839 F 90
-1905.3339 F 50
-1905.5177 F 184
-1905.5457 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1905.6507 F 48
+1962.4528 T su 196.7 736.0 arrivato 1962.6015
+1962.6016 M 0
+1962.6032 P tick
+1962.6078 F 190
+1962.7673 F 117
+1963.0887 F 305
+1963.0887 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1963.3022 F 214
+1963.3022 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1963.3838 F 82
+1963.4340 F 50
+1963.5877 F 154
+1963.6339 F 46
+1963.7673 F 133
+1963.9612 F 194
+1963.9611 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1964.0174 F 56
+1964.1006 F 50
+1964.1840 F 50
+1964.5655 F 82
+1964.8675 F 49
+1965.0718 F 188
+1965.2340 F 47
+1965.3340 F 50
+1965.3709 E {"accesa":true,"attesa":0.050000000000000003,"davanti":"Meteo","modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"app"}
+1965.4339 F 49
+1965.6284 F 111
+1965.6283 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1965.7672 F 115
+1965.8509 F 67
+1965.9006 F 50
+1966.1865 F 151
+1966.1861 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1966.2515 F 65
+1966.4673 F 82
+1966.5231 F 56
+1966.5230 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1966.6173 F 62
+1966.9214 F 246
+1967.0340 F 113
