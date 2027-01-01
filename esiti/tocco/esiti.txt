@@ -61,3 +61,24 @@
 1532.5792 I volo Interprete chiusa 0.1: davanti Interprete
 1535.7182 E {"accese":"","attesa":0.10000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete"}
 1535.8521 I volo Interprete sua 0.1: davanti Interprete
+1542.0142 E {"accese":"Meteo","ascolta":true,"attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+1542.7362 I volo Interprete dietro 0.5: davanti Interprete
+1549.3123 E {"accese":"Meteo","ascolta":true,"attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+1549.9974 I volo Interprete chiusa 0.5: davanti Interprete
+1553.5254 E {"accese":"","attesa":0.5,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete"}
+1553.7947 I volo Interprete sua 0.5: davanti Interprete
+1560.3915 E {"accese":"Meteo","ascolta":true,"attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+1561.0404 I volo Interprete dietro 1.1: davanti Interprete
+1568.2107 E {"accese":"Meteo","ascolta":true,"attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+1568.8620 I volo Interprete chiusa 1.1: davanti Interprete
+1572.9757 E {"accese":"","attesa":1.1000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete"}
+1573.1288 I volo Interprete sua 1.1: davanti Interprete
+1580.3150 E {"accese":"Meteo","ascolta":true,"attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+1581.0506 I volo Interprete dietro 1.6: davanti Interprete
+1588.7071 E {"accese":"Meteo","ascolta":true,"attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+1589.3408 I volo Interprete chiusa 1.6: davanti Interprete
+1594.0017 E {"accese":"","attesa":1.6000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete"}
+1594.1241 I volo Interprete sua 1.6: davanti Interprete
+1601.7741 E {"accese":"Meteo","ascolta":true,"attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+1604.5028 I volo Profiler dietro 0.1: davanti Profiler
+1607.8702 E {"accese":"Meteo","attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}

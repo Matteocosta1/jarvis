@@ -1,40 +1,40 @@
-1531.6684 F 51
-1531.8482 E {"accese":"Meteo","ascolta":true,"attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
-1531.9703 F 136
-1531.9702 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1532.1007 F 117
-1532.2173 F 83
-1532.2673 F 50
-1532.3172 F 50
-1532.5454 F 207
-1532.5453 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezInterprete n1 accInterprete navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1532.5792 I volo Interprete chiusa 0.1: davanti Interprete
-1532.6075 F 62
-1532.6675 F 60
-1532.7841 F 117
-1532.7839 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1532.8553 G orecchio interprete 404 congedato: voluto true
-1533.1450 G orecchio via 404
-1533.1690 F 385
-1533.1690 B 302 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < libEmbeddedSystemAUs.dylib`_ZN10AURemoteIOD2Ev < libEmbeddedSystemAUs.dylib`_ZN5ausdk13ComponentBase8AP_CloseEPv < AudioToolboxCore`AudioComponentInstanceDispose < AVFAudio`_ZN17AUInterfaceBaseV3D2Ev < AVFAudio`_ZN15AUInterfaceIOV3D0Ev < AVFAudio`_ZN13AVAudioIOUnitD2Ev < AVFAudio`_ZN13AVAudioIOUnitD0Ev < AVFAudio`-[AVAudioEngine dealloc] < Untitled Project.debug.dylib`$s16Untitled_Project16MotoreInterpreteCfETo < libobjc.A.dylib`_ZL27object_cxxDestructFromClassP11objc_objectP10objc_class < libobjc.A.dylib`_ZL38objc_destructInstance_nonnull_realizedP11objc_object < libobjc.A.dylib`_objc_rootDealloc < Untitled Project.debug.dylib`$s7SwiftUI11StateObjectV7StorageOy16Untitled_Project16MotoreInterpreteC_GWOe < Untitled Project.debug.dylib`__swift_closure_destructor < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < Untitled Project.debug.dylib`__swift_closure_destructor.437 < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < Untitled Project.debug.dylib`__swift_closure_destructor.16 < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < Untitled Project.debug.dylib`$sxq_Ri_zRi0_zRi__Ri0__r0_lyxxIsegnn_SgSQRzlWOh < Untitled Project.debug.dylib`$s16Untitled_Project11ValoreDettoCfd < Untitled Project.debug.dylib`$s16Untitled_Project11ValoreDettoCfZ < libswift_Concurrency.dylib`_ZL31swift_task_deinitOnExecutorImplPvPU9swiftcallFvS_EN5swift17SerialExecutorRefEm < Untitled Project.debug.dylib`swift_task_deinitOnExecutorMainActorBackDeploy < Untitled Project.debug.dylib`$s16Untitled_Project11ValoreDettoCfD < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_21SideTableRefCountBitsEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS1_j < SwiftUICore`$s7SwiftUI18StoredLocationBaseC4Data33_4F21368B1C1680817451AC25B55A8D48LLVwxx < libswiftCore.dylib`swift_arrayDestroy < libswiftCore.dylib`$sSp12deinitialize5countSvSi_tF < SwiftUICore`$s15Synchronization5_CellVAARi_zrlEfD < SwiftUICore`$s7SwiftUI18StoredLocationBaseCfd < SwiftUICore`$s7SwiftUI14StoredLocationCfD < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < Untitled Project.debug.dylib`__swift_closure_destructor.28 < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < SwiftUICore`$s7SwiftUI25_AppearanceActionModifierV9MergedBox33_3EDE22C3B37C9BBEF12EC9D1A4B340F3LLCfd < SwiftUICore`$s7SwiftUI25_AppearanceActionModifierV9MergedBox33_3EDE22C3B37C9BBEF12EC9D1A4B340F3LLCfD < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < libswiftCore.dylib`swift_arrayDestroy < libswiftCore.dylib`$ss23_ContiguousArrayStorageCfD < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < SwiftUICore`__swift_closure_destructor.2 < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < SwiftUICore`$s7SwiftUI11UpdateGroupC15dispatchActionsyyF < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtFyyXEfU_ < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtF < SwiftUICore`$s7SwiftUI13ViewGraphHostC16displayLinkTimer33_49A76CA1B5E4F66260081F1C9EDD4305LL9timestamp15targetTimestamp13isAsyncThreadyAA4TimeV_AJSbtF < SwiftUICore`$s7SwiftUI20ViewGraphDisplayLinkC07displayF5Timer33_49A76CA1B5E4F66260081F1C9EDD4305LLyySo09CADisplayF0CF < SwiftUICore`$s7SwiftUI20ViewGraphDisplayLinkC07displayF5Timer33_49A76CA1B5E4F66260081F1C9EDD4305LLyySo09CADisplayF0CFTo < QuartzCore`_ZN2CA7Display15DisplayLinkItem9dispatch_ERNS_8SignPost8IntervalILNS2_11CAEventCodeE835322056EEE < QuartzCore`_ZN2CA7Display11DisplayLink14dispatch_itemsEyyy
-1533.3518 F 51
-1533.5179 F 133
-1533.6330 G orecchio interprete 6981 chiesto: voluto false dietro false chiusa true
-1533.6435 G orecchio interprete 6981 congedato: voluto false
-1533.6623 F 144
-1533.6670 G orecchio via 6981
-1535.7182 E {"accese":"","attesa":0.10000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete"}
-1535.7984 F 81
-1535.7984 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezInterprete n1 accInterprete navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1535.8521 I volo Interprete sua 0.1: davanti Interprete
-1535.8800 F 82
-1536.1794 F 227
-1536.1794 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1536.3673 F 188
-1536.4172 F 50
-1536.4172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1536.5673 F 150
-1536.7173 F 150
-1536.7663 G orecchio interprete 7511 chiesto: voluto false dietro true chiusa false
-1536.7672 F 50
-1536.9220 F 138
+1602.8839 F 50
+1603.0006 F 47
+1603.2172 F 83
+1603.5006 F 50
+1603.7474 F 130
+1603.7474 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1603.8507 F 50
+1603.9505 F 83
+1604.0506 F 74
+1604.1174 F 49
+1604.2527 F 84
+1604.2527 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 accProfiler navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1604.5028 I volo Profiler dietro 0.1: davanti Profiler
+1604.5047 F 252
+1604.5046 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 accProfiler navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1604.5203 G orecchio interprete 4488 congedato: voluto true
+1604.8053 G orecchio via 4488
+1605.0850 F 580
+1605.0850 B 340 AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG8Subgraph6updateEj < SwiftUICore`$s7SwiftUI9GraphHostC17flushTransactionsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14_renderForTest8intervalySd_tFyAA9GraphHostCXEfU_ < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlFqd__AA0cD0CXEfU_TA < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE07_updatecD04bodyqd__Sgqd__AA0cD0CXE_tlF < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlF < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_ < UIKitCore`__swift_closure_destructor.95 < UIKitCore`__swift_closure_destructor.5 < UIKitCore`__swift_closure_destructor < SwiftUICore`$s7SwiftUI11UpdateGroupC19dispatchImmediately6reason_xAA16CustomEventTraceV06ActionI4TypeO6ReasonOSg_xyXEtlF < SwiftUICore`$s7SwiftUI19ViewGraphHostUpdateV19dispatchImmediatelyyxxyXElFZ < UIKitCore`__swift_closure_destructor < UIKitCore`__swift_closure_destructor.182 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x103059e80
+1605.0849 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1605.1339 F 49
+1605.1339 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1605.2840 F 150
+1605.3840 F 100
+1605.4340 F 50
+1605.5006 F 67
+1605.5506 F 50
+1605.7339 F 183
+1607.5006 F 50
+1607.8702 E {"accese":"Meteo","attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+1607.8776 F 210
+1607.8776 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1607.9221 G orecchio ? 8561 congedato: voluto false
+1607.9570 G orecchio via 8561
+1607.9672 F 90
+1607.9672 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1608.0529 F 86
+1608.1507 F 71
+1608.2174 F 50
+1608.3006 F 58
