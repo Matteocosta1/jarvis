@@ -106,3 +106,41 @@
 1785.7863 E {"dove":"82,722 46×18","ferma-ms":150,"ok":true,"prova":"ws-tocco","tasto":"Denim"}
 1787.3386 E {"chi":"Denim","dove":"139","ok":true,"pagina":448,"prova":"ws-auto-vista"}
 1790.4335 E {"dove":"82,541 76×18","ferma-ms":150,"ok":true,"prova":"ws-tocco","tasto":"Gestionale"}
+1792.6150 E {"chi":"Gestionale","dove":"139","ok":true,"pagina":448,"prova":"ws-riga-vista"}
+1796.3320 E {"dove":"318,547 47×22","ferma-ms":116,"ok":true,"prova":"ws-tocco","tasto":"Costruisci ora Gestionale"}
+1798.4418 E {"chi":"Costruisci ora Gestionale","dove":"139","ok":true,"pagina":448,"prova":"ws-riga-vista"}
+1803.2112 E {"davanti":"Obiettivi","ok":true,"prova":"ws-obiettivi"}
+1804.8598 E {"dove":"40,565 313×38","ferma-ms":902,"ok":false,"prova":"ws-tocco","tasto":"Cosa cerco"}
+1806.6436 E {"ok":true,"prova":"ws-obi-tastiera","sotto":253,"tastiera":524,"tasto":"Crea"}
+1806.6450 E {"ok":true,"prova":"ws-obi-tastiera","sotto":253,"tastiera":524,"tasto":"Detta"}
+1811.8353 E {"dove":"(7.0, 637.6666666666666, 379.0, 110.33333333333337)","lunga":1017,"ok":true,"prova":"ws-chat-c'è"}
+1814.1356 E {"come":"chat in giù","da":"200,671","fatti":-243,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+1816.7878 E {"come":"chat in su","da":"200,724","fatti":372,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+1819.4545 E {"come":"chat in giù","da":"200,671","fatti":-374,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+1821.7724 E {"come":"chat in su","da":"200,724","fatti":243,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+1823.6804 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":800}
+1825.5832 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":800}
+1827.5056 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":800}
+1829.4251 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":800}
+1830.9099 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":1200}
+1832.3697 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":1200}
+1833.8544 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":1200}
+1835.3277 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":1200}
+1836.6928 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":1800}
+1838.1014 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":1800}
+1839.4871 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":1800}
+1840.9126 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":1800}
+1842.4042 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":2600}
+1843.8823 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":2600}
+1845.3663 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":2600}
+1846.8529 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":2600}
+1847.5009 E {"come":"chat in giù","da":"200,671","fatti":0,"ok":false,"pan":"0 1","prima":453,"prova":"ws-colpo","velocità":4000}
+1848.1341 E {"come":"chat in su","da":"200,724","fatti":0,"ok":false,"pan":"0 1","prima":453,"prova":"ws-colpo","velocità":4000}
+1848.7761 E {"come":"chat in giù","da":"200,671","fatti":0,"ok":false,"pan":"0 1","prima":453,"prova":"ws-colpo","velocità":4000}
+1849.4191 E {"come":"chat in su","da":"200,724","fatti":0,"ok":false,"pan":"0 1","prima":453,"prova":"ws-colpo","velocità":4000}
+1851.1752 E {"colpi":1,"come":"corto","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":0}
+1852.9755 E {"colpi":1,"come":"lungo","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":1}
+1854.4842 E {"colpi":1,"come":"svelto","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":1}
+1857.3760 E {"colpi":1,"come":"piano","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":1}
+1859.1353 E {"colpi":1,"come":"in diagonale","mossa":-238,"ok":true,"prova":"ws-chat-swipe","tolti":0}
+1860.9344 E {"colpi":1,"come":"a destra","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":0}

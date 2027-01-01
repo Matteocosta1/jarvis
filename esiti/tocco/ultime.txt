@@ -1,40 +1,40 @@
-1784.7734 F 106
-1784.8962 F 123
-1785.0647 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (105.0, 731.6666666666666) dentro false foglio false stato 0
-1785.0651 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (105.0, 731.6666666666666) dentro false foglio false stato 0
-1785.0329 T giu 105.0 731.7 arrivato 1785.0662
-1785.0996 T su 105.0 731.7 arrivato 1785.1193
-1785.1193 M 0
-1785.1203 P tick
-1785.2006 F 100
-1785.3340 F 117
-1785.4008 F 50
-1785.7672 F 150
-1785.7863 E {"dove":"82,722 46×18","ferma-ms":150,"ok":true,"prova":"ws-tocco","tasto":"Denim"}
-1785.9506 F 150
-1786.1340 F 166
-1786.4843 F 50
-1786.6174 F 49
-1786.9506 F 82
-1787.1027 F 136
-1787.2274 F 125
-1787.3386 E {"chi":"Denim","dove":"139","ok":true,"pagina":448,"prova":"ws-auto-vista"}
-1787.4506 F 65
-1787.5506 F 48
-1787.9520 F 67
-1788.4673 F 45
-1789.0506 F 67
-1789.1173 F 48
-1789.3845 F 231
-1789.5446 F 53
-1789.5903 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (120.0, 550.6666666666666) dentro false foglio false stato 0
-1789.5904 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (120.0, 550.6666666666666) dentro false foglio false stato 0
-1789.5812 T giu 120.0 550.7 arrivato 1789.5911
-1789.6479 T su 120.0 550.7 arrivato 1789.6515
-1789.6516 M 0
-1789.6531 P tick
-1789.8340 F 116
-1789.8839 F 50
-1790.0005 F 50
-1790.2839 F 150
-1790.4335 E {"dove":"82,541 76×18","ferma-ms":150,"ok":true,"prova":"ws-tocco","tasto":"Gestionale"}
+1849.5906 T giu 330.0 692.7 arrivato 1849.6050
+1850.0406 T su 260.0 692.7 arrivato 1850.0509
+1850.0510 M 25
+1851.1752 E {"colpi":1,"come":"corto","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":0}
+1851.3710 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 692.6666666666666) dentro false foglio false stato 0
+1851.3711 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (330.0, 692.6666666666666) dentro false foglio false stato 0
+1851.3512 T giu 330.0 692.7 arrivato 1851.3715
+1851.8512 T su 100.0 692.7 arrivato 1851.8679
+1851.8679 M 28
+1852.1598 F 59
+1852.9755 E {"colpi":1,"come":"lungo","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":1}
+1853.1541 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 692.6666666666666) dentro false foglio false stato 0
+1853.1542 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (330.0, 692.6666666666666) dentro false foglio false stato 0
+1853.1467 T giu 330.0 692.7 arrivato 1853.1545
+1853.3467 T su 90.0 692.7 arrivato 1853.3512
+1853.3512 M 7
+1854.4842 E {"colpi":1,"come":"svelto","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":1}
+1854.6884 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 692.6666666666666) dentro false foglio false stato 0
+1854.6885 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (330.0, 692.6666666666666) dentro false foglio false stato 0
+1854.6771 T giu 330.0 692.7 arrivato 1854.6890
+1856.2271 T su 110.0 692.7 arrivato 1856.2343
+1856.2344 M 90
+1857.3760 E {"colpi":1,"come":"piano","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":1}
+1857.5721 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 692.6666666666666) dentro false foglio false stato 0
+1857.5722 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (330.0, 692.6666666666666) dentro false foglio false stato 0
+1857.5523 T giu 330.0 692.7 arrivato 1857.5728
+1858.0023 T su 220.0 792.7 arrivato 1858.0176
+1858.0177 M 25
+1859.1353 E {"colpi":1,"come":"in diagonale","mossa":-238,"ok":true,"prova":"ws-chat-swipe","tolti":0}
+1859.3205 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (60.0, 692.6666666666666) dentro false foglio false stato 0
+1859.3205 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (60.0, 692.6666666666666) dentro false foglio false stato 0
+1859.3145 T giu 60.0 692.7 arrivato 1859.3210
+1859.8145 T su 280.0 692.7 arrivato 1859.8343
+1859.8344 M 22
+1860.9344 E {"colpi":1,"come":"a destra","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":0}
+1861.1209 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 692.6666666666666) dentro false foglio false stato 0
+1861.1209 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (330.0, 692.6666666666666) dentro false foglio false stato 0
+1861.1132 T giu 330.0 692.7 arrivato 1861.1215
+1861.6132 T su 100.0 692.7 arrivato 1861.6175
+1861.6175 M 18
