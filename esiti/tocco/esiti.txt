@@ -126,3 +126,18 @@
 893.9252 I volo Sentinella sua 1.1: davanti Sentinella
 898.0615 E {"accese":"Meteo","attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
 898.7679 I volo Sentinella dietro 1.6: davanti Sentinella
+903.3782 E {"accese":"Meteo","attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+904.0400 I volo Sentinella chiusa 1.6: davanti Sentinella
+908.6593 E {"accese":"","attesa":1.6000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+908.7880 I volo Sentinella sua 1.6: davanti Sentinella
+913.4602 E {"accese":"Meteo","attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+915.6036 I finita volo in 421.0 s, fotogrammi 14630
+915.6039 I prova aperture
+924.7738 E {"ok":true,"poi-max":457,"poi-su":141,"poi-tot":1016,"prima-max":1775,"prima-su":2746,"prima-tot":3654,"prova":"apertura","sez":"impostazioni"}
+933.5843 E {"ok":true,"poi-max":148,"poi-su":156,"poi-tot":761,"prima-max":124,"prima-su":242,"prima-tot":637,"prova":"apertura","sez":"meteo"}
+942.3122 E {"ok":true,"poi-max":491,"poi-su":221,"poi-tot":1531,"prima-max":198,"prima-su":231,"prima-tot":252,"prova":"apertura","sez":"spesa"}
+951.2612 E {"ok":true,"poi-max":134,"poi-su":191,"poi-tot":1137,"prima-max":217,"prima-su":316,"prima-tot":1414,"prova":"apertura","sez":"costi"}
+959.9523 E {"ok":true,"poi-max":115,"poi-su":144,"poi-tot":505,"prima-max":453,"prima-su":280,"prima-tot":839,"prova":"apertura","sez":"briefing"}
+970.0937 E {"ok":true,"poi-max":233,"poi-su":197,"poi-tot":1376,"prima-max":372,"prima-su":477,"prima-tot":1579,"prova":"apertura","sez":"email"}
+981.3743 E {"ok":true,"poi-max":247,"poi-su":333,"poi-tot":1274,"prima-max":435,"prima-su":301,"prima-tot":1148,"prova":"apertura","sez":"messaggi"}
+990.2582 E {"ok":true,"poi-max":206,"poi-su":174,"poi-tot":1434,"prima-max":283,"prima-su":343,"prima-tot":1458,"prova":"apertura","sez":"telefono"}

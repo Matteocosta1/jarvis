@@ -1,40 +1,40 @@
-891.9373 G orecchio sentinella 3105 congedato: voluto false
-891.9409 G orecchio via 3105
-893.7812 E {"accese":"","attesa":1.1000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
-893.8219 F 55
-893.8787 F 57
-893.8787 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 accSentinella navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-893.9252 I volo Sentinella sua 1.1: davanti Sentinella
-893.9452 F 66
-894.0507 F 49
-894.1195 F 47
-894.3432 F 59
-894.4565 F 113
-894.4565 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 accSentinella navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-894.5340 F 77
-895.1012 F 67
-895.1011 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-895.2242 F 123
-895.2242 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-895.3348 F 110
-895.5019 F 71
-895.6844 F 48
-895.7172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-895.8024 F 52
-895.9342 F 67
-898.0615 E {"accese":"Meteo","attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
-898.1224 G orecchio sentinella 3922 congedato: voluto false
-898.1367 F 86
-898.1367 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-898.1425 G orecchio via 3922
-898.6927 F 125
-898.6927 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 accSentinella navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-898.7679 I volo Sentinella dietro 1.6: davanti Sentinella
-898.8172 F 125
-898.9221 F 63
-898.9684 F 46
-898.9683 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 accSentinella navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-899.0442 F 76
-899.1412 F 55
-899.2874 F 114
-899.3520 F 65
+988.9843 F 116
+989.2674 F 207
+989.2673 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTelefono n1 accTelefono navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+989.3537 F 86
+989.4173 F 64
+989.5438 F 87
+989.6623 F 95
+989.7577 F 95
+989.8806 F 47
+989.9508 F 70
+990.0475 F 97
+990.1037 F 56
+990.2006 F 97
+990.2582 E {"ok":true,"poi-max":206,"poi-su":174,"poi-tot":1434,"prima-max":283,"prima-su":343,"prima-tot":1458,"prova":"apertura","sez":"telefono"}
+990.2619 F 61
+990.3682 F 106
+990.5976 F 64
+990.7907 F 90
+991.2697 F 51
+991.8215 F 54
+992.0196 F 52
+992.3341 F 182
+992.3340 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+992.4893 F 83
+992.6039 F 76
+992.8887 F 70
+993.0605 F 109
+993.1673 F 107
+993.2729 F 106
+993.3769 F 104
+993.4850 F 108
+993.7395 F 55
+993.9368 F 197
+993.9368 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezDiario n1 accDiario navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+993.9958 F 58
+994.1031 F 108
+994.2359 F 82
+994.3175 F 48
+994.5701 F 253
+994.7506 F 180
