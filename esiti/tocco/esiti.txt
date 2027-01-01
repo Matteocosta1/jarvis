@@ -27,3 +27,6 @@
 639.8372 E {"ascolta":false,"attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":false,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Meteo"}
 644.2301 E {"attesa":0.5,"davanti":"Interprete","microfono":true,"modo":"chiusa","ok":false,"prova":"volo","sentinella":false,"sez":"Interprete"}
 651.8845 E {"ascolta":false,"attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":false,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Meteo"}
+656.8491 E {"attesa":1.1000000000000001,"davanti":"Interprete","microfono":true,"modo":"chiusa","ok":false,"prova":"volo","sentinella":false,"sez":"Interprete"}
+665.0664 E {"ascolta":true,"attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+670.2792 E {"attesa":1.6000000000000001,"davanti":"Interprete","microfono":true,"modo":"chiusa","ok":false,"prova":"volo","sentinella":false,"sez":"Interprete"}

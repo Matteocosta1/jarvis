@@ -1,40 +1,40 @@
-641.1448 F 78
-641.4005 F 181
-642.0173 F 71
-643.0459 F 78
-643.1545 F 51
-644.0339 F 48
-644.1740 F 63
-644.2301 E {"attesa":0.5,"davanti":"Interprete","microfono":true,"modo":"chiusa","ok":false,"prova":"volo","sentinella":false,"sez":"Interprete"}
-644.3476 F 129
-644.7974 F 89
-644.8839 F 45
-645.1306 F 63
-646.4002 F 565
-646.4002 B 321 0x10278fe98 < 0x1027927b4 < 0x1027927b4 < 0x102791d94 < 0x10276cec8 < 0x1027761d8 < 0x10275ef5c < 0x102776094 < 0x102776358 < libsystem_trace.dylib`_os_activity_stream_reflect < libsystem_trace.dylib`_os_log_impl_stream < libsystem_trace.dylib`_os_log_impl_flatten_and_send < libsystem_trace.dylib`_os_log < libsystem_trace.dylib`_os_log_impl < libEmbeddedSystemAUs.dylib`_ZN10AURemoteIO10InitializeEv < libEmbeddedSystemAUs.dylib`_ZN5ausdk6AUBase12DoInitializeEv < libEmbeddedSystemAUs.dylib`_ZN5ausdkL18AUMethodInitializeEPv < AudioToolboxCore`AudioUnitInitialize < AudioToolboxCore`-[AUAudioUnitV2Bridge allocateRenderResourcesAndReturnError:] < AVFAudio`_ZN17AUInterfaceBaseV310InitializeEv < AVFAudio`_ZN17AVAudioIONodeImpl14GetInputFormatEm < AVFAudio`-[AVAudioNode inputFormatForBus:] < AVFAudio`_ZN17AVAudioEngineImpl15UpdateInputNodeEb < AVFAudio`-[AVAudioEngine inputNode] < Untitled Project.debug.dylib`$s16Untitled_Project16MotoreInterpreteC12fermaAscolto33_D2534476EF8ED1C9734216361104EF05LLyyF < Untitled Project.debug.dylib`$s16Untitled_Project16MotoreInterpreteC5fermayyF < Untitled Project.debug.dylib`$s16Untitled_Project10InterpreteV4bodyQrvgyycfU8_ < Untitled Project.debug.dylib`$s16Untitled_Project11PausaDietroV4body7contentQr7SwiftUI21_ViewModifier_ContentVyACG_tFySb_SbtcfU_ < SwiftUICore`$s7SwiftUI21_ValueActionModifier2V04sendD03oldyACyxGSg_tF < SwiftUICore`$s7SwiftUI21ValueActionDispatcherV06updateC0yyFyycfU0_TA < SwiftUICore`$s7SwiftUI6UpdateO6ActionV14callAsFunctionyyF < SwiftUICore`$s7SwiftUI6UpdateO15dispatchActionsyyFZ < SwiftUICore`$s7SwiftUI6UpdateO3endyyFZ < SwiftUICore`$sSo9NSRunLoopC7SwiftUIE11addObserveryyyycFZySo05CFRunbF3RefaSg_So0gB8ActivityVSvSgtcfU_Tf4ddd_n < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__ < CoreFoundation`__CFRunLoopDoObservers < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1027593d4 < 0x1024f2b98
-646.4002 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-646.7281 F 328
-646.7525 B 314 libswiftCore.dylib`swift_retain < SwiftUICore`$s7SwiftUI6UpdateO5beginyyFZTf4d_n < SwiftUICore`$sSo9NSRunLoopC7SwiftUIE11addObserveryyyycFZySo05CFRunbF3RefaSg_So0gB8ActivityVSvSgtcfU_Tf4ddd_n < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__ < CoreFoundation`__CFRunLoopDoObservers < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1027593d4 < 0x1024f2b98
-646.8674 F 71
-646.9727 F 64
-647.0506 F 78
-647.1525 F 66
-647.1525 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-647.3765 F 224
-647.5182 F 142
-649.6479 F 81
-651.8845 E {"ascolta":false,"attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":false,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Meteo"}
-651.9942 F 127
-651.9941 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-652.6579 F 274
-652.6579 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezInterprete n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-652.8340 F 176
-652.8705 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezInterprete n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-652.9593 F 74
-653.0636 F 62
-653.1218 F 58
-653.1937 F 72
-653.2424 F 49
-653.3112 F 69
-653.3895 F 78
-653.4673 F 78
+667.0202 F 118
+667.1921 F 62
+667.3282 F 109
+667.4548 F 127
+667.5344 F 49
+667.5802 F 46
+667.6412 F 61
+667.8006 F 48
+667.8519 F 51
+668.0407 F 57
+668.6676 F 54
+669.1017 F 83
+669.2131 F 49
+669.3296 F 69
+669.4194 F 66
+669.4926 F 53
+669.7413 F 56
+669.9888 F 48
+670.1810 F 46
+670.2792 E {"attesa":1.6000000000000001,"davanti":"Interprete","microfono":true,"modo":"chiusa","ok":false,"prova":"volo","sentinella":false,"sez":"Interprete"}
+670.5177 F 49
+670.8310 F 46
+670.9977 F 53
+671.0878 F 62
+671.2041 F 54
+671.2705 F 66
+671.4352 F 50
+671.7398 F 47
+672.2340 F 49
+672.4975 F 59
+672.7363 F 67
+673.2519 F 64
+673.4528 F 48
+673.7442 F 49
+673.8506 F 66
+673.9672 F 50
+674.1672 F 74
+674.2839 F 83
+674.7350 F 48
+675.0276 F 208
