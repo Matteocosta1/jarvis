@@ -66,3 +66,15 @@
 875.5840 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"spesa","davanti":"Spesa","fermo":108,"frase":"togli l'audio del Mac","ok":true,"prova":"incrocio","resta":"Spesa","si":"","stato":""}
 880.4562 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"spesa","davanti":"Spesa","fermo":106,"frase":"manca qualcosa?","ok":true,"prova":"incrocio","resta":"Spesa","si":"","stato":""}
 885.2750 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"spesa","davanti":"Spesa","fermo":119,"frase":"aggiungi un evento","ok":true,"prova":"incrocio","resta":"Spesa","si":"","stato":""}
+890.1209 E {"attesa":"app","attiva":true,"chi":"app","con":"spesa","davanti":"Spesa","fermo":93,"frase":"aggiungi il burro","ok":false,"prova":"incrocio","resta":"Spesa","si":"","stato":"Sezione Spesa. da comprare: latte, uova, pane, pasta, caffè"}
+895.6772 E {"attesa":"app","attiva":true,"chi":"app","con":"spesa","davanti":"Messaggi","fermo":225,"frase":"apri WhatsApp","ok":true,"prova":"incrocio","resta":"Messaggi","si":"","stato":""}
+900.5937 E {"attesa":"app","attiva":true,"chi":"app","con":"spesa","davanti":"Spesa","fermo":125,"frase":"sì, mandala","ok":true,"prova":"incrocio","resta":"Spesa","si":"fatta","stato":""}
+905.5418 E {"attesa":"app","attiva":true,"chi":"app","con":"cuore","davanti":"Cuore","fermo":53,"frase":"va bene","ok":true,"prova":"incrocio","resta":"Cuore","si":"fatta","stato":""}
+910.4301 E {"attesa":"app","attiva":true,"chi":"app","con":"briefing","davanti":"Briefing","fermo":72,"frase":"vai","ok":true,"prova":"incrocio","resta":"Briefing","si":"fatta","stato":""}
+915.3393 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"Meteo","fermo":68,"frase":"spegni la sentinella","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+920.1759 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"Meteo","fermo":87,"frase":"chiudi la sentinella","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+925.3558 E {"attesa":"app","attiva":true,"chi":"app","con":"github","davanti":"-","fermo":249,"frase":"indietro","ok":true,"prova":"incrocio","resta":"-","si":"","stato":""}
+930.0327 E {"attesa":"app","attiva":true,"chi":"app","con":"github","davanti":"GitHub","fermo":624,"frase":"apri la prima","ok":true,"prova":"incrocio","resta":"GitHub","si":"","stato":"Sezione GitHub. repository aperto: prova-uno · dettaglio a schermo: {\"attivita\":[{\"commit\":0,\"giorno\":\"2027-01-01\"},{\"commit\":2,\"giorno\":\"2026-12-31\"},{\"commit\""}
+934.9144 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"supabase","davanti":"Supabase","fermo":155,"frase":"ultimi commit","ok":true,"prova":"incrocio","resta":"Supabase","si":"","stato":""}
+939.8331 E {"attesa":"app","attiva":true,"chi":"app","con":"supabase","davanti":"Supabase","fermo":177,"frase":"ultimi 3 giorni","ok":true,"prova":"incrocio","resta":"Supabase","si":"","stato":""}
+944.8062 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"vitals","davanti":"Vitals","fermo":283,"frase":"ultimi commit di JARVIS","ok":true,"prova":"incrocio","resta":"Vitals","si":"","stato":""}

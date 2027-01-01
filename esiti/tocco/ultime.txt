@@ -1,40 +1,40 @@
-872.0281 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-872.2172 F 189
-872.3639 F 147
-872.4172 F 53
-872.5224 F 52
-872.6770 F 76
-872.8177 F 141
-872.8454 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-874.3141 F 46
-874.7439 F 108
-874.8755 F 58
-875.5840 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"spesa","davanti":"Spesa","fermo":108,"frase":"togli l'audio del Mac","ok":true,"prova":"incrocio","resta":"Spesa","si":"","stato":""}
-875.7672 F 197
-875.7672 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-876.8880 F 120
-876.8879 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-877.1006 F 213
-877.2589 F 141
-877.3840 F 56
-877.4339 F 50
-877.5097 F 76
-877.5450 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-879.6083 F 106
-880.4562 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"spesa","davanti":"Spesa","fermo":106,"frase":"manca qualcosa?","ok":true,"prova":"incrocio","resta":"Spesa","si":"","stato":""}
-880.5510 F 113
-880.5509 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-880.6075 F 56
-881.1557 F 53
-881.2174 F 62
-881.7027 F 85
-881.7026 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-881.7846 F 82
-881.9369 F 106
-882.0463 F 58
-882.1729 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-882.3847 F 67
-882.4563 F 72
-884.4372 F 119
-884.5872 F 87
-885.2750 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"spesa","davanti":"Spesa","fermo":119,"frase":"aggiungi un evento","ok":true,"prova":"incrocio","resta":"Spesa","si":"","stato":""}
+942.8786 F 641
+942.8786 B 308 libsystem_kernel.dylib`__psynch_cvwait < libsystem_pthread.dylib`_pthread_cond_wait < libc++.1.dylib`_ZNSt3__118condition_variable4waitERNS_11unique_lockINS_5mutexEEE < RenderBox`_ZN2RB13ImageProvider10wait_phaseENS0_5PhaseE < RenderBox`_ZN2RB13ImageProvider20copy_image_block_setEP15CGImageProviderRK6CGRectRK6CGSizePK14__CFDictionary < CoreGraphics`imageProvider_retain_data < CoreGraphics`CGDataProviderRetainData < CoreGraphics`provider_for_destination_retain_data < CoreGraphics`CGDataProviderRetainData < CoreGraphics`CGAccessSessionCreate < CoreGraphics`img_data_lock < CoreGraphics`CGSImageDataLock < CoreGraphics`ripc_AcquireRIPImageData < CoreGraphics`ripc_DrawImage < CoreGraphics`CGContextDrawImageWithOptions < CoreGraphics`CGContextDrawImage < SceneKit`C3DCreateCGBitmapContextRefFromCGImageRef < SceneKit`C3DImageCacheBitmap < SceneKit`-[SCNMaterialProperty _updateC3DImageWithContents:] < Untitled Project.debug.dylib`$s16Untitled_Project18OlogrammaOrganismoC9etichetta33_A199FCF0A341CAE467567E6B11A9955CLLySo7SCNNodeCSgSS_AA12EtichettaOloV5StileOs5SIMD3VySfGtF < Untitled Project.debug.dylib`$s16Untitled_Project18OlogrammaOrganismoC8aggiornayyAA04DatiD0VF < Untitled Project.debug.dylib`$s16Untitled_Project17PannelloOrganismoV4bodyQrvgyAA04DatiD0V_AFtcfU5_ < SwiftUICore`$s7SwiftUI21_ValueActionModifier2V04sendD03oldyACyxGSg_tF < SwiftUICore`$s7SwiftUI21ValueActionDispatcherV06updateC0yyFyycfU0_TA < SwiftUICore`$s7SwiftUI6UpdateO6ActionV14callAsFunctionyyF < SwiftUICore`$s7SwiftUI6UpdateO15dispatchActionsyyFZ < SwiftUICore`$s7SwiftUI6UpdateO3endyyFZ < SwiftUICore`$sSo9NSRunLoopC7SwiftUIE11addObserveryyyycFZySo05CFRunbF3RefaSg_So0gB8ActivityVSvSgtcfU_Tf4ddd_n < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__ < CoreFoundation`__CFRunLoopDoObservers < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1022253d4 < 0x1023dab98
+942.9339 F 55
+942.9339 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezVitals n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+943.0442 F 88
+943.1251 F 81
+943.1839 F 59
+943.2339 F 50
+943.3293 F 95
+943.3840 F 55
+943.4674 F 83
+943.5339 F 67
+943.7690 F 123
+944.0296 F 217
+944.1338 F 104
+944.4172 F 283
+944.5042 F 51
+944.5628 F 59
+944.6215 F 59
+944.7132 F 61
+944.8062 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"vitals","davanti":"Vitals","fermo":283,"frase":"ultimi commit di JARVIS","ok":true,"prova":"incrocio","resta":"Vitals","si":"","stato":""}
+944.9530 F 179
+944.9529 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+945.1174 F 164
+945.2839 F 166
+945.3340 F 50
+945.4011 F 67
+945.4552 F 55
+945.5371 F 82
+945.6762 F 139
+945.7538 F 78
+945.8403 F 56
+945.9127 F 72
+946.0172 F 104
+946.1098 F 93
+946.7356 F 626
+946.7356 B 316 AttributeGraph`_ZN2AG16LayoutDescriptor7CompareclEPKhS3_S3_mmj < AttributeGraph`_ZN2AG16LayoutDescriptor7compareEPKhS2_S2_mj < AttributeGraph`_ZN2AG16LayoutDescriptor7compareEPKhS2_S2_mj < AttributeGraph`AGGraphSetOutputValue < SwiftUICore`$s14AttributeGraph4RulePAAE14_updateDefaultyySvFZySPy5ValueQzGXEfU_ < SwiftUICore`$s14AttributeGraph4RulePAAE14_updateDefaultyySvFZySPy5ValueQzGXEfU_TA < SwiftUICore`$ss17withUnsafePointer2to_q0_x_q0_SPyxGq_YKXEtq_YKs5ErrorR_Ri_zRi_0_r1_lF < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA4RuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_ < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG8Subgraph6updateEj < SwiftUICore`$s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm < SwiftUICore`$s7SwiftUI9GraphHostC17flushTransactionsyyF < SwiftUICore`$s7SwiftUI9GraphHostC16asyncTransaction_2id8mutation5style14mayDeferUpdates6UInt32VAA0F0V_AL2IDVxAA01_C14Mutation_StyleOSbtAA0cO0RzlFAA012InvalidatingcO0V_TB5 < SwiftUICore`$s7SwiftUI31AttributeInvalidatingSubscriberC010invalidateC033_793D6F3A821DF9AD951A5651887F0D07LLyyF < SwiftUICore`$s7SwiftUI31AttributeInvalidatingSubscriberC7receivey7Combine11SubscribersO6DemandV6OutputQzFTf4dn_n < SwiftUICore`$s7SwiftUI31AttributeInvalidatingSubscriberCyxG7Combine0E0AaeFP7receiveyAE11SubscribersO6DemandV5InputQzFTW < SwiftUICore`$s7SwiftUI20SubscriptionLifetimeC10Connection33_6C59EBF8CD01332EB851D19EA2F31D6BLLV7receivey7Combine11SubscribersO6DemandV6OutputQzF < Combine`$s7Combine25ObservableObjectPublisherC5Inner33_40FA7804DFFDD9097A0F4AE4A5702932LLC4sendyyF < Combine`$s7Combine25ObservableObjectPublisherC4sendyyF < Combine`$s7Combine16PublishedSubjectC4sendyyxF < Combine`$s7Combine9PublishedV18_enclosingInstance7wrapped7storagexqd___s24ReferenceWritableKeyPathCyqd__xGAHyqd__ACyxGGtcRld__CluisZyyXEfU_ < Combine`$s7Combine9PublishedV12withMutation2of7keyPath7storage5applyyqd___s020ReferenceWritableKeyG0Cyqd__xGAJyqd__ACyxGGyyXEtRld__ClFZTf4nndnn_n < Combine`$s7Combine9PublishedV18_enclosingInstance7wrapped7storagexqd___s24ReferenceWritableKeyPathCyqd__xGAHyqd__ACyxGGtcRld__CluisZTf4ggggn_n < Combine`$s7Combine9PublishedV18_enclosingInstance7wrapped7storagexqd___s24ReferenceWritableKeyPathCyqd__xGAHyqd__ACyxGGtcRld__CluisZ < Untitled Project.debug.dylib`$s16Untitled_Project11RuotaCoronaC4vivoSbvs < Untitled Project.debug.dylib`$s16Untitled_Project11RuotaCoronaC6spegniyyF < Untitled Project.debug.dylib`$s16Untitled_Project10PalcoIconeC13sezioneApertayyF < Untitled Project.debug.dylib`$s16Untitled_Project11ContentViewV18sincronizzaSezioni33_A91C547AA0806D1F6F3DD5AF7E8FFC26LL5prima6adessoySayAA7SezioneOG_AJtF < Untitled Project.debug.dylib`$s16Untitled_Project11ContentViewV9collegata33_A91C547AA0806D1F6F3DD5AF7E8FFC26LLQrvgySayAA7SezioneOG_AHtcfU0_ < SwiftUICore`$s7SwiftUI21_ValueActionModifier2V04sendD03oldyACyxGSg_tF < SwiftUICore`$s7SwiftUI21ValueActionDispatcherV06updateC0yyFyycfU0_TA < SwiftUICore`$s7SwiftUI6UpdateO6ActionV14callAsFunctionyyF < SwiftUICore`$s7SwiftUI6UpdateO15dispatchActionsyyFZ < SwiftUICore`$s7SwiftUI6UpdateO3endyyFZ < SwiftUI`$s7SwiftUI16UIKitUpdateCycleO20addPreCommitObserveryyyycFZySvSg_SdSPySo15_UIUpdateTimingVGtcfU_ < SwiftUI`$sSvSgSdSPySo15_UIUpdateTimingVGIegyyy_AASdADIeyByyy_TR < UIKitCore`_UIUpdateSequenceRun < UIKitCore`schedulerStepScheduledMainSection < UIKitCore`runloopSourceCallback < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1022253d4 < 0x1023dab98
+946.7356 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+947.1339 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+947.3176 F 65
