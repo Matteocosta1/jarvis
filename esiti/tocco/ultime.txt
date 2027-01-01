@@ -1,40 +1,40 @@
-562.2339 F 70
-562.3505 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezInterprete n1 accInterprete navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-562.5338 F 62
-562.6689 F 68
-563.3655 F 215
-563.3654 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-563.4528 F 87
-563.4527 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-563.8672 F 50
-563.8840 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-564.0505 F 50
-566.2880 F 121
-566.2880 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezInterprete n2 accInterprete navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-566.4006 F 65
-566.5007 F 83
-566.5673 F 50
-566.6339 F 48
-569.1804 E {"accese":"Meteo","ascolta":true,"attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
-569.2283 F 61
-569.2283 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-569.4006 F 50
-569.7601 I volo Interprete chiusa 1.1: davanti Interprete
-569.7703 F 86
-569.7702 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezInterprete n1 accInterprete navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-570.0883 F 188
-570.1039 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezInterprete n1 accInterprete navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-570.1841 F 46
-570.3672 F 83
-570.9172 F 66
-570.9172 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-571.0341 F 50
-571.5672 F 117
-571.7339 F 167
-573.8858 E {"accese":"","attesa":1.1000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete"}
-573.9527 I volo Interprete sua 1.1: davanti Interprete
-573.9672 F 83
-573.9672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezInterprete n1 accInterprete navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-574.3172 F 50
-574.3507 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezInterprete n1 accInterprete navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-574.4506 F 67
+636.4505 F 50
+636.5339 F 66
+636.6006 F 50
+636.6839 F 50
+636.7673 F 62
+636.7838 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 accProfiler navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+636.8338 F 50
+636.9172 F 62
+637.0005 F 83
+637.3672 F 47
+637.5738 F 107
+637.5738 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+637.7172 F 50
+637.7839 F 50
+637.9672 F 48
+637.9849 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+638.0339 F 49
+638.1006 F 48
+638.2006 F 78
+640.4930 E {"accese":"Meteo","attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+640.5367 F 53
+640.5367 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+641.0200 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 accProfiler navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+641.0703 I volo Profiler dietro 1.6: davanti Profiler
+641.0709 F 51
+641.0708 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 accProfiler navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+641.1172 F 46
+641.3174 F 65
+641.3850 F 49
+641.4065 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 accProfiler navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+641.4672 F 61
+641.5339 F 48
+641.6174 F 62
+641.6863 F 52
+641.9672 F 47
+642.8012 F 117
+642.8012 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+643.0172 F 48
+643.0851 F 50
+643.2005 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
