@@ -1,11 +1,12 @@
-total 145808
-drwxr-xr-x  289 runner  wheel     9248 Jan  1 12:35 .
+total 153896
+drwxr-xr-x  306 runner  wheel     9792 Jan  1 12:36 .
 drwxrwxrwt   17 root    wheel      544 Jan  1 12:06 ..
 -rw-r--r--    1 runner  wheel     7417 Jan  1 12:22 controllo-blocchi.txt
 -rw-r--r--    1 runner  wheel   189699 Jan  1 12:07 foto-inizio.jpg
 -rw-r--r--    1 runner  wheel   186821 Jan  1 12:14 foto-sordo-1.jpg
 -rw-r--r--    1 runner  wheel   225299 Jan  1 12:25 foto-sordo-2.jpg
 -rw-r--r--    1 runner  wheel   348059 Jan  1 12:28 foto-sordo-3.jpg
+-rw-r--r--    1 runner  wheel   139032 Jan  1 12:36 foto-sordo-4.jpg
 -rw-r--r--    1 runner  wheel   246902 Jan  1 12:22 foto-tocca-app-11.jpg
 -rw-r--r--    1 runner  wheel   246484 Jan  1 12:22 foto-tocca-app-12.jpg
 -rw-r--r--    1 runner  wheel   246240 Jan  1 12:22 foto-tocca-app-13.jpg
@@ -24,6 +25,22 @@ drwxrwxrwt   17 root    wheel      544 Jan  1 12:06 ..
 -rw-r--r--    1 runner  wheel   245365 Jan  1 12:23 foto-tocca-app-34.jpg
 -rw-r--r--    1 runner  wheel   259499 Jan  1 12:23 foto-tocca-app-36.jpg
 -rw-r--r--    1 runner  wheel   246766 Jan  1 12:21 foto-tocca-app.jpg
+-rw-r--r--    1 runner  wheel   250191 Jan  1 12:35 foto-tocca-archivio-10.jpg
+-rw-r--r--    1 runner  wheel   250916 Jan  1 12:35 foto-tocca-archivio-11.jpg
+-rw-r--r--    1 runner  wheel   250917 Jan  1 12:35 foto-tocca-archivio-12.jpg
+-rw-r--r--    1 runner  wheel   250339 Jan  1 12:35 foto-tocca-archivio-13.jpg
+-rw-r--r--    1 runner  wheel   248639 Jan  1 12:35 foto-tocca-archivio-14.jpg
+-rw-r--r--    1 runner  wheel   248471 Jan  1 12:35 foto-tocca-archivio-15.jpg
+-rw-r--r--    1 runner  wheel   248551 Jan  1 12:35 foto-tocca-archivio-16.jpg
+-rw-r--r--    1 runner  wheel   248625 Jan  1 12:35 foto-tocca-archivio-17.jpg
+-rw-r--r--    1 runner  wheel   248464 Jan  1 12:35 foto-tocca-archivio-18.jpg
+-rw-r--r--    1 runner  wheel   248607 Jan  1 12:35 foto-tocca-archivio-19.jpg
+-rw-r--r--    1 runner  wheel   248509 Jan  1 12:35 foto-tocca-archivio-20.jpg
+-rw-r--r--    1 runner  wheel   248637 Jan  1 12:36 foto-tocca-archivio-21.jpg
+-rw-r--r--    1 runner  wheel   248575 Jan  1 12:36 foto-tocca-archivio-22.jpg
+-rw-r--r--    1 runner  wheel   237833 Jan  1 12:36 foto-tocca-archivio-25.jpg
+-rw-r--r--    1 runner  wheel   237666 Jan  1 12:36 foto-tocca-archivio-26.jpg
+-rw-r--r--    1 runner  wheel   250161 Jan  1 12:35 foto-tocca-archivio-9.jpg
 -rw-r--r--    1 runner  wheel   250061 Jan  1 12:35 foto-tocca-archivio.jpg
 -rw-r--r--    1 runner  wheel   236518 Jan  1 12:15 foto-tocca-briefing-10.jpg
 -rw-r--r--    1 runner  wheel   236689 Jan  1 12:15 foto-tocca-briefing-11.jpg
@@ -287,4 +304,4 @@ drwxrwxrwt   17 root    wheel      544 Jan  1 12:06 ..
 -rw-r--r--    1 runner  wheel   297452 Jan  1 12:32 foto-tocca-supabase.jpg
 -rw-r--r--    1 runner  wheel       16 Jan  1 12:04 prove.txt
 -rw-r--r--    1 runner  wheel      696 Jan  1 12:28 robot.log
--rw-r--r--    1 runner  wheel  1099616 Jan  1 12:35 spia.log
+-rw-r--r--    1 runner  wheel  1158939 Jan  1 12:36 spia.log

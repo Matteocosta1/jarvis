@@ -1,40 +1,40 @@
-1920.4839 F 182
-1920.5430 E {"arrivato":true,"chieste":0,"davanti":"Archivio","detti":0,"dove":"275,83 22×34","fermo":92,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":0,"sez":"archivio","tasto":"Musica","tipo":9,"tolte":2}
-1920.6132 F 68
-1920.7505 F 137
-1920.9009 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (309.0, 100.0) dentro false foglio false stato 0
-1920.9013 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (309.0, 100.0) dentro false foglio false stato 0
-1920.8396 T giu 309.0 100.0 arrivato 1920.9033
-1920.9067 F 84
-1920.9063 T su 309.0 100.0 arrivato 1920.9394
-1920.9395 M 0
-1920.9519 F 45
-1920.9519 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx309.00 dt1 ds4 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezArchivio n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1921.0007 F 49
-1921.1552 F 154
-1921.2784 F 84
-1921.3344 F 56
-1921.9380 F 77
-1922.0048 F 67
-1922.1672 F 162
-1922.2547 E {"arrivato":true,"chieste":0,"davanti":"Archivio","detti":0,"dove":"297,83 22×34","fermo":154,"foglio":"","fuori":false,"nuove":2,"ok":true,"prova":"tocca","rumori":1,"sez":"archivio","tasto":"Studio","tipo":9,"tolte":1}
-1922.3840 F 96
-1922.5006 F 99
-1922.6279 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (330.3333282470703, 100.33332824707031) dentro false foglio false stato 0
-1922.6283 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.3333282470703, 100.33332824707031) dentro false foglio false stato 0
-1922.6074 T giu 330.3 100.3 arrivato 1922.6311
-1922.6511 F 49
-1922.6741 T su 330.3 100.3 arrivato 1922.6848
-1922.6849 M 0
-1922.6854 P dock5
-1922.6868 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezArchivio n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1922.7339 F 47
-1922.8125 F 61
-1922.9719 F 95
-1923.0740 F 72
-1923.1581 F 52
-1923.3268 F 68
-1923.5128 F 62
-1923.8227 F 62
-1924.0173 F 195
-1924.0825 E {"arrivato":true,"chieste":0,"davanti":"Archivio","detti":0,"dove":"320,85 20×29","fermo":95,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":0,"sez":"archivio","tasto":"Sistemi","tipo":9,"tolte":2}
+1991.0564 F 172
+1991.1851 F 129
+1991.3380 F 108
+1991.4014 F 63
+1991.5604 F 159
+1991.6099 F 50
+1991.8279 F 76
+1991.9776 F 64
+1992.1033 F 92
+1992.1516 F 48
+1992.2389 F 87
+1992.2947 F 56
+1992.3642 F 47
+1992.4729 F 109
+1992.5267 F 54
+1992.6674 F 141
+1992.8844 F 146
+1993.0351 F 60
+1993.3917 F 335
+1993.4344 B 335 CoreFoundation`_CFStringFormatAppendMetadata < CoreFoundation`__CFStringAppendFormatCore < CoreFoundation`__CFStringAppendFormatCore < CoreFoundation`_CFStringCreateWithFormatAndArgumentsReturningMetadata < CoreFoundation`_CFStringCreateWithFormatAndArgumentsAux2 < Foundation`$sSo8NSStringC6format6locale9argumentsABSS_ypSgs14CVaListPointerVtcfC < Foundation`$ss10withVaListyxSays7CVarArg_pG_xs03CVaC7PointerVXEtlFSS_Tg5064$sSS10FoundationE6format6locale9argumentsS2Sh_AA6LocaleVSghSays7de13_pGhtcfcSSs14fcG6VXEfU_SS0J00O0VSgTf1nc_nTf4ngg_n < Foundation`$sSS10FoundationE6format_S2Sh_s7CVarArg_pdtcfC < Untitled Project.debug.dylib`$s16Untitled_Project12RegistaToccoC5passo33_543BF8F8E02030372C2A97EDF67B2E3FLLyySo13CADisplayLinkCF < Untitled Project.debug.dylib`$s16Untitled_Project12RegistaToccoC5passo33_543BF8F8E02030372C2A97EDF67B2E3FLLyySo13CADisplayLinkCFTo < QuartzCore`_ZN2CA7Display15DisplayLinkItem9dispatch_ERNS_8SignPost8IntervalILNS2_11CAEventCodeE835322056EEE < QuartzCore`_ZN2CA7Display11DisplayLink14dispatch_itemsEyyy < QuartzCore`_ZN2CA7Display11DisplayLink31dispatch_deferred_display_linksEj < UIKitCore`_UIUpdateSequenceRun < UIKitCore`schedulerStepScheduledMainSection < UIKitCore`runloopSourceCallback < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1005a13d4 < 0x1006aab98
+1993.5110 F 59
+1993.6006 F 90
+1993.6875 F 64
+1993.7966 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (329.0, 700.6666564941406) dentro false foglio false stato 0
+1993.7974 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (329.0, 700.6666564941406) dentro false foglio false stato 0
+1993.7195 T giu 329.0 700.7 arrivato 1993.8026
+1993.8065 F 87
+1993.7862 T su 329.0 700.7 arrivato 1993.8993
+1993.8994 M 0
+1993.9027 P tick
+1994.2982 F 492
+1994.2982 B 305 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < libdispatch.dylib`_dispatch_mach_send_and_wait_for_reply < libdispatch.dylib`dispatch_mach_send_with_result_and_wait_for_reply < libxpc.dylib`xpc_connection_send_message_with_reply_sync < BoardServices`-[BSXPCServiceConnectionMessage _sendWithMode:] < BoardServices`-[BSXPCServiceConnectionMessage sendSynchronouslyWithError:] < BoardServices`__71+[BSXPCServiceConnectionProxy createImplementationOfProtocol:forClass:]_block_invoke < ActivityKit`__swift_instantiateConcreteTypeFromMangledNameAbstract < ActivityKit`__swift_instantiateConcreteTypeFromMangledNameAbstract < ActivityKit`block_copy_helper.82 < libswiftDispatch.dylib`$sxs5Error_pIgrzo_xsAA_pIegrzo_lTRTA < libswiftDispatch.dylib`$sxs5Error_pIgrzo_xsAA_pIegrzo_lTRTA.64 < libswiftDispatch.dylib`$sSo17OS_dispatch_queueC8DispatchE11_syncHelper33_F417D752D2C4E9330E1C700411CE0C6ALL2fn7execute6rescuexyyyXEXE_xyKXExs5Error_pKXEtKlFyxyKcXEfU_yyXEfU_ < libswiftDispatch.dylib`$sSiIgy_SiIegy_TRTA < libswiftDispatch.dylib`$sIeg_IyB_TR < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < libswiftDispatch.dylib`$sSo17OS_dispatch_queueC8DispatchE12asyncAndWait7executexxyKXE_tKlFyyyXEcABcfu_yyyXEcfu0_Tm < libswiftDispatch.dylib`$sSo17OS_dispatch_queueC8DispatchE4sync7executexxyKXE_tKlFyyyXEcABcfu_yyyXEcfu0_TA < libswiftDispatch.dylib`$sSo17OS_dispatch_queueC8DispatchE11_syncHelper33_F417D752D2C4E9330E1C700411CE0C6ALL2fn7execute6rescuexyyyXEXE_xyKXExs5Error_pKXEtKlF < libswiftDispatch.dylib`$sSo17OS_dispatch_queueC8DispatchE12asyncAndWait7executexxyKXE_tKlFTm < libswiftDispatch.dylib`$sSo17OS_dispatch_queueC8DispatchE4sync7executexxyKXE_tKlF < ActivityKit`__swift_noop_void_return < ActivityKit`__swift_noop_void_return < ActivityKit`block_destroy_helper.39 < Untitled Project.debug.dylib`$s16Untitled_Project11IsolaJarvisO10voceAccesaSbvgZ < Untitled Project.debug.dylib`$s16Untitled_Project6JarvisC4faseAA4FaseOvW < Untitled Project.debug.dylib`$s16Untitled_Project6JarvisC4faseAA4FaseOvs < Untitled Project.debug.dylib`$s16Untitled_Project6JarvisC5invia_7unisciA12comeAggiunta0F7Seguito12interrottoSu8nascosto8ripetutaySS_10Foundation4UUIDVSgS2bSSSgAOSbtYaFTY0_ < libswift_Concurrency.dylib`_ZN5swift34runJobInEstablishedExecutorContextEPNS_3JobE < libswift_Concurrency.dylib`_ZL17swift_job_runImplPN5swift3JobENS_17SerialExecutorRefE < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1005a13d4 < 0x1006aab98
+1994.2981 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1994.4060 F 108
+1994.5006 F 95
+1994.5840 F 50
+1994.9839 F 83
+1995.1567 F 71
+1995.5005 F 171
+1995.5532 E {"arrivato":true,"chieste":2,"davanti":"-","detti":2,"dove":"310,681 38×38","fermo":491,"foglio":"","fuori":false,"nuove":37,"ok":true,"prova":"tocca","rumori":1,"sez":"archivio","tasto":"Telefono","tipo":9,"tolte":78}
