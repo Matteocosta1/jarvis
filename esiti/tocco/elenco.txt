@@ -1,7 +1,8 @@
-total 17848
-drwxr-xr-x  35 runner  wheel     1120 Jan  1 17:26 .
-drwxrwxrwt  33 root    wheel     1056 Jan  1 17:23 ..
+total 17856
+drwxr-xr-x  36 runner  wheel     1152 Jan  1 17:27 .
+drwxrwxrwt  34 root    wheel     1088 Jan  1 17:27 ..
 -rw-r--r--   1 runner  wheel   127666 Jan  1 17:21 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel        4 Jan  1 17:27 fine.txt
 -rw-r--r--   1 runner  wheel   203715 Jan  1 17:19 foto-incrocio-aggiungi_il_burro.jpg
 -rw-r--r--   1 runner  wheel   177509 Jan  1 17:21 foto-incrocio-apri_il_laboratorio.jpg
 -rw-r--r--   1 runner  wheel   197312 Jan  1 17:20 foto-incrocio-apri_la_playlist_allenam.jpg
@@ -32,5 +33,5 @@ drwxrwxrwt  33 root    wheel     1056 Jan  1 17:23 ..
 -rw-r--r--   1 runner  wheel   309809 Jan  1 17:22 foto-sordo-4.jpg
 -rw-r--r--   1 runner  wheel   315582 Jan  1 17:22 foto-sordo-5.jpg
 -rw-r--r--   1 runner  wheel       37 Jan  1 17:00 prove.txt
--rw-r--r--   1 runner  wheel     1284 Jan  1 17:19 robot.log
--rw-r--r--   1 runner  wheel  1853412 Jan  1 17:26 spia.log
+-rw-r--r--   1 runner  wheel     1338 Jan  1 17:27 robot.log
+-rw-r--r--   1 runner  wheel  1900802 Jan  1 17:27 spia.log
