@@ -1,40 +1,40 @@
-2330.4006 F 48
-2330.7229 F 176
-2330.7229 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2330.9205 F 198
-2330.9204 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTelefono n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2331.0005 F 80
-2331.2172 F 53
-2331.3173 F 82
-2331.3840 F 67
-2331.3840 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTelefono n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-2331.4340 F 50
-2331.5602 F 126
-2331.6173 F 57
-2331.6673 F 50
-2331.7340 F 50
-2331.8506 F 50
-2331.9173 F 50
-2332.3006 F 67
-2332.4011 F 50
-2332.5507 F 49
-2332.6184 F 50
-2333.4747 F 190
-2333.6172 F 133
-2333.7022 F 50
-2333.7022 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTelefono n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-2333.8276 F 125
-2333.8275 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2334.0006 F 66
-2334.1007 F 75
-2334.2197 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Telefono","fermo":211,"giro":7,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"tocco-chiudi · «apri i costi» · scorre↓ · «apri il telefono»","tab":false,"voci":0}
-2334.3479 F 162
-2334.3478 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSerata n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2334.4678 F 120
-2334.5672 F 99
-2334.5854 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSerata n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-2334.8339 F 215
-2334.8840 F 50
-2335.0909 F 107
-2335.4839 F 393
-2335.4839 B 324 libsystem_kernel.dylib`__psynch_cvwait < libsystem_pthread.dylib`_pthread_cond_wait < Metal`-[_MTLCommandBuffer waitUntilScheduled] < RenderBox`_ZN2RB11RenderFrameD2Ev < RenderBox`_ZN2RB18SharedSurfaceGroup21render_updates_deviceERNS_6vectorINS0_13SurfaceUpdateELm4EjEE < RenderBox`_ZZN2RB18SharedSurfaceGroup14render_updatesEvEN3$_08__invokeEPv < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`_ZN2RB18SharedSurfaceGroup14render_updatesEv < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < QuartzCore`_ZN2CA11Transaction19run_commit_handlersE18CATransactionPhase < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x104cb9e80
+2405.3007 F 50
+2405.7136 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (249.66666666666666, 828.0) dentro false foglio false stato 0
+2405.7137 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (249.66666666666666, 828.0) dentro false foglio false stato 0
+2405.6979 T giu 249.7 828.0 arrivato 2405.7141
+2405.7401 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sezSerata n2 navsfoglio bor0.00 P-0.05 riv1.00 ks0 si0 fa105,0
+2405.8021 F 62
+2405.8021 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sezSerata n2 navsfoglio bor0.00 P-0.15 riv1.00 ks0 si0 fa105,0
+2405.8563 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sezSerata n2 navsfoglio bor0.00 P-0.23 riv1.00 ks0 si0 fa105,0
+2405.9066 F 50
+2405.9065 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sezSerata n2 navsfoglio bor0.00 P-0.31 riv1.00 ks0 si0 fa105,0
+2405.9479 T su 317.3 549.0 arrivato 2405.9562
+2405.9563 M 10
+2405.9591 F 52
+2405.9590 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sezSerata n2 navsfoglio bor0.00 P-0.00 riv1.00 ks0 si0 fa105,0
+2406.0672 F 53
+2406.1340 F 49
+2406.2006 F 48
+2406.2672 F 50
+2408.3254 F 92
+2408.4339 F 100
+2408.4723 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sezSerata n1 navsfoglio bor0.00 P-0.00 riv1.00 ks0 si0 fa105,0
+2408.5839 F 112
+2408.5839 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P-0.00 riv0.00 ks0 si0 fa105,0
+2408.6339 F 50
+2408.7005 F 67
+2408.8005 F 67
+2408.9006 F 72
+2408.9840 F 65
+2408.9988 E {"attiva":true,"casa":true,"chiudi":false,"davanti":"Serata","fermo":249,"giro":15,"libero":true,"modo":"sfoglio","ok":true,"prova":"scimmia","storia":"scorre↑ · «apri GitHub» · «apri la tab bassa» · dal-basso · tocco-chiudi · «sezioni aperte» · dal-basso · «apri la serata» · bordo-sx · dal-basso","tab":true,"voci":0}
+2409.0673 F 83
+2409.0672 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1010 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P-0.00 riv0.00 ks0 si0 fa105,0
+2409.2173 F 125
+2409.2172 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P-0.00 riv0.00 ks0 si0 fa105,230
+2409.3903 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (390.0, 422.66666666666663) dentro false foglio false stato 0
+2409.3904 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (390.0, 422.66666666666663) dentro false foglio false stato 0
+2409.3817 T giu 390.0 422.7 arrivato 2409.3909
+2409.4006 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P-0.00 riv0.00 ks0 si0 fa105,230
+2409.6317 T su 133.7 422.7 arrivato 2409.6342
+2409.6342 M 12
+2409.6350 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P-0.00 riv0.00 ks0 si0 fa105,230

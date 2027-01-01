@@ -1,11 +1,10 @@
-total 85056
-drwxr-xr-x  187 runner  wheel    5984 Jan  1 12:09 .
-drwxrwxrwt   20 root    wheel     640 Jan  1 11:56 ..
--rw-r--r--    1 runner  wheel       3 Jan  1 12:08 bloccato.txt
--rw-r--r--    1 runner  wheel     336 Jan  1 12:09 cmd-1111.json
+total 85744
+drwxr-xr-x  186 runner  wheel    5952 Jan  1 12:10 .
+drwxrwxrwt   21 root    wheel     672 Jan  1 12:10 ..
 -rw-r--r--    1 runner  wheel   41833 Jan  1 12:08 controllo-blocchi.txt
 -rw-r--r--    1 runner  wheel  189457 Jan  1 11:53 foto-inizio.jpg
 -rw-r--r--    1 runner  wheel  223182 Jan  1 12:08 foto-scimmia-1-0.jpg
+-rw-r--r--    1 runner  wheel  225580 Jan  1 12:09 foto-scimmia-1-10.jpg
 -rw-r--r--    1 runner  wheel  264351 Jan  1 12:08 foto-scimmia-1-2.jpg
 -rw-r--r--    1 runner  wheel  264192 Jan  1 12:08 foto-scimmia-1-3.jpg
 -rw-r--r--    1 runner  wheel  231966 Jan  1 12:09 foto-scimmia-1-4.jpg
@@ -185,4 +184,4 @@ drwxrwxrwt   20 root    wheel     640 Jan  1 11:56 ..
 -rw-r--r--    1 runner  wheel  197400 Jan  1 11:57 foto-tocca-spesa.jpg
 -rw-r--r--    1 runner  wheel      18 Jan  1 11:52 prove.txt
 -rw-r--r--    1 runner  wheel     619 Jan  1 11:53 robot.log
--rw-r--r--    1 runner  wheel  852198 Jan  1 12:09 spia.log
+-rw-r--r--    1 runner  wheel  953296 Jan  1 12:10 spia.log
