@@ -191,3 +191,10 @@
 846.1767 E {"davanti":"Sonno","gesti":"app","gira":"90:101 -120:-199 70:78","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,280],"resta":true,"scorre":"","sezione":"sonno","tocchi":""}
 861.6733 E {"davanti":"Vitals","gesti":"app","gira":"90:106 -120:-209 70:70","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[11,119,370.66666666666663,260],"resta":true,"scorre":"1900:484 700:361 2600:479","sezione":"vitals","tocchi":"0→0 0→0 0→0"}
 865.7253 E {"davanti":"GitHub","ok":true,"ologramma":false,"prova":"olo","sezione":"github"}
+869.7507 E {"davanti":"Supabase","ok":true,"ologramma":false,"prova":"olo","sezione":"supabase"}
+873.9233 E {"davanti":"Archivio","ok":true,"ologramma":false,"prova":"olo","sezione":"archivio"}
+889.0111 E {"davanti":"EDITH","gesti":"app","gira":"90:129 -120:-219 70:72","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:610 700:377 2600:731","sezione":"edith","tocchi":"1→1 1→1 1→1"}
+893.0353 E {"davanti":"Diario","ok":true,"ologramma":false,"prova":"olo","sezione":"diario"}
+897.1263 E {"davanti":"Serata","ok":true,"ologramma":false,"prova":"olo","sezione":"serata"}
+910.9797 E {"davanti":"Musica","gesti":"app","gira":"90:0! -120:-285 70:71","male":1,"ok":false,"pagina":false,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"","sezione":"musica","tocchi":""}
+928.6085 E {"davanti":"Telefono","gesti":"app","gira":"90:108 -120:-120 70:76","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:249 700:248 2600:249","sezione":"telefono","tocchi":"0→0 0→0 0→0"}

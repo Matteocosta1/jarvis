@@ -1,5 +1,5 @@
 total 10424
-drwxr-xr-x  35 runner  wheel    1120 Jan  1 03:21 .
+drwxr-xr-x  35 runner  wheel    1120 Jan  1 03:22 .
 drwxrwxrwt  17 root    wheel     544 Jan  1 03:11 ..
 -rw-r--r--   1 runner  wheel    8783 Jan  1 03:13 censimento-reattorino.json
 -rw-r--r--   1 runner  wheel   21333 Jan  1 03:16 censimento-ws-auto-vista.json
@@ -32,5 +32,5 @@ drwxrwxrwt  17 root    wheel     544 Jan  1 03:11 ..
 -rw-r--r--   1 runner  wheel  250678 Jan  1 03:16 foto-ws-s-riga-gestionale.jpg
 -rw-r--r--   1 runner  wheel  249910 Jan  1 03:16 foto-ws-s-riga-ora.jpg
 -rw-r--r--   1 runner  wheel      45 Jan  1 03:07 prove.txt
--rw-r--r--   1 runner  wheel     656 Jan  1 03:14 robot.log
--rw-r--r--   1 runner  wheel  432238 Jan  1 03:21 spia.log
+-rw-r--r--   1 runner  wheel     797 Jan  1 03:21 robot.log
+-rw-r--r--   1 runner  wheel  462120 Jan  1 03:22 spia.log

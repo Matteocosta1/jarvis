@@ -1,40 +1,40 @@
-860.8681 F 51
-860.8949 T su 231.3 252.0 arrivato 860.9353
-860.9354 M 43
-860.9372 F 49
-861.0582 F 99
-861.1424 F 46
-861.2732 F 61
-861.3340 F 61
-861.4007 F 67
-861.4927 F 59
-861.5454 F 53
-861.6006 F 55
-861.6733 E {"davanti":"Vitals","gesti":"app","gira":"90:106 -120:-209 70:70","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[11,119,370.66666666666663,260],"resta":true,"scorre":"1900:484 700:361 2600:479","sezione":"vitals","tocchi":"0→0 0→0 0→0"}
-861.8513 F 251
-861.8512 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-861.9438 F 92
-862.1198 F 122
-862.1839 F 64
-862.2718 F 88
-862.3199 F 48
-862.6408 F 280
-862.6407 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezGitHub n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-862.8536 F 213
-862.8851 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezGitHub n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-862.9415 F 56
-863.0283 F 87
-863.1604 F 132
-863.2126 F 52
-863.3716 F 119
-863.4310 F 59
-865.7253 E {"davanti":"GitHub","ok":true,"ologramma":false,"prova":"olo","sezione":"github"}
-865.8407 F 123
-865.8407 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-865.8951 F 54
-866.7306 F 295
-866.7305 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSupabase n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-866.8445 F 114
-866.8688 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSupabase n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-867.4707 F 69
-867.5398 F 69
+929.0431 F 141
+929.3699 F 53
+929.7718 F 402
+929.7719 B 318 libsystem_kernel.dylib`__psynch_cvwait < libsystem_pthread.dylib`_pthread_cond_wait < Metal`-[_MTLCommandBuffer waitUntilScheduled] < RenderBox`_ZN2RB11RenderFrameD2Ev < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke.25 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`-[RBLayer displayWithBounds:callback:] < RenderBox`-[RBLayer display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRun < UIKitCore`schedulerStepScheduledMainSection < UIKitCore`runloopSourceCallback < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x100c893d4 < 0x100dbeb98
+929.7718 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+929.8012 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+929.9189 F 73
+929.9878 F 69
+930.1505 F 132
+930.2229 F 72
+930.3776 F 155
+930.4840 F 106
+930.5510 F 47
+930.6565 F 50
+930.7845 F 46
+930.9096 F 73
+930.9969 F 63
+931.0976 F 45
+931.1954 F 78
+931.4339 F 53
+931.7974 F 63
+932.2406 F 105
+932.7917 F 57
+932.8674 F 50
+933.2360 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66665649414062, 262.0) dentro false foglio false stato 0
+933.2362 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 262.0) dentro false foglio false stato 0
+933.2253 T giu 196.7 262.0 arrivato 933.2388
+933.2397 F 46
+933.3099 F 70
+933.3586 T su 198.3 92.0 arrivato 933.4051
+933.4051 M 4
+933.4085 F 57
+933.5105 F 63
+933.6053 F 69
+933.8118 F 109
+933.8892 F 52
+934.0173 F 99
+934.0849 F 49
+934.2007 F 63
+934.3073 F 60
