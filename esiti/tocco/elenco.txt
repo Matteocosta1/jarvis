@@ -1,4 +1,15 @@
-total 8
-drwxr-xr-x   3 runner  wheel   96 Jan  1 01:02 .
-drwxrwxrwt  17 root    wheel  544 Jan  1 01:06 ..
--rw-r--r--   1 runner  wheel   13 Jan  1 01:02 prove.txt
+total 3536
+drwxr-xr-x  14 runner  wheel     448 Jan  1 01:12 .
+drwxrwxrwt  17 root    wheel     544 Jan  1 01:06 ..
+-rw-r--r--   1 runner  wheel     297 Jan  1 01:12 cmd-93.json
+-rw-r--r--   1 runner  wheel  190546 Jan  1 01:11 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel  161379 Jan  1 01:12 foto-scorri-briefing.jpg
+-rw-r--r--   1 runner  wheel  132238 Jan  1 01:11 foto-scorri-costi.jpg
+-rw-r--r--   1 runner  wheel  248760 Jan  1 01:12 foto-scorri-email.jpg
+-rw-r--r--   1 runner  wheel  276854 Jan  1 01:11 foto-scorri-impostazioni.jpg
+-rw-r--r--   1 runner  wheel  193740 Jan  1 01:11 foto-scorri-meteo.jpg
+-rw-r--r--   1 runner  wheel  180958 Jan  1 01:11 foto-scorri-spesa.jpg
+-rw-r--r--   1 runner  wheel  261602 Jan  1 01:12 foto-sordo-1.jpg
+-rw-r--r--   1 runner  wheel      13 Jan  1 01:02 prove.txt
+-rw-r--r--   1 runner  wheel     610 Jan  1 01:10 robot.log
+-rw-r--r--   1 runner  wheel   81707 Jan  1 01:12 spia.log
