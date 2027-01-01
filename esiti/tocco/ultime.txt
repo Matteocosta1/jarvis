@@ -1,40 +1,40 @@
-572.0507 F 116
-572.0507 B 318 CoreFoundation`CFGetTypeID < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`__CFBinaryPlistWriteOrPresize < CoreFoundation`CFPropertyListWrite < CoreFoundation`CFPropertyListCreateData < Foundation`+[NSPropertyListSerialization dataWithPropertyList:format:options:error:] < AXRuntime`AXSerializeCFType3 < AXRuntime`AXSerializeWrapper < AXRuntime`_AXXMIGCopyParameterizedAttributeValue < AXRuntime`_XCopyParameterizedAttributeValue < AXRuntime`mshMIGPerform < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource1 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1028c93d4 < 0x10299eb98
-572.1177 F 67
-572.2897 E {"arrivato":true,"chieste":0,"davanti":"Spesa","detti":0,"dove":"11,505 370×44","fermo":1525,"foglio":"","fuori":false,"nuove":67,"ok":false,"prova":"tocca","rumori":0,"sez":"spesa","tasto":"","tipo":75,"tolte":46}
-572.2924 F 125
-572.4005 F 83
-572.8505 F 48
-573.1922 F 208
-573.1922 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-573.4008 F 209
-573.6377 F 128
-573.6377 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n1 accSpesa navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-573.8566 F 219
-573.9006 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n1 accSpesa navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-573.9614 F 61
-574.1753 F 53
-574.2753 F 100
-574.3626 F 87
-575.1590 F 50
-575.4007 F 49
-575.7200 F 51
-575.9340 F 66
-576.0339 F 48
-576.2620 F 60
-576.3839 F 99
-576.5679 F 166
-576.7473 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.3333282470703, 584.6666564941406) dentro false foglio false stato 0
-576.7475 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.3333282470703, 584.6666564941406) dentro false foglio false stato 0
-576.7359 T giu 196.3 584.7 arrivato 576.7498
-576.8013 F 46
-576.8026 T su 196.3 584.7 arrivato 576.8183
-576.8184 M 0
-577.3343 F 65
-577.4631 F 77
-577.6459 F 45
-577.8394 F 66
-577.9133 F 74
-578.0840 F 150
-578.1815 E {"arrivato":true,"chieste":0,"davanti":"Spesa","detti":0,"dove":"11,566 370×35","fermo":76,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"spesa","tasto":"","tipo":75,"tolte":0}
-578.2518 F 47
+640.4685 M 0
+640.4761 P tick
+641.4692 F 52
+641.5505 F 79
+641.6115 E {"arrivato":true,"chieste":2,"davanti":"Spesa","detti":0,"dove":"31,610 77×44","fermo":46,"foglio":"","fuori":false,"nuove":0,"ok":true,"prova":"tocca","rumori":1,"sez":"spesa","tasto":"acqua","tipo":9,"tolte":0}
+641.7339 F 88
+641.8040 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (153.0, 659.0) dentro false foglio false stato 0
+641.8041 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (153.0, 659.0) dentro false foglio false stato 0
+641.7837 T giu 153.0 659.0 arrivato 641.8057
+641.8504 T su 153.0 659.0 arrivato 641.8684
+641.8685 M 0
+641.8825 P tick
+642.8852 F 51
+642.9839 F 99
+643.0375 E {"arrivato":true,"chieste":2,"davanti":"Spesa","detti":0,"dove":"116,610 73×44","fermo":33,"foglio":"","fuori":false,"nuove":0,"ok":true,"prova":"tocca","rumori":1,"sez":"spesa","tasto":"burro","tipo":9,"tolte":0}
+643.1673 F 83
+643.2374 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (233.0, 659.0) dentro false foglio false stato 0
+643.2375 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (233.0, 659.0) dentro false foglio false stato 0
+643.2213 T giu 233.0 659.0 arrivato 643.2390
+643.2880 T su 233.0 659.0 arrivato 643.3012
+643.3012 M 0
+643.3111 P tick
+644.3188 F 50
+644.4006 F 82
+644.4476 E {"arrivato":true,"chieste":2,"davanti":"Spesa","detti":0,"dove":"198,610 70×44","fermo":33,"foglio":"","fuori":false,"nuove":0,"ok":true,"prova":"tocca","rumori":1,"sez":"spesa","tasto":"mele","tipo":9,"tolte":0}
+644.5838 F 92
+644.6371 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.3333282470703, 738.3333282470703) dentro false foglio false stato 0
+644.6371 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.3333282470703, 738.3333282470703) dentro false foglio false stato 0
+644.6231 T giu 196.3 738.3 arrivato 644.6379
+644.6897 T su 196.3 738.3 arrivato 644.7021
+644.7022 M 0
+644.7066 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+644.9672 F 261
+644.9671 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+645.0454 F 78
+645.1875 F 86
+645.2674 F 80
+645.8106 F 53
+645.9838 F 95
+646.0505 E {"arrivato":true,"chieste":1,"davanti":"-","detti":2,"dove":"11,689 370×64","fermo":260,"foglio":"","fuori":false,"nuove":8,"ok":true,"prova":"tocca","rumori":0,"sez":"spesa","tasto":"","tipo":75,"tolte":54}
