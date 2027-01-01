@@ -223,3 +223,18 @@
 2578.2365 E {"attesa":"app","attiva":true,"chi":"app","con":"github","davanti":"-","fermo":182,"frase":"indietro","ok":true,"prova":"incrocio","resta":"-","si":"","stato":""}
 2582.6245 E {"attesa":"app","attiva":true,"chi":"app","con":"github","davanti":"GitHub","fermo":496,"frase":"apri la prima","ok":true,"prova":"incrocio","resta":"GitHub","si":"","stato":"Sezione GitHub. repository aperto: prova-uno · dettaglio a schermo: {\"attivita\":[{\"commit\":0,\"giorno\":\"2027-01-01\"},{\"commit\":2,\"giorno\":\"2026-12-31\"},{\"commit\""}
 2587.5475 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"supabase","davanti":"Supabase","fermo":227,"frase":"ultimi commit","ok":true,"prova":"incrocio","resta":"Supabase","si":"","stato":""}
+2592.5429 E {"attesa":"app","attiva":true,"chi":"app","con":"supabase","davanti":"Supabase","fermo":189,"frase":"ultimi 3 giorni","ok":true,"prova":"incrocio","resta":"Supabase","si":"","stato":""}
+2597.4837 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"vitals","davanti":"Vitals","fermo":258,"frase":"ultimi commit di JARVIS","ok":true,"prova":"incrocio","resta":"Vitals","si":"","stato":""}
+2602.3845 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"allenatore","davanti":"Trainer","fermo":107,"frase":"metti in pausa la musica","ok":true,"prova":"incrocio","resta":"Trainer","si":"","stato":""}
+2607.7184 E {"attesa":"app","attiva":true,"chi":"app","con":"profiler","davanti":"Meteo","fermo":267,"frase":"vai al meteo","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+2612.9662 E {"attesa":"app","attiva":true,"chi":"app","con":"profiler","davanti":"Foto","fermo":383,"frase":"apri le foto","ok":true,"prova":"incrocio","resta":"Foto","si":"","stato":""}
+2617.9317 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":66,"frase":"apri la playlist allenamento","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+2622.7745 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":63,"frase":"guidami passo passo","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+2625.0234 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"-","davanti":"-","fermo":65,"frase":"come vado vestito stasera","ok":true,"prova":"incrocio","resta":"-","si":"","stato":""}
+2627.3070 E {"attesa":"app","attiva":true,"chi":"app","con":"-","davanti":"Satellite","fermo":313,"frase":"come arrivo allo studio","ok":true,"prova":"incrocio","resta":"Satellite","si":"","stato":""}
+2632.1931 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":89,"frase":"rispondi alla mail di Marco","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+2637.0526 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":53,"frase":"scrivile un messaggio d'auguri","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+2642.8149 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"Studio","fermo":736,"frase":"apri il laboratorio","ok":true,"prova":"incrocio","resta":"Studio","si":"","stato":""}
+2648.0440 E {"attesa":"app","attiva":true,"chi":"app","con":"spesa","davanti":"Ricordi","fermo":324,"frase":"vai in traccia","ok":true,"prova":"incrocio","resta":"Ricordi","si":"","stato":""}
+2650.3794 E {"attesa":"app","attiva":true,"chi":"app","con":"-","davanti":"-","fermo":166,"frase":"non ora","ok":true,"prova":"incrocio","resta":"-","si":"","stato":""}
+2662.8548 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"-","fermo":136,"frase":"togli tutto","ok":true,"prova":"incrocio","resta":"-","si":"","stato":""}
