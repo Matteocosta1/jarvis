@@ -1,40 +1,40 @@
-2164.3587 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTelefono n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2164.4839 F 48
-2164.5766 F 73
-2164.6506 F 49
-2164.7172 F 67
-2164.8664 F 116
-2164.8663 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTelefono n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-2164.9177 F 51
-2164.9841 F 67
-2165.0507 F 50
-2165.1172 F 48
-2165.1840 F 49
-2165.2505 F 50
-2165.2671 E {"attesa":"app","attiva":true,"chi":"app","con":"-","davanti":"Telefono","fermo":219,"frase":"apri la rubrica","ok":true,"prova":"incrocio","resta":"Telefono","si":"","stato":"Sezione Telefono. pagina Rubrica"}
-2165.3389 F 88
-2165.3389 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2165.4005 F 62
-2165.4506 F 50
-2165.5840 F 48
-2165.9672 F 50
-2166.5369 F 82
-2166.5369 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2166.9172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-2169.3558 F 187
-2169.3558 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTelefono n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2169.5672 F 59
-2169.6524 F 63
-2169.8172 F 83
-2169.8172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTelefono n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-2169.8673 F 50
-2169.9373 F 70
-2169.9839 F 47
-2170.0839 F 47
-2170.1507 F 48
-2170.2289 F 62
-2170.2571 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"Telefono","fermo":187,"frase":"apri le chiamate recenti","ok":true,"prova":"incrocio","resta":"Telefono","si":"","stato":"Sezione Telefono. pagina Recenti"}
-2170.3087 F 80
-2170.3087 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2170.4006 F 50
-2170.4673 F 49
+2225.3840 F 50
+2225.3839 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSerata n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+2225.4616 F 78
+2225.5505 F 89
+2225.6673 F 67
+2225.7505 F 83
+2225.7862 E {"attesa":"app","attiva":true,"chi":"app","con":"email","davanti":"Serata","fermo":166,"frase":"apri la serata di sabato","ok":true,"prova":"incrocio","resta":"Serata","si":"","stato":""}
+2225.8913 F 123
+2225.8913 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2225.9672 F 76
+2226.0505 F 46
+2226.4839 F 49
+2227.0745 F 89
+2227.0745 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSerata n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2227.1839 F 48
+2227.3172 F 99
+2227.3688 F 52
+2227.5005 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSerata n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+2227.6680 F 67
+2227.7505 F 83
+2227.8674 F 49
+2229.6990 P tick
+2229.8130 F 145
+2230.0339 F 47
+2230.1506 F 54
+2230.2673 F 47
+2230.4197 F 86
+2230.6173 F 49
+2230.6304 E {"attesa":"app","attiva":true,"chi":"app","con":"serata","davanti":"Serata","fermo":145,"frase":"mostrami le torri","ok":true,"prova":"incrocio","resta":"Serata","si":"","stato":""}
+2230.6818 F 65
+2230.6818 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2230.8006 F 64
+2230.8673 F 50
+2231.3339 F 50
+2231.8642 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezRicordi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2231.9172 F 53
+2232.1213 F 186
+2232.1701 F 49
+2232.3007 F 131
+2232.3839 F 83
