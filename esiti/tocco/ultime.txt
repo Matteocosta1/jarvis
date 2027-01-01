@@ -1,40 +1,40 @@
-1150.3064 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":500}
-1150.4865 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 358.3333333333333) dentro false foglio false stato 0
-1150.4866 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 358.3333333333333) dentro false foglio false stato 0
-1150.4725 T giu 283.0 358.3 arrivato 1150.4872
-1150.9551 T su 283.0 188.3 arrivato 1150.9675
-1150.9675 M 27
-1152.9041 F 1087
-1152.9506 F 46
-1153.0451 E {"come":"FILO in su","da":"283,358","fatti":325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":500}
-1153.1290 F 95
-1153.2367 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 198.33333333333331) dentro false foglio false stato 0
-1153.2368 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 198.33333333333331) dentro false foglio false stato 0
-1153.2301 T giu 283.0 198.3 arrivato 1153.2379
-1153.5135 T su 283.0 368.3 arrivato 1153.5342
-1153.5342 M 13
-1154.4943 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":800}
-1154.6697 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 358.3333333333333) dentro false foglio false stato 0
-1154.6697 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 358.3333333333333) dentro false foglio false stato 0
-1154.6581 T giu 283.0 358.3 arrivato 1154.6708
-1154.9414 T su 283.0 188.3 arrivato 1154.9508
-1154.9509 M 15
-1155.9366 E {"come":"FILO in su","da":"283,358","fatti":325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":800}
-1156.1197 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 198.33333333333331) dentro false foglio false stato 0
-1156.1197 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 198.33333333333331) dentro false foglio false stato 0
-1156.1038 T giu 283.0 198.3 arrivato 1156.1207
-1156.3371 T su 283.0 368.3 arrivato 1156.3508
-1156.3508 M 12
-1157.2948 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":1200}
-1157.4704 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 358.3333333333333) dentro false foglio false stato 0
-1157.4704 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 358.3333333333333) dentro false foglio false stato 0
-1157.4646 T giu 283.0 358.3 arrivato 1157.4716
-1157.6979 T su 283.0 188.3 arrivato 1157.7175
-1157.7175 M 10
-1159.0442 E {"come":"FILO in su","da":"283,358","fatti":325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":1200}
-1159.2199 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 198.33333333333331) dentro false foglio false stato 0
-1159.2199 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 198.33333333333331) dentro false foglio false stato 0
-1159.2142 T giu 283.0 198.3 arrivato 1159.2209
-1159.3476 T su 283.0 368.3 arrivato 1159.3509
-1159.3509 M 4
-1160.2657 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":1800}
+1219.1022 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
+1219.9167 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"prova":"alta-swipe","tornata":true,"via":true,"y":60}
+1219.9356 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (242.0, 207.33333333333331) dentro false foglio false stato 0
+1219.9356 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (242.0, 207.33333333333331) dentro false foglio false stato 0
+1219.9279 T giu 242.0 207.3 arrivato 1219.9365
+1220.0890 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
+1220.1194 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1220.1779 T su 372.0 211.3 arrivato 1220.1849
+1220.1849 M 13
+1221.0187 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (389.0, 171.66666666666666) dentro true foglio false stato 0
+1221.0188 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (389.0, 171.66666666666666) dentro false foglio false stato 0
+1221.0045 T giu 389.0 171.7 arrivato 1221.0190
+1221.0344 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1221.0509 G fascia -1 comincia? t (-19.0, 1.3333333333333428) translation (-9.0, 0.0) v (-544.7225325458525, 40.38707086733786) lavoro false
+1221.0676 G fascia -1 stato 1 t (-29.0, 2.0) v (-608.3271595074289, 39.50497803273842) fatto false
+1221.0679 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1221.0870 G fascia -1 stato 2 t (-33.0, 2.0) v (-528.0000000004802, 32.00000000002865) fatto true
+1221.1008 G fascia -1 stato 2 t (-47.0, 3.0) v (-360.0000000003274, 12.00000000001091) fatto true
+1221.1176 G fascia -1 stato 2 t (-62.0, 4.0) v (-852.0000000007749, 60.00000000005457) fatto true
+1221.1343 G fascia -1 stato 2 t (-66.0, 4.0) v (-768.0000000006985, 48.000000000043656) fatto true
+1221.1546 G fascia -1 stato 2 t (-80.0, 5.0) v (-359.9999999980355, 11.999999999847203) fatto true
+1221.1678 G fascia -1 stato 2 t (-95.0, 6.0) v (-851.9999999916072, 59.99999999939973) fatto true
+1221.1847 G fascia -1 stato 2 t (-99.0, 6.0) v (-768.0000000006985, 48.000000000043656) fatto true
+1221.2038 T su 290.0 177.7 arrivato 1221.2176
+1221.2176 M 10
+1221.2177 G fascia -1 stato 3 t (-99.0, 6.0) v (-768.0000000006985, 48.000000000043656) fatto true
+1221.2182 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1221.4338 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
+1222.2210 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"prova":"alta-swipe","tornata":true,"via":true,"y":84}
+1222.9370 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (294.0, 200.33333333333331) dentro false foglio false stato 0
+1222.9371 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (294.0, 200.33333333333331) dentro false foglio false stato 0
+1222.9372 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (270.0, 196.33333333333331) dentro false foglio false stato 0
+1222.9373 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (270.0, 196.33333333333331) dentro false foglio false stato 0
+1222.9217 T giu 270.0 196.3 arrivato 1222.9384
+1222.9217 T giu 294.0 200.3 arrivato 1222.9384
+1223.3717 T su 224.0 190.3 arrivato 1223.3844
+1223.3717 T su 340.0 206.3 arrivato 1223.3845
+1223.3845 M 25
+1223.4172 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.50 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
+1224.3050 E {"aperta":true,"davanti":"-","presi":"","prova":"alta-zoom","scala":1.5,"unoFuori":false}
