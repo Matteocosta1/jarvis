@@ -1,40 +1,40 @@
-425.3318 V iOS: le voci sono cambiate
-425.4005 F 210
-425.4005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.23 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-425.4550 F 55
-425.4550 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.31 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-425.5062 F 51
-425.5061 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.34 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-425.5570 F 51
-425.5570 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.36 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-425.5874 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.38 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-425.6048 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.39 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-425.6521 F 47
-425.6520 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.40 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-425.6796 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.41 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-425.7323 F 53
-426.0725 F 340
-426.0725 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.43 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-426.2348 F 162
-426.2348 B 328 libsystem_kernel.dylib`__ulock_wait2 < libsystem_platform.dylib`_os_unfair_lock_lock_slow < 0x100192f50 < 0x1001aa094 < 0x1001aa2d8 < UIKitCore`+[UIView initialize] < libobjc.A.dylib`CALLING_SOME_+initialize_METHOD < libobjc.A.dylib`initializeNonMetaClass < libobjc.A.dylib`_ZL24initializeAndMaybeRelockP10objc_classP11objc_objectR12locker_mixinIN9lockdebug10lock_mixinI16objc_lock_base_tEEEb < libobjc.A.dylib`lookUpImpOrForward < libobjc.A.dylib`_objc_msgSend_uncached < libobjc.A.dylib`_ZL20resolveMethod_lockedP11objc_objectP13objc_selectorP10objc_classi < libobjc.A.dylib`class_getInstanceMethod < libAXSafeCategoryBundle.dylib`+[UIAccessibilitySafeCategory _addCategoryMethods:count:excluding:toClass:isClass:] < libAXSafeCategoryBundle.dylib`+[UIAccessibilitySafeCategory _installSafeCategoryOnClass:isManaged:] < libAXSafeCategoryBundle.dylib`+[UIAccessibilitySafeCategory _initializeSafeCategoryFromValidationManager] < AXCoreUtilities`-[AXValidationManager installSafeCategory:canInteractWithTargetClass:] < PhotosUIFramework`__56+[AXPhotosUIFrameworkGlue accessibilityInitializeBundle]_block_invoke_3 < AXCoreUtilities`__121-[AXValidationManager performValidations:withPreValidationHandler:postValidationHandler:safeCategoryInstallationHandler:]_block_invoke < AXCoreUtilities`AXPerformBlockSynchronouslyOnMainThread < AXCoreUtilities`-[AXAccessQueue performSynchronousWritingBlock:] < AXCoreUtilities`-[AXValidationManager performValidations:withPreValidationHandler:postValidationHandler:safeCategoryInstallationHandler:] < PhotosUIFramework`+[AXPhotosUIFrameworkGlue accessibilityInitializeBundle] < UIAccessibility`__104+[UIAccessibilityLoader _performInitialAccessibilityBundleLoad:monitorForFutureLoadEvents:trackingMode:]_block_invoke_3 < libdispatch.dylib`_dispatch_call_block_and_release < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_main_queue_drain.cold.7 < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x10018d3d4 < 0x100276b98
-426.2348 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.53 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-426.3005 F 66
-426.3005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.59 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-426.3505 F 50
-426.4126 F 62
-426.4126 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.61 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-426.4931 F 80
-426.4930 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.64 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-426.5174 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.70 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-426.5528 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.71 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-426.6109 F 58
-426.6108 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.74 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-426.7578 F 147
-426.7578 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.78 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-426.8696 F 112
-426.8696 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.88 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-426.8917 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.96 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-426.9672 F 75
-426.9672 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.97 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-426.9843 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-427.4057 F 204
+493.8125 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.3333282470703, 779.0) dentro false foglio false stato 0
+493.8126 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.3333282470703, 779.0) dentro false foglio false stato 0
+493.7824 T giu 196.3 779.0 arrivato 493.8142
+493.8162 F 147
+493.8491 T su 196.3 779.0 arrivato 493.8890
+493.8890 M 0
+493.8903 P tick
+493.9137 F 97
+493.9675 F 54
+494.0169 I isola del Workshop: senza gettone
+494.1584 F 191
+494.3623 F 204
+494.4174 F 55
+494.5256 F 108
+494.6369 F 68
+494.7254 F 57
+494.8115 F 60
+494.8776 E {"dove":"12,759 367×39","ferma-ms":204,"ok":true,"prova":"ws-tocco","tasto":"Prova"}
+494.8793 F 45
+495.0227 F 46
+495.1102 F 58
+495.1564 F 46
+495.2116 F 55
+495.2946 F 48
+495.4902 F 105
+495.6133 F 95
+495.7084 F 52
+495.7576 F 49
+495.8076 F 50
+495.9030 F 55
+496.0186 F 91
+496.1270 F 76
+496.2212 F 94
+496.3090 F 88
+496.4688 F 117
+496.7214 F 253
+496.7673 F 46
+496.9060 F 65
+497.1339 F 228
+497.2022 E {"lavora":true,"ok":true,"prova":"ws-riprova"}
