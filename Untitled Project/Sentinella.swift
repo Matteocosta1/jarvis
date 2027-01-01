@@ -609,7 +609,7 @@ struct VistaSentinella: View {
                     .background(Color.black.opacity(0.8), in: RoundedRectangle(cornerRadius: 12)).padding()
             }
         }
-        .onChange(of: oscurato) { _, nero in s.mostraImmagine(!nero) }      // 13.9 (4): con lo schermo nero l'immagine non si prepara
+        .seCambia(oscurato) { _, nero in s.mostraImmagine(!nero) }      // 13.9 (4): con lo schermo nero l'immagine non si prepara
         .onDisappear { orecchio.ferma(); s.ferma() }
         .pausaDietro(ferma: { orecchio.vaDietro(); s.ferma(); registro = false },         // MARK XI: dietro in pausa (4 nov: e il Registro si chiude)
                      riprendi: { orecchio.tornaDavanti(); Task { if await s.avvia() { s.mostraImmagine(!oscurato); Suoni.aperturaCamera(); orecchio.avvia() } } })

@@ -1652,8 +1652,8 @@ private struct PresentaRegia: ViewModifier {
             .environment(\.sezioneRegia, nome)                   // 12.0 (12) · B2: i campi di testo dentro sanno di chi sono
             .sulloSchermo(stato)
             .onAppear { Regia.condivisa.metti(chiave, nome: nome, stato: stato, azioni: azioni, davanti: !dietro) }
-            .onChange(of: stato) { _, nuovo in Regia.condivisa.metti(chiave, nome: nome, stato: nuovo, azioni: azioni, davanti: !dietro) }
-            .onChange(of: dietro) { _, d in Regia.condivisa.metti(chiave, nome: nome, stato: stato, azioni: azioni, davanti: !d) }
+            .seCambia(stato) { _, nuovo in Regia.condivisa.metti(chiave, nome: nome, stato: nuovo, azioni: azioni, davanti: !dietro) }
+            .seCambia(dietro) { _, d in Regia.condivisa.metti(chiave, nome: nome, stato: stato, azioni: azioni, davanti: !d) }
             .onDisappear { Regia.condivisa.togli(chiave) }
     }
 }

@@ -69,8 +69,8 @@ private struct PubblicaSchermo: ViewModifier {
     func body(content: Content) -> some View {
         content
             .onAppear { Schermo.metti(chiave, testo: testo, davanti: !dietro) }
-            .onChange(of: testo) { _, nuovo in Schermo.metti(chiave, testo: nuovo, davanti: !dietro) }
-            .onChange(of: dietro) { _, d in Schermo.metti(chiave, testo: testo, davanti: !d) }
+            .seCambia(testo) { _, nuovo in Schermo.metti(chiave, testo: nuovo, davanti: !dietro) }
+            .seCambia(dietro) { _, d in Schermo.metti(chiave, testo: testo, davanti: !d) }
             .onDisappear { Schermo.togli(chiave) }
     }
 }

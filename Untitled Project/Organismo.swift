@@ -667,7 +667,7 @@ struct PannelloOrganismo: View {
         Pannello(titolo: "ORGANISMO", tinta: .ciano) {
             VistaOlogramma(ologramma: ologramma)
                 .id(rinnovo)
-                .onChange(of: dietro) { _, d in if !d { rinnovo += 1 } }
+                .seCambia(dietro) { _, d in if !d { rinnovo += 1 } }
                 .onChange(of: fase) { _, f in if f == .active, !dietro { rinnovo += 1 } }
                 .aspectRatio(720.0 / 640.0, contentMode: .fit)
                 .overlay(alignment: .bottomTrailing) {

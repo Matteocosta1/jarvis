@@ -414,9 +414,9 @@ struct AppAperta: View {
             // a parte: mandaVoce spegne l'ascolto, che cambia l'id di questo compito e lo cancellerebbe a metà chiamata
             Task { await mandaVoce() }
         }
-        .onChange(of: dettatura.testo) { _, nuovo in if sente { detto = nuovo } }
+        .seCambia(dettatura.testo) { _, nuovo in if sente { detto = nuovo } }
         .onAppear { registraTorna() }
-        .onChange(of: dietro) { registraTorna() }
+        .seCambia(dietro) { _, _ in registraTorna() }
         // 1 gen 2027: VOCE senza ancora una parola non resta in ascolto da dietro (con una frase già detta finisce da sé, 1,4 s)
         .chiudiFoglioDietro { if sente, detto.isEmpty { chiudiFoglio() } }
         .onDisappear {

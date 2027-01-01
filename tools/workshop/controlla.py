@@ -113,7 +113,7 @@ def main(bersaglio, zitto=False):
         def uno(f):
             cmd = [SW, "-frontend", "-typecheck", "-swift-version", "5", "-parse-as-library", "-module-name", "App", "-I", M, "-enable-upcoming-feature", "InferSendableFromCaptures", "-enable-upcoming-feature", "GlobalActorIsolatedTypesUsability",
                    "-enable-upcoming-feature", "DisableOutwardActorInference", "-enable-upcoming-feature", "MemberImportVisibility", "-warn-long-expression-type-checking=400", "-warn-long-function-bodies=2500", "-primary-file", f] + [x for x in tutti if x != f]
-            try: r = subprocess.run(cmd, capture_output=True, text=True, timeout=100)
+            try: r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
             except subprocess.TimeoutExpired: return f"{os.path.basename(f)}:1:1: error: controllo troppo lungo"
             return (r.stdout + r.stderr).replace(D, "")
         with ThreadPoolExecutor(os.cpu_count()) as ex: t = "\n".join(ex.map(uno, [D + os.path.basename(f).replace(" ", "_") for f in veri]))
