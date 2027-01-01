@@ -1,40 +1,40 @@
-1006.3100 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (308.6666564941406, 100.0) dentro false foglio false stato 0
-1006.3103 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (308.6666564941406, 100.0) dentro false foglio false stato 0
-1006.2977 T giu 308.7 100.0 arrivato 1006.3134
-1006.3644 T su 308.7 100.0 arrivato 1006.3891
-1006.3893 M 0
-1006.3943 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx308.67 dt1 ds4 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSerata n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1006.4401 F 46
-1006.5184 F 51
-1006.5684 F 50
-1006.6291 F 61
-1006.7064 F 52
-1006.8397 F 71
-1006.9951 F 60
-1007.1973 F 79
-1007.5011 F 91
-1007.7007 F 166
-1007.7586 E {"arrivato":true,"chieste":0,"davanti":"Serata","detti":0,"dove":"297,83 22×34","fermo":78,"foglio":"","fuori":false,"nuove":2,"ok":true,"prova":"tocca","rumori":1,"sez":"serata","tasto":"Studio","tipo":9,"tolte":1}
-1007.8376 F 77
-1007.9839 F 146
-1008.1175 F 63
-1008.1578 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (330.3333282470703, 100.33332824707031) dentro false foglio false stato 0
-1008.1579 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.3333282470703, 100.33332824707031) dentro false foglio false stato 0
-1008.1511 T giu 330.3 100.3 arrivato 1008.1609
-1008.2178 T su 330.3 100.3 arrivato 1008.2256
-1008.2261 M 0
-1008.2302 P dock5
-1008.2420 F 80
-1008.2420 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSerata n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1008.3019 F 60
-1008.3792 F 55
-1008.4742 F 72
-1008.6204 F 52
-1008.6813 F 61
-1008.7702 F 89
-1008.8378 F 49
-1008.9464 F 78
-1009.2673 F 111
-1009.3689 F 102
-1009.6679 F 194
-1009.7762 E {"arrivato":true,"chieste":0,"davanti":"Serata","detti":0,"dove":"320,85 20×29","fermo":88,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":0,"sez":"serata","tasto":"Sistemi","tipo":9,"tolte":2}
+1072.0610 T su 255.3 787.7 arrivato 1072.0685
+1072.0685 M 0
+1072.2470 F 75
+1072.7172 F 47
+1072.8339 F 48
+1072.9387 F 53
+1073.1173 F 75
+1073.2507 F 116
+1073.3935 E {"arrivato":true,"chieste":0,"davanti":"Serata","detti":0,"dove":"236,768 38×38","fermo":75,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"serata","tasto":"Sentinella","tipo":9,"tolte":0}
+1073.6909 F 51
+1073.8031 F 51
+1073.9339 F 83
+1074.1673 F 165
+1074.2783 F 58
+1074.3254 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (226.3333282470703, 810.0) dentro false foglio false stato 0
+1074.3257 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (226.3333282470703, 810.0) dentro false foglio false stato 0
+1074.3069 T giu 226.3 810.0 arrivato 1074.3277
+1074.3735 T su 226.3 810.0 arrivato 1074.3849
+1074.3849 M 0
+1074.8058 F 55
+1075.0234 F 50
+1075.1367 F 51
+1075.2545 F 51
+1075.3385 F 54
+1075.4065 F 68
+1075.4843 F 78
+1075.7005 F 182
+1075.7626 E {"arrivato":true,"chieste":0,"davanti":"Serata","detti":0,"dove":"207,791 38×38","fermo":57,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"serata","tasto":"Profiler","tipo":9,"tolte":0}
+1076.2063 F 86
+1076.3420 F 57
+1076.5005 F 159
+1076.6035 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (33.0, 786.0) dentro false foglio false stato 0
+1076.6036 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (33.0, 786.0) dentro false foglio false stato 0
+1076.5878 T giu 33.0 786.0 arrivato 1076.6063
+1076.6545 T su 33.0 786.0 arrivato 1076.6685
+1076.6686 M 0
+1077.3709 F 85
+1077.7282 F 76
+1077.9506 F 183
+1078.0691 E {"arrivato":true,"chieste":0,"davanti":"Serata","detti":0,"dove":"11,764 44×44","fermo":85,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"serata","tasto":"Fotocamera","tipo":9,"tolte":0}
