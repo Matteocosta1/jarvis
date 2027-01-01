@@ -36,3 +36,22 @@
 488.6194 I isola del Workshop: senza gettone
 489.0813 E {"dove":"199,457 180×39","ferma-ms":479,"ok":false,"prova":"ws-tocco","tasto":"Applica"}
 491.8494 E {"ok":true,"prova":"ws-modifica-parte"}
+494.5240 E {"ok":true,"prova":"ws-foglio-chiuso","sotto":"-"}
+511.7674 E {"ok":true,"prova":"ws-modificata","versione":2}
+517.8006 E {"dove":"69,756 59×52","ferma-ms":214,"ok":true,"prova":"ws-tocco","tasto":"Modifica"}
+522.6230 I isola del Workshop: senza gettone
+523.0751 E {"dove":"199,457 180×39","ferma-ms":721,"ok":false,"prova":"ws-tocco","tasto":"Applica"}
+551.8211 E {"ok":true,"prova":"ws-resta","versione":2}
+557.8392 E {"dove":"199,756 59×52","ferma-ms":148,"ok":true,"prova":"ws-tocco","tasto":"Versioni"}
+560.0269 E {"ok":true,"prova":"ws-versioni"}
+562.5462 E {"dove":"263,756 59×52","ferma-ms":74,"ok":true,"prova":"ws-tocco","tasto":"Pubblica"}
+563.7282 E {"ok":true,"prova":"ws-pubblica-dati"}
+566.3828 E {"dove":"305,59 76×44","ferma-ms":69,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+566.3833 E {"ok":true,"prova":"ws-indietro"}
+568.5105 R pagina ferma dopo in cima: 26 ms, da 0 a 0 di 607
+568.7053 I isola del Workshop: senza gettone
+568.7704 E {"frase":"crea un sito col listino delle serigrafie","ms":258,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+600.5268 E {"ferma-ms":210,"lavoro":"e","ok":true,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Non finita"],"prova":"ws-segui","secondi":31}
+602.8892 R pagina ferma dopo in cima: 504 ms, da -47 a 0 di 739
+604.4620 E {"ok":true,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Non finita"],"presa":true,"prova":"ws-non-finita"}
+606.1121 E {"dove":"26,383 109×26","ferma-ms":110,"ok":true,"prova":"ws-tocco","tasto":"ORBITA"}
