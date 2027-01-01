@@ -162,3 +162,11 @@
 1219.9167 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"prova":"alta-swipe","tornata":true,"via":true,"y":60}
 1222.2210 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"prova":"alta-swipe","tornata":true,"via":true,"y":84}
 1224.3050 E {"aperta":true,"davanti":"-","presi":"","prova":"alta-zoom","scala":1.5,"unoFuori":false}
+1226.5017 E {"aperta":true,"davanti":"-","presi":"","prova":"alta-zoom","scala":1.5,"unoFuori":true}
+1229.5383 E {"aperta":true,"davanti":"Meteo","presi":"tick","prova":"alta-riga"}
+1231.3807 I finita alta in 17.6 s, fotogrammi 14858
+1231.3810 I prova scorri-tutto
+1245.8812 E {"davanti":"Impostazioni","dove":"(0.0, 103.0, 393.0, 749.0)","fermi":"","giusti":18,"lunga":2127,"ok":true,"pagina":true,"pagine":1,"prova":"scorri","sezione":"impostazioni","su":18}
+1260.9455 E {"davanti":"Meteo","dove":"(0.0, 103.0, 393.0, 749.0)","fermi":"62,162↓-18[012] 196,162↓-18[012] 330,162↓-18[012] 62,262↓-15[012] 196,262↓-18[012] 330,262↓-18[012] 62,377↓-18[012] 196,377↓-18[012] 330,377↓-20[012] 62,491↑18[012] 196,491↑22[012] 330,491↑23[012] 62,606↑18[012] 196,606↑18[012] 330,606↑18[012] 62,721↑17[012] 196,721↑23[012] 330,721↑18[012]","giusti":0,"lunga":399,"ok":false,"pagina":true,"pagine":1,"prova":"scorri","sezione":"meteo","su":18}
+1277.5360 E {"davanti":"Spesa","dove":"(0.0, 103.0, 393.0, 749.0)","fermi":"","giusti":18,"lunga":607,"ok":true,"pagina":true,"pagine":1,"prova":"scorri","sezione":"spesa","su":18}
+1292.6655 E {"davanti":"Costi","dove":"(0.0, 103.0, 393.0, 749.0)","fermi":"62,162↓-21[012] 196,162↓-20[012] 330,162↓-21[012] 62,262↓-16[012] 196,262↓-18[012] 330,262↓-16[012] 62,377↓-21[012] 196,377↓-18[012] 330,377↓-18[012] 62,491↑18[012] 196,491↑18[012] 62,606↑18[012] 196,606↑20[012] 330,606↑18[012] 62,721↑18[012] 196,721↑18[012] 330,721↑21[012]","giusti":1,"lunga":105,"ok":false,"pagina":true,"pagine":1,"prova":"scorri","sezione":"costi","su":18}

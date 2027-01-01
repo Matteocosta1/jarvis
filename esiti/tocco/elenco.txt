@@ -1,5 +1,5 @@
-total 9824
-drwxr-xr-x  36 runner  wheel    1152 Jan  1 01:04 .
+total 12616
+drwxr-xr-x  42 runner  wheel    1344 Jan  1 01:05 .
 drwxrwxrwt  20 root    wheel     640 Jan  1 01:03 ..
 -rw-r--r--   1 runner  wheel    9240 Jan  1 01:04 censimento-reattorino.json
 -rw-r--r--   1 runner  wheel   19880 Jan  1 01:01 censimento-ws-auto-vista.json
@@ -9,15 +9,21 @@ drwxrwxrwt  20 root    wheel     640 Jan  1 01:03 ..
 -rw-r--r--   1 runner  wheel   19030 Jan  1 01:00 censimento-ws-scorri.json
 -rw-r--r--   1 runner  wheel   19530 Jan  1 01:01 censimento-ws-swipe.json
 -rw-r--r--   1 runner  wheel   13233 Jan  1 01:02 censimento-ws.json
--rw-r--r--   1 runner  wheel      20 Jan  1 01:04 cmd-195.json
 -rw-r--r--   1 runner  wheel    2618 Jan  1 01:02 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel  207111 Jan  1 01:04 foto-alta-aperta.jpg
 -rw-r--r--   1 runner  wheel  207111 Jan  1 01:04 foto-alta-richiamata.jpg
+-rw-r--r--   1 runner  wheel  177362 Jan  1 01:04 foto-alta-riga.jpg
 -rw-r--r--   1 runner  wheel  189312 Jan  1 01:04 foto-alta-via.jpg
+-rw-r--r--   1 runner  wheel  208188 Jan  1 01:04 foto-alta-zoom-fuori.jpg
+-rw-r--r--   1 runner  wheel  208188 Jan  1 01:04 foto-alta-zoom.jpg
 -rw-r--r--   1 runner  wheel  208762 Jan  1 00:58 foto-filo-riga.jpg
 -rw-r--r--   1 runner  wheel  189443 Jan  1 00:58 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  161044 Jan  1 01:04 foto-reattorino-codice.jpg
 -rw-r--r--   1 runner  wheel  189310 Jan  1 01:03 foto-reattorino-dito.jpg
+-rw-r--r--   1 runner  wheel  131068 Jan  1 01:05 foto-scorri-costi.jpg
+-rw-r--r--   1 runner  wheel  262081 Jan  1 01:04 foto-scorri-impostazioni.jpg
+-rw-r--r--   1 runner  wheel  190719 Jan  1 01:05 foto-scorri-meteo.jpg
+-rw-r--r--   1 runner  wheel  180692 Jan  1 01:05 foto-scorri-spesa.jpg
 -rw-r--r--   1 runner  wheel  246198 Jan  1 00:58 foto-ws-a1-elenco.jpg
 -rw-r--r--   1 runner  wheel  255669 Jan  1 01:01 foto-ws-s-auto-Acqua.jpg
 -rw-r--r--   1 runner  wheel  251504 Jan  1 01:01 foto-ws-s-auto-Denim.jpg
@@ -34,4 +40,4 @@ drwxrwxrwt  20 root    wheel     640 Jan  1 01:03 ..
 -rw-r--r--   1 runner  wheel  249718 Jan  1 01:02 foto-ws-s-riga-ora.jpg
 -rw-r--r--   1 runner  wheel      50 Jan  1 00:57 prove.txt
 -rw-r--r--   1 runner  wheel     656 Jan  1 00:59 robot.log
--rw-r--r--   1 runner  wheel  231106 Jan  1 01:04 spia.log
+-rw-r--r--   1 runner  wheel  302051 Jan  1 01:05 spia.log
