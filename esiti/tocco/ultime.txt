@@ -1,40 +1,40 @@
-364.7386 F 55
-364.8130 F 74
-364.9008 F 88
-365.3222 V iOS: le voci sono cambiate
-365.4638 F 563
-365.4637 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.01 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-365.7881 F 324
-365.7881 B 333 libsystem_kernel.dylib`__psynch_cvwait < libsystem_pthread.dylib`_pthread_cond_wait < libc++.1.dylib`_ZNSt3__118condition_variable4waitERNS_11unique_lockINS_5mutexEEE < RenderBox`_ZN2RB13ImageProvider10wait_phaseENS0_5PhaseE < RenderBox`_ZN2RB13ImageProvider20copy_image_block_setEP15CGImageProviderRK6CGRectRK6CGSizePK14__CFDictionary < CoreGraphics`img_blocks_create < CoreGraphics`img_blocks_extent < CoreGraphics`img_interpolate_extent < CoreGraphics`img_data_lock < CoreGraphics`CGSImageDataLock < CoreGraphics`ripc_AcquireRIPImageData < CoreGraphics`ripc_DrawImage < CoreGraphics`CGContextDrawImageWithOptions < CoreGraphics`CGContextDrawImage < Untitled Project.debug.dylib`$s16Untitled_Project10PalcoIconeC5vuotaySbSo10CGImageRefaFZySwXEfU_ < Untitled Project.debug.dylib`$s16Untitled_Project10PalcoIconeC5vuotaySbSo10CGImageRefaFZySwXEfU_TA < libswiftCore.dylib`$sSa22withUnsafeMutableBytesyqd__qd__SwKXEKlF < Untitled Project.debug.dylib`$s16Untitled_Project10PalcoIconeC5vuotaySbSo10CGImageRefaFZ < Untitled Project.debug.dylib`$s16Untitled_Project10PalcoIconeC7simbolo33_3B979D50DAB3A3A512D92AF83BD1D067LLy7SwiftUI5ImageVSgSSFZ < Untitled Project.debug.dylib`$s16Untitled_Project10PalcoIconeC7disegna33_3B979D50DAB3A3A512D92AF83BD1D067LLyyFyyYacfU3_TY2_ < libswift_Concurrency.dylib`_ZN5swift34runJobInEstablishedExecutorContextEPNS_3JobE < libswift_Concurrency.dylib`_ZL17swift_job_runImplPN5swift3JobENS_17SerialExecutorRefE < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1030553d4 < 0x1031cab98
-365.7881 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.19 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-365.9208 F 133
-365.9208 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.31 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-365.9969 F 76
-365.9968 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.37 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-366.1084 F 112
-366.1084 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.40 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-366.1811 V iOS: le voci sono cambiate
-366.2016 F 93
-366.2016 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.43 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-366.2912 F 90
-366.2912 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.46 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-366.5299 F 239
-366.5299 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.50 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-366.9079 F 378
-366.9079 B 304 libsystem_kernel.dylib`__psynch_cvwait < libsystem_pthread.dylib`_pthread_cond_wait < libc++.1.dylib`_ZNSt3__118condition_variable4waitERNS_11unique_lockINS_5mutexEEE < RenderBox`_ZN2RB13ImageProvider10wait_phaseENS0_5PhaseE < RenderBox`_ZN2RB13ImageProvider20copy_image_block_setEP15CGImageProviderRK6CGRectRK6CGSizePK14__CFDictionary < CoreGraphics`img_blocks_create < CoreGraphics`img_blocks_extent < CoreGraphics`img_interpolate_extent < CoreGraphics`img_data_lock < CoreGraphics`CGSImageDataLock < CoreGraphics`ripc_AcquireRIPImageData < CoreGraphics`ripc_DrawImage < CoreGraphics`CGContextDrawImageWithOptions < CoreGraphics`CGContextDrawImage < Untitled Project.debug.dylib`$s16Untitled_Project10PalcoIconeC5vuotaySbSo10CGImageRefaFZySwXEfU_ < Untitled Project.debug.dylib`$s16Untitled_Project10PalcoIconeC5vuotaySbSo10CGImageRefaFZySwXEfU_TA < libswiftCore.dylib`$sSa22withUnsafeMutableBytesyqd__qd__SwKXEKlF < Untitled Project.debug.dylib`$s16Untitled_Project10PalcoIconeC5vuotaySbSo10CGImageRefaFZ < Untitled Project.debug.dylib`$s16Untitled_Project10PalcoIconeC7simbolo33_3B979D50DAB3A3A512D92AF83BD1D067LLy7SwiftUI5ImageVSgSSFZ < Untitled Project.debug.dylib`$s16Untitled_Project10PalcoIconeC7disegna33_3B979D50DAB3A3A512D92AF83BD1D067LLyyFyyYacfU3_TY2_ < libswift_Concurrency.dylib`_ZN5swift34runJobInEstablishedExecutorContextEPNS_3JobE < libswift_Concurrency.dylib`_ZL17swift_job_runImplPN5swift3JobENS_17SerialExecutorRefE < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1030553d4 < 0x1031cab98
-366.9079 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.58 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-367.0338 F 126
-367.0338 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.70 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-367.0933 F 59
-367.0932 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.78 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-367.2278 F 135
-367.2277 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.86 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-367.3172 F 89
-367.3172 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.94 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-367.4026 F 85
-367.4025 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.98 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-367.4188 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-367.7339 F 148
-369.2935 F 60
-369.6708 F 101
-369.9549 F 71
+431.2100 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 accTrainer navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+431.2282 I volo Trainer sua 0.1: davanti Trainer
+431.4383 F 119
+431.4382 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+431.5584 F 120
+431.5584 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+431.8186 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+432.1506 F 65
+432.2006 F 50
+432.2296 G orecchio allenatore 8744 chiesto: voluto false dietro true chiusa false
+434.4261 F 76
+434.4261 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n2 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+434.4603 G orecchio allenatore 8744 chiesto: voluto false dietro false chiusa false
+434.4954 F 69
+434.4954 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n2 accTrainer navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+434.8340 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n2 accTrainer navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+437.3944 E {"accese":"Meteo","ascolta":true,"attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
+437.5175 F 133
+437.5174 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+437.9616 F 61
+438.0592 I volo Trainer dietro 0.5: davanti Trainer
+438.0672 F 106
+438.0672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 accTrainer navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+438.1263 F 59
+438.3857 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 accTrainer navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+438.7471 F 195
+438.7470 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+438.7583 G orecchio allenatore 8744 congedato: voluto true
+438.8153 G orecchio via 8744
+438.8348 F 88
+439.0449 F 77
+439.0666 G orecchio allenatore 6144 chiesto: voluto false dietro true chiusa false
+439.2340 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+439.4448 F 93
+439.5340 F 89
+441.6792 F 95
+441.6792 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n2 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+441.7450 G orecchio allenatore 6144 chiesto: voluto false dietro false chiusa false
+441.8036 F 124
+441.8036 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n2 accTrainer navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
