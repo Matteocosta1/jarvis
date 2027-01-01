@@ -1,40 +1,40 @@
-866.4337 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (350.0, 640.0) dentro false foglio false stato 0
-866.4369 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (350.0, 640.0) dentro false foglio false stato 0
-866.3207 T giu 350.0 640.0 arrivato 866.4480
-866.4651 F 163
-866.5407 F 76
-866.5857 F 45
-866.6675 F 58
-866.8020 F 135
-866.9846 F 114
-867.0344 F 50
-867.0873 T su 350.0 400.0 arrivato 867.1034
-867.1035 M 9
-867.1673 F 60
-867.2304 F 63
-867.3375 F 107
-867.4472 F 72
-867.5567 F 66
-867.6067 F 50
-867.6698 F 63
-867.7715 F 71
-867.8627 F 54
-867.9628 F 75
-868.0576 F 72
-868.1887 F 85
-868.3112 F 84
-868.3923 F 56
-868.5365 F 118
-868.6645 F 104
-868.7477 F 58
-868.8508 F 60
-868.9006 F 50
-868.9601 F 59
-869.0592 F 73
-869.1608 F 101
-869.2557 F 95
-869.4106 R pagina ferma dopo trascinata: 1707 ms, da 259 a 392 di 706
-869.4209 F 125
-869.5133 F 63
-869.5619 F 49
-869.7191 F 157
+934.4724 F 345
+934.5274 F 55
+934.6301 E {"dove":"82,473 77×18","ferma-ms":345,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+934.6313 F 64
+934.6313 B 301 libsystem_kernel.dylib`__ulock_wait2 < libsystem_platform.dylib`_os_unfair_lock_lock_slow < 0x102246f50 < 0x10225e094 < 0x10225e358 < libsystem_trace.dylib`_os_activity_stream_reflect < libsystem_trace.dylib`_os_log_impl_stream < libsystem_trace.dylib`_os_log_impl_flatten_and_send < libsystem_trace.dylib`_os_log < libsystem_trace.dylib`_os_log_impl < WebKit`_ZN6WebKit12WebPageProxyC2ERNS_10PageClientERNS_15WebProcessProxyEON3WTF3RefIN3API17PageConfigurationENS5_12RawPtrTraitsIS8_EENS5_21DefaultRefDerefTraitsIS8_EEEE < WebKit`_ZN6WebKit14WebProcessPool13createWebPageERNS_10PageClientEON3WTF3RefIN3API17PageConfigurationENS3_12RawPtrTraitsIS6_EENS3_21DefaultRefDerefTraitsIS6_EEEE < WebKit`-[WKContentView _commonInitializationWithProcessPool:configuration:] < WebKit`-[WKContentView initWithFrame:processPool:configuration:webView:] < WebKit`-[WKWebView _initializeWithConfiguration:] < WebKit`-[WKWebView initWithFrame:configuration:] < Untitled Project.debug.dylib`$sSo9WKWebViewC5frame13configurationABSo6CGRectV_So0aB13ConfigurationCtcfcTO < Untitled Project.debug.dylib`$sSo9WKWebViewC5frame13configurationABSo6CGRectV_So0aB13ConfigurationCtcfC < Untitled Project.debug.dylib`$s16Untitled_Project9PaginaAppV10makeUIView7contextSo9WKWebViewC7SwiftUI0F20RepresentableContextVyACG_tF < Untitled Project.debug.dylib`$s16Untitled_Project9PaginaAppV7SwiftUI19UIViewRepresentableAadEP04makeG07context0G4TypeQzAD0gH7ContextVyxG_tFTW < SwiftUI`$s7SwiftUI32PlatformViewRepresentableAdaptor33_19642D833A8FE469B137699ED1426762LLV04makeD8Provider7context10UIViewTypeQzAA0cdE7ContextVyADyxGG_tF < SwiftUI`$s7SwiftUI32PlatformViewRepresentableAdaptor33_19642D833A8FE469B137699ED1426762LLVyxGAA0cdE0A2aFP04makeD8Provider7context0cdM0QzAA0cdE7ContextVyxG_tFTW < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_AA0cD4HostCyxGSgyXEfU2_AHyXEfU_AGyXEfU_ < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_AA0cD4HostCyxGSgyXEfU2_AHyXEfU_AGyXEfU_TA < SwiftUI`$s7SwiftUI26RepresentableContextValuesV9asCurrent2doxxyXE_tlF < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_AA0cD4HostCyxGSgyXEfU2_AHyXEfU_ < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_AA0cD4HostCyxGSgyXEfU2_TA < SwiftUICore`$s7SwiftUI16_withObservation2dox5value_0D00D8TrackingV11_AccessListVSg06accessI0txyKXE_tKlFxSpyAJGKXEfU_ < SwiftUICore`$s7SwiftUI16_withObservation2dox5value_0D00D8TrackingV11_AccessListVSg06accessI0txyKXE_tKlFxSpyAJGKXEfU_TA < SwiftUICore`$ss17withUnsafePointer2to_q0_x_q0_SPyxGq_YKXEtq_YKs5ErrorR_Ri_zRi_0_r1_lF < SwiftUICore`$s14AttributeGraph12StatefulRuleP7SwiftUIE15withObservation2doqd__qd__yKXE_tKlFTm < SwiftUICore`$s14AttributeGraph12StatefulRuleP7SwiftUIE15withObservation2doqd__qd__yKXE_tKlF < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_ < SwiftUICore`$s7SwiftUI8SignpostV13traceInterval6object__7closurexyXlSg_s12StaticStringVSays7CVarArg_pGyXKxyXEtlF < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyF < SwiftUI`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUI`$s7SwiftUI31InvalidatableLeafLayoutComputer33_A513612C07DFA438E70B9FA90719B40DLLV4viewAA04ViewdO0VyxGvgTm < SwiftUI`$s7SwiftUI31InvalidatableLeafLayoutComputer33_A513612C07DFA438E70B9FA90719B40DLLV11updateValueyyF < SwiftUI`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetInputValue < SwiftUICore`$s7SwiftUI11LayoutProxyV4size2inSo6CGSizeVAA13_ProposedSizeV_tF < SwiftUICore`$s7SwiftUI16_FlexFrameLayoutV12sizeThatFits2in7context5childSo6CGSizeVAA13_ProposedSizeV_AA0N17AndSpacingContextVAA0E5ProxyVtF < SwiftUICore`$s7SwiftUI16_FlexFrameLayoutVAA05UnaryE0A2aDP12sizeThatFits2in7context5childSo6CGSizeVAA13_ProposedSizeV_AA0O17AndSpacingContextVAA0E5ProxyVtFTW < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFTm < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLVyxGAA0dE0A2aFP12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFTW < SwiftUICore`$s7SwiftUI15LayoutEngineBox33_91FCB5522C30220AE13689E45789FEF2LLC12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVF < SwiftUICore`$s7SwiftUI11LayoutProxyV4size2inSo6CGSizeVAA13_ProposedSizeV_tF < SwiftUICore`$s7SwiftUI14_PaddingLayoutV12sizeThatFits2in7context5childSo6CGSizeVAA13_ProposedSizeV_AA0M17AndSpacingContextVAA0D5ProxyVtF < SwiftUICore`$s7SwiftUI14_PaddingLayoutVAA05UnaryD0A2aDP12sizeThatFits2in7context5childSo6CGSizeVAA13_ProposedSizeV_AA0N17AndSpacingContextVAA0D5ProxyVtFTW < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFTm < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLVyxGAA0dE0A2aFP12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFTW < SwiftUICore`$s7SwiftUI15LayoutEngineBox33_91FCB5522C30220AE13689E45789FEF2LLC12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVF < SwiftUICore`$s7SwiftUI11LayoutProxyV4size2inSo6CGSizeVAA13_ProposedSizeV_tF < SwiftUICore`$s7SwiftUI14_PaddingLayoutV12sizeThatFits2in7context5childSo6CGSizeVAA13_ProposedSizeV_AA0M17AndSpacingContextVAA0D5ProxyVtF < SwiftUICore`$s7SwiftUI14_PaddingLayoutVAA05UnaryD0A2aDP12sizeThatFits2in7context5childSo6CGSizeVAA13_ProposedSizeV_AA0N17AndSpacingContextVAA0D5ProxyVtFTW < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFTm < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLVyxGAA0dE0A2aFP12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFTW
+934.6839 F 53
+935.1398 F 76
+935.7236 F 56
+936.1839 F 54
+936.3146 F 54
+937.0037 F 136
+937.0860 F 82
+937.6737 F 81
+937.8528 F 48
+938.6377 F 112
+938.7615 F 54
+939.0404 F 87
+939.4256 F 385
+939.4256 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+939.5531 F 128
+939.5532 B 309 libobjc.A.dylib`_ZN13list_array_ttIm15protocol_list_t6RawPtrE12iteratorImplILb0EE14skipEmptyListsEv < libobjc.A.dylib`_ZN13list_array_ttIm15protocol_list_t6RawPtrE12iteratorImplILb0EEppEv < libobjc.A.dylib`_ZN13list_array_ttIm15protocol_list_t6RawPtrE12iteratorImplILb0EEppEv < libobjc.A.dylib`_ZL43_class_conformsToProtocol_unrealized_nolockP10objc_classP8Protocol < libobjc.A.dylib`class_conformsToProtocol < libobjc.A.dylib`-[NSObject conformsToProtocol:] < Foundation`-[NSXPCEncoder _checkObject:] < Foundation`-[NSXPCEncoder encodeObject:forKey:] < BaseBoard`BSSettingsEncodeSettingObject < BaseBoard`__38-[BSSettings encodeWithXPCDictionary:]_block_invoke_4 < BaseBoard`BSSettingsEncodeAppendSettingArrayEntry < BaseBoard`__38-[BSSettings encodeWithXPCDictionary:]_block_invoke_2 < BaseBoard`BSIntegerMapEnumerateKeysWithBlock < BaseBoard`-[BSSettings _enumerateSettingsInMap:withBlock:] < BaseBoard`__38-[BSSettings encodeWithXPCDictionary:]_block_invoke < BaseBoard`-[BSSettings encodeWithXPCDictionary:] < BaseBoard`BSSerializeBSXPCEncodableObjectToXPCDictionary < BaseBoard`___BSXPCEncodeObjectForKey_block_invoke_3 < BaseBoard`_BSXPCEncodeDictionaryWithKey < BaseBoard`_BSXPCEncodeObjectForKey < BaseBoard`-[BSAction encodeWithBSXPCCoder:] < BaseBoard`-[BSAction encodeWithXPCDictionary:] < BaseBoard`BSSerializeBSXPCEncodableObjectToXPCDictionary < BaseBoard`___BSXPCEncodeObjectForKey_block_invoke_3 < BaseBoard`_BSXPCEncodeDictionaryWithKey < BaseBoard`_BSXPCEncodeObjectForKey < BaseBoard`_BSXPCEncodeObjectForKey < BoardServices`+[BSXPCServiceConnectionProxy encodeArguments:inArgs:toMessage:forConnection:] < BoardServices`__71+[BSXPCServiceConnectionProxy createImplementationOfProtocol:forClass:]_block_invoke < FrontBoardServices`__65-[FBSWorkspaceScenesClient scene:didReceiveActions:forExtension:]_block_invoke.cold.1 < FrontBoardServices`__65-[FBSWorkspaceScenesClient scene:didReceiveActions:forExtension:]_block_invoke < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < FrontBoardServices`-[FBSWorkspaceScenesClient scene:didReceiveActions:forExtension:] < FrontBoardServices`-[FBSScene sendActions:toExtension:] < BacklightServices`-[BLSBacklightFBSSceneEnvironment invalidateAllTimelinesForReason:] < SwiftUI`$s7SwiftUI14AlwaysOnBridgeC10invalidate3forySS_tF < SwiftUI`$s7SwiftUI14AlwaysOnBridgeC21timelineRegistrationsSayAA20DateSequenceTimelineCGvW < SwiftUI`$s7SwiftUI14AlwaysOnBridgeC20preferencesDidChangeyyAA16PreferenceValuesVF < SwiftUI`$s7SwiftUI19UIHostingControllerC20preferencesDidChangeyyAA16PreferenceValuesVF < SwiftUI`$s7SwiftUI14_UIHostingViewC20preferencesDidChangeyyF < SwiftUICore`$s7SwiftUI9ViewGraphC13updateOutputs33_7D9EDEF832940A362646A6E979F296C8LL5asyncySb_tFyyXEfU_ < SwiftUICore`$s7SwiftUI9ViewGraphC13updateOutputs33_7D9EDEF832940A362646A6E979F296C8LL5asyncySb_tF < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtFyyXEfU_yyXEfU0_ < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtFyyXEfU_ < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtF < SwiftUI`$s7SwiftUI17UIHostingViewBaseC14layoutSubviewsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14layoutSubviewsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14layoutSubviewsyyFTo < UIKitCore`-[UIView(CALayerDelegate) layoutSublayersOfLayer:] < QuartzCore`_ZN2CA5Layer16layout_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRun < UIKitCore`schedulerStepScheduledMainSection < UIKitCore`runloopSourceCallback < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun
+939.6480 F 62
+939.7441 F 59
+939.8341 F 47
+940.1453 F 111
+940.2646 F 119
+940.3735 F 109
+940.5172 F 144
+940.6506 F 133
+940.8595 E {"aperto":true,"come":"home","ferma-ms":385,"ok":true,"pagina-ms":1449,"pila-ms":366,"prova":"ws-chiude-tutto","voci":0}
+940.9240 F 273
+942.8645 F 147
+942.9584 F 94
+943.7398 E {"ok":true,"prova":"ws-corsa-chiusa"}
+943.7406 I finita workshop-corsa in 118.1 s, fotogrammi 12748
+943.7412 I fine
+949.4989 F 98
+965.7759 F 90
+983.4672 F 898
+983.5190 F 52
