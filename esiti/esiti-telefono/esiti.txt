@@ -648,3 +648,10 @@
 2788.5047 E {"cambia":true,"dx":0,"dy":-24,"prova":"vista","ruota":false}
 2789.9164 E {"cambia":true,"dx":0,"dy":24,"prova":"vista","ruota":false}
 2791.1614 E {"cambia":true,"dx":0,"dy":30,"prova":"vista","ruota":false}
+2792.5887 E {"cambia":true,"d":4,"prova":"vista-scivolo"}
+2793.9726 E {"cambia":true,"d":8,"prova":"vista-scivolo"}
+2795.4665 E {"cambia":true,"d":12,"prova":"vista-scivolo"}
+2796.9242 E {"cambia":true,"d":16,"prova":"vista-scivolo"}
+2798.3810 E {"cambia":true,"d":24,"prova":"vista-scivolo"}
+2799.3709 I finita vista in 30.0 s, fotogrammi 35466
+2799.3721 I fine
