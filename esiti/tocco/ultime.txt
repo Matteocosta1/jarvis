@@ -1,40 +1,40 @@
-2985.5007 F 167
-2985.6800 E {"attiva":true,"casa":true,"chiudi":false,"davanti":"-","fermo":443,"giro":24,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"«passa al globo»✗ · «apri il briefing» · scorre↑ · «in fondo»✗ · scorre↑ · tocco-chiudi · dal-basso · scorre↓ · «apri Bea»✗","tab":false,"voci":0}
-2985.7529 F 252
-2985.8316 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (142.66666666666666, 620.0) dentro false foglio false stato 0
-2985.8317 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (142.66666666666666, 620.0) dentro false foglio false stato 0
-2985.7870 T giu 142.7 620.0 arrivato 2985.8326
-2985.8368 F 84
-2985.9339 F 66
-2985.9870 T su 142.7 300.0 arrivato 2986.0012
-2986.0013 M 7
-2986.3172 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-2986.4507 F 82
-2986.5674 F 89
-2986.6041 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (3.0, 585.3333333333333) dentro false foglio false stato 0
-2986.6043 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (3.0, 585.3333333333333) dentro false foglio false stato 0
-2986.5828 T giu 3.0 585.3 arrivato 2986.6046
-2986.6673 F 62
-2986.8340 F 49
-2986.8328 T su 298.0 583.0 arrivato 2986.8510
-2986.8511 M 10
-2988.0388 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (293.3333333333333, 300.0) dentro false foglio false stato 0
-2988.0389 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (293.3333333333333, 300.0) dentro false foglio false stato 0
-2988.0225 T giu 293.3 300.0 arrivato 2988.0428
-2988.0542 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-2988.0691 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt35.33 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-2988.2212 F 152
-2988.2211 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt217.00 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-2988.3225 T su 293.3 620.0 arrivato 2988.3438
-2988.3439 M 5
-2988.4343 F 213
-2988.4342 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te1 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-2988.5006 F 66
-2988.6205 F 120
-2988.7173 F 97
-2988.8401 G fascia -1 riceve? accesa false spenta true rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (316.3333333333333, 620.0) dentro false foglio false stato 0
-2988.8402 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (316.3333333333333, 620.0) dentro false foglio false stato 0
-2988.7458 T giu 316.3 620.0 arrivato 2988.8411
-2988.8465 F 129
-2988.8465 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te1 tt-74.00 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-2989.0485 F 202
+3068.8966 F 73
+3068.8981 T su 58.7 273.7 arrivato 3068.9139
+3068.9139 M 0
+3068.9839 F 67
+3069.1007 F 79
+3069.2173 F 83
+3069.3173 F 75
+3069.4007 F 50
+3069.6841 F 47
+3069.8506 F 48
+3070.0341 F 50
+3070.4173 F 50
+3070.4839 F 67
+3070.5839 F 73
+3070.6389 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (311.3333333333333, 156.0) dentro false foglio false stato 0
+3070.6392 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (311.3333333333333, 156.0) dentro false foglio false stato 0
+3070.6013 T giu 311.3 156.0 arrivato 3070.6418
+3070.6506 F 67
+3070.6680 T su 311.3 156.0 arrivato 3070.6924
+3070.6926 M 0
+3070.6941 P tick
+3070.8436 F 193
+3070.8435 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+3071.0506 F 100
+3071.1339 F 46
+3071.2007 F 45
+3071.3850 F 115
+3071.4339 F 49
+3074.3466 F 79
+3074.4840 F 133
+3079.2388 E {"attiva":true,"casa":true,"chiudi":false,"davanti":"-","fermo":192,"giro":33,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"«apri il diario» · dal-basso · tocco 58,273 · «apri Edith»✗ · tocco 311,155 · «apri le impostazioni»✗","tab":false,"voci":0}
+3079.2397 I finita scimmia-1 in 411.9 s, fotogrammi 58568
+3079.2399 I fine
+3079.2506 F 562
+3079.2506 B 339 libsystem_kernel.dylib`__psynch_cvwait < libsystem_pthread.dylib`_pthread_cond_wait < Metal`-[_MTLCommandBuffer waitUntilScheduled] < RenderBox`_ZN2RB11RenderFrameD2Ev < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke.27 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_sync_invoke_and_complete_recurse < libdispatch.dylib`_dispatch_sync_f_slow < RenderBox`-[RBLayer displayWithBounds:callback:] < RenderBox`-[RBLayer display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x104f79e80
+3079.4839 F 233
+3079.7339 F 250
+3080.0342 F 300
+3080.1339 F 100
+3080.2006 F 48
