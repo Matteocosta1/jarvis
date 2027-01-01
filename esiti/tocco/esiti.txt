@@ -29,3 +29,14 @@
 1439.8655 E {"attesa":0,"blocco":0.12,"chiusa":true,"davanti":"Workshop","dinuovo":true,"frasi":"chiudi · apri i costi","modo":"chiudi-apri","ok":false,"prova":"raffica","voluta":"Costi"}
 1445.8666 E {"attesa":0.0040000000000000001,"blocco":0.12,"chiusa":false,"davanti":"Sonno","dinuovo":true,"frasi":"apri il sonno · apri i ricordi","modo":"due","ok":false,"prova":"raffica","voluta":"Ricordi"}
 1449.8074 E {"attesa":0.0040000000000000001,"blocco":0.12,"chiusa":true,"davanti":"Costi","dinuovo":true,"frasi":"apri i costi · apri GitHub · apri il workshop","modo":"tre","ok":false,"prova":"raffica","voluta":"Workshop"}
+1456.5688 E {"attesa":0.0040000000000000001,"blocco":0.12,"chiusa":false,"davanti":"Diario","dinuovo":true,"frasi":"apri il diario · chiudi","modo":"apri-chiudi","ok":false,"prova":"raffica","voluta":"-"}
+1464.6775 E {"attesa":0.0040000000000000001,"blocco":0.12,"chiusa":false,"davanti":"Vitals","dinuovo":true,"frasi":"chiudi · apri i vitals","modo":"chiudi-apri","ok":false,"prova":"raffica","voluta":"Vitals"}
+1471.8367 E {"attesa":0.012,"blocco":0.12,"chiusa":false,"davanti":"Ricordi","dinuovo":true,"frasi":"apri i ricordi · apri la spesa","modo":"due","ok":false,"prova":"raffica","voluta":"Spesa"}
+1476.0903 E {"attesa":0.012,"blocco":0.12,"chiusa":true,"davanti":"Meteo","dinuovo":true,"frasi":"apri il meteo · apri il workshop · apri GitHub","modo":"tre","ok":false,"prova":"raffica","voluta":"GitHub"}
+1482.3682 E {"attesa":0.012,"blocco":0.12,"chiusa":false,"davanti":"Spesa","dinuovo":true,"frasi":"apri la spesa · chiudi","modo":"apri-chiudi","ok":false,"prova":"raffica","voluta":"-"}
+1489.6333 E {"attesa":0.012,"blocco":0.12,"chiusa":false,"davanti":"Meteo","dinuovo":true,"frasi":"chiudi · apri il meteo","modo":"chiudi-apri","ok":false,"prova":"raffica","voluta":"Meteo"}
+1496.0201 E {"attesa":0.029999999999999999,"blocco":0.12,"chiusa":false,"davanti":"Messaggi","dinuovo":true,"frasi":"apri i messaggi · apri i messaggi","modo":"due","ok":false,"prova":"raffica","voluta":"Messaggi"}
+1500.8154 E {"attesa":0.029999999999999999,"blocco":0.12,"chiusa":true,"davanti":"Workshop","dinuovo":true,"frasi":"apri il workshop · apri i costi · apri il meteo","modo":"tre","ok":false,"prova":"raffica","voluta":"Meteo"}
+1506.6177 E {"attesa":0.029999999999999999,"blocco":0.12,"chiusa":false,"davanti":"Sonno","dinuovo":true,"frasi":"apri il sonno · chiudi","modo":"apri-chiudi","ok":false,"prova":"raffica","voluta":"-"}
+1513.9826 E {"attesa":0.029999999999999999,"blocco":0.12,"chiusa":false,"davanti":"GitHub","dinuovo":true,"frasi":"chiudi · apri GitHub","modo":"chiudi-apri","ok":false,"prova":"raffica","voluta":"GitHub"}
+1521.0256 E {"attesa":0.080000000000000002,"blocco":0.12,"chiusa":false,"davanti":"Diario","dinuovo":true,"frasi":"apri il diario · apri il sonno","modo":"due","ok":false,"prova":"raffica","voluta":"Sonno"}
