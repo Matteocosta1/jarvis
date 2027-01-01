@@ -64,3 +64,10 @@
 2105.8733 E {"apre":"CorniceScheda×7 StratoSezioniVista×7 StratoPagine×6 StratoFilo×3","corpi":"","davanti":"Workshop","fermo":133,"ok":true,"prova":"riposo","sez":"app"}
 2120.2288 E {"apre":"StratoSezioniVista×8 StratoPagine×7 CorniceScheda×7 StratoFilo×3","corpi":"","davanti":"Obiettivi","fermo":116,"ok":true,"prova":"riposo","sez":"obiettivi"}
 2134.4951 E {"apre":"StratoSezioniVista×9 StratoPagine×8 CorniceScheda×5 StratoFilo×3","corpi":"CartellinoSat×852 AstaSat×705 HudSatellite×235 PuntoLei×147 MappaSatellite×78","davanti":"Satellite","fermo":133,"ok":true,"prova":"riposo","sez":"satellite"}
+2147.3146 E {"apre":"CorniceScheda×12 StratoSezioniVista×9 StratoPagine×8 StratoFilo×3","corpi":"Momento×1","davanti":"GitHub","fermo":117,"ok":true,"prova":"riposo","sez":"github"}
+2159.8998 E {"apre":"CorniceScheda×12 StratoSezioniVista×9 StratoPagine×8 StratoFilo×3","corpi":"Momento×1","davanti":"Supabase","fermo":116,"ok":true,"prova":"riposo","sez":"supabase"}
+2172.4694 E {"apre":"StratoSezioniVista×8 CorniceScheda×8 StratoPagine×7 StratoFilo×3","corpi":"","davanti":"Archivio","fermo":94,"ok":true,"prova":"riposo","sez":"archivio"}
+2185.1227 E {"apre":"StratoSezioniVista×8 StratoPagine×7 CorniceScheda×7 StratoFilo×3","corpi":"","davanti":"EDITH","fermo":80,"ok":true,"prova":"riposo","sez":"edith"}
+2198.5724 E {"apre":"StratoSezioniVista×9 StratoPagine×8 StratoFilo×3","corpi":"","davanti":"Vitals","fermo":122,"ok":true,"prova":"riposo","sez":"vitals"}
+2211.1173 E {"apre":"StratoSezioniVista×8 CorniceScheda×8 StratoPagine×7 StratoFilo×3","corpi":"","davanti":"Sonno","fermo":93,"ok":true,"prova":"riposo","sez":"sonno"}
+2223.8964 E {"apre":"CorniceScheda×8 StratoSezioniVista×7 StratoPagine×6 StratoFilo×3","corpi":"Momento×1","davanti":"Cuore","fermo":83,"ok":true,"prova":"riposo","sez":"cuore"}
