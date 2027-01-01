@@ -1,40 +1,40 @@
-1423.6508 S lib1 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.44,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,242
-1423.6689 S lib1 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.29,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,242
-1423.7131 S lib1 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.24,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,242
-1423.7357 S lib1 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.12,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,242
-1423.7855 F 50
-1423.7854 S lib1 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.09,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,242
-1423.8016 S lib1 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.04,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,242
-1423.8269 S lib1 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.03,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,242
-1423.8811 S lib1 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.02,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,242
-1424.1219 F 238
-1424.1193 S lib1 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.01,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,242
-1424.1675 F 48
-1424.1674 S lib1 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,242
-1424.3202 F 52
-1424.4259 F 106
-1424.7271 F 69
-1425.1523 F 51
-1425.2633 F 62
-1425.3374 F 52
-1425.5006 F 163
-1425.5674 F 67
-1425.7099 F 143
-1425.8353 F 81
-1425.9021 F 67
-1426.0339 F 48
-1426.3268 F 115
-1426.4544 F 47
-1426.6033 F 86
-1426.6836 R dita mai arrivate (5)
-1426.7601 F 54
-1426.9298 F 100
-1427.1032 F 68
-1427.1839 F 48
-1427.3506 F 71
-1427.6548 F 87
-1427.7019 F 47
-1427.7757 F 74
-1428.5761 F 100
-1428.6909 F 72
-1429.1235 F 82
+1518.0005 F 123
+1518.2886 F 253
+1518.2886 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1518.4573 F 48
+1518.7347 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Bea","fermo":631,"giro":11,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"«apri Bea»✗ · tocco-chiudi · bordo-dx · «chiudi» · tocco-chiudi · «apri Bea»","tab":false,"voci":0}
+1519.0544 F 110
+1519.4299 F 145
+1519.5613 F 131
+1519.5613 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1519.6088 F 48
+1519.8605 F 48
+1520.0566 F 137
+1520.1271 F 71
+1520.1271 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sezMeteo n1 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1520.2019 F 75
+1520.2891 F 87
+1520.5855 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sezMeteo n1 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,0
+1520.7340 F 83
+1522.2228 F 55
+1522.3172 F 91
+1522.4849 F 133
+1522.4849 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
+1522.6339 F 48
+1522.7415 F 89
+1522.8939 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Meteo","fermo":144,"giro":12,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"«apri i costi»✗ · «apri il meteo» · «apri Supabase»✗ · «apri il diario»✗ · «riapri la tab»","tab":true,"voci":0}
+1522.9189 F 52
+1522.9188 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1523.2145 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (390.0, 377.0) dentro false foglio false stato 0
+1523.2148 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (390.0, 377.0) dentro false foglio false stato 0
+1523.1876 T giu 390.0 377.0 arrivato 1523.2178
+1523.3209 F 128
+1523.3209 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs5 rg1.46 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1523.3876 T su 90.7 377.0 arrivato 1523.4015
+1523.4015 M 4
+1523.4032 F 82
+1523.4032 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs0 rg2.47 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1523.4213 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs26 rg2.66 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1523.5081 F 87
+1523.5081 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs25 rg3.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1523.6107 F 103

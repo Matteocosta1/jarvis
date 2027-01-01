@@ -1,8 +1,6 @@
-total 16712
-drwxr-xr-x  35 runner  wheel     1120 Jan  1 17:22 .
-drwxrwxrwt  32 root    wheel     1024 Jan  1 17:12 ..
--rw-r--r--   1 runner  wheel        3 Jan  1 17:21 bloccato.txt
--rw-r--r--   1 runner  wheel       12 Jan  1 17:22 cmd-130.json
+total 17320
+drwxr-xr-x  34 runner  wheel     1088 Jan  1 17:24 .
+drwxrwxrwt  33 root    wheel     1056 Jan  1 17:23 ..
 -rw-r--r--   1 runner  wheel   127666 Jan  1 17:21 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel   203715 Jan  1 17:19 foto-incrocio-aggiungi_il_burro.jpg
 -rw-r--r--   1 runner  wheel   177509 Jan  1 17:21 foto-incrocio-apri_il_laboratorio.jpg
@@ -31,6 +29,7 @@ drwxrwxrwt  32 root    wheel     1024 Jan  1 17:12 ..
 -rw-r--r--   1 runner  wheel   233815 Jan  1 17:22 foto-sordo-2.jpg
 -rw-r--r--   1 runner  wheel   317746 Jan  1 17:22 foto-sordo-3.jpg
 -rw-r--r--   1 runner  wheel   309809 Jan  1 17:22 foto-sordo-4.jpg
+-rw-r--r--   1 runner  wheel   315582 Jan  1 17:22 foto-sordo-5.jpg
 -rw-r--r--   1 runner  wheel       37 Jan  1 17:00 prove.txt
 -rw-r--r--   1 runner  wheel     1284 Jan  1 17:19 robot.log
--rw-r--r--   1 runner  wheel  1414213 Jan  1 17:22 spia.log
+-rw-r--r--   1 runner  wheel  1561580 Jan  1 17:24 spia.log
