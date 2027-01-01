@@ -109,3 +109,14 @@
 827.8969 R pagina ferma dopo in cima: 636 ms, da -77 a 0 di 957
 828.8592 E {"ok":true,"prova":"ws-automazione"}
 830.2428 E {"dove":"30,793 72×34","ferma-ms":95,"ok":true,"prova":"ws-tocco","tasto":"PROVA"}
+835.4142 R pagina ferma dopo trascinata: 1946 ms, da 268 a 498 di 941
+838.1788 R pagina ferma dopo trascinata: 927 ms, da 798 a 941 di 941
+840.5621 E {"dove":"82,722 46×18","ferma-ms":111,"ok":true,"prova":"ws-tocco","tasto":"Denim"}
+841.9414 R pagina ferma dopo in cima: 697 ms, da -59 a 0 di 877
+843.2348 E {"ok":true,"prova":"ws-spenta"}
+850.9982 E {"chiesta":true,"ok":true,"prova":"ws-elimina","tolta":true}
+850.9984 E {"chieste":82,"errori":"-","ok":true,"prova":"ws-mai"}
+852.1428 E {"davanti":"-","ok":true,"progetto":false,"prova":"ws-chiuso"}
+857.2137 E {"ok":true,"prova":"ws-impostazioni"}
+858.2455 I finita workshop in 393.1 s, fotogrammi 7563
+858.2475 I fine
