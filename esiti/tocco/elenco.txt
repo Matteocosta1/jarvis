@@ -1,0 +1,5 @@
+total 16
+drwxr-xr-x   4 runner  wheel  128 Jan  1 16:29 .
+drwxrwxrwt  17 root    wheel  544 Jan  1 16:28 ..
+-rw-r--r--   1 runner  wheel   30 Jan  1 16:24 prove.txt
+-rw-r--r--   1 runner  wheel  520 Jan  1 16:29 robot.log
