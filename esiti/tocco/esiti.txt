@@ -179,3 +179,9 @@
 722.0959 I finita filo in 39.4 s, fotogrammi 12914
 722.0966 I prova olo
 734.3783 E {"davanti":"Email","gesti":"app","gira":"90:108 -120:-214 70:80","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:198 700:195 2600:198","sezione":"email","tocchi":""}
+750.3283 E {"davanti":"Messaggi","gesti":"app","gira":"90:105 -120:-260 70:82","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:196 700:196 2600:198","sezione":"messaggi","tocchi":""}
+765.3795 E {"davanti":"Confidente","gesti":"app","gira":"90:109 -120:-207 70:71","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[11,185.33333333333331,370.66666666666663,250],"resta":true,"scorre":"1900:197 700:196 2600:197","sezione":"confidente","tocchi":"1→1 1→1 1→1"}
+772.3299 E {"davanti":"Meteo","ok":true,"ologramma":false,"prova":"olo","sezione":"meteo"}
+781.8055 E {"davanti":"Spesa","gesti":"app","gira":"90:107 -120:-224 70:70","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[31,130,330.66666666666663,280],"resta":true,"scorre":"","sezione":"spesa","tocchi":""}
+785.9018 E {"davanti":"Costi","ok":true,"ologramma":false,"prova":"olo","sezione":"costi"}
+802.0802 E {"davanti":"Bea","gesti":"app","gira":"90:127 -120:-177 70:69","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[31,130,330.66666666666663,480],"resta":true,"scorre":"1900:868 700:344 2600:400","sezione":"bea","tocchi":"100→100 100→100 100→100"}

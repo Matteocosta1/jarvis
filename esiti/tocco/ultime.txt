@@ -1,40 +1,40 @@
-729.1962 T su 288.7 66.0 arrivato 729.2359
-729.2360 M 5
-729.2506 F 83
-729.4470 F 96
-729.5602 F 91
-729.9173 F 83
-730.2148 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (151.3333282470703, 249.0) dentro false foglio false stato 0
-730.2149 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (151.3333282470703, 249.0) dentro false foglio false stato 0
-730.1937 T giu 151.3 249.0 arrivato 730.2186
-730.2687 F 45
-730.4352 F 45
-730.5183 F 49
-730.6437 T su 241.3 252.0 arrivato 730.6510
-730.6511 M 21
-731.4234 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (256.3333282470703, 249.0) dentro false foglio false stato 0
-731.4234 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (256.3333282470703, 249.0) dentro false foglio false stato 0
-731.4091 T giu 256.3 249.0 arrivato 731.4254
-731.6138 F 45
-731.6091 T su 136.3 252.0 arrivato 731.6218
-731.6218 M 9
-731.7673 F 94
-731.9007 F 65
-732.2695 F 52
-732.3843 F 46
-732.4546 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (161.3333282470703, 249.0) dentro false foglio false stato 0
-732.4549 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (161.3333282470703, 249.0) dentro false foglio false stato 0
-732.4421 T giu 161.3 249.0 arrivato 732.4576
-732.9700 F 45
-733.0487 F 47
-733.2920 F 56
-733.6412 T su 231.3 252.0 arrivato 733.6551
-733.6552 M 60
-734.1386 F 53
-734.3783 E {"davanti":"Email","gesti":"app","gira":"90:108 -120:-214 70:80","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:198 700:195 2600:198","sezione":"email","tocchi":""}
-734.4412 F 57
-734.6537 F 100
-734.8732 F 205
-734.8732 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-734.9296 F 56
-735.0506 F 67
+799.8142 F 72
+799.9396 F 65
+800.0506 F 111
+800.1073 F 57
+800.2014 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (161.3333282470703, 370.0) dentro false foglio false stato 0
+800.2018 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (161.3333282470703, 370.0) dentro false foglio false stato 0
+800.1540 T giu 161.3 370.0 arrivato 800.2056
+800.2136 F 79
+800.2690 F 55
+800.3881 F 119
+800.5904 F 71
+800.6947 F 77
+800.7507 F 56
+800.8360 F 85
+801.0036 F 102
+801.1032 F 65
+801.2196 F 116
+801.2700 F 50
+801.3531 T su 231.3 373.0 arrivato 801.3870
+801.3871 M 34
+801.3883 F 69
+801.5393 F 54
+801.7892 F 78
+801.9363 F 83
+802.0802 E {"davanti":"Bea","gesti":"app","gira":"90:127 -120:-177 70:69","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[31,130,330.66666666666663,480],"resta":true,"scorre":"1900:868 700:344 2600:400","sezione":"bea","tocchi":"100→100 100→100 100→100"}
+802.5390 F 537
+802.5389 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+802.5682 B 327 Foundation`$s10Foundation4DateVMa < SwiftUICore`$s7SwiftUI18ResolvedTextFilter33_641995D812913A47B866B20B88782376LLV11updateValueyyF < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_7SwiftUI18ResolvedStyledTextC_AK0iK6Filter33_641995D812913A47B866B20B88782376LLVTt1g5 < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG8Subgraph6updateEj < SwiftUICore`$s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm < SwiftUICore`$s7SwiftUI9GraphHostC17flushTransactionsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14_renderForTest8intervalySd_tFyAA9GraphHostCXEfU_ < SwiftUICore`$s7SwiftUI17ViewGraphDelegatePAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlFqd__AA0cD0CXEfU_TA < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE06updateC5Graph4bodyqd__qd__AA0cG0CXE_tlF < SwiftUICore`$s7SwiftUI17ViewGraphDelegatePAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlF < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_yyXEfU_ < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_yyXEfU_TA < SwiftUICore`$s7SwiftUI6UpdateO6ensureyxxyKXEKlFZxyKXEfU_ < SwiftUICore`$s7SwiftUI6UpdateO6ensureyxxyKXEKlFZ < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_TA < SwiftUICore`$sIg_Ieg_TR < SwiftUICore`$sSo9NSRunLoopC7SwiftUIE11addObserveryyyycFZySo05CFRunbF3RefaSg_So0gB8ActivityVSvSgtcfU_Tf4ddd_n < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__ < CoreFoundation`__CFRunLoopDoObservers < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x100c893d4 < 0x100dbeb98
+803.1168 F 332
+803.1167 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezInterprete n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+803.2673 F 151
+803.2673 B 303 SwiftUICore`$s7SwiftUI13ViewTransformV4ItemOwxx < SwiftUICore`$s7SwiftUI13ViewTransformV4ItemOWOh < SwiftUICore`$s7SwiftUI13ViewTransformV7convertyyAC10ConversionO_yAC4ItemOXEtFyAH_SbztXEfU_03$s7a9UI18Applyc106Transform33_1CC2FE016A82CF91549A64E942CE8ED4LLPAAE7convert2to9transformyAA15CoordinateSpaceO_AA0dE0VtFyAK4G25OXEfU_SaySo7CGPointVG_Tg5SaySo7CGPointVGTf1nnnnc_nTm < SwiftUICore`$s7SwiftUI13ViewTransformV7forEach8inverted_ySb_yAC4ItemO_SbztXEtF03$s7a4UI13cd31V7convertyyAC10ConversionO_yAC4H18OXEtFyAH_SbztXEfU_AC0M0OSbAGIgn_Tf1ncn_n0ia9UI18Applyc101Transform33_1CC2FE016A82CF91549A64E942CE8ED4LLPAAE7convert2to9transformyAA15CoordinateSpaceO_AA0dE0Vtp3AK4H25OXEfU_SaySo7CGPointVG_Tg5SaySo7CGPointVGTf1nnnnc_nTm < SwiftUICore`$s7SwiftUI13ViewTransformV7convertyyAC10ConversionO_yAC4ItemOXEtF03$s7a9UI18Applyc106Transform33_1CC2FE016A82CF91549A64E942CE8ED4LLPAAE7convert2to9transformyAA15CoordinateSpaceO_AA0dE0VtFyAK4G25OXEfU_SaySo7CGPointVG_Tg5SaySo7CGPointVGTf1ncn_nTm < SwiftUICore`$sSo6CGRectV7SwiftUIE7convert2to9transformyAC15CoordinateSpaceO_AC13ViewTransformVtFTm < SwiftUICore`$sSo6CGRectV7SwiftUIE7prepare8geometryAbC14AnchorGeometryV_tF < SwiftUICore`$s7SwiftUI8UnitRectV7prepare8geometrySo6CGRectVAA14AnchorGeometryV_tF < SwiftUICore`$s7SwiftUI8UnitRectVAA14AnchorProtocolA2aDP7prepare8geometry0E5ValueQzAA0E8GeometryV_tFTW < SwiftUICore`$s7SwiftUI9AnchorBox33_DB1D6A7FECCB5A05E5E6B385ABD35CE6LLC7prepare8geometryAA0c5ValueD4BaseCy0cQ0QzGAA0C8GeometryV_tF < SwiftUICore`$s7SwiftUI6AnchorV6SourceV7prepare8geometryACyxGAA0C8GeometryV_tF < SwiftUICore`$s7SwiftUI12AnchorWriter33_B89A89B33C45D9502AF2C3A074918EE9LLV5value5ValueQy_vgAgA01_C15WritingModifierVyxq_GXEfU_ < SwiftUICore`$s14AttributeGraph0A0V7SwiftUIE20syncMainIfReferences2doqd__qd__xXE_tlFyyXEfU_ < SwiftUICore`$s7SwiftUI6UpdateO8syncMainyyyyXEFZTf4nd_n < SwiftUICore`$s14AttributeGraph0A0V7SwiftUIE20syncMainIfReferences2doqd__qd__xXE_tlF < SwiftUICore`$s7SwiftUI12AnchorWriter33_B89A89B33C45D9502AF2C3A074918EE9LLV5value5ValueQy_vg < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA4RuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_ < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG8Subgraph6updateEj < SwiftUICore`$s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm < SwiftUICore`$s7SwiftUI9GraphHostC17flushTransactionsyyF < SwiftUICore`$s7SwiftUI9GraphHostC16asyncTransaction_2id8mutation5style14mayDeferUpdates6UInt32VAA0F0V_AL2IDVxAA01_C14Mutation_StyleOSbtAA0cO0RzlFAA012InvalidatingcO0V_TB5 < SwiftUICore`$s7SwiftUI31AttributeInvalidatingSubscriberC010invalidateC033_793D6F3A821DF9AD951A5651887F0D07LLyyF < SwiftUICore`$s7SwiftUI31AttributeInvalidatingSubscriberC7receivey7Combine11SubscribersO6DemandV6OutputQzFTf4dn_n < SwiftUICore`$s7SwiftUI31AttributeInvalidatingSubscriberCyxG7Combine0E0AaeFP7receiveyAE11SubscribersO6DemandV5InputQzFTW < SwiftUICore`$s7SwiftUI20SubscriptionLifetimeC10Connection33_6C59EBF8CD01332EB851D19EA2F31D6BLLV7receivey7Combine11SubscribersO6DemandV6OutputQzF < Combine`$s7Combine25ObservableObjectPublisherC5Inner33_40FA7804DFFDD9097A0F4AE4A5702932LLC4sendyyF < Combine`$s7Combine25ObservableObjectPublisherC4sendyyF < Combine`$s7Combine16PublishedSubjectC4sendyyxF < Combine`$s7Combine9PublishedV18_enclosingInstance7wrapped7storagexqd___s24ReferenceWritableKeyPathCyqd__xGAHyqd__ACyxGGtcRld__CluisZyyXEfU_ < Combine`$s7Combine9PublishedV12withMutation2of7keyPath7storage5applyyqd___s020ReferenceWritableKeyG0Cyqd__xGAJyqd__ACyxGGyyXEtRld__ClFZTf4nndnn_n < Combine`$s7Combine9PublishedV18_enclosingInstance7wrapped7storagexqd___s24ReferenceWritableKeyPathCyqd__xGAHyqd__ACyxGGtcRld__CluisZTf4ggggn_n < Combine`$s7Combine9PublishedV18_enclosingInstance7wrapped7storagexqd___s24ReferenceWritableKeyPathCyqd__xGAHyqd__ACyxGGtcRld__CluisZ < Untitled Project.debug.dylib`$s16Untitled_Project11RuotaCoronaC4vivoSbvs < Untitled Project.debug.dylib`$s16Untitled_Project11RuotaCoronaC6spegniyyF < Untitled Project.debug.dylib`$s16Untitled_Project10PalcoIconeC13sezioneApertayyF < Untitled Project.debug.dylib`$s16Untitled_Project11ContentViewV18sincronizzaSezioni33_A91C547AA0806D1F6F3DD5AF7E8FFC26LL5prima6adessoySayAA7SezioneOG_AJtF < Untitled Project.debug.dylib`$s16Untitled_Project11ContentViewV9collegata33_A91C547AA0806D1F6F3DD5AF7E8FFC26LLQrvgySayAA7SezioneOG_AHtcfU0_ < SwiftUICore`$s7SwiftUI21_ValueActionModifier2V04sendD03oldyACyxGSg_tF < SwiftUICore`$s7SwiftUI21ValueActionDispatcherV06updateC0yyFyycfU0_TA < SwiftUICore`$s7SwiftUI6UpdateO6ActionV14callAsFunctionyyF < SwiftUICore`$s7SwiftUI6UpdateO15dispatchActionsyyFZ < SwiftUICore`$s7SwiftUI6UpdateO3endyyFZ < SwiftUICore`$sSo9NSRunLoopC7SwiftUIE11addObserveryyyycFZySo05CFRunbF3RefaSg_So0gB8ActivityVSvSgtcfU_Tf4ddd_n < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__ < CoreFoundation`__CFRunLoopDoObservers < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x100c893d4 < 0x100dbeb98
+803.2839 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezInterprete n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+803.5359 F 79
+803.6132 F 77
+803.7057 F 93
+803.8931 F 142
+803.9713 F 78
+804.0759 F 74
+804.5176 F 58
