@@ -1,7 +1,6 @@
-total 30376
-drwxr-xr-x  71 runner  wheel    2272 Jan  1 12:10 .
+total 37624
+drwxr-xr-x  88 runner  wheel    2816 Jan  1 12:11 .
 drwxrwxrwt  17 root    wheel     544 Jan  1 12:06 ..
--rw-r--r--   1 runner  wheel      85 Jan  1 12:10 cmd-317.json
 -rw-r--r--   1 runner  wheel  189699 Jan  1 12:07 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  277121 Jan  1 12:07 foto-tocca-impostazioni-1.jpg
 -rw-r--r--   1 runner  wheel  277035 Jan  1 12:07 foto-tocca-impostazioni-10.jpg
@@ -66,7 +65,25 @@ drwxrwxrwt  17 root    wheel     544 Jan  1 12:06 ..
 -rw-r--r--   1 runner  wheel  191648 Jan  1 12:10 foto-tocca-meteo-37.jpg
 -rw-r--r--   1 runner  wheel  191605 Jan  1 12:09 foto-tocca-meteo-9.jpg
 -rw-r--r--   1 runner  wheel  160939 Jan  1 12:09 foto-tocca-meteo.jpg
+-rw-r--r--   1 runner  wheel  205407 Jan  1 12:11 foto-tocca-spesa-10.jpg
+-rw-r--r--   1 runner  wheel  203329 Jan  1 12:11 foto-tocca-spesa-11.jpg
+-rw-r--r--   1 runner  wheel  200281 Jan  1 12:11 foto-tocca-spesa-12.jpg
+-rw-r--r--   1 runner  wheel  199859 Jan  1 12:11 foto-tocca-spesa-13.jpg
+-rw-r--r--   1 runner  wheel  200704 Jan  1 12:11 foto-tocca-spesa-14.jpg
+-rw-r--r--   1 runner  wheel  200663 Jan  1 12:11 foto-tocca-spesa-15.jpg
+-rw-r--r--   1 runner  wheel  199998 Jan  1 12:11 foto-tocca-spesa-16.jpg
+-rw-r--r--   1 runner  wheel  200597 Jan  1 12:11 foto-tocca-spesa-17.jpg
+-rw-r--r--   1 runner  wheel  199874 Jan  1 12:11 foto-tocca-spesa-18.jpg
+-rw-r--r--   1 runner  wheel  200415 Jan  1 12:11 foto-tocca-spesa-19.jpg
+-rw-r--r--   1 runner  wheel  199486 Jan  1 12:11 foto-tocca-spesa-20.jpg
+-rw-r--r--   1 runner  wheel  200902 Jan  1 12:11 foto-tocca-spesa-21.jpg
+-rw-r--r--   1 runner  wheel  199331 Jan  1 12:11 foto-tocca-spesa-22.jpg
+-rw-r--r--   1 runner  wheel  201032 Jan  1 12:11 foto-tocca-spesa-23.jpg
+-rw-r--r--   1 runner  wheel  235259 Jan  1 12:11 foto-tocca-spesa-25.jpg
+-rw-r--r--   1 runner  wheel  221135 Jan  1 12:11 foto-tocca-spesa-26.jpg
+-rw-r--r--   1 runner  wheel  218519 Jan  1 12:11 foto-tocca-spesa-28.jpg
+-rw-r--r--   1 runner  wheel  202856 Jan  1 12:11 foto-tocca-spesa-9.jpg
 -rw-r--r--   1 runner  wheel  204427 Jan  1 12:10 foto-tocca-spesa.jpg
 -rw-r--r--   1 runner  wheel      16 Jan  1 12:04 prove.txt
 -rw-r--r--   1 runner  wheel     610 Jan  1 12:07 robot.log
--rw-r--r--   1 runner  wheel  140490 Jan  1 12:10 spia.log
+-rw-r--r--   1 runner  wheel  175762 Jan  1 12:11 spia.log
