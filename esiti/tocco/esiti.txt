@@ -19,3 +19,14 @@
 1735.7287 E {"attesa":1.1000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Scanner"}
 1743.7054 E {"ascolta":true,"attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Scanner","tornata":"Scanner"}
 1749.0343 E {"attesa":1.6000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Scanner"}
+1757.4694 E {"ascolta":true,"attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+1761.1350 E {"attesa":0.10000000000000001,"davanti":"Interprete","microfono":true,"modo":"chiusa","ok":false,"prova":"volo","sentinella":false,"sez":"Interprete"}
+1769.7715 E {"ascolta":true,"attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+1773.8975 E {"attesa":0.5,"davanti":"Interprete","microfono":true,"modo":"chiusa","ok":false,"prova":"volo","sentinella":false,"sez":"Interprete"}
+1781.6643 E {"ascolta":true,"attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+1787.1359 E {"attesa":1.1000000000000001,"davanti":"Interprete","microfono":true,"modo":"chiusa","ok":false,"prova":"volo","sentinella":false,"sez":"Interprete"}
+1795.6429 E {"ascolta":true,"attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+1801.1022 E {"attesa":1.6000000000000001,"davanti":"Interprete","microfono":true,"modo":"chiusa","ok":false,"prova":"volo","sentinella":false,"sez":"Interprete"}
+1812.5987 E {"attesa":0.10000000000000001,"davanti":"-","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+1816.9412 E {"attesa":0.10000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+1820.6449 E {"attesa":0.5,"davanti":"-","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
