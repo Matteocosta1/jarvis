@@ -375,6 +375,47 @@ extension RegistaTocco {
         }
     }
 
+    // MARK: aperte e chiuse al volo
+
+    /// Le sezioni col microfono coperte da un'altra (o chiuse) in vari momenti dopo l'apertura: il microfono non deve restare loro; tornate davanti sì.
+    func provaVolo() async {
+        guard let g = ganci else { return }
+        FintoCervello.parti()
+        FintoWorkshop.parti()
+        let casi: [(nome: String, frase: String, torna: Bool)] = [("Trainer", "apri il trainer", true), ("Scanner", "apri lo scanner", true),
+                                                                  ("Interprete", "traduci in inglese", true), ("Profiler", "apri il profiler", false),
+                                                                  ("Sentinella", "attiva la sentinella", false)]
+        for c in casi where !robotMuto {
+            for attesa in [0.1, 0.5, 1.1, 1.6] {
+                for modo in ["dietro", "chiusa"] {
+                    FintoCervello.azzera()
+                    foglio()?.dismiss(animated: false)
+                    g.chiudiSezioni()
+                    await taci()
+                    await pulito()
+                    _ = g.jarvis.comandoScritto(c.frase)
+                    let su = await aspetta(4) { self.davanti != "-" }
+                    await dormi(attesa)
+                    if modo == "dietro" { _ = g.jarvis.comandoScritto("apri il meteo") } else { g.chiudiSezioni() }
+                    await dormi(3)
+                    let suo = MicrofonoSezioni.occupato, accesa = Sentinella.condiviso.attiva
+                    var riga: [String: Any] = ["ok": su && !suo && !accesa, "sez": c.nome, "attesa": attesa, "modo": modo, "microfono": suo, "sentinella": accesa,
+                                               "davanti": davanti]
+                    if modo == "dietro", c.torna {
+                        _ = g.jarvis.comandoScritto(c.frase)
+                        await dormi(3)
+                        riga["tornata"] = davanti
+                        riga["ascolta"] = MicrofonoSezioni.occupato
+                        if !MicrofonoSezioni.occupato || davanti != c.nome { riga["ok"] = false }
+                    }
+                    esito("volo", riga)
+                }
+            }
+            await comanda(["avvisi": 1], attesa: 30)
+            scarica()
+        }
+    }
+
     // MARK: gli incroci a voce, nell'app vera
 
     private struct Incrocio { let davanti: Reparto?; let frase: String; let chi: String; let resta: String; var stato = ""; var si = false }

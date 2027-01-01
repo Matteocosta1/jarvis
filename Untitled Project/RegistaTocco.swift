@@ -511,6 +511,7 @@ final class RegistaTocco: NSObject, ObservableObject {
             case let q where q.hasPrefix("tocca-"): await provaTocca(Int(q.dropFirst(6)) ?? 1)
             case "incroci": await provaIncroci()
             case "aperture": await provaAperture()
+            case "volo": await provaVolo()
             case let q where q.hasPrefix("scimmia-"): await provaScimmia(Int(q.dropFirst(8)) ?? 1)
             case "workshop": await provaWorkshop("")
             case let q where q.hasPrefix("workshop-"): await provaWorkshop(String(q.dropFirst(9)))
