@@ -1,40 +1,40 @@
-717.6343 F 49
-717.7078 F 53
-717.7919 F 57
-717.8934 F 47
-718.0103 F 48
-718.1014 F 57
-718.1906 F 62
-718.2760 F 59
-718.4085 F 56
-718.4498 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":2600}
-718.6612 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 276.0) dentro false foglio false stato 0
-718.6614 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 276.0) dentro false foglio false stato 0
-718.6476 T giu 200.0 276.0 arrivato 718.6658
-718.7244 F 56
-718.7810 T su 200.0 516.0 arrivato 718.8021
-718.8023 M 4
-718.8046 F 47
-718.9207 F 52
-719.0694 F 68
-719.1621 F 73
-719.2143 F 52
-719.3306 F 58
-719.4340 F 50
-719.4963 F 45
-719.5840 F 65
-719.6507 F 49
-719.7250 F 55
-719.8416 F 58
-720.0361 E {"come":"in giù da una riga","da":"200,276","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":2600}
-720.0506 F 66
-720.3349 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (350.0, 232.0) dentro false foglio false stato 0
-720.3350 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (350.0, 232.0) dentro false foglio false stato 0
-720.3248 T giu 350.0 232.0 arrivato 720.3413
-720.3923 F 49
-720.4672 F 75
-720.4582 T su 350.0 472.0 arrivato 720.4887
-720.4888 M 4
-720.5808 F 70
-720.7466 F 62
-720.8311 F 60
+778.5568 F 71
+779.0381 F 82
+779.2672 F 198
+779.3978 E {"chi":"Gestionale","dove":"139","ok":true,"pagina":448,"prova":"ws-riga-vista"}
+779.4009 F 58
+779.4889 F 53
+779.5384 F 50
+779.6248 F 51
+781.0864 F 73
+781.2839 F 183
+781.4343 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (341.6666564941406, 558.0) dentro false foglio false stato 0
+781.4344 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (341.6666564941406, 558.0) dentro false foglio false stato 0
+781.4277 T giu 341.7 558.0 arrivato 781.4395
+781.4943 T su 341.7 558.0 arrivato 781.5013
+781.5013 M 0
+781.5043 P tick
+781.5552 F 49
+781.7874 F 98
+781.8697 F 46
+782.1006 F 67
+782.1506 F 50
+782.2006 F 50
+782.2507 E {"dove":"318,547 47×22","ferma-ms":98,"ok":true,"prova":"ws-tocco","tasto":"Costruisci ora Gestionale"}
+782.2517 F 51
+782.3006 F 49
+782.4006 F 67
+782.5011 F 75
+782.5976 F 62
+782.8046 F 58
+783.0222 F 48
+783.1638 F 46
+783.2956 F 54
+783.4011 F 48
+783.5556 F 70
+783.7956 F 59
+783.9507 F 55
+784.1104 F 118
+784.2012 F 91
+784.4343 F 181
+784.5889 E {"chi":"Costruisci ora Gestionale","dove":"139","ok":true,"pagina":448,"prova":"ws-riga-vista"}

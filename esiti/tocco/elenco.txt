@@ -1,10 +1,20 @@
-total 1784
-drwxr-xr-x   9 runner  wheel     288 Jan  1 01:53 .
+total 4456
+drwxr-xr-x  19 runner  wheel     608 Jan  1 01:54 .
 drwxrwxrwt  17 root    wheel     544 Jan  1 01:46 ..
+-rw-r--r--   1 runner  wheel   20501 Jan  1 01:54 censimento-ws-auto-vista.json
+-rw-r--r--   1 runner  wheel   19144 Jan  1 01:54 censimento-ws-riga-vista.json
+-rw-r--r--   1 runner  wheel   20014 Jan  1 01:54 censimento-ws-scorri-2.json
 -rw-r--r--   1 runner  wheel   19498 Jan  1 01:52 censimento-ws-scorri.json
+-rw-r--r--   1 runner  wheel   20014 Jan  1 01:54 censimento-ws-swipe.json
+-rw-r--r--   1 runner  wheel   19329 Jan  1 01:54 censimento-ws.json
 -rw-r--r--   1 runner  wheel  189695 Jan  1 01:47 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  245932 Jan  1 01:51 foto-ws-a1-elenco.jpg
+-rw-r--r--   1 runner  wheel  256065 Jan  1 01:54 foto-ws-s-auto-Acqua.jpg
+-rw-r--r--   1 runner  wheel  251904 Jan  1 01:54 foto-ws-s-auto-Denim.jpg
+-rw-r--r--   1 runner  wheel  244602 Jan  1 01:54 foto-ws-s-chiede.jpg
 -rw-r--r--   1 runner  wheel  238487 Jan  1 01:52 foto-ws-s-fondo.jpg
+-rw-r--r--   1 runner  wheel  250696 Jan  1 01:54 foto-ws-s-riga-gestionale.jpg
+-rw-r--r--   1 runner  wheel  249799 Jan  1 01:54 foto-ws-s-riga-ora.jpg
 -rw-r--r--   1 runner  wheel      55 Jan  1 01:42 prove.txt
 -rw-r--r--   1 runner  wheel     657 Jan  1 01:52 robot.log
--rw-r--r--   1 runner  wheel  168223 Jan  1 01:53 spia.log
+-rw-r--r--   1 runner  wheel  197637 Jan  1 01:54 spia.log

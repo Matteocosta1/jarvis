@@ -80,3 +80,41 @@
 717.1408 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":2600}
 718.4498 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":2600}
 720.0361 E {"come":"in giù da una riga","da":"200,276","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":2600}
+721.7666 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":2600}
+723.1328 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":2600}
+725.1331 E {"come":"in giù da una riga","da":"200,276","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":4000}
+727.0571 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":4000}
+728.5005 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1","prima":543,"prova":"ws-colpo","velocità":4000}
+730.2224 E {"come":"in giù da una riga","da":"200,276","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":4000}
+732.0195 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-843,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":4000}
+733.3741 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":4000}
+733.4070 E {"frase":"a che punto è Magazzino","ms":30,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+736.2510 E {"aperto":false,"chiesto":false,"come":"corto","ok":true,"passi":11,"più a sinistra":-60,"prova":"ws-swipe","torna":16}
+736.2564 E {"frase":"a che punto è Magazzino","ms":4,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+738.6328 E {"aperto":false,"chiesto":true,"come":"lungo","ok":true,"passi":20,"più a sinistra":-99,"prova":"ws-swipe","torna":16}
+739.6720 E {"frase":"a che punto è Magazzino","ms":3,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+741.7321 E {"aperto":false,"chiesto":true,"come":"svelto","ok":true,"passi":7,"più a sinistra":-107,"prova":"ws-swipe","torna":16}
+741.7355 E {"frase":"a che punto è Magazzino","ms":2,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+744.9145 E {"aperto":false,"chiesto":true,"come":"piano","ok":true,"passi":63,"più a sinistra":-94,"prova":"ws-swipe","torna":16}
+744.9170 E {"frase":"a che punto è Magazzino","ms":2,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+747.1033 E {"aperto":false,"chiesto":true,"come":"un po' storto","ok":true,"passi":14,"più a sinistra":-99,"prova":"ws-swipe","torna":16}
+747.1074 E {"frase":"a che punto è Magazzino","ms":3,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+749.5496 E {"aperto":false,"chiesto":false,"come":"in diagonale","ok":false,"passi":0,"più a sinistra":0,"prova":"ws-swipe","torna":16}
+749.5526 E {"frase":"a che punto è Magazzino","ms":2,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+751.7848 E {"aperto":false,"chiesto":false,"come":"a destra","ok":true,"passi":0,"più a sinistra":0,"prova":"ws-swipe","torna":16}
+751.7864 E {"frase":"a che punto è Magazzino","ms":1,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+753.8695 E {"aperto":false,"chiesto":true,"come":"un'altra riga","ok":true,"passi":23,"più a sinistra":-99,"prova":"ws-swipe","torna":16}
+755.6607 E {"dove":"82,259 77×18","ferma-ms":654,"ok":false,"prova":"ws-tocco","tasto":"Magazzino"}
+755.6614 E {"ok":true,"prova":"ws-tocco-riga"}
+758.0079 E {"dove":"305,59 76×44","ferma-ms":78,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+758.8326 E {"frase":"a che punto è Magazzino","ms":4,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+761.2467 E {"aperto":false,"chiesto":true,"come":"dopo il tocco","ok":true,"passi":19,"più a sinistra":-99,"prova":"ws-swipe","torna":16}
+761.4503 E {"ok":true,"prova":"ws-conferma"}
+766.1095 E {"dove":"82,646 45×18","ferma-ms":177,"ok":true,"prova":"ws-tocco","tasto":"Acqua"}
+767.8322 E {"chi":"Acqua","dove":"139","ok":true,"pagina":448,"prova":"ws-auto-vista"}
+772.7399 E {"dove":"82,722 46×18","ferma-ms":98,"ok":true,"prova":"ws-tocco","tasto":"Denim"}
+774.3487 E {"chi":"Denim","dove":"139","ok":true,"pagina":448,"prova":"ws-auto-vista"}
+777.1239 E {"dove":"82,541 76×18","ferma-ms":84,"ok":true,"prova":"ws-tocco","tasto":"Gestionale"}
+779.3978 E {"chi":"Gestionale","dove":"139","ok":true,"pagina":448,"prova":"ws-riga-vista"}
+782.2507 E {"dove":"318,547 47×22","ferma-ms":98,"ok":true,"prova":"ws-tocco","tasto":"Costruisci ora Gestionale"}
+784.5889 E {"chi":"Costruisci ora Gestionale","dove":"139","ok":true,"pagina":448,"prova":"ws-riga-vista"}
