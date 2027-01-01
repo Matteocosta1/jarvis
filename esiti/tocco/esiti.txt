@@ -95,3 +95,41 @@
 1087.4099 E {"come":"chat in giù","da":"200,671","fatti":-368,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
 1090.1416 E {"come":"chat in su","da":"200,724","fatti":378,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
 1093.9877 E {"come":"chat in giù","da":"200,671","fatti":-243,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+1096.6543 E {"come":"chat in su","da":"200,724","fatti":374,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+1098.5071 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":800}
+1100.3379 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":800}
+1102.1681 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":800}
+1104.0581 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":800}
+1105.5747 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":1200}
+1107.7845 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":1200}
+1109.3279 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":1200}
+1110.7936 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":1200}
+1112.2087 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":1800}
+1114.1737 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1","prima":453,"prova":"ws-colpo","velocità":1800}
+1115.6236 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":1800}
+1117.0069 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":1800}
+1118.5028 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":2600}
+1119.9954 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":2600}
+1121.4645 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":2600}
+1122.8085 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":2600}
+1123.4708 E {"come":"chat in giù","da":"200,671","fatti":0,"ok":false,"pan":"0 1","prima":453,"prova":"ws-colpo","velocità":4000}
+1124.1679 E {"come":"chat in su","da":"200,724","fatti":0,"ok":false,"pan":"0 1","prima":453,"prova":"ws-colpo","velocità":4000}
+1124.8675 E {"come":"chat in giù","da":"200,671","fatti":0,"ok":false,"pan":"0 1","prima":453,"prova":"ws-colpo","velocità":4000}
+1125.5508 E {"come":"chat in su","da":"200,724","fatti":0,"ok":false,"pan":"0 1","prima":453,"prova":"ws-colpo","velocità":4000}
+1127.3103 E {"come":"corto","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":0}
+1129.5478 E {"come":"lungo","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":1}
+1131.0273 E {"come":"svelto","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":1}
+1133.9073 E {"come":"piano","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":1}
+1135.6502 E {"come":"in diagonale","mossa":-193,"ok":true,"prova":"ws-chat-swipe","tolti":0}
+1137.6709 E {"come":"a destra","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":0}
+1139.4674 E {"come":"lungo, ancora","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":1}
+1142.8688 E {"come":"piano","fila":"(37.0, 636.0, 331.0, 112.0)","foto-mosse":407,"ok":true,"prova":"ws-chat-foto","tolti":0}
+1145.7435 E {"come":"svelto","fila":"(37.0, 636.0, 331.0, 112.0)","foto-mosse":741,"ok":true,"prova":"ws-chat-foto","tolti":0}
+1148.2381 E {"dove":"(188.0, 174.33333333333331, 190.0, 200.0)","lunga":850,"ok":true,"prova":"ws-filo-c'è"}
+1150.3064 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":500}
+1153.0451 E {"come":"FILO in su","da":"283,358","fatti":325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":500}
+1154.4943 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":800}
+1155.9366 E {"come":"FILO in su","da":"283,358","fatti":325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":800}
+1157.2948 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":1200}
+1159.0442 E {"come":"FILO in su","da":"283,358","fatti":325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":1200}
+1160.2657 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":1800}

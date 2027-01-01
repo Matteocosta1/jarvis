@@ -1,40 +1,40 @@
-1079.9006 F 49
-1080.1507 F 133
-1080.2006 F 50
-1080.3172 F 100
-1080.4006 F 50
-1080.4839 F 61
-1080.5672 F 58
-1080.6340 F 67
-1080.7174 F 53
-1081.0396 F 104
-1081.0395 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1081.2005 F 50
-1081.2674 F 48
-1081.7172 F 115
-1083.0984 F 115
-1084.7123 E {"dove":"(7.0, 637.6666666666666, 379.0, 110.33333333333337)","lunga":1017,"ok":true,"prova":"ws-chat-c'è"}
-1084.9465 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 671.6666666666666) dentro false foglio false stato 0
-1084.9466 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (200.0, 671.6666666666666) dentro false foglio false stato 0
-1084.9215 T giu 200.0 671.7 arrivato 1084.9520
-1085.3543 T su 200.0 821.7 arrivato 1085.3675
-1085.3676 M 24
-1087.4099 E {"come":"chat in giù","da":"200,671","fatti":-368,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
-1087.6098 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 724.0) dentro false foglio false stato 0
-1087.6098 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (200.0, 724.0) dentro false foglio false stato 0
-1087.5865 T giu 200.0 724.0 arrivato 1087.6104
-1088.0199 T su 200.0 574.0 arrivato 1088.0341
-1088.0341 M 24
-1090.1409 F 90
-1090.1416 E {"come":"chat in su","da":"200,724","fatti":378,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
-1091.8700 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 671.6666666666666) dentro false foglio false stato 0
-1091.8700 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (200.0, 671.6666666666666) dentro false foglio false stato 0
-1091.8655 T giu 200.0 671.7 arrivato 1091.8706
-1092.2989 T su 200.0 821.7 arrivato 1092.3175
-1092.3176 M 21
-1093.9877 E {"come":"chat in giù","da":"200,671","fatti":-243,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
-1094.1701 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 724.0) dentro false foglio false stato 0
-1094.1701 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (200.0, 724.0) dentro false foglio false stato 0
-1094.1557 T giu 200.0 724.0 arrivato 1094.1706
-1094.5891 T su 200.0 574.0 arrivato 1094.6008
-1094.6009 M 24
+1150.3064 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":500}
+1150.4865 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 358.3333333333333) dentro false foglio false stato 0
+1150.4866 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 358.3333333333333) dentro false foglio false stato 0
+1150.4725 T giu 283.0 358.3 arrivato 1150.4872
+1150.9551 T su 283.0 188.3 arrivato 1150.9675
+1150.9675 M 27
+1152.9041 F 1087
+1152.9506 F 46
+1153.0451 E {"come":"FILO in su","da":"283,358","fatti":325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":500}
+1153.1290 F 95
+1153.2367 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 198.33333333333331) dentro false foglio false stato 0
+1153.2368 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 198.33333333333331) dentro false foglio false stato 0
+1153.2301 T giu 283.0 198.3 arrivato 1153.2379
+1153.5135 T su 283.0 368.3 arrivato 1153.5342
+1153.5342 M 13
+1154.4943 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":800}
+1154.6697 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 358.3333333333333) dentro false foglio false stato 0
+1154.6697 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 358.3333333333333) dentro false foglio false stato 0
+1154.6581 T giu 283.0 358.3 arrivato 1154.6708
+1154.9414 T su 283.0 188.3 arrivato 1154.9508
+1154.9509 M 15
+1155.9366 E {"come":"FILO in su","da":"283,358","fatti":325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":800}
+1156.1197 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 198.33333333333331) dentro false foglio false stato 0
+1156.1197 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 198.33333333333331) dentro false foglio false stato 0
+1156.1038 T giu 283.0 198.3 arrivato 1156.1207
+1156.3371 T su 283.0 368.3 arrivato 1156.3508
+1156.3508 M 12
+1157.2948 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":1200}
+1157.4704 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 358.3333333333333) dentro false foglio false stato 0
+1157.4704 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 358.3333333333333) dentro false foglio false stato 0
+1157.4646 T giu 283.0 358.3 arrivato 1157.4716
+1157.6979 T su 283.0 188.3 arrivato 1157.7175
+1157.7175 M 10
+1159.0442 E {"come":"FILO in su","da":"283,358","fatti":325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":1200}
+1159.2199 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 198.33333333333331) dentro false foglio false stato 0
+1159.2199 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 198.33333333333331) dentro false foglio false stato 0
+1159.2142 T giu 283.0 198.3 arrivato 1159.2209
+1159.3476 T su 283.0 368.3 arrivato 1159.3509
+1159.3509 M 4
+1160.2657 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":1800}
