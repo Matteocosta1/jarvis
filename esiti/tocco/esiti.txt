@@ -288,3 +288,36 @@
 1022.8927 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"212,309 38×38","fermo":59,"foglio":"","fuori":false,"nuove":25,"ok":true,"prova":"tocca","rumori":0,"sez":"sentinella","tasto":"Occhi","tipo":9,"tolte":18}
 1027.7000 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"241,332 38×38","fermo":59,"foglio":"","fuori":false,"nuove":22,"ok":true,"prova":"tocca","rumori":0,"sez":"sentinella","tasto":"Cucina","tipo":9,"tolte":21}
 1032.3915 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"267,360 38×38","fermo":59,"foglio":"","fuori":false,"nuove":22,"ok":true,"prova":"tocca","rumori":0,"sez":"sentinella","tasto":"Scanner","tipo":9,"tolte":21}
+1037.1223 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"290,394 38×38","fermo":72,"foglio":"","fuori":false,"nuove":25,"ok":true,"prova":"tocca","rumori":0,"sez":"sentinella","tasto":"Shazam","tipo":9,"tolte":18}
+1041.8831 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"310,431 38×38","fermo":76,"foglio":"","fuori":false,"nuove":25,"ok":true,"prova":"tocca","rumori":0,"sez":"sentinella","tasto":"Foto","tipo":9,"tolte":18}
+1046.5070 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"335,510 38×38","fermo":55,"foglio":"","fuori":false,"nuove":22,"ok":true,"prova":"tocca","rumori":0,"sez":"sentinella","tasto":"Ricordi","tipo":9,"tolte":21}
+1050.3725 V iOS: le voci sono cambiate
+1050.3734 V voci chieste
+1050.4511 V voci arrivate in 77 ms
+1050.8143 V iOS: le voci sono cambiate
+1051.0982 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"337,554 38×38","fermo":56,"foglio":"","fuori":false,"nuove":25,"ok":true,"prova":"tocca","rumori":0,"sez":"sentinella","tasto":"Interprete","tipo":9,"tolte":18}
+1054.8757 V iOS: le voci sono cambiate
+1055.5351 V iOS: le voci sono cambiate
+1055.7414 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"333,598 38×38","fermo":46,"foglio":"","fuori":false,"nuove":22,"ok":true,"prova":"tocca","rumori":0,"sez":"sentinella","tasto":"Browser","tipo":9,"tolte":21}
+1058.8438 V iOS: le voci sono cambiate
+1060.3705 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"324,641 38×38","fermo":50,"foglio":"","fuori":false,"nuove":25,"ok":true,"prova":"tocca","rumori":0,"sez":"sentinella","tasto":"Serata","tipo":9,"tolte":18}
+1063.3227 V iOS: le voci sono cambiate
+1064.9953 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"310,681 38×38","fermo":44,"foglio":"","fuori":false,"nuove":22,"ok":true,"prova":"tocca","rumori":0,"sez":"sentinella","tasto":"Telefono","tipo":9,"tolte":21}
+1065.4514 V iOS: le voci sono cambiate
+1067.1882 V iOS: le voci sono cambiate
+1068.7396 V iOS: le voci sono cambiate
+1069.6240 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"290,719 38×38","fermo":39,"foglio":"","fuori":false,"nuove":25,"ok":true,"prova":"tocca","rumori":0,"sez":"sentinella","tasto":"LiDAR","tipo":9,"tolte":18}
+1073.7714 V iOS: le voci sono cambiate
+1074.3406 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"236,768 38×38","fermo":50,"foglio":"","fuori":false,"nuove":22,"ok":true,"prova":"tocca","rumori":0,"sez":"sentinella","tasto":"Sentinella","tipo":9,"tolte":21}
+1079.0015 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"207,791 38×38","fermo":44,"foglio":"","fuori":false,"nuove":25,"ok":true,"prova":"tocca","rumori":0,"sez":"sentinella","tasto":"Profiler","tipo":9,"tolte":18}
+1081.9363 V iOS: le voci sono cambiate
+1081.9363 V voci chieste
+1081.9519 V voci arrivate in 15 ms
+1083.5260 V iOS: le voci sono cambiate
+1083.6583 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"11,764 44×44","fermo":41,"foglio":"","fuori":false,"nuove":22,"ok":true,"prova":"tocca","rumori":0,"sez":"sentinella","tasto":"Fotocamera","tipo":9,"tolte":21}
+1085.4523 V iOS: le voci sono cambiate
+1087.8996 V iOS: le voci sono cambiate
+1088.2843 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"11,764 44×44","fermo":47,"foglio":"","fuori":false,"nuove":25,"ok":true,"prova":"tocca","rumori":0,"sez":"sentinella","tasto":"","tipo":9,"tolte":18}
+1092.8931 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"76,209 240×240","fermo":60,"foglio":"","fuori":false,"nuove":22,"ok":true,"prova":"tocca","rumori":0,"sez":"sentinella","tasto":"Parla con Jarvis","tipo":9,"tolte":21}
+1093.0076 V iOS: le voci sono cambiate
+1095.5886 V iOS: le voci sono cambiate
