@@ -14,3 +14,18 @@
 447.4449 E {"gesti":"app","giusti":4,"in-ms":100,"lungo":74,"ok":true,"prova":"filo-svelto","su":4,"verso":"sinistra"}
 456.0842 E {"gesti":"app","giusti":4,"in-ms":100,"lungo":140,"ok":true,"prova":"filo-svelto","su":4,"verso":"sinistra"}
 459.1147 E {"gesti":"app","mossa":206,"ok":true,"prova":"filo-scorre","su":true,"velocità":500}
+460.6201 E {"gesti":"app","mossa":-205,"ok":true,"prova":"filo-scorre","su":false,"velocità":500}
+461.8739 E {"gesti":"app","mossa":205,"ok":true,"prova":"filo-scorre","su":true,"velocità":1200}
+463.1237 E {"gesti":"app","mossa":-205,"ok":true,"prova":"filo-scorre","su":false,"velocità":1200}
+464.3245 E {"gesti":"app","mossa":206,"ok":true,"prova":"filo-scorre","su":true,"velocità":1900}
+465.5632 E {"gesti":"app","mossa":-205,"ok":true,"prova":"filo-scorre","su":false,"velocità":1900}
+466.7634 E {"gesti":"app","mossa":206,"ok":true,"prova":"filo-scorre","su":true,"velocità":2600}
+467.9755 E {"gesti":"app","mossa":-205,"ok":true,"prova":"filo-scorre","su":false,"velocità":2600}
+468.6023 I finita filo-svelto in 116.5 s, fotogrammi 6409
+468.6029 I prova filo-svelto-ios
+478.1341 E {"gesti":"di iOS","giusti":2,"in-ms":60,"lungo":74,"ok":false,"prova":"filo-svelto","su":4,"verso":"destra"}
+486.5096 E {"gesti":"di iOS","giusti":4,"in-ms":50,"lungo":60,"ok":true,"prova":"filo-svelto","su":4,"verso":"destra"}
+495.4432 E {"gesti":"di iOS","giusti":4,"in-ms":80,"lungo":96,"ok":true,"prova":"filo-svelto","su":4,"verso":"destra"}
+504.2657 E {"gesti":"di iOS","giusti":4,"in-ms":120,"lungo":110,"ok":true,"prova":"filo-svelto","su":4,"verso":"destra"}
+513.0342 E {"gesti":"di iOS","giusti":4,"in-ms":100,"lungo":74,"ok":true,"prova":"filo-svelto","su":4,"verso":"destra"}
+521.7249 E {"gesti":"di iOS","giusti":4,"in-ms":100,"lungo":140,"ok":true,"prova":"filo-svelto","su":4,"verso":"destra"}
