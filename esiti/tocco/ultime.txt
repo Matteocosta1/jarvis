@@ -1,40 +1,40 @@
-1840.7046 F 46
-1841.2850 F 66
-1841.5678 F 49
-1841.9873 F 68
-1842.2214 F 186
-1842.4506 F 182
-1842.5851 F 66
-1842.6243 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (226.66665649414062, 810.0) dentro false foglio false stato 0
-1842.6244 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (226.66665649414062, 810.0) dentro false foglio false stato 0
-1842.5974 T giu 226.7 810.0 arrivato 1842.6254
-1842.6640 T su 226.7 810.0 arrivato 1842.6900
-1842.6900 M 0
-1842.8339 F 71
-1842.8883 F 54
-1843.1173 F 61
-1843.2808 F 46
-1843.3693 F 66
-1843.8139 F 122
-1844.0005 F 187
-1844.1317 E {"arrivato":true,"chieste":0,"davanti":"Supabase","detti":0,"dove":"207,791 38×38","fermo":70,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"supabase","tasto":"Profiler","tipo":9,"tolte":0}
-1844.2052 F 71
-1844.6140 F 62
-1844.7903 F 156
-1845.1506 F 240
-1845.3701 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (33.0, 786.0) dentro false foglio false stato 0
-1845.3706 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (33.0, 786.0) dentro false foglio false stato 0
-1845.3558 T giu 33.0 786.0 arrivato 1845.3753
-1845.4225 T su 33.0 786.0 arrivato 1845.4352
-1845.4352 M 0
-1845.4359 P tick
-1845.6452 F 245
-1845.6452 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1845.7783 F 133
-1845.9673 F 189
-1846.1013 F 134
-1846.2287 F 58
-1846.4859 F 84
-1846.6176 F 112
-1846.6765 E {"arrivato":true,"chieste":1,"davanti":"-","detti":2,"dove":"11,764 44×44","fermo":244,"foglio":"","fuori":false,"nuove":28,"ok":true,"prova":"tocca","rumori":1,"sez":"supabase","tasto":"Fotocamera","tipo":9,"tolte":103}
-1847.0838 F 77
+1920.4839 F 182
+1920.5430 E {"arrivato":true,"chieste":0,"davanti":"Archivio","detti":0,"dove":"275,83 22×34","fermo":92,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":0,"sez":"archivio","tasto":"Musica","tipo":9,"tolte":2}
+1920.6132 F 68
+1920.7505 F 137
+1920.9009 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (309.0, 100.0) dentro false foglio false stato 0
+1920.9013 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (309.0, 100.0) dentro false foglio false stato 0
+1920.8396 T giu 309.0 100.0 arrivato 1920.9033
+1920.9067 F 84
+1920.9063 T su 309.0 100.0 arrivato 1920.9394
+1920.9395 M 0
+1920.9519 F 45
+1920.9519 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx309.00 dt1 ds4 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezArchivio n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1921.0007 F 49
+1921.1552 F 154
+1921.2784 F 84
+1921.3344 F 56
+1921.9380 F 77
+1922.0048 F 67
+1922.1672 F 162
+1922.2547 E {"arrivato":true,"chieste":0,"davanti":"Archivio","detti":0,"dove":"297,83 22×34","fermo":154,"foglio":"","fuori":false,"nuove":2,"ok":true,"prova":"tocca","rumori":1,"sez":"archivio","tasto":"Studio","tipo":9,"tolte":1}
+1922.3840 F 96
+1922.5006 F 99
+1922.6279 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (330.3333282470703, 100.33332824707031) dentro false foglio false stato 0
+1922.6283 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.3333282470703, 100.33332824707031) dentro false foglio false stato 0
+1922.6074 T giu 330.3 100.3 arrivato 1922.6311
+1922.6511 F 49
+1922.6741 T su 330.3 100.3 arrivato 1922.6848
+1922.6849 M 0
+1922.6854 P dock5
+1922.6868 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezArchivio n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1922.7339 F 47
+1922.8125 F 61
+1922.9719 F 95
+1923.0740 F 72
+1923.1581 F 52
+1923.3268 F 68
+1923.5128 F 62
+1923.8227 F 62
+1924.0173 F 195
+1924.0825 E {"arrivato":true,"chieste":0,"davanti":"Archivio","detti":0,"dove":"320,85 20×29","fermo":95,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":0,"sez":"archivio","tasto":"Sistemi","tipo":9,"tolte":2}
