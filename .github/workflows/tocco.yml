@@ -814,6 +814,22 @@ jobs:
           nohup bash /tmp/guardia.sh > /tmp/guardia.log 2>&1 &
           disown
 
+      - name: Chi resta in memoria
+        run: |
+          # 1 gen 2027: finita ogni prova si contano gli oggetti dell'app ancora vivi (le sezioni sono chiuse): chi cresce a ogni apertura non si libera
+          cat > /tmp/conta.sh <<'FINE'
+          mkdir -p /tmp/conta; visti=0
+          while sleep 0.5; do
+            [ -f /tmp/tocco/spia.log ] || continue
+            n=$(grep -c " I finita " /tmp/tocco/spia.log); [ "$n" -gt "$visti" ] || continue; visti=$n
+            nome=$(grep " I finita " /tmp/tocco/spia.log | tail -1 | awk '{print $4}')
+            P=$(ps -axo pid=,command= | grep -E "CoreSimulator/Devices/.*/Containers/Bundle/Application/.*\.app/" | grep -v -i "xctrunner\|Dito\|grep\|PlugIns" | head -1 | awk '{print $1}')
+            [ -n "$P" ] && { sleep 2; heap "$P" > "/tmp/conta/$n-$nome.txt" 2>&1; }
+          done
+          FINE
+          nohup bash /tmp/conta.sh > /tmp/conta.log 2>&1 &
+          disown
+
       - name: Le prove col dito
         run: |
           for i in $(seq 1 120); do [ -f /tmp/acceso ] && break; sleep 5; done; tail -5 /tmp/accende.log
@@ -840,6 +856,7 @@ jobs:
         if: always()
         run: |
           cp /tmp/tocco/robot.log /tmp/tocco/foto-*.jpg /tmp/tocco/controllo-*.txt /tmp/tocco/censimento-ws-impostazioni.json esiti/ 2>/dev/null || true
+          mkdir -p esiti/conta; for f in /tmp/conta/*.txt; do [ -f "$f" ] && { head -40 "$f"; grep -E "Untitled|AVAudioEngine|AVCapture|WKWebView|UIImage|CGImage|SFSpeech|SCNView|MKMapView|AVAudioPlayer" "$f"; } > "esiti/conta/$(basename "$f")"; done || true
           if [ -f /tmp/tocco/spia.log ]; then grep -E "^[0-9.]+ (E|I|R|V) " /tmp/tocco/spia.log > esiti/esiti.txt || true; gzip -c /tmp/tocco/spia.log > esiti/spia.log.gz; fi
           for f in ~/Library/Logs/DiagnosticReports/*Untitled* ~/Library/Logs/DiagnosticReports/*JARVIS* ~/Library/Logs/DiagnosticReports/*arvis*; do [ -f "$f" ] && head -c 60000 "$f" > "esiti/crash-$(basename "$f").txt"; done || true
           ls -la esiti
