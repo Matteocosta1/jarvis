@@ -1,40 +1,40 @@
-2085.2511 F 66
-2085.2762 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (255.33333333333331, 787.6666666666666) dentro false foglio false stato 0
-2085.2764 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (255.33333333333331, 787.6666666666666) dentro false foglio false stato 0
-2085.2573 T giu 255.3 787.7 arrivato 2085.2873
-2085.3240 T su 255.3 787.7 arrivato 2085.3349
-2085.3350 M 0
-2085.5509 F 46
-2085.6173 F 48
-2085.6839 F 50
-2085.7840 F 50
-2085.8839 F 48
-2085.9506 F 49
-2086.0172 F 48
-2086.1006 F 56
-2086.4339 F 127
-2086.5173 F 48
-2086.7339 F 217
-2086.8172 F 50
-2087.0528 E {"arrivato":true,"chieste":0,"davanti":"Email","detti":0,"dove":"236,768 38×38","fermo":66,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"email","tasto":"Sentinella","tipo":9,"tolte":0}
-2087.1339 F 67
-2087.2006 F 46
-2087.2839 F 48
-2087.5672 F 121
-2087.7102 F 126
-2087.8397 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (226.33333333333331, 810.0) dentro false foglio false stato 0
-2087.8399 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (226.33333333333331, 810.0) dentro false foglio false stato 0
-2087.8237 T giu 226.3 810.0 arrivato 2087.8462
-2087.8900 T su 226.3 810.0 arrivato 2087.9019
-2087.9020 M 0
-2088.3339 F 65
-2088.6009 F 54
-2088.6674 F 48
-2089.0112 F 166
-2089.3370 F 203
-2089.4173 F 48
-2089.5009 E {"arrivato":true,"chieste":0,"davanti":"Email","detti":0,"dove":"207,791 38×38","fermo":65,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"email","tasto":"Profiler","tipo":9,"tolte":0}
-2089.5172 F 48
-2089.6173 F 83
-2089.7339 F 49
-2089.9339 F 50
+2157.5584 T giu 196.7 720.7 arrivato 2157.5733
+2157.6251 T su 196.7 720.7 arrivato 2157.6349
+2157.6349 M 0
+2157.6362 P tick
+2157.7007 F 63
+2157.7839 F 67
+2158.7006 F 82
+2158.7838 F 83
+2158.8186 E {"arrivato":true,"chieste":0,"davanti":"Messaggi","detti":0,"dove":"16,701 361×38","fermo":66,"foglio":"","fuori":false,"nuove":23,"ok":true,"prova":"tocca","rumori":1,"sez":"messaggi","tasto":"D, David Taylor, 555-610-6679","tipo":9,"tolte":32}
+2159.0505 F 78
+2159.0505 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2159.2006 F 50
+2159.2672 F 50
+2159.5865 F 101
+2159.5865 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2159.7505 F 62
+2159.9005 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+2160.0172 F 64
+2160.1007 F 58
+2160.2339 F 103
+2162.1506 F 46
+2162.3771 F 151
+2162.4507 F 49
+2162.4751 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66666666666666, 791.0) dentro false foglio false stato 0
+2162.4756 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66666666666666, 791.0) dentro false foglio false stato 0
+2162.4599 T giu 196.7 791.0 arrivato 2162.4776
+2162.5265 T su 196.7 791.0 arrivato 2162.5349
+2162.5350 M 0
+2162.5356 P tick
+2162.6174 F 80
+2162.7007 F 67
+2163.1506 F 50
+2163.2172 F 48
+2163.6006 F 83
+2163.7005 F 100
+2163.7318 E {"arrivato":true,"chieste":0,"davanti":"Messaggi","detti":0,"dove":"16,772 361×38","fermo":80,"foglio":"","fuori":false,"nuove":25,"ok":true,"prova":"tocca","rumori":1,"sez":"messaggi","tasto":"H, Hank Zakroff, (555) 766-4823","tipo":9,"tolte":32}
+2163.9840 F 98
+2163.9839 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2164.1507 F 50
+2164.2172 F 50
