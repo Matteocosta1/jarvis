@@ -14,3 +14,27 @@
 484.6157 E {"ok":true,"prova":"ws-riquadro-in-vista"}
 486.2863 R pagina ferma dopo in cima: 913 ms, da -43 a 0 di 749
 488.1793 E {"dove":"141,383 109×26","ferma-ms":357,"ok":true,"prova":"ws-tocco","tasto":"FUCINA"}
+513.4279 E {"ferma-ms":888,"lavoro":"b","ok":false,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Pronta"],"prova":"ws-segui","secondi":25}
+513.4282 E {"ok":true,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Pronta"],"prova":"ws-crea"}
+515.5359 E {"apri":true,"ok":true,"prova":"ws-pronta"}
+520.4329 E {"dove":"30,616 72×34","ferma-ms":245,"ok":true,"prova":"ws-tocco","tasto":"APRI"}
+525.0014 E {"dove":"5,756 59×52","ok":true,"prova":"ws-dock","tasto":"Voce"}
+525.0039 E {"dove":"69,756 59×52","ok":true,"prova":"ws-dock","tasto":"Modifica"}
+525.0045 E {"dove":"134,756 59×52","ok":true,"prova":"ws-dock","tasto":"Prove"}
+525.0050 E {"dove":"199,756 59×52","ok":true,"prova":"ws-dock","tasto":"Versioni"}
+525.0056 E {"dove":"263,756 59×52","ok":true,"prova":"ws-dock","tasto":"Pubblica"}
+525.0062 E {"dove":"328,756 59×52","ok":true,"prova":"ws-dock","tasto":"Codice"}
+531.7089 E {"dove":"134,756 59×52","ferma-ms":1133,"ok":false,"prova":"ws-tocco","tasto":"Prove"}
+534.1143 E {"correggi":false,"ok":true,"prova":"ws-foglio-prove"}
+536.0349 E {"dove":"164,686 131×28","ferma-ms":119,"ok":true,"prova":"ws-tocco","tasto":"Somma due lotti, passata"}
+537.2731 E {"ok":true,"prova":"ws-pillola"}
+538.7538 I isola del Workshop: senza gettone
+539.0692 E {"dove":"12,759 367×39","ferma-ms":407,"ok":true,"prova":"ws-tocco","tasto":"Prova"}
+542.0355 E {"lavora":true,"ok":true,"prova":"ws-riprova"}
+557.1356 E {"dove":"69,756 59×52","ferma-ms":913,"ok":false,"prova":"ws-tocco","tasto":"Modifica"}
+561.0378 E {"ok":true,"prova":"ws-sopra-tastiera","sotto":496,"tastiera":516,"tasto":"Applica"}
+562.8157 I isola del Workshop: senza gettone
+563.4404 E {"dove":"199,457 180×39","ferma-ms":336,"ok":true,"prova":"ws-tocco","tasto":"Applica"}
+566.3712 E {"ok":true,"prova":"ws-modifica-parte"}
+569.2942 E {"ok":true,"prova":"ws-foglio-chiuso","sotto":"-"}
+582.6811 E {"ok":false,"prova":"ws-modificata","versione":2}
