@@ -69,3 +69,43 @@
 730.5994 R pagina ferma dopo in cima: 623 ms, da -98 a 0 di 577
 730.7587 I isola del Workshop: senza gettone
 730.7882 E {"frase":"crea un sito vetrina per le tele","ms":188,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+747.4819 E {"ferma-ms":177,"lavoro":"f","ok":true,"passi":["Capisco","Codice","Da provare"],"prova":"ws-segui","secondi":16}
+749.6552 R pagina ferma dopo in cima: 611 ms, da -73 a 0 di 813
+750.1617 E {"ok":true,"passi":["Capisco","Codice","Da provare"],"presa":true,"prova":"ws-da-provare"}
+753.8459 R pagina ferma dopo trascinata: 1527 ms, da 222 a 330 di 813
+756.8459 R pagina ferma dopo trascinata: 1000 ms, da 651 a 813 di 813
+759.2307 I isola del Workshop: senza gettone
+760.0006 E {"dove":"303,399 62×22","ferma-ms":167,"ok":true,"prova":"ws-tocco","tasto":"Prova Vetrina"}
+773.2261 E {"ferma-ms":190,"lavoro":"f2","ok":true,"passi":["Prova","Pronta"],"prova":"ws-segui","secondi":12}
+773.2276 E {"ok":true,"passi":["Prova","Pronta"],"prova":"ws-provata-dopo"}
+774.5944 R pagina ferma dopo in cima: 616 ms, da -43 a 0 di 780
+776.8972 E {"dove":"30,616 72×34","ferma-ms":277,"ok":true,"prova":"ws-tocco","tasto":"APRI"}
+780.2275 E {"dove":"134,756 59×52","ferma-ms":182,"ok":true,"prova":"ws-tocco","tasto":"Prove"}
+783.6402 E {"ok":true,"prova":"ws-manca"}
+786.5400 E {"dove":"303,710 76×30","ferma-ms":122,"ok":true,"prova":"ws-tocco","tasto":"METTI"}
+790.0708 E {"ok":true,"prova":"ws-metti","scritto":"-"}
+792.6426 E {"dove":"12,457 180×39","ferma-ms":247,"ok":true,"prova":"ws-tocco","tasto":"Annulla"}
+795.0746 E {"dove":"305,59 76×44","ferma-ms":111,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+795.9024 E {"frase":"a che punto è Listino","ms":4,"ok":true,"prova":"ws-voce","risposta":"Listino non è finita, Sir: 8 prove su 11, non vanno «SCHERMO», «TOCCO» e «Somma due lotti»."}
+795.9093 E {"frase":"a che punto è Magazzino","ms":5,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+795.9134 E {"frase":"correggi Vetrina","ms":3,"ok":true,"prova":"ws-voce","risposta":"Vetrina è a posto, Sir: 11 prove su 11."}
+795.9178 E {"frase":"chiamami quando hai finito","ms":3,"ok":true,"prova":"ws-voce","risposta":"D'accordo, Sir: la chiamo a ogni lavoro finito."}
+797.6992 R pagina ferma dopo in cima: 652 ms, da -100 a 0 di 734
+799.3586 E {"dove":"16,435 113×100","ferma-ms":110,"ok":true,"prova":"ws-tocco","tasto":"STATO"}
+802.0737 E {"dove":"139,435 113×100","ferma-ms":186,"ok":true,"prova":"ws-tocco","tasto":"IDEE"}
+804.5949 E {"dove":"263,435 113×100","ferma-ms":97,"ok":true,"prova":"ws-tocco","tasto":"COSTI"}
+809.6422 R pagina ferma dopo trascinata: 1830 ms, da 262 a 479 di 767
+812.4723 E {"dove":"319,457 44×44","ferma-ms":495,"ok":false,"prova":"ws-tocco","tasto":"Chiamata a lavoro finito, accesa"}
+813.5687 E {"leva":"Chiamata a lavoro finito, accesa","ok":true,"prova":"ws-avvisi"}
+814.9432 E {"dove":"147,457 44×44","ferma-ms":60,"ok":true,"prova":"ws-tocco","tasto":"Notifiche del Workshop, accese"}
+816.2911 E {"leva":"Notifiche del Workshop, accese","ok":true,"prova":"ws-avvisi"}
+817.4758 E {"dove":"319,457 44×44","ferma-ms":56,"ok":true,"prova":"ws-tocco","tasto":"Chiamata a lavoro finito, spenta"}
+818.6728 E {"leva":"Chiamata a lavoro finito, spenta","ok":true,"prova":"ws-avvisi"}
+819.9317 E {"dove":"147,457 44×44","ferma-ms":99,"ok":true,"prova":"ws-tocco","tasto":"Notifiche del Workshop, spente"}
+821.0064 E {"leva":"Notifiche del Workshop, spente","ok":true,"prova":"ws-avvisi"}
+821.5826 E {"chieste":"[[\"azione\": ch_voce, \"voce\": workshop, \"accesa\": 1], [\"azione\": ch_voce, \"accesa\": 0, \"voce\": workshop], [\"accesa\": 0, \"azione\": ch_voce, \"voce\": workshop_avvisi], [\"azione\": ch_voce, \"accesa\": 1, \"voce\": workshop], [\"accesa\": 1, \"azione\": ch_voce, \"voce\": workshop_avvisi]]","ok":true,"prova":"ws-avvisi-server"}
+823.8541 R pagina ferma dopo trascinata: 579 ms, da 769 a 767 di 767
+826.5615 E {"dove":"82,646 45×18","ferma-ms":167,"ok":true,"prova":"ws-tocco","tasto":"Acqua"}
+827.8969 R pagina ferma dopo in cima: 636 ms, da -77 a 0 di 957
+828.8592 E {"ok":true,"prova":"ws-automazione"}
+830.2428 E {"dove":"30,793 72×34","ferma-ms":95,"ok":true,"prova":"ws-tocco","tasto":"PROVA"}
