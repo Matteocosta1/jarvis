@@ -75,3 +75,52 @@
 1791.8013 E {"ok":true,"prova":"ws-obi-tastiera","sotto":253,"tastiera":524,"tasto":"Crea"}
 1791.8035 E {"ok":true,"prova":"ws-obi-tastiera","sotto":253,"tastiera":524,"tasto":"Detta"}
 1798.8370 E {"dove":"(7.0, 637.6666666666666, 379.0, 110.33333333333337)","lunga":1017,"ok":true,"prova":"ws-chat-c'è"}
+1801.5710 E {"come":"chat in giù","da":"200,671","fatti":-372,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+1804.2411 E {"come":"chat in su","da":"200,724","fatti":373,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+1816.3205 E {"come":"chat in giù","da":"200,671","fatti":-114,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+1817.7759 R dita mai arrivate (1)
+1821.3828 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+1823.7678 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":800}
+1825.6115 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":800}
+1829.2680 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":800}
+1831.2024 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":800}
+1832.9076 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":1200}
+1834.5488 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":1200}
+1836.4435 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1","prima":453,"prova":"ws-colpo","velocità":1200}
+1838.1877 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":1200}
+1839.7191 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":1800}
+1841.1432 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":1800}
+1843.0529 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":1800}
+1844.5195 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":1800}
+1845.8293 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":2600}
+1847.3363 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":2600}
+1849.1764 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":2600}
+1850.8564 E {"come":"chat in su","da":"200,724","fatti":453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":2600}
+1851.5154 E {"come":"chat in giù","da":"200,671","fatti":0,"ok":false,"pan":"0 1","prima":453,"prova":"ws-colpo","velocità":4000}
+1852.2088 E {"come":"chat in su","da":"200,724","fatti":0,"ok":false,"pan":"0 1","prima":453,"prova":"ws-colpo","velocità":4000}
+1852.8589 E {"come":"chat in giù","da":"200,671","fatti":0,"ok":false,"pan":"0 1","prima":453,"prova":"ws-colpo","velocità":4000}
+1853.6064 E {"come":"chat in su","da":"200,724","fatti":0,"ok":false,"pan":"0 1","prima":453,"prova":"ws-colpo","velocità":4000}
+1855.4000 E {"come":"corto","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":0}
+1857.5068 E {"come":"lungo","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":1}
+1859.1081 E {"come":"svelto","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":1}
+1862.0015 E {"come":"piano","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":1}
+1863.8018 E {"come":"in diagonale","mossa":-236,"ok":true,"prova":"ws-chat-swipe","tolti":0}
+1865.6407 E {"come":"a destra","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":0}
+1867.5893 E {"come":"lungo, ancora","mossa":0,"ok":true,"prova":"ws-chat-swipe","tolti":1}
+1871.0407 E {"come":"piano","fila":"(37.0, 636.0, 331.0, 112.0)","foto-mosse":361,"ok":true,"prova":"ws-chat-foto","tolti":0}
+1875.1970 E {"come":"svelto","fila":"(37.0, 636.0, 331.0, 112.0)","foto-mosse":742,"ok":true,"prova":"ws-chat-foto","tolti":0}
+1878.3862 E {"dove":"(188.0, 174.33333333333331, 190.0, 200.0)","lunga":850,"ok":true,"prova":"ws-filo-c'è"}
+1880.2615 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 2","prima":325,"prova":"ws-colpo","velocità":500}
+1882.1250 E {"come":"FILO in su","da":"283,358","fatti":325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":500}
+1883.5800 E {"come":"FILO in giù","da":"283,198","fatti":-325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":800}
+1885.0644 E {"come":"FILO in su","da":"283,358","fatti":325,"ok":true,"pan":"0 1 2","prima":325,"prova":"ws-colpo","velocità":800}
+1885.9456 E {"come":"FILO in giù","da":"283,198","fatti":0,"ok":false,"pan":"0 5","prima":325,"prova":"ws-colpo","velocità":1200}
+1886.8139 E {"come":"FILO in su","da":"283,358","fatti":0,"ok":false,"pan":"0 5","prima":325,"prova":"ws-colpo","velocità":1200}
+1887.5727 E {"come":"FILO in giù","da":"283,198","fatti":0,"ok":false,"pan":"0 5","prima":325,"prova":"ws-colpo","velocità":1800}
+1888.3367 E {"come":"FILO in su","da":"283,358","fatti":0,"ok":false,"pan":"0 5","prima":325,"prova":"ws-colpo","velocità":1800}
+1889.0995 E {"come":"FILO in giù","da":"283,198","fatti":0,"ok":false,"pan":"0 5","prima":325,"prova":"ws-colpo","velocità":2600}
+1889.8476 E {"come":"FILO in su","da":"283,358","fatti":0,"ok":false,"pan":"0 5","prima":325,"prova":"ws-colpo","velocità":2600}
+1890.5120 E {"come":"FILO in giù","da":"283,198","fatti":0,"ok":false,"pan":"0 5","prima":325,"prova":"ws-colpo","velocità":4000}
+1891.1733 E {"come":"FILO in su","da":"283,358","fatti":0,"ok":false,"pan":"0 5","prima":325,"prova":"ws-colpo","velocità":4000}
+1891.2429 I finita workshop-scorri in 335.2 s, fotogrammi 7109
+1891.5511 I fine

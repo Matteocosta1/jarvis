@@ -1,40 +1,40 @@
-1791.8035 E {"ok":true,"prova":"ws-obi-tastiera","sotto":253,"tastiera":524,"tasto":"Detta"}
-1791.8172 F 82
-1791.9543 F 119
-1792.0006 F 46
-1792.0673 F 67
-1792.1174 F 50
-1792.1840 F 67
-1792.5551 F 354
-1792.5551 B 320 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_make_memory_entry_64 < libdispatch.dylib`dispatch_data_make_memory_entry < libxpc.dylib`_xpc_data_serialize < libxpc.dylib`_xpc_array_serialize < libxpc.dylib`_xpc_dictionary_serialize_apply < libxpc.dylib`_xpc_dictionary_apply_node_f < libxpc.dylib`_xpc_dictionary_serialize < libxpc.dylib`_xpc_serializer_pack < libxpc.dylib`_xpc_connection_pack_message < libxpc.dylib`xpc_connection_send_message < MTLSimDriver`-[MTLSimCommandQueue submitCommandBuffers:count:] < Metal`-[_MTLCommandQueue _submitAvailableCommandBuffers] < Metal`__40-[_MTLCommandQueue submitCommandBuffer:]_block_invoke < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < Metal`-[_MTLCommandQueue submitCommandBuffer:] < MTLSimDriver`-[MTLSimCommandBuffer commitAndWaitUntilSubmitted] < RenderBox`_ZN2RB11RenderFrameD2Ev < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke.27 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`-[RBLayer displayWithBounds:callback:] < RenderBox`-[RBLayer display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x100f05e80
-1792.7173 F 129
-1792.7839 F 50
-1792.8676 F 84
-1792.9172 F 50
-1793.0369 F 120
-1793.1173 F 65
-1793.2506 F 48
-1793.4006 F 131
-1793.4005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1793.4505 F 50
-1793.5339 F 83
-1793.6340 F 50
-1793.7007 F 47
-1794.0673 F 117
-1794.1839 F 117
-1794.7505 F 515
-1796.8650 F 1648
-1797.3676 F 400
-1797.3677 B 313 SwiftUI`$s7SwiftUI18_UIInteractionViewC16coreInteractionsACyxq_GAA028CoreInteractionRepresentableF5ProxyV_tcfcSo06UITextH0C_AA013TextSelectionI033_ACB31533DB70E029184E072EF83FF254LLVTg5 < SwiftUI`$s7SwiftUI28TextSelectionInteractionView33_ACB31533DB70E029184E072EF83FF254LLC16coreInteractionsAdA04Coree13RepresentableN5ProxyV_tcfc < SwiftUI`$s7SwiftUI28TextSelectionInteractionView33_ACB31533DB70E029184E072EF83FF254LLC16coreInteractionsAdA04Coree13RepresentableN5ProxyV_tcfC < SwiftUICore`$s7SwiftUI25_CoreInteractionHelperBox33_03AF342AA286115256FF95C286FEA7E3LLC11updateValue13representable2id9isEnabled5phase11bodyChangedSbqd__Sg_qd_0_SbAA12_GraphInputsV5PhaseVSbtAA0cD13RepresentableRd__SHRd_0_r0_lF < SwiftUICore`$s7SwiftUI21CoreInteractionEffect33_03AF342AA286115256FF95C286FEA7E3LLV11updateValueyyFyyXEfU_ < SwiftUICore`$s7SwiftUI21CoreInteractionEffect33_03AF342AA286115256FF95C286FEA7E3LLV11updateValueyyF < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUI`$s7SwiftUI31AccessibilityBridgedInteraction33_4A65CF26147421F79873D2D174FBF233LLV11updateValueyyF < SwiftUI`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUI`$s7SwiftUI33AccessibilityViewModifierAccessor33_71F62EDC1DAE3BBC7A74521E45BA5A66LLC14willCreateNode8modifier3forSbSo11AGAttributea_SayAA0cQ0CGtFZ < SwiftUI`$s7SwiftUI19PropertiesTransform33_71F62EDC1DAE3BBC7A74521E45BA5A66LLV11updateValueyyF < SwiftUI`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_7SwiftUI21AccessibilityNodeListV_AK19PropertiesTransform33_71F62EDC1DAE3BBC7A74521E45BA5A66LLVTt1g5 < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUICore`$s7SwiftUI22PairPreferenceCombiner33_EAF68AEE5E08E2F44FEB886FE6A27001LLV5value5ValueQzvgAGyXEfU_ < SwiftUI`$s7SwiftUI21AccessibilityNodesKeyVAA010PreferenceE0A2aDP6reduce5value9nextValuey0J0Qzz_AJyXEtFZTW < SwiftUICore`$s7SwiftUI22PairPreferenceCombiner33_EAF68AEE5E08E2F44FEB886FE6A27001LLV5value5ValueQzvg < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA4RuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_ < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUICore`$s7SwiftUI25DynamicPreferenceCombiner33_E7D4CD2D59FB8C77D6C7E9C534464C17LLV5value5ValueQzvg < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA4RuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_ < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUICore`$s7SwiftUI22PairPreferenceCombiner33_EAF68AEE5E08E2F44FEB886FE6A27001LLV5value5ValueQzvgAGyXEfU_ < SwiftUI`$s7SwiftUI21AccessibilityNodesKeyVAA010PreferenceE0A2aDP6reduce5value9nextValuey0J0Qzz_AJyXEtFZTW < SwiftUICore`$s7SwiftUI22PairPreferenceCombiner33_EAF68AEE5E08E2F44FEB886FE6A27001LLV5value5ValueQzvg < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA4RuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_ < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUICore`$s7SwiftUI25DynamicPreferenceCombiner33_E7D4CD2D59FB8C77D6C7E9C534464C17LLV5value5ValueQzvg < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA4RuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_ < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUICore`$s7SwiftUI25DynamicPreferenceCombiner33_E7D4CD2D59FB8C77D6C7E9C534464C17LLV5value5ValueQzvg < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA4RuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_ < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUI`$s7SwiftUI17GeometryTransform33_EE68159C4F54001FA5A3813EBA5DD945LLV11updateValueyyF < SwiftUI`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_7SwiftUI21AccessibilityNodeListV_AK17GeometryTransform33_EE68159C4F54001FA5A3813EBA5DD945LLVTt1g5 < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue
-1798.8370 E {"dove":"(7.0, 637.6666666666666, 379.0, 110.33333333333337)","lunga":1017,"ok":true,"prova":"ws-chat-c'è"}
-1798.8506 F 50
-1799.1166 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 671.6666666666666) dentro false foglio false stato 0
-1799.1168 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (200.0, 671.6666666666666) dentro false foglio false stato 0
-1799.0709 T giu 200.0 671.7 arrivato 1799.1184
-1799.1338 F 66
-1799.5042 T su 200.0 821.7 arrivato 1799.5175
-1799.5177 M 23
-1800.1606 F 60
-1801.3339 F 516
-1801.3523 B 514 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < CoreFoundation`__CFRunLoopServiceMachPort < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < dyld`dyld-internal < 0x100f05e80
-1801.5710 E {"come":"chat in giù","da":"200,671","fatti":-372,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+1887.8801 T su 283.0 188.3 arrivato 1887.8852
+1887.8854 M 5
+1888.3367 E {"come":"FILO in su","da":"283,358","fatti":0,"ok":false,"pan":"0 5","prima":325,"prova":"ws-colpo","velocità":1800}
+1888.5260 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 198.33333333333331) dentro false foglio false stato 0
+1888.5260 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 198.33333333333331) dentro false foglio false stato 0
+1888.5115 T giu 283.0 198.3 arrivato 1888.5270
+1888.6448 T su 283.0 368.3 arrivato 1888.6521
+1888.6521 M 5
+1889.0995 E {"come":"FILO in giù","da":"283,198","fatti":0,"ok":false,"pan":"0 5","prima":325,"prova":"ws-colpo","velocità":2600}
+1889.2898 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 358.3333333333333) dentro false foglio false stato 0
+1889.2900 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 358.3333333333333) dentro false foglio false stato 0
+1889.2787 T giu 283.0 358.3 arrivato 1889.2910
+1889.4121 T su 283.0 188.3 arrivato 1889.4185
+1889.4185 M 5
+1889.8476 E {"come":"FILO in su","da":"283,358","fatti":0,"ok":false,"pan":"0 5","prima":325,"prova":"ws-colpo","velocità":2600}
+1890.0422 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 198.33333333333331) dentro false foglio false stato 0
+1890.0424 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 198.33333333333331) dentro false foglio false stato 0
+1890.0249 T giu 283.0 198.3 arrivato 1890.0435
+1890.0582 T su 283.0 368.3 arrivato 1890.0777
+1890.0778 M 1
+1890.1343 F 76
+1890.5120 E {"come":"FILO in giù","da":"283,198","fatti":0,"ok":false,"pan":"0 5","prima":325,"prova":"ws-colpo","velocità":4000}
+1890.7069 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (283.0, 358.3333333333333) dentro false foglio false stato 0
+1890.7071 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (283.0, 358.3333333333333) dentro false foglio false stato 0
+1890.6875 T giu 283.0 358.3 arrivato 1890.7084
+1890.7208 T su 283.0 188.3 arrivato 1890.7284
+1890.7285 M 1
+1890.7672 F 49
+1891.1733 E {"come":"FILO in su","da":"283,358","fatti":0,"ok":false,"pan":"0 5","prima":325,"prova":"ws-colpo","velocità":4000}
+1891.2429 I finita workshop-scorri in 335.2 s, fotogrammi 7109
+1891.2466 F 79
+1891.2465 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
+1891.3340 F 87
+1891.3339 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1891.4017 F 67
+1891.5511 I fine
+1891.5673 F 148
+1891.6341 F 67
+1891.7850 F 125
+1891.8341 F 49
