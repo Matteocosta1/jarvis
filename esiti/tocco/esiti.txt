@@ -51,3 +51,27 @@
 1721.2244 E {"frase":"a che punto è Magazzino","ms":3,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
 1724.4861 E {"aperto":false,"chiesto":true,"come":"svelto","ok":true,"passi":5,"più a sinistra":-107,"prova":"ws-swipe","torna":16}
 1724.4895 E {"frase":"a che punto è Magazzino","ms":2,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+1730.6401 E {"aperto":false,"chiesto":true,"come":"piano","ok":true,"passi":23,"più a sinistra":-94,"prova":"ws-swipe","torna":16}
+1730.6478 E {"frase":"a che punto è Magazzino","ms":6,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+1733.7603 E {"aperto":false,"chiesto":true,"come":"un po' storto","ok":true,"passi":10,"più a sinistra":-99,"prova":"ws-swipe","torna":16}
+1733.7638 E {"frase":"a che punto è Magazzino","ms":2,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+1737.0129 E {"aperto":false,"chiesto":false,"come":"in diagonale","ok":true,"passi":0,"più a sinistra":0,"prova":"ws-swipe","torna":16}
+1737.0192 E {"frase":"a che punto è Magazzino","ms":5,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+1739.9346 E {"aperto":false,"chiesto":false,"come":"a destra","ok":true,"passi":0,"più a sinistra":0,"prova":"ws-swipe","torna":16}
+1739.9406 E {"frase":"a che punto è Magazzino","ms":5,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+1743.6365 E {"aperto":false,"chiesto":true,"come":"un'altra riga","ok":true,"passi":8,"più a sinistra":-99,"prova":"ws-swipe","torna":16}
+1748.0119 E {"dove":"82,259 77×18","ferma-ms":82,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+1748.0129 E {"ok":true,"prova":"ws-tocco-riga"}
+1758.1017 E {"dove":"305,59 76×44","ferma-ms":2408,"ok":false,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+1759.2079 E {"frase":"a che punto è Magazzino","ms":14,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+1762.0214 E {"aperto":false,"chiesto":true,"come":"dopo il tocco","ok":true,"passi":12,"più a sinistra":-99,"prova":"ws-swipe","torna":16}
+1762.4415 E {"ok":true,"prova":"ws-conferma"}
+1767.2513 E {"dove":"82,646 45×18","ferma-ms":233,"ok":true,"prova":"ws-tocco","tasto":"Acqua"}
+1769.1090 E {"chi":"Acqua","dove":"139","ok":true,"pagina":448,"prova":"ws-auto-vista"}
+1774.0409 E {"dove":"82,722 46×18","ferma-ms":150,"ok":true,"prova":"ws-tocco","tasto":"Denim"}
+1775.6464 E {"chi":"Denim","dove":"139","ok":true,"pagina":448,"prova":"ws-auto-vista"}
+1780.0766 E {"davanti":"Obiettivi","ok":true,"prova":"ws-obiettivi"}
+1787.7174 E {"dove":"40,565 313×38","ferma-ms":32,"ok":true,"prova":"ws-tocco","tasto":"Cosa cerco"}
+1791.8013 E {"ok":true,"prova":"ws-obi-tastiera","sotto":253,"tastiera":524,"tasto":"Crea"}
+1791.8035 E {"ok":true,"prova":"ws-obi-tastiera","sotto":253,"tastiera":524,"tasto":"Detta"}
+1798.8370 E {"dove":"(7.0, 637.6666666666666, 379.0, 110.33333333333337)","lunga":1017,"ok":true,"prova":"ws-chat-c'è"}

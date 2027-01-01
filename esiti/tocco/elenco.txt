@@ -1,14 +1,23 @@
-total 2344
-drwxr-xr-x  13 runner  wheel     416 Jan  1 00:35 .
+total 5080
+drwxr-xr-x  22 runner  wheel     704 Jan  1 00:37 .
 drwxrwxrwt  19 root    wheel     608 Jan  1 00:31 ..
--rw-r--r--   1 runner  wheel       3 Jan  1 00:32 bloccato.txt
+-rw-r--r--   1 runner  wheel       3 Jan  1 00:37 bloccato.txt
+-rw-r--r--   1 runner  wheel   19501 Jan  1 00:36 censimento-ws-auto-vista.json
+-rw-r--r--   1 runner  wheel   15067 Jan  1 00:37 censimento-ws-obi.json
+-rw-r--r--   1 runner  wheel   19151 Jan  1 00:36 censimento-ws-scorri-2.json
 -rw-r--r--   1 runner  wheel   18651 Jan  1 00:34 censimento-ws-scorri.json
--rw-r--r--   1 runner  wheel   19151 Jan  1 00:35 censimento-ws-swipe.json
--rw-r--r--   1 runner  wheel   12882 Jan  1 00:34 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel   19151 Jan  1 00:36 censimento-ws-swipe.json
+-rw-r--r--   1 runner  wheel   12796 Jan  1 00:36 censimento-ws.json
+-rw-r--r--   1 runner  wheel   51232 Jan  1 00:37 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel  189485 Jan  1 00:33 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  247281 Jan  1 00:33 foto-ws-a1-elenco.jpg
+-rw-r--r--   1 runner  wheel  255720 Jan  1 00:36 foto-ws-s-auto-Acqua.jpg
+-rw-r--r--   1 runner  wheel  251488 Jan  1 00:36 foto-ws-s-auto-Denim.jpg
+-rw-r--r--   1 runner  wheel  214460 Jan  1 00:37 foto-ws-s-chat.jpg
 -rw-r--r--   1 runner  wheel  244032 Jan  1 00:35 foto-ws-s-chiede.jpg
 -rw-r--r--   1 runner  wheel  238542 Jan  1 00:34 foto-ws-s-fondo.jpg
+-rw-r--r--   1 runner  wheel  201683 Jan  1 00:37 foto-ws-s-obi-tastiera.jpg
+-rw-r--r--   1 runner  wheel  224312 Jan  1 00:36 foto-ws-s-obiettivi.jpg
 -rw-r--r--   1 runner  wheel      16 Jan  1 00:32 prove.txt
 -rw-r--r--   1 runner  wheel     665 Jan  1 00:34 robot.log
--rw-r--r--   1 runner  wheel  162976 Jan  1 00:35 spia.log
+-rw-r--r--   1 runner  wheel  313835 Jan  1 00:37 spia.log
