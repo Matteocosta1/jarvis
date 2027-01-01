@@ -3,3 +3,19 @@
 236.2544 I prova workshop
 236.2664 E {"ok":true,"prova":"ws-racconto","scene":9}
 238.0942 E {"davanti":"Workshop","errore":"-","ferma-ms":345,"ms":1826,"ok":true,"presa":true,"prova":"ws-apre"}
+261.7901 R robot muto al comando 5
+262.5701 E {"dove":"40,597 313×38","ferma-ms":22150,"ok":false,"prova":"ws-tocco","tasto":"Descrizione della nuova app"}
+268.1040 E {"ok":false,"prova":"ws-capito","scritto":true}
+268.1051 E {"ok":false,"prova":"ws-sopra-tastiera","sotto":-1,"tastiera":516,"tasto":"Crea"}
+268.1056 E {"ok":false,"prova":"ws-sopra-tastiera","sotto":-1,"tastiera":516,"tasto":"Detta"}
+268.1058 E {"ok":false,"prova":"ws-sopra-tastiera","sotto":-1,"tastiera":516,"tasto":"Stanotte"}
+268.1106 E {"dove":"29,716 106×39","ok":false,"perché":"sta sotto la tastiera","prova":"ws-tocco","tastiera":516,"tasto":"Crea"}
+270.0279 E {"dove":"29,716 106×39","ferma-ms":34,"ok":true,"prova":"ws-tocco","tasto":"Crea"}
+270.0295 E {"crea":"[:]","ok":false,"prova":"ws-richiesta"}
+270.6456 E {"ok":false,"prova":"ws-riquadro-in-vista"}
+270.7981 R pagina ferma dopo in cima: 0 ms, da 448 a 448 di 503
+270.9647 R pagina ferma dopo in cima: 0 ms, da 448 a 448 di 503
+271.1252 R pagina ferma dopo in cima: 0 ms, da 448 a 448 di 503
+271.2829 R pagina ferma dopo in cima: 0 ms, da 448 a 448 di 503
+271.4503 R pagina ferma dopo in cima: 0 ms, da 448 a 448 di 503
+271.9215 E {"dove":"141,383 109×26","ferma-ms":23,"ok":true,"prova":"ws-tocco","tasto":"FUCINA"}
