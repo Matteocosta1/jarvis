@@ -1,40 +1,40 @@
-891.4333 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-891.8181 F 385
-891.8181 B 319 UIKitCore`-[UIEventEnvironment _clearTouchesOfView:onWindow:] < UIKitCore`-[UIView(Internal) _didMoveFromWindow:toWindow:] < UIKitCore`-[UIImageView _didMoveFromWindow:toWindow:] < UIKitCore`-[UIView(Internal) _didMoveFromWindow:toWindow:] < UIKitCore`-[UIView(Internal) _didMoveFromWindow:toWindow:] < UIKitCore`-[UIView(Internal) _didMoveFromWindow:toWindow:] < UIKitCore`-[UIView(Internal) _didMoveFromWindow:toWindow:] < UIKitCore`-[UIView(Internal) _didMoveFromWindow:toWindow:] < UIKitCore`-[UIView(Internal) _didMoveFromWindow:toWindow:] < UIKitCore`__45-[UIView(Hierarchy) _postMovedFromSuperview:]_block_invoke < CoreAutoLayout`-[NSISEngine withBehaviors:performModifications:] < UIKitCore`-[UIView _postMovedFromSuperview:] < UIKitCore`__UIViewWasRemovedFromSuperview < UIKitCore`-[UIView(Hierarchy) removeFromSuperview] < UIKitCore`__46-[UIInputWindowController invalidateInputView]_block_invoke < UIKitCore`-[UIResponder _preserveResponderOverridesWhilePerforming:] < UIKitCore`-[UIInputWindowController invalidateInputView] < UIKitCore`-[UIInputWindowController changeToInputViewSet:] < UIKitCore`__43-[UIInputWindowController setInputViewSet:]_block_invoke_3 < UIKitCore`__77-[UIInputWindowController moveFromPlacement:toPlacement:starting:completion:]_block_invoke.470 < UIKitCore`__97-[UIInputViewAnimationStyle launchAnimation:afterStarted:completion:forHost:fromCurrentPosition:]_block_invoke_2 < UIKitCore`__UIVIEW_IS_EXECUTING_ANIMATION_COMPLETION_BLOCK__ < UIKitCore`-[UIViewAnimationBlockDelegate _sendDeferredCompletion:] < libdispatch.dylib`_dispatch_call_block_and_release < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_main_queue_drain.cold.7 < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1005a13d4 < 0x1006aab98
-892.0172 F 199
-892.1509 F 100
-892.2839 F 133
-892.3635 F 80
-892.4433 F 80
-892.4967 F 53
-892.5506 F 54
-892.6956 F 117
-892.8374 F 47
-892.9429 F 86
-893.4506 F 99
-893.6839 F 177
-893.8118 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (352.6666564941406, 617.3333282470703) dentro false foglio false stato 0
-893.8124 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (352.6666564941406, 617.3333282470703) dentro false foglio false stato 0
-893.7865 T giu 352.7 617.3 arrivato 893.8144
-893.8531 T su 352.7 617.3 arrivato 893.8676
-893.8677 M 0
-893.9788 F 62
-894.0299 F 51
-894.1268 F 55
-894.2009 F 50
-894.3508 F 65
-894.4728 F 55
-894.6284 F 78
-894.6877 F 59
-894.9289 F 90
-895.1176 F 149
-895.2080 E {"arrivato":true,"chieste":0,"davanti":"Email","detti":0,"dove":"333,598 38×38","fermo":77,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"email","tasto":"Browser","tipo":9,"tolte":0}
-895.6586 F 104
-895.8010 F 142
-896.0386 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (343.3333282470703, 660.0) dentro false foglio false stato 0
-896.0388 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (343.3333282470703, 660.0) dentro false foglio false stato 0
-896.0282 T giu 343.3 660.0 arrivato 896.0397
-896.0948 T su 343.3 660.0 arrivato 896.1016
-896.1017 M 0
-896.4315 F 70
-896.5013 F 49
+959.9377 P dock5
+959.9505 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+960.0673 F 66
+960.1181 F 51
+960.2963 F 103
+960.3874 F 91
+960.5723 F 87
+960.8434 F 108
+960.9539 F 70
+961.1339 F 164
+961.2034 E {"arrivato":true,"chieste":0,"davanti":"Messaggi","detti":0,"dove":"320,85 20×29","fermo":108,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":0,"sez":"messaggi","tasto":"Sistemi","tipo":9,"tolte":2}
+961.3841 F 142
+961.5706 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (350.3333282470703, 100.0) dentro false foglio false stato 0
+961.5708 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (350.3333282470703, 100.0) dentro false foglio false stato 0
+961.4865 T giu 350.3 100.0 arrivato 961.5718
+961.5531 T su 350.3 100.0 arrivato 961.5777
+961.5778 M 0
+961.5791 P tick
+961.5819 F 113
+961.8029 F 221
+961.8028 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+962.4588 F 123
+962.5680 F 109
+962.6979 F 130
+962.8027 F 105
+962.9092 F 106
+962.9686 F 60
+963.0505 F 82
+963.0751 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"340,83 19×34","fermo":220,"foglio":"","fuori":false,"nuove":8,"ok":true,"prova":"tocca","rumori":1,"sez":"messaggi","tasto":"Pulisci la conversazione","tipo":9,"tolte":47}
+963.2778 F 59
+963.9260 F 157
+963.9260 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+964.3254 F 89
+964.4190 F 94
+964.4190 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+964.6073 F 188
+964.7339 F 127
+964.9258 F 159
+965.5591 F 57
+965.9556 F 62
