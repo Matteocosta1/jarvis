@@ -124,7 +124,7 @@ extension Notification.Name {
 // sezione chiusa restava davanti, e «Chiudi» non faceva più niente (per la schermata era già chiusa); oppure le icone di JARVIS prendevano il tocco da sotto
 // una sezione aperta. `seCambia` è lo stesso `.onChange`, con una ronda: il `body` gira anche quando l'azione è saltata, e lì si vede che l'ultimo valore
 // detto non è quello di adesso. Se un attimo dopo (due occhiate, a 40 millesimi) è ancora così l'azione la fa girare lei, una volta sola, dall'ultimo valore
-// detto a questo. Sul suo iOS 18.6, in cento giri di dita e comandi a caso: otto volte la sezione chiesta non sarebbe salita, o quella chiusa sarebbe rimasta.
+// detto a questo. Sull'iPhone virtuale col suo iOS 18.6, in 102 giri di dita e comandi a caso: sette volte davanti sarebbe rimasta la sezione sbagliata.
 
 /// L'ultimo valore per cui l'azione è girata, e quello di adesso.
 final class ValoreDetto<V: Equatable> {

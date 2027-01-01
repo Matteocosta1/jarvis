@@ -34,6 +34,7 @@ struct VistaScanner: View {
     @State private var daEliminare: String?           // 8 nov: il prodotto (codice) che aspetta CONFERMA, 3 s
     @State private var giroElimina = 0
     @State private var inPausa = false                // 7 nov: dietro (MARK XI) la fotocamera si ferma e davanti riparte
+    @Environment(\.sezioneAperta) private var io
     @State private var orecchio = OrecchioComandi()   // «Jarvis, un altro», «Jarvis, fa bene?», «Jarvis, cosa c'è dentro?»
     @State private var nellaSpesa: (id: Int, testo: String)?   // 14.0 (34): il prodotto scansionato è da comprare nella Spesa
 
@@ -106,13 +107,14 @@ struct VistaScanner: View {
         .onAppear { storico = VistaScanner.leggi() }
         .task {
             // i comandi a voce, come nella Sentinella: l'ascolto parte a suono d'apertura finito
+            orecchio.sezione = io
             orecchio.dentro = .scanner
             orecchio.comando = { c in voce(c) }
             try? await Task.sleep(for: .seconds(Apertura.orecchio))
             guard !Task.isCancelled else { return }
             orecchio.avvia()
         }
-        .onDisappear { orecchio.ferma() }
+        .onDisappear { orecchio.congeda() }
         // MARK XI: dietro i comandi a voce in pausa; 7 nov (screenshot del signore: tornato davanti il lettore era nero) anche la
         // fotocamera si ferma e davanti riparte da capo
         .pausaDietro(ferma: { orecchio.vaDietro(); inPausa = true }, riprendi: { inPausa = false; orecchio.tornaDavanti(); orecchio.avvia() })

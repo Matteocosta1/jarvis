@@ -960,10 +960,37 @@ final class OrecchioComandi {
     }
     /// Di nuovo davanti: si può riaccendere (lo fa la sezione, quando è pronta).
     func tornaDavanti() { dietro = false }
+    /// 1 gen 2027: la sezione è chiusa: l'orecchio si ferma e la lascia andare. `comando` tiene la sezione e la sezione tiene l'orecchio: senza questo, a
+    /// ogni chiusura restavano tutti e due in memoria, con la fotocamera, l'audio e la foto, finché l'app era aperta.
+    func congeda() {
+        #if DEBUG
+        segna("congedato: voluto \(voluto)")
+        #endif
+        ferma()
+        comando = nil
+    }
     var attivo: Bool { voluto }
 
+    /// La sezione del contenitore in cui ascolta. 1 gen 2027 (il robot, «aperta e chiusa subito»): chiusa, una sezione resta viva finché non è scesa, e il suo
+    /// avvio intanto andava avanti: il microfono si accendeva da lì, su iOS 27 anche per tre secondi. Se non è più fra le aperte non si accende.
+    var sezione: UUID?
+    private func eChiusa() -> Bool {
+        guard let sezione, let pila = Regia.condivisa.pila else { return false }
+        return !pila.voci.contains { $0.id == sezione }
+    }
+
+    #if DEBUG
+    private func segna(_ che: String) {
+        if RegistaTocco.acceso { RegistaTocco.condiviso.segna("G", "orecchio \(dentro.map { "\($0)" } ?? "?") \(String(UInt(bitPattern: ObjectIdentifier(self).hashValue) % 9973)) \(che)") }
+    }
+    deinit { let chi = String(UInt(bitPattern: ObjectIdentifier(self).hashValue) % 9973); Task { @MainActor in if RegistaTocco.acceso { RegistaTocco.condiviso.segna("G", "orecchio via \(chi)") } } }
+    #endif
+
     func avvia() {
-        guard !voluto, !dietro else { return }
+        #if DEBUG
+        segna("chiesto: voluto \(voluto) dietro \(dietro) chiusa \(eChiusa())")
+        #endif
+        guard !voluto, !dietro, !eChiusa() else { return }
         voluto = true
         MicrofonoSezioni.entra(self)
         sorveglia()

@@ -26,6 +26,7 @@ extension Notification.Name {
 struct Allenatore: View {
     let chiudi: () -> Void
     @StateObject private var motore = MotoreAllenatore()
+    @Environment(\.sezioneAperta) private var io
     @State private var orecchio = OrecchioComandi()   // «Jarvis, fine serie», «Jarvis, quante ripetizioni?», «Jarvis, pausa»…
 
     var body: some View { let _ = RegistaTocco.conta("Allenatore");
@@ -129,6 +130,7 @@ struct Allenatore: View {
             MotoreAllenatore.ologrammaRichiesto = false; motore.giunto = .ologramma
         }
         .task {
+            orecchio.sezione = io
             if MotoreAllenatore.ologrammaRichiesto { MotoreAllenatore.ologrammaRichiesto = false; motore.giunto = .ologramma }
             await motore.avvia()
             // i comandi a voce: dopo il suono d'apertura (come nella Sentinella), sempre con «Jarvis» davanti
@@ -145,7 +147,7 @@ struct Allenatore: View {
             motore.ascoltoComandi = true
             orecchio.avvia()
         }
-        .onDisappear { orecchio.ferma(); motore.ferma() }
+        .onDisappear { orecchio.congeda(); motore.ferma() }
         .pausaDietro(ferma: { orecchio.vaDietro(); motore.ferma() },                      // MARK XI: dietro in pausa
                      riprendi: { orecchio.tornaDavanti(); Task { await motore.avvia(); Suoni.aperturaCamera(); orecchio.avvia() } })
         .aperturaHUD("Trainer", icona: "figure.pilates", conX: true, fotocamera: true)

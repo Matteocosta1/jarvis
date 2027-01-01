@@ -26,6 +26,7 @@ struct VistaProfiler: View {
     @State private var chiuso = false
     @State private var stato = "AVVIO OTTICHE"
     @FocusState private var campo: Bool
+    @Environment(\.sezioneAperta) private var io
     @State private var orecchio = OrecchioComandi()   // «Jarvis, scatta», «Jarvis, si chiama Marco Rossi», «Jarvis, profila»
 
     var body: some View { let _ = RegistaTocco.conta("VistaProfiler");
@@ -63,7 +64,7 @@ struct VistaProfiler: View {
         }
         .statusBarHidden()
         .task { await avvia() }
-        .onDisappear { orecchio.ferma(); motore.ferma() }
+        .onDisappear { orecchio.congeda(); motore.ferma() }
         .pausaDietro(ferma: { orecchio.vaDietro(); motore.ferma() }, riprendi: { orecchio.tornaDavanti(); Task { await avvia() } })   // MARK XI: dietro in pausa
         // 14.0 (44) (il signore, 10 dic 10:49: «il Profiler della tab alta va fatto»): la scheda nella tab alta. CHI È? porta il
         // Profiler davanti con la fotocamera a tutto schermo; dopo PROFILA si chiude come sempre e JARVIS risponde
@@ -224,10 +225,12 @@ struct VistaProfiler: View {
         }
         let resta = Apertura.caricamento - Date().timeIntervalSince(inizio)          // 26 ott notte: sotto c'è il caricamento delle schede (AperturaHUD)
         if resta > 0 { try? await Task.sleep(for: .seconds(resta)) }
+        guard !chiuso, !Task.isCancelled else { return }           // 1 gen 2027: chiuso mentre la fotocamera partiva: niente suono da qui (come gli Occhi)
         agganciato = true
         Suoni.aperturaCamera()
         stato = "INQUADRI IL SOGGETTO"
         // i comandi a voce: l'ascolto cambia la sessione audio, quindi parte a suono d'apertura finito (come nella Sentinella)
+        orecchio.sezione = io
         orecchio.dentro = .profiler
         orecchio.comando = { c in voce(c) }
         try? await Task.sleep(for: .seconds(1.5))

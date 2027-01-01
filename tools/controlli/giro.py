@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""IL GIRO DI DEBUG: quindici ricerche automatiche dei difetti già capitati almeno una volta in JARVIS, su tutto il codice (iPhone, orologio,
+"""IL GIRO DI DEBUG: diciassette ricerche automatiche dei difetti già capitati almeno una volta in JARVIS, su tutto il codice (iPhone, orologio,
 isola, complicazione, voce, i tre file fuori dalle cartelle, le funzioni di Supabase). Gratis, un paio di secondi.
 Trovano punti DA LEGGERE, non errori certi: ognuno si guarda nel codice prima di dire che è un difetto.
   python3 tools/controlli/giro.py              → solo i punti NUOVI rispetto a visti.txt (com'era la 16.0 (1), commit ecf3c3c)
@@ -255,7 +255,23 @@ def pagine():
             if not dentro.startswith("PaginaPolso<"): yield b, i, r.strip()[:160]
 
 
-GIRI = [attese, chiavi, cicli, collegamenti, risorse, trappole, azioni, occupato, polso, strumenti, tu, simboli, finestra, dito, pagine]
+def cambi():
+    """Un .onChange o un .task(id:) nuovo: con lo schermo occupato SwiftUI ne salta l'azione e non la ripete (1 gen 2027). Se decide chi è davanti, di chi sono le dita o il microfono: seCambia o compitoPer."""
+    for b, i, r in righe(IPHONE, "."):
+        if re.search(r"\.(?:onChange\(of:|task\(id:)", r) and b != "PaginaPiena.swift": yield b, i, r.strip()[:160]
+
+
+def resta():
+    """Una funzione messa dentro un oggetto della sezione (orecchio.comando = { … }) tiene la sezione, che tiene l'oggetto: se alla chiusura non si toglie restano in memoria tutti e due (1 gen 2027)."""
+    for (c, b), L in SWIFT.items():
+        T = "\n".join(L)
+        suoi = set(re.findall(r"@(?:State|StateObject)\s+(?:private\s+|private\(set\)\s+|fileprivate\s+)?var\s+(\w+)", T))
+        for i, r in enumerate(L, 1):
+            m = re.match(r"\s*(\w+)\.(\w+) = \{", r)
+            if m and m[1] in suoi and "[weak" not in r and not re.search(rf"\b{m[1]}\.(?:{m[2]} = nil|congeda\(\))", T): yield b, i, r.strip()[:160]
+
+
+GIRI = [attese, chiavi, cicli, collegamenti, risorse, trappole, azioni, occupato, polso, strumenti, tu, simboli, finestra, dito, pagine, cambi, resta]
 VISTI = os.path.join(QUI, "visti.txt")
 
 
