@@ -205,3 +205,27 @@
 1459.3295 E {"accese":"GitHub","attesa":0.029999999999999999,"blocco":0,"chiusa":true,"davanti":"GitHub","dinuovo":true,"frasi":"- · GitHub","modo":"chiudi-apri","ok":true,"prova":"raffica","voluta":"GitHub"}
 1462.3189 E {"accese":"Sonno","attesa":0.080000000000000002,"blocco":0,"chiusa":true,"davanti":"Sonno","dinuovo":true,"frasi":"Diario · Sonno","modo":"due","ok":true,"prova":"raffica","voluta":"Sonno"}
 1466.0884 E {"accese":"Vitals","attesa":0.080000000000000002,"blocco":0,"chiusa":true,"davanti":"Vitals","dinuovo":true,"frasi":"Vitals · Vitals · Vitals","modo":"tre","ok":true,"prova":"raffica","voluta":"Vitals"}
+1470.4599 E {"accese":"","attesa":0.080000000000000002,"blocco":0,"chiusa":true,"davanti":"-","dinuovo":true,"frasi":"Ricordi · -","modo":"apri-chiudi","ok":true,"prova":"raffica","voluta":"-"}
+1474.6057 E {"accese":"Workshop","attesa":0.080000000000000002,"blocco":0,"chiusa":true,"davanti":"Workshop","dinuovo":true,"frasi":"- · Workshop","modo":"chiudi-apri","ok":true,"prova":"raffica","voluta":"Workshop"}
+1479.8056 E {"accese":"Diario","attesa":0,"blocco":0.12,"chiusa":true,"davanti":"Diario","dinuovo":true,"frasi":"Spesa · Diario","modo":"due","ok":true,"prova":"raffica","voluta":"Diario"}
+1483.0520 E {"accese":"Costi","attesa":0,"blocco":0.12,"chiusa":true,"davanti":"Costi","dinuovo":true,"frasi":"GitHub · Meteo · Costi","modo":"tre","ok":true,"prova":"raffica","voluta":"Costi"}
+1486.4117 E {"accese":"","attesa":0,"blocco":0.12,"chiusa":true,"davanti":"-","dinuovo":true,"frasi":"Messaggi · -","modo":"apri-chiudi","ok":true,"prova":"raffica","voluta":"-"}
+1490.5991 E {"accese":"Costi","attesa":0,"blocco":0.12,"chiusa":true,"davanti":"Costi","dinuovo":true,"frasi":"- · Costi","modo":"chiudi-apri","ok":true,"prova":"raffica","voluta":"Costi"}
+1493.6605 E {"accese":"Ricordi","attesa":0.0040000000000000001,"blocco":0.12,"chiusa":true,"davanti":"Ricordi","dinuovo":true,"frasi":"Sonno · Ricordi","modo":"due","ok":true,"prova":"raffica","voluta":"Ricordi"}
+1497.2882 E {"accese":"Workshop","attesa":0.0040000000000000001,"blocco":0.12,"chiusa":true,"davanti":"Workshop","dinuovo":true,"frasi":"Costi · GitHub · Workshop","modo":"tre","ok":true,"prova":"raffica","voluta":"Workshop"}
+1500.7816 E {"accese":"","attesa":0.0040000000000000001,"blocco":0.12,"chiusa":true,"davanti":"-","dinuovo":true,"frasi":"Diario · -","modo":"apri-chiudi","ok":true,"prova":"raffica","voluta":"-"}
+1505.9144 E {"accese":"Vitals","attesa":0.0040000000000000001,"blocco":0.12,"chiusa":true,"davanti":"Vitals","dinuovo":true,"frasi":"- · Vitals","modo":"chiudi-apri","ok":true,"prova":"raffica","voluta":"Vitals"}
+1509.9587 E {"accese":"Spesa","attesa":0.012,"blocco":0.12,"chiusa":true,"davanti":"Spesa","dinuovo":true,"frasi":"Ricordi · Spesa","modo":"due","ok":true,"prova":"raffica","voluta":"Spesa"}
+1513.4616 E {"accese":"GitHub","attesa":0.012,"blocco":0.12,"chiusa":true,"davanti":"GitHub","dinuovo":true,"frasi":"Meteo · Workshop · GitHub","modo":"tre","ok":true,"prova":"raffica","voluta":"GitHub"}
+1517.5949 E {"accese":"","attesa":0.012,"blocco":0.12,"chiusa":true,"davanti":"-","dinuovo":true,"frasi":"Spesa · -","modo":"apri-chiudi","ok":true,"prova":"raffica","voluta":"-"}
+1521.6025 E {"accese":"Meteo","attesa":0.012,"blocco":0.12,"chiusa":true,"davanti":"Meteo","dinuovo":true,"frasi":"- · Meteo","modo":"chiudi-apri","ok":true,"prova":"raffica","voluta":"Meteo"}
+1524.7618 E {"accese":"Messaggi","attesa":0.029999999999999999,"blocco":0.12,"chiusa":true,"davanti":"Messaggi","dinuovo":true,"frasi":"Messaggi · Messaggi","modo":"due","ok":true,"prova":"raffica","voluta":"Messaggi"}
+1528.3995 E {"accese":"Meteo","attesa":0.029999999999999999,"blocco":0.12,"chiusa":true,"davanti":"Meteo","dinuovo":true,"frasi":"Workshop · Costi · Meteo","modo":"tre","ok":true,"prova":"raffica","voluta":"Meteo"}
+1531.9861 E {"accese":"","attesa":0.029999999999999999,"blocco":0.12,"chiusa":true,"davanti":"-","dinuovo":true,"frasi":"Sonno · -","modo":"apri-chiudi","ok":true,"prova":"raffica","voluta":"-"}
+1535.9438 E {"accese":"GitHub","attesa":0.029999999999999999,"blocco":0.12,"chiusa":true,"davanti":"GitHub","dinuovo":true,"frasi":"- · GitHub","modo":"chiudi-apri","ok":true,"prova":"raffica","voluta":"GitHub"}
+1538.9293 E {"accese":"Sonno","attesa":0.080000000000000002,"blocco":0.12,"chiusa":true,"davanti":"Sonno","dinuovo":true,"frasi":"Diario · Sonno","modo":"due","ok":true,"prova":"raffica","voluta":"Sonno"}
+1543.6329 E {"accese":"Vitals","attesa":0.080000000000000002,"blocco":0.12,"chiusa":true,"davanti":"Vitals","dinuovo":true,"frasi":"Vitals · Vitals · Vitals","modo":"tre","ok":true,"prova":"raffica","voluta":"Vitals"}
+1547.6344 E {"accese":"","attesa":0.080000000000000002,"blocco":0.12,"chiusa":true,"davanti":"-","dinuovo":true,"frasi":"Ricordi · -","modo":"apri-chiudi","ok":true,"prova":"raffica","voluta":"-"}
+1552.2634 E {"accese":"Workshop","attesa":0.080000000000000002,"blocco":0.12,"chiusa":true,"davanti":"Workshop","dinuovo":true,"frasi":"- · Workshop","modo":"chiudi-apri","ok":true,"prova":"raffica","voluta":"Workshop"}
+1554.1839 I finita raffica in 150.3 s, fotogrammi 30965
+1554.1842 I fine
