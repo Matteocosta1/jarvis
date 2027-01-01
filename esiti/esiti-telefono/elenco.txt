@@ -1,0 +1,17 @@
+total 3512
+drwxr-xr-x  16 runner  wheel     512 Jan  1 01:51 .
+drwxrwxrwt  21 root    wheel     672 Jan  1 01:51 ..
+-rw-r--r--   1 runner  wheel       4 Jan  1 01:51 bloccato.txt
+-rw-r--r--   1 runner  wheel    9187 Jan  1 01:50 censimento-reattorino.json
+-rw-r--r--   1 runner  wheel   39087 Jan  1 01:51 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel       4 Jan  1 01:51 fine.txt
+-rw-r--r--   1 runner  wheel  188721 Jan  1 01:45 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel  264313 Jan  1 01:48 foto-olo-app-cuore.jpg
+-rw-r--r--   1 runner  wheel  254757 Jan  1 01:45 foto-olo-app-email.jpg
+-rw-r--r--   1 runner  wheel  222699 Jan  1 01:50 foto-reattorino-dito.jpg
+-rw-r--r--   1 runner  wheel  214986 Jan  1 01:45 foto-sordo-1.jpg
+-rw-r--r--   1 runner  wheel  166125 Jan  1 01:49 foto-sordo-2.jpg
+-rw-r--r--@  1 runner  wheel       6 Jan  1 01:50 ok-147.txt
+-rw-r--r--   1 runner  wheel      43 Jan  1 01:44 prove.txt
+-rw-r--r--   1 runner  wheel     804 Jan  1 01:51 robot.log
+-rw-r--r--   1 runner  wheel  391689 Jan  1 01:51 spia.log

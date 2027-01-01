@@ -1,0 +1,37 @@
+1566.8554 I regista partito
+1575.5835 E {"angoli":[2.3561944901923448,2.5446900494077322,2.7331856086231197,2.9216811678385071,3.1101767270538945,3.2986722862692819,3.7384952577718527,3.9269908169872401,4.1154863762026279,4.3039819354180153,4.4924774946334027,4.9323004661359739,5.1207960253513614,5.3092915845667488,5.4977871437821362,5.6862827029975236,6.1261056745000948,6.3146012337154822,6.5030967929308696,6.691592352146257,6.8800879113616444,7.0685834705770318,7.476990515543708,7.6654860747590954,7.8539816339744828,8.0424771931898711,8.2309727524052576],"bassa":[10,425,117,150],"chat":[611.5,754],"corona":[-4.8500000000000227,143.16666666666666,402.70000000000016,372],"dock":[209.66666666666666,83,172.33333333333329,34.333333333333329],"fasciaAlta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"fasciaPagine":[0,385,64,230],"fila":[220.66666666666666,242.66666666666666,264.5,286.33333333333331,308.66666666666663,330.33333333333337,350.16666666666663,370.83333333333326],"lato":372,"nomi":["Diario","Confidente","Vitals","Sonno","Cuore","Trainer","Briefing","Meteo","Email","Messaggi","Spesa","Occhi","Cucina","Scanner","Shazam","Foto","Ricordi","Interprete","Browser","Serata","Telefono","LiDAR","Sentinella","Profiler","Wiretap","Satellite","Bea"],"prova":"geometria","schermo":[393,852],"sicura":[59,34],"sottoIcone":117.16666666666666}
+1576.2168 I prova olo
+1589.1397 E {"davanti":"Email","gesti":"app","gira":"90:112 -120:-570 70:-22!","male":1,"ok":false,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:202 700:197 2600:198","sezione":"email","tocchi":""}
+1595.6332 R dita mai arrivate (1)
+1605.3370 E {"davanti":"Messaggi","gesti":"app","gira":"90:0! -120:0! 70:0!","male":6,"ok":false,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":false,"scorre":"1900:0! 700:0! 2600:0!","sezione":"messaggi","tocchi":""}
+1621.0915 E {"davanti":"Confidente","gesti":"app","gira":"90:104 -120:-119 70:76","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[11,185.33333333333331,370.66666666666663,250],"resta":true,"scorre":"1900:197 700:197 2600:200","sezione":"confidente","tocchi":"1→1 1→1 1→1"}
+1633.0400 E {"davanti":"Meteo","gesti":"app","gira":"90:0! -120:0! 70:0!","male":6,"ok":false,"pagina":false,"prova":"olo","quadro":[11,1039.3333333333333,370.66666666666663,250],"resta":true,"scorre":"","sezione":"meteo","tocchi":"1→niente 1→niente 1→niente"}
+1645.9144 E {"davanti":"Spesa","gesti":"app","gira":"90:136 -120:-192 70:60","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[31,134,330.66666666666663,280],"resta":true,"scorre":"1900:615 700:265 2600:606","sezione":"spesa","tocchi":""}
+1650.0140 E {"davanti":"Costi","ok":true,"ologramma":false,"prova":"olo","sezione":"costi"}
+1672.4389 E {"davanti":"Bea","gesti":"app","gira":"90:75 -120:-219 70:27!","male":1,"ok":false,"pagina":true,"prova":"olo","quadro":[31,134,330.66666666666663,480],"resta":true,"scorre":"1900:694 700:311 2600:598","sezione":"bea","tocchi":"100→100 100→100 100→100"}
+1690.4157 E {"davanti":"Interprete","gesti":"app","gira":"90:136 -120:-117 70:64","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,250],"resta":true,"scorre":"1900:64 700:64 2600:68","sezione":"interprete","tocchi":"11→11 11→11 11→11"}
+1705.8557 E {"davanti":"Obiettivi","gesti":"app","gira":"90:117 -120:-200 70:65","male":3,"ok":false,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:0! 700:0! 2600:5!","sezione":"obiettivi","tocchi":""}
+1721.6580 E {"davanti":"Cuore","gesti":"app","gira":"90:101 -120:-116 70:70","male":3,"ok":false,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:4! 700:2! 2600:4!","sezione":"cuore","tocchi":""}
+1735.6165 E {"davanti":"Sonno","gesti":"app","gira":"90:118 -120:-118 70:73","male":3,"ok":false,"pagina":true,"prova":"olo","quadro":[16,119,361,280],"resta":true,"scorre":"1900:0! 700:1! 2600:3!","sezione":"sonno","tocchi":""}
+1754.2774 E {"davanti":"Vitals","gesti":"app","gira":"90:101 -120:-1190 70:-56!","male":1,"ok":false,"pagina":true,"prova":"olo","quadro":[11,119,370.66666666666663,260],"resta":true,"scorre":"1900:484 700:279 2600:478","sezione":"vitals","tocchi":"0→0 0→0 0→0"}
+1771.4576 E {"davanti":"GitHub","gesti":"app","gira":"90:0! -120:0! 70:0!","male":9,"ok":false,"pagina":true,"prova":"olo","quadro":[11,973,370.66666666666663,260],"resta":true,"scorre":"1900:0! 700:0! 2600:0!","sezione":"github","tocchi":"0→niente 0→niente 0→niente"}
+1775.5359 E {"davanti":"Supabase","ok":true,"ologramma":false,"prova":"olo","sezione":"supabase"}
+1779.6162 E {"davanti":"Archivio","ok":true,"ologramma":false,"prova":"olo","sezione":"archivio"}
+1794.6173 E {"davanti":"EDITH","gesti":"app","gira":"90:114 -120:-282 70:62","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:612 700:334 2600:635","sezione":"edith","tocchi":"1→1 1→1 1→1"}
+1810.2525 E {"davanti":"Diario","gesti":"app","gira":"90:0! -120:0! 70:0!","male":9,"ok":false,"pagina":true,"prova":"olo","quadro":[16,973,361,260],"resta":true,"scorre":"1900:0! 700:0! 2600:0!","sezione":"diario","tocchi":"0→niente 0→niente 0→niente"}
+1814.2858 E {"davanti":"Serata","ok":true,"ologramma":false,"prova":"olo","sezione":"serata"}
+1821.1534 R dita mai arrivate (2)
+1843.1392 E {"davanti":"Musica","gesti":"app","gira":"90:43! -120:-152 70:47","male":1,"ok":false,"pagina":false,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"","sezione":"musica","tocchi":""}
+1861.9864 E {"davanti":"Telefono","gesti":"app","gira":"90:118 -120:-211 70:65","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:283 700:244 2600:248","sezione":"telefono","tocchi":"0→0 0→0 0→0"}
+1875.9977 E {"davanti":"Workshop","gesti":"app","gira":"90:90 -120:-219 70:46","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:232 700:215 2600:223","sezione":"app","tocchi":""}
+1876.8187 I finita olo in 300.6 s, fotogrammi 8380
+1876.8196 I prova reattorino
+1893.0212 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":true,"dove":"223,99 19×19","giro":0,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+1893.8555 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":true,"dove":"196,329","giro":0,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+1898.1387 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":true,"dove":"216,99 19×19","giro":1,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+1900.1279 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":true,"dove":"196,329","giro":1,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+1940.1470 R robot muto al comando 147
+1943.4612 E {"chi":"_UIHostingView<ModifiedContent<LazyView<","colDito":true,"dove":"230,99 19×19","giro":2,"occupato":false,"ok":false,"presi":"","prova":"reattorino","tastiera":true}
+1943.9941 E {"chi":"PlatformGroupContainer","colDito":true,"dove":"196,329","giro":2,"occupato":false,"ok":false,"presi":"","prova":"reattorone","tastiera":true}
+1944.7168 I finita reattorino in 67.9 s, fotogrammi 8749
+1944.7173 I fine
