@@ -1460,6 +1460,9 @@ struct ContentView: View {
                 .opacity(acceso ? 1 : 0)
                 .position(x: r.midX, y: r.midY)
                 .highPriorityGesture(tiraGiuTendina)                    // giù col dito dal reattore: la tendina PROTOCOLLI, come prima
+                // 1 gen (il robot, iOS 18.6): da piccolo, preso in pieno, il tocco non arrivava (di lato sì, 4 volte su 4). Lo prende il tasto della testata che gli
+                // sta sotto (`intestazione`, il suo posto): chiude la tastiera allo stesso modo, e da lì si tira giù anche la tendina
+                .allowsHitTesting(!piccolo)
                 .accessibilityLabel(piccolo ? "Chiudi la tastiera" : "Parla con Jarvis")
                 .modifier(VeloRuota(ruota: ruota))
                 if !piccolo {
