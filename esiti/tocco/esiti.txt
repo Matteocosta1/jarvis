@@ -15,3 +15,9 @@
 523.4085 E {"davanti":"Vitals","gesti":"app","gira":"90:105 -120:-206 70:65","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[11,119,370.66666666666663,260],"resta":true,"scorre":"1900:486 700:312 2600:538","sezione":"vitals","tocchi":"0→0 0→0 0→0"}
 537.8469 E {"davanti":"GitHub","gesti":"app","gira":"90:0! -120:0! 70:0!","male":9,"ok":false,"pagina":true,"prova":"olo","quadro":[11,973,370.66666666666663,260],"resta":true,"scorre":"1900:0! 700:0! 2600:0!","sezione":"github","tocchi":"0→niente 0→niente 0→niente"}
 541.9649 E {"davanti":"Supabase","ok":true,"ologramma":false,"prova":"olo","sezione":"supabase"}
+546.0856 E {"davanti":"Archivio","ok":true,"ologramma":false,"prova":"olo","sezione":"archivio"}
+561.1891 E {"davanti":"EDITH","gesti":"app","gira":"90:106 -120:-218 70:69","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:667 700:376 2600:576","sezione":"edith","tocchi":"1→1 1→1 1→1"}
+575.6547 E {"davanti":"Diario","gesti":"app","gira":"90:0! -120:0! 70:0!","male":9,"ok":false,"pagina":true,"prova":"olo","quadro":[16,973,361,260],"resta":true,"scorre":"1900:0! 700:0! 2600:0!","sezione":"diario","tocchi":"0→niente 0→niente 0→niente"}
+579.7193 E {"davanti":"Serata","ok":true,"ologramma":false,"prova":"olo","sezione":"serata"}
+586.1179 R dita mai arrivate (1)
+599.6352 E {"davanti":"Musica","gesti":"app","gira":"90:0! -120:-256 70:55","male":1,"ok":false,"pagina":false,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"","sezione":"musica","tocchi":""}
