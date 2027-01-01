@@ -1,40 +1,40 @@
-1730.9811 F 443
-1730.9811 B 306 libobjc.A.dylib`_ZNK4objc12DenseMapBaseINS_8DenseMapI12DisguisedPtrI11objc_objectENS1_IPKvNS_15ObjcAssociationENS_17DenseMapValueInfoIS7_EENS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_S7_EEEENS8_ISF_EENSA_IS4_EENSD_IS4_SF_EEEES4_SF_SG_SH_SI_E15LookupBucketForIS4_EEbRKT_RPKSI_ < libobjc.A.dylib`_object_remove_associations < libobjc.A.dylib`_object_remove_associations < libobjc.A.dylib`_ZL38objc_destructInstance_nonnull_realizedP11objc_object < libobjc.A.dylib`_objc_rootDealloc < libxpc.dylib`-[OS_xpc_object dealloc] < libxpc.dylib`_xpc_pipe_simpleroutine < libsystem_trace.dylib`___os_activity_stream_reflect_block_invoke_3 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_block_invoke_direct < libdispatch.dylib`dispatch_block_perform < libsystem_trace.dylib`_os_activity_stream_reflect < libsystem_trace.dylib`_os_log_impl_stream < libsystem_trace.dylib`_os_log_impl_flatten_and_send < libsystem_trace.dylib`_os_log < libsystem_trace.dylib`_os_log_impl < VectorKit`-[VKMapView setTrafficEnabled:] < MapKit`-[MKMapView _setPreferredConfiguration:onInit:] < _MapKit_SwiftUI`get_enum_tag_for_layout_string 15_MapKit_SwiftUI18ResolvedShapeStyleO < _MapKit_SwiftUI`get_enum_tag_for_layout_string 15_MapKit_SwiftUI18ResolvedShapeStyleO < _MapKit_SwiftUI`get_enum_tag_for_layout_string 15_MapKit_SwiftUI18ResolvedShapeStyleO < SwiftUI`$s7SwiftUI32PlatformViewRepresentableAdaptor33_19642D833A8FE469B137699ED1426762LLV06updateD8Provider_7contexty10UIViewTypeQz_AA0cdE7ContextVyADyxGGtF < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU3_yyXEfU_yyXEfU_yyXEfU_ < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU3_yyXEfU_yyXEfU_ < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE21performExternalUpdateyyyyXEF < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU3_yyXEfU_7performL_4workyyyXE_tAA0cD13RepresentableRzlFyyXEfU_TA < SwiftUICore`$s7SwiftUI6UpdateO6ensureyxxyKXEKlFZxyKXEfU_ < SwiftUICore`$s7SwiftUI6UpdateO6ensureyxxyKXEKlFZ < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU3_yyXEfU_ < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU3_TA < SwiftUICore`$s7SwiftUI16_withObservation2dox5value_0D00D8TrackingV11_AccessListVSg06accessI0txyKXE_tKlFxSpyAJGKXEfU_ < SwiftUICore`$s7SwiftUI16_withObservation2dox5value_0D00D8TrackingV11_AccessListVSg06accessI0txyKXE_tKlFxSpyAJGKXEfU_TA < SwiftUICore`$ss17withUnsafePointer2to_q0_x_q0_SPyxGq_YKXEtq_YKs5ErrorR_Ri_zRi_0_r1_lF < SwiftUICore`$s14AttributeGraph12StatefulRuleP7SwiftUIE15withObservation2doqd__qd__yKXE_tKlFTm < SwiftUICore`$s14AttributeGraph12StatefulRuleP7SwiftUIE15withObservation2doqd__qd__yKXE_tKlF < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_ < SwiftUICore`$s7SwiftUI8SignpostV13traceInterval6object__7closurexyXlSg_s12StaticStringVSays7CVarArg_pGyXKxyXEtlF < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyF < SwiftUI`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG8Subgraph6updateEj < SwiftUICore`$s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm < SwiftUICore`$s7SwiftUI9GraphHostC17flushTransactionsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14_renderForTest8intervalySd_tFyAA9GraphHostCXEfU_ < SwiftUICore`$s7SwiftUI17ViewGraphDelegatePAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlFqd__AA0cD0CXEfU_TA < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE06updateC5Graph4bodyqd__qd__AA0cG0CXE_tlF < SwiftUICore`$s7SwiftUI17ViewGraphDelegatePAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlF < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_yyXEfU_ < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_yyXEfU_TA < SwiftUICore`$s7SwiftUI6UpdateO6ensureyxxyKXEKlFZxyKXEfU_ < SwiftUICore`$s7SwiftUI6UpdateO6ensureyxxyKXEKlFZ < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_TA < SwiftUICore`$sIg_Ieg_TR < SwiftUICore`$sSo9NSRunLoopC7SwiftUIE11addObserveryyyycFZySo05CFRunbF3RefaSg_So0gB8ActivityVSvSgtcfU_Tf4ddd_n < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__ < CoreFoundation`__CFRunLoopDoObservers < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF
-1731.1672 F 186
-1731.1672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSatellite n1 accSatellite navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-1731.4207 F 253
-1731.5173 F 97
-1731.6132 F 96
-1731.6839 F 71
-1731.7338 F 50
-1731.7860 F 52
-1731.8402 F 54
-1731.9005 F 60
-1731.9917 F 48
-1732.0506 F 59
-1732.1173 F 67
-1732.2905 F 57
-1732.3377 F 47
-1732.4339 F 54
-1732.5743 F 53
-1732.6339 F 60
-1732.6839 F 50
-1732.7291 F 45
-1732.7839 F 55
-1733.2560 F 154
-1733.4182 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (239.3333282470703, 466.3333282470703) dentro false foglio false stato 0
-1733.4183 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (239.3333282470703, 466.3333282470703) dentro false foglio false stato 0
-1733.3794 T giu 239.3 466.3 arrivato 1733.4211
-1733.4222 F 60
-1733.4454 T su 239.3 466.3 arrivato 1733.4528
-1733.4528 M 0
-1733.4531 P tick
-1733.4950 F 73
-1733.5408 F 46
-1734.0673 F 54
-1734.1505 F 45
-1734.2839 F 53
-1734.4850 F 88
-1734.6402 F 118
-1734.7505 F 66
-1734.7782 E {"arrivato":true,"chieste":0,"davanti":"Satellite","detti":0,"dove":"200,451 78×29","fermo":72,"foglio":"","fuori":false,"nuove":26,"ok":true,"prova":"tocca","rumori":1,"sez":"satellite","tasto":"LOCALI","tipo":9,"tolte":37}
+1799.5756 F 57
+1799.6339 F 58
+1799.7242 F 51
+1799.8172 F 57
+1799.9339 F 76
+1799.9839 F 50
+1800.3505 F 71
+1800.4863 F 109
+1800.6310 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (154.3333282470703, 452.3333282470703) dentro false foglio false stato 0
+1800.6311 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (154.3333282470703, 452.3333282470703) dentro false foglio false stato 0
+1800.6037 T giu 154.3 452.3 arrivato 1800.6323
+1800.6341 F 49
+1800.6704 T su 154.3 452.3 arrivato 1800.6729
+1800.6729 M 0
+1800.6739 P tick
+1800.7005 F 66
+1800.8173 F 117
+1800.9920 F 57
+1801.1506 F 78
+1801.2339 F 50
+1801.3172 F 48
+1801.4255 F 75
+1801.5006 F 75
+1801.5690 F 68
+1801.7005 F 63
+1801.9007 F 122
+1801.9736 F 73
+1802.0674 F 94
+1802.1397 F 72
+1802.2173 F 78
+1802.3563 F 139
+1802.4369 F 81
+1802.5478 F 111
+1802.6612 F 77
+1802.7686 F 107
+1802.8340 F 65
+1802.9543 E {"arrivato":true,"chieste":0,"davanti":"Satellite","detti":0,"dove":"115,433 78×38","fermo":116,"foglio":"PresentationHostingController<AnyV","fuori":false,"nuove":28,"ok":true,"prova":"tocca","rumori":1,"sez":"satellite","tasto":"Naviga","tipo":9,"tolte":145}
+1803.0019 F 94
+1803.4505 F 449
+1803.4505 B 322 libsystem_kernel.dylib`__ulock_wait < libdispatch.dylib`_dlock_wait < libdispatch.dylib`_dispatch_thread_event_wait_slow < libdispatch.dylib`__DISPATCH_WAIT_FOR_QUEUE__ < libdispatch.dylib`_dispatch_sync_f_slow < VectorKit`_ZN3geo9TaskQueue11barrierSyncENSt3__18functionIFvvEEE < VectorKit`_ZN2md11TaskContext21flushTileDecodeQueuesEv < VectorKit`_ZN2md5WorldD1Ev < VectorKit`_ZNSt3__116__variant_detail12__visitation6__base12__dispatcherIJLm1EEE10__dispatchB8nn190102IONS1_9__variant15__value_visitorIRZN2md24RunnableMapEngineCommandclENS_8functionIFvvEEEE3$_0EEJRNS0_6__baseILNS0_6_TraitE1EJNS8_16DisplayLinkFiredENS8_16DestroyMapEngineENS8_11RenderSceneENS8_20RenderSceneInContextEEEEEEEDcT_DpT0_ < VectorKit`___ZN2md35InteractiveMapEngineCommandExecutor11nextCommandEPU28objcproto17OS_dispatch_queue8NSObjectPKvRKNSt3__110shared_ptrIN3geo21concurrent_queue_baseINS_24RunnableMapEngineCommandENS8_19UniqueStoragePolicyISA_NS8_23ReplaceDuplicatesPolicyISA_EENS_20MapEngineCommandHashENS_21MapEngineCommandEqualEEEEEEERKNS7_INS8_9SemaphoreEEE_block_invoke < libdispatch.dylib`_dispatch_call_block_and_release < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_main_queue_drain.cold.7 < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1028c93d4 < 0x10299eb98
