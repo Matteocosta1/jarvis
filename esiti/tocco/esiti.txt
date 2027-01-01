@@ -45,3 +45,8 @@
 1880.1956 E {"attesa":1.6000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
 1881.8411 I finita volo in 233.6 s, fotogrammi 6713
 1881.8413 I prova riposo
+1893.0646 E {"apre":"","corpi":"","davanti":"-","fermo":628,"ok":true,"prova":"riposo","sez":"casa"}
+1908.1550 E {"apre":"StratoSezioniVista×8 StratoPagine×7 StratoFilo×3","corpi":"","davanti":"Impostazioni","fermo":19,"ok":true,"prova":"riposo","sez":"impostazioni"}
+1920.6360 E {"apre":"CorniceScheda×10 StratoSezioniVista×8 StratoPagine×7 StratoFilo×3","corpi":"","davanti":"Meteo","fermo":64,"ok":true,"prova":"riposo","sez":"meteo"}
+1933.8318 E {"apre":"StratoSezioniVista×7 StratoPagine×6 StratoFilo×3","corpi":"","davanti":"Spesa","fermo":99,"ok":true,"prova":"riposo","sez":"spesa"}
+1946.5216 E {"apre":"StratoSezioniVista×9 CorniceScheda×9 StratoPagine×8 StratoFilo×3","corpi":"","davanti":"Costi","fermo":98,"ok":true,"prova":"riposo","sez":"costi"}
