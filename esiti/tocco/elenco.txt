@@ -1,5 +1,5 @@
-total 95992
-drwxr-xr-x  206 runner  wheel    6592 Jan  1 12:23 .
+total 100936
+drwxr-xr-x  218 runner  wheel    6976 Jan  1 12:25 .
 drwxrwxrwt   17 root    wheel     544 Jan  1 12:06 ..
 -rw-r--r--    1 runner  wheel    7417 Jan  1 12:22 controllo-blocchi.txt
 -rw-r--r--    1 runner  wheel  189699 Jan  1 12:07 foto-inizio.jpg
@@ -175,6 +175,17 @@ drwxrwxrwt   17 root    wheel     544 Jan  1 12:06 ..
 -rw-r--r--    1 runner  wheel  191648 Jan  1 12:10 foto-tocca-meteo-37.jpg
 -rw-r--r--    1 runner  wheel  191605 Jan  1 12:09 foto-tocca-meteo-9.jpg
 -rw-r--r--    1 runner  wheel  160939 Jan  1 12:09 foto-tocca-meteo.jpg
+-rw-r--r--    1 runner  wheel  227013 Jan  1 12:24 foto-tocca-obiettivi-10.jpg
+-rw-r--r--    1 runner  wheel  228533 Jan  1 12:24 foto-tocca-obiettivi-11.jpg
+-rw-r--r--    1 runner  wheel  230119 Jan  1 12:25 foto-tocca-obiettivi-12.jpg
+-rw-r--r--    1 runner  wheel  226621 Jan  1 12:25 foto-tocca-obiettivi-13.jpg
+-rw-r--r--    1 runner  wheel  227616 Jan  1 12:25 foto-tocca-obiettivi-14.jpg
+-rw-r--r--    1 runner  wheel  225873 Jan  1 12:25 foto-tocca-obiettivi-15.jpg
+-rw-r--r--    1 runner  wheel  225494 Jan  1 12:25 foto-tocca-obiettivi-16.jpg
+-rw-r--r--    1 runner  wheel  227519 Jan  1 12:25 foto-tocca-obiettivi-17.jpg
+-rw-r--r--    1 runner  wheel  224539 Jan  1 12:25 foto-tocca-obiettivi-18.jpg
+-rw-r--r--    1 runner  wheel  226185 Jan  1 12:24 foto-tocca-obiettivi-9.jpg
+-rw-r--r--    1 runner  wheel  229439 Jan  1 12:24 foto-tocca-obiettivi.jpg
 -rw-r--r--    1 runner  wheel  205407 Jan  1 12:11 foto-tocca-spesa-10.jpg
 -rw-r--r--    1 runner  wheel  203329 Jan  1 12:11 foto-tocca-spesa-11.jpg
 -rw-r--r--    1 runner  wheel  200281 Jan  1 12:11 foto-tocca-spesa-12.jpg
@@ -202,6 +213,7 @@ drwxrwxrwt   17 root    wheel     544 Jan  1 12:06 ..
 -rw-r--r--    1 runner  wheel  227974 Jan  1 12:12 foto-tocca-spesa-43.jpg
 -rw-r--r--    1 runner  wheel  202856 Jan  1 12:11 foto-tocca-spesa-9.jpg
 -rw-r--r--    1 runner  wheel  204427 Jan  1 12:10 foto-tocca-spesa.jpg
+-rw-r--r--    1 runner  wheel       6 Jan  1 12:25 ok-1302.txt
 -rw-r--r--    1 runner  wheel      16 Jan  1 12:04 prove.txt
 -rw-r--r--    1 runner  wheel     610 Jan  1 12:07 robot.log
--rw-r--r--    1 runner  wheel  616165 Jan  1 12:24 spia.log
+-rw-r--r--    1 runner  wheel  650675 Jan  1 12:25 spia.log

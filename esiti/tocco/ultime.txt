@@ -1,40 +1,40 @@
-1242.4143 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (73.0, 485.0) dentro false foglio false stato 0
-1242.3740 T giu 73.0 485.0 arrivato 1242.4158
-1242.4180 F 62
-1242.4407 T su 73.0 485.0 arrivato 1242.5414
-1242.5414 M 0
-1242.5424 P tick
-1242.5866 F 169
-1242.7719 F 130
-1242.8172 F 45
-1242.9006 F 83
-1243.0098 F 109
-1243.1461 F 136
-1243.2199 F 74
-1243.3371 F 117
-1243.4433 F 106
-1243.5758 F 132
-1243.6577 F 82
-1243.8005 F 143
-1243.8895 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"16,435 113×100","fermo":168,"foglio":"","fuori":false,"nuove":58,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"STATO: 7:00, stanotte","tipo":9,"tolte":56}
-1243.8904 F 73
-1244.0108 F 120
-1244.3256 F 314
-1244.3243 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1244.4531 F 129
-1244.4531 B 301 UIKitCore`_UIRecordTraitUsage < UIKitCore`_UIRecordTraitUsage < UIKitCore`-[UITraitCollection _valueForTraitWithMetadata:] < UIKitCore`-[UITraitCollection _objectForTraitToken:] < UIKitCore`__swift_instantiateConcreteTypeFromMangledName < SwiftUI`$s7SwiftUI27TypesettingConfigurationKeyVAAE4read4fromAA0cD0VSo17UITraitCollectionC_tFZ < SwiftUI`$s7SwiftUI42UITraitBridgedEnvironmentPropertyKeyLookup33_859636D0EA4E0B7C4D7D1B41B613A4D5LLV6lookup2in5ValueQzSgSo0C10CollectionCSg_tFZAhKYbcfu_TA < SwiftUI`$sSq3mapyqd_0_Sgqd_0_xqd__YKXEqd__YKs5ErrorRd__Ri_d_0_r0_lF < SwiftUI`$s7SwiftUI42UITraitBridgedEnvironmentPropertyKeyLookup33_859636D0EA4E0B7C4D7D1B41B613A4D5LLV6lookup2in5ValueQzSgSo0C10CollectionCSg_tFZ < SwiftUICore`$s7SwiftUI28findValueWithSecondaryLookup33_D64CE6C88E7413721C59A34C0C940F2CLL_09secondaryG7Handler6filter0Q6Filter7Primary_0D0QZSgs9UnmanagedVyAA12PropertyListV7ElementCGSg_xmAA05BloomT0VATtAA0w3KeyG0RzlF < SwiftUICore`$s7SwiftUI12PropertyListV24valueWithSecondaryLookupy7Primary_5ValueQZxmAA0c3KeyH0RzlFAGyXEfU_ < SwiftUICore`$s7SwiftUI12PropertyListV24valueWithSecondaryLookupy7Primary_5ValueQZxmAA0c3KeyH0RzlFAGyXEfU_TA < SwiftUICore`$ss20withExtendedLifetimeyq0_x_q0_yq_YKXEtq_YKs5ErrorR_Ri_zRi_0_r1_lF < SwiftUICore`$s7SwiftUI12PropertyListV24valueWithSecondaryLookupy7Primary_5ValueQZxmAA0c3KeyH0RzlF < SwiftUICore`$s7SwiftUI27SecondaryLookupTrackedValue33_D64CE6C88E7413721C59A34C0C940F2CLLV011hasMatchingF02inSbAA12PropertyListV_tF < SwiftUICore`$s7SwiftUI7compare33_D64CE6C88E7413721C59A34C0C940F2CLL_7againstSbSDySOAA15AnyTrackedValueACLL_pG_AA12PropertyListVtF < SwiftUICore`$s7SwiftUI12PropertyListV7TrackerC22hasDifferentUsedValuesySbACF < SwiftUICore`$s7SwiftUI18ResolvedTextFilter33_641995D812913A47B866B20B88782376LLV11updateValueyyF < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_7SwiftUI18ResolvedStyledTextC_AK0iK6Filter33_641995D812913A47B866B20B88782376LLVTt1g5 < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG8Subgraph6updateEj < SwiftUICore`$s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm < SwiftUICore`$s7SwiftUI9GraphHostC17flushTransactionsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14_renderForTest8intervalySd_tFyAA9GraphHostCXEfU_ < SwiftUICore`$s7SwiftUI17ViewGraphDelegatePAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlFqd__AA0cD0CXEfU_TA < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE06updateC5Graph4bodyqd__qd__AA0cG0CXE_tlF < SwiftUICore`$s7SwiftUI17ViewGraphDelegatePAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlF < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_yyXEfU_ < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_yyXEfU_TA < SwiftUICore`$s7SwiftUI6UpdateO6ensureyxxyKXEKlFZxyKXEfU_ < SwiftUICore`$s7SwiftUI6UpdateO6ensureyxxyKXEKlFZ < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_TA < SwiftUICore`$sIg_Ieg_TR < SwiftUICore`$sSo9NSRunLoopC7SwiftUIE11addObserveryyyycFZySo05CFRunbF3RefaSg_So0gB8ActivityVSvSgtcfU_Tf4ddd_n < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__ < CoreFoundation`__CFRunLoopDoObservers < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1005a13d4 < 0x1006aab98
-1244.5363 F 69
-1244.7569 F 221
-1245.3386 F 582
-1245.3389 B 314 libobjc.A.dylib`_ZN10objc_class13demangledNameEb < Foundation`NSStringFromClass < Foundation`NSStringFromClass < UIFoundation`-[NSTextStorage init] < UIFoundation`-[NSConcreteTextStorage init] < UIKitCore`-[UITextView _configureWithTextContainer:layoutManager:textLayoutManagerEnabled:] < UIKitCore`-[UITextView _commonInitWithTextContainer:decoding:editable:selectable:draggable:textLayoutManagerEnabled:] < UIKitCore`-[UITextView initWithFrame:textContainer:] < SwiftUI`$s7SwiftUI13UIKitTextViewC5frame13textContainerACSo6CGRectV_So06NSTextH0CSgtcfcTo < SwiftUI`$s7SwiftUI16VerticalTextViewC5frame13textContainerACSo6CGRectV_So06NSTextH0CSgtcfcTo < SwiftUI`$s7SwiftUI15TextViewAdaptor33_B5BBFA0CB2C8606BFE1A8A9B1471B7CFLLV10makeUIView7contextAA08VerticalcD0CAA0Q20RepresentableContextVyADG_tF < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_AA0cD4HostCyxGSgyXEfU2_AHyXEfU_AGyXEfU_AA0cD20RepresentableAdaptor33_19642D833A8FE469B137699ED1426762LLVyAA04TextdJ0020_B5BBFA0CB2C8606BFE1L11A9B1471B7CFLLVG_Tg5 < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_AA0cD4HostCyxGSgyXEfU2_AHyXEfU_AGyXEfU_AA0cD20RepresentableAdaptor33_19642D833A8FE469B137699ED1426762LLVyAA19UIKitRichTextEditorVG_TG5TATm < SwiftUI`$s7SwiftUI26RepresentableContextValuesV9asCurrent2doxxyXE_tlFAA16PlatformViewHostCyAA0ijC7Adaptor33_19642D833A8FE469B137699ED1426762LLVyAA12SystemSlider33_8AA246B2E0E916EFA5AD706DCC8A0FE8LLVGG_Tg5Tm < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_AA0cD4HostCyxGSgyXEfU2_AA0cD20RepresentableAdaptor33_19642D833A8FE469B137699ED1426762LLVyAA04TextdJ0020_B5BBFA0CB2C8606BFE1L11A9B1471B7CFLLVG_TG5Tm < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_AA0cD4HostCyxGSgyXEfU2_AA0cD20RepresentableAdaptor33_19642D833A8FE469B137699ED1426762LLVyAA6Switch33_1246D37251EA3A918B392E2B95F8B7EFLLVG_TG5TATm < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_AA0cD4HostCyxGSgyXEfU2_AA0cD20RepresentableAdaptor33_19642D833A8FE469B137699ED1426762LLVyAA04TextdJ0020_B5BBFA0CB2C8606BFE1L11A9B1471B7CFLLVG_TG5TA < SwiftUICore`$s7SwiftUI16_withObservation2dox5value_0D00D8TrackingV11_AccessListVSg06accessI0txyKXE_tKlFxSpyAJGKXEfU_ < SwiftUICore`$s7SwiftUI16_withObservation2dox5value_0D00D8TrackingV11_AccessListVSg06accessI0txyKXE_tKlFxSpyAJGKXEfU_TA < SwiftUICore`$ss17withUnsafePointer2to_q0_x_q0_SPyxGq_YKXEtq_YKs5ErrorR_Ri_zRi_0_r1_lF < SwiftUICore`$s14AttributeGraph12StatefulRuleP7SwiftUIE15withObservation2doqd__qd__yKXE_tKlFTm < SwiftUICore`$s14AttributeGraph12StatefulRuleP7SwiftUIE15withObservation2doqd__qd__yKXE_tKlF < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_AA0cD20RepresentableAdaptor33_19642D833A8FE469B137699ED1426762LLVyAA04TextdI0020_B5BBFA0CB2C8606BFE1K11A9B1471B7CFLLVG_Tg5 < SwiftUICore`$s7SwiftUI8SignpostV13traceInterval6object__7closurexyXlSg_s12StaticStringVSays7CVarArg_pGyXKxyXEtlF < SwiftUI`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_7SwiftUI08ViewLeafI0VyAK08PlatformI20RepresentableAdaptor33_19642D833A8FE469B137699ED1426762LLVyAK12SystemSlider33_8AA246B2E0E916EFA5AD706DCC8A0FE8LLVGG_AK0kI5ChildVyATGTt1g5Tm < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUI`$s7SwiftUI31InvalidatableLeafLayoutComputer33_A513612C07DFA438E70B9FA90719B40DLLV4viewAA04ViewdO0VyxGvgTm < SwiftUI`$s7SwiftUI31InvalidatableLeafLayoutComputer33_A513612C07DFA438E70B9FA90719B40DLLV11updateValueyyF < SwiftUI`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetInputValue < SwiftUICore`$s7SwiftUI11LayoutProxyV4size2inSo6CGSizeVAA13_ProposedSizeV_tF < SwiftUICore`$s7SwiftUI14_PaddingLayoutV12sizeThatFits2in7context5childSo6CGSizeVAA13_ProposedSizeV_AA0M17AndSpacingContextVAA0D5ProxyVtF < SwiftUICore`$s7SwiftUI14_PaddingLayoutVAA05UnaryD0A2aDP12sizeThatFits2in7context5childSo6CGSizeVAA13_ProposedSizeV_AA0N17AndSpacingContextVAA0D5ProxyVtFTW < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFTm < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLVyxGAA0dE0A2aFP12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFTW < SwiftUICore`$s7SwiftUI15LayoutEngineBox33_91FCB5522C30220AE13689E45789FEF2LLC12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVF < SwiftUICore`$s7SwiftUI11LayoutProxyV10dimensions2inAA14ViewDimensionsVAA13_ProposedSizeV_tF < SwiftUICore`$s7SwiftUI11StackLayoutV23UnmanagedImplementation33_00690F480F8D293143B214DBE6D72CD0LLV19sizeChildrenIdeally2in21minorProposalForChildyAA16ProposedViewSizeV_12CoreGraphics7CGFloatVSgAC0U0AELLVXEtF03$s7a4UI11cd3V23e22Implementation33_00690ghijklm26LLV13placeChildren2inyAA16vwx6V_tF12y22Graphics7CGFloatVSgAC5U10AELLVXEfU_AOTf1ncn_nTf4dnn_n < SwiftUICore`$s7SwiftUI11StackLayoutV23UnmanagedImplementation33_00690F480F8D293143B214DBE6D72CD0LLV14placeChildren12in21minorProposalForChildyAA16ProposedViewSizeV_12CoreGraphics7CGFloatVSgAC0T0AELLVXEtF03$s7a4UI11cd3V23e22Implementation33_00690ghijklm26LLV13placeChildren2inyAA16uvw6V_tF12x9Graphics7z6VSgAC5T10AELLVXEfU_AOTf1ncn_n < SwiftUICore`$s7SwiftUI11StackLayoutV12sizeThatFitsySo6CGSizeVAA16ProposedViewSizeVFAfC23UnmanagedImplementation33_00690F480F8D293143B214DBE6D72CD0LLVXEfU_ < SwiftUICore`$s7SwiftUI13DerivedLayoutPAAE12sizeThatFits8proposal8subviews5cacheSo6CGSizeVAA16ProposedViewSizeV_AA0D8SubviewsV5CacheQzztFAA6VStackVyAA05EmptyM0VG_TB5Tf4ndnd_nTm < SwiftUICore`$s7SwiftUI6VStackVyxGAA6LayoutA2A9EmptyViewVRszrlAaEP12sizeThatFits8proposal8subviews5cacheSo6CGSizeVAA08ProposedF4SizeV_AA0D8SubviewsV5CacheQzztFTWTm < SwiftUICore`$s7SwiftUI16ViewLayoutEngineV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFAFyXEfU_ < SwiftUICore`$s7SwiftUI16ViewLayoutEngineV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVF < SwiftUICore`$s7SwiftUI15LayoutEngineBox33_91FCB5522C30220AE13689E45789FEF2LLC12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVF < SwiftUICore`$s7SwiftUI11LayoutProxyV4size2inSo6CGSizeVAA13_ProposedSizeV_tF < SwiftUICore`$s7SwiftUI16_AlignmentLayoutV12sizeThatFits2in7context5childSo6CGSizeVAA13_ProposedSizeV_AA0M17AndSpacingContextVAA0D5ProxyVtF < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFTm < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLVyxGAA0dE0A2aFP12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFTW < SwiftUICore`$s7SwiftUI15LayoutEngineBox33_91FCB5522C30220AE13689E45789FEF2LLC12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVF < SwiftUICore`$s7SwiftUI11LayoutProxyV4size2inSo6CGSizeVAA13_ProposedSizeV_tF < SwiftUICore`$s7SwiftUI16_FixedSizeLayoutVAA05UnaryE0A2aDP12sizeThatFits2in7context5childSo6CGSizeVAA09_ProposedD0V_AA0D17AndSpacingContextVAA0E5ProxyVtFTW < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFTm < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLVyxGAA0dE0A2aFP12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFTW < SwiftUICore`$s7SwiftUI15LayoutEngineBox33_91FCB5522C30220AE13689E45789FEF2LLC12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVF < SwiftUICore`$s7SwiftUI11LayoutProxyV4size2inSo6CGSizeVAA13_ProposedSizeV_tF < SwiftUICore`$s7SwiftUI14_PaddingLayoutV12sizeThatFits2in7context5childSo6CGSizeVAA13_ProposedSizeV_AA0M17AndSpacingContextVAA0D5ProxyVtF < SwiftUICore`$s7SwiftUI14_PaddingLayoutVAA05UnaryD0A2aDP12sizeThatFits2in7context5childSo6CGSizeVAA13_ProposedSizeV_AA0N17AndSpacingContextVAA0D5ProxyVtFTW
-1245.3386 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1245.4172 F 79
-1245.4172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1245.5604 F 110
-1245.6222 F 62
-1245.7672 F 103
-1245.8414 F 74
-1245.9208 F 79
-1246.1140 F 193
-1246.2008 F 87
-1246.3174 F 117
+1315.5768 F 105
+1315.7176 F 81
+1315.8197 F 65
+1315.9430 F 76
+1316.0838 F 82
+1316.1736 F 46
+1316.3063 F 104
+1316.5365 F 156
+1316.6672 F 115
+1316.7486 E {"arrivato":true,"chieste":0,"davanti":"Obiettivi","detti":0,"dove":"87,290 38×38","fermo":124,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"obiettivi","tasto":"Email","tipo":9,"tolte":0}
+1316.7506 F 48
+1316.8252 F 56
+1316.8790 F 54
+1317.0549 F 64
+1317.1358 F 51
+1317.2673 F 111
+1317.3646 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (133.0, 309.0) dentro false foglio false stato 0
+1317.3647 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (133.0, 309.0) dentro false foglio false stato 0
+1317.3611 T giu 133.0 309.0 arrivato 1317.3659
+1317.4273 T su 133.0 309.0 arrivato 1317.4636
+1317.4637 M 0
+1317.4839 F 116
+1317.6292 F 110
+1317.8096 F 108
+1317.9788 F 106
+1318.1579 F 107
+1318.5857 F 147
+1318.7007 F 115
+1318.7712 E {"arrivato":true,"chieste":0,"davanti":"Obiettivi","detti":0,"dove":"114,290 38×38","fermo":116,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"obiettivi","tasto":"Messaggi","tipo":9,"tolte":0}
+1318.8839 F 110
+1318.9297 F 46
+1319.2226 F 89
+1319.2784 F 56
+1319.4839 F 120
+1319.5927 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (161.66665649414062, 313.6666564941406) dentro false foglio false stato 0
+1319.5928 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (161.66665649414062, 313.6666564941406) dentro false foglio false stato 0
+1319.5612 T giu 161.7 313.7 arrivato 1319.5969
+1319.6278 T su 161.7 313.7 arrivato 1319.6789
+1319.6789 M 0
+1319.6796 F 45
