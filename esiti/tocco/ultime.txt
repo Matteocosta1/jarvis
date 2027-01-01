@@ -1,40 +1,40 @@
-2291.2173 F 50
-2291.2385 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-2291.4875 F 170
-2291.5340 F 47
-2294.4327 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"Meteo","fermo":44,"frase":"spegni la sentinella","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
-2294.5006 F 83
-2294.5005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2294.6507 F 50
-2294.7174 F 48
-2295.2505 F 50
-2295.8245 F 156
-2295.8244 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2295.9006 F 48
-2296.2019 F 65
-2296.2341 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-2296.4675 F 99
-2299.2987 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"Meteo","fermo":42,"frase":"chiudi la sentinella","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
-2299.4200 F 127
-2299.4200 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2299.9928 F 51
-2300.1005 F 55
-2300.1674 F 67
-2300.2506 F 65
-2300.3174 F 48
-2300.4007 F 58
-2300.6248 F 201
-2300.6247 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezGitHub n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2300.7007 F 76
-2300.7676 F 49
-2301.1507 F 100
-2301.1506 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezGitHub n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-2301.2720 F 91
-2301.4008 F 129
-2301.5006 F 67
-2301.5840 F 61
-2301.6506 F 48
-2301.7173 F 48
-2301.7839 F 48
-2301.8505 F 46
-2301.9172 F 48
+2360.6006 F 91
+2360.6005 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSatellite n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+2360.6616 E {"attesa":"app","attiva":false,"chi":"app","con":"-","davanti":"Satellite","fermo":268,"frase":"come arrivo allo studio","ok":false,"prova":"incrocio","resta":"Satellite","si":"","stato":""}
+2360.6672 F 67
+2360.7339 F 67
+2360.7838 F 50
+2360.8505 F 67
+2361.1539 F 303
+2361.2177 F 64
+2361.3015 F 84
+2361.3506 F 49
+2361.4339 F 83
+2361.4839 F 50
+2361.5505 F 67
+2361.6006 F 50
+2361.6673 F 67
+2361.7340 F 67
+2361.7840 F 50
+2361.8673 F 83
+2362.0006 F 67
+2362.0506 F 50
+2362.1005 F 50
+2362.1505 F 50
+2362.2007 F 50
+2362.2675 F 67
+2362.4609 F 193
+2362.5172 F 56
+2362.7467 F 79
+2362.7466 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2363.0339 F 67
+2363.3672 F 49
+2363.4505 F 48
+2363.9677 F 91
+2363.9677 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2364.0174 F 50
+2364.1674 F 50
+2364.2363 F 52
+2364.3506 F 50
+2364.3673 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+2364.5672 F 50
