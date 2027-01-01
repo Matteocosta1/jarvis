@@ -341,6 +341,40 @@ extension RegistaTocco {
         }
     }
 
+    // MARK: quanto pesa aprire ogni sezione
+
+    /// Ogni sezione aperta due volte, la prima volta dopo l'avvio e poi ancora: quanto sta fermo lo schermo (il buco più lungo e la somma).
+    func provaAperture() async {
+        guard let g = ganci else { return }
+        FintoCervello.parti()
+        FintoWorkshop.parti()
+        for r in Self.gruppiTocca.flatMap({ $0 }) where !robotMuto {
+            var riga: [String: Any] = ["ok": true, "sez": r.rawValue]
+            for giro in ["prima", "poi"] {
+                FintoCervello.azzera()
+                foglio()?.dismiss(animated: false)
+                g.chiudiSezioni()
+                await taci()
+                await pulito()
+                await dormi(1)
+                Self.fermoMax = 0
+                Self.fermoTot = 0
+                let t0 = CACurrentMediaTime()
+                _ = g.jarvis.comandoScritto("apri " + (["app": "il workshop", "bea": "Bea", "allenatore": "il trainer", "serata": "la serata", "email": "la posta", "foto": "le foto", "spesa": "la spesa"][r.rawValue] ?? r.rawValue))
+                let su = await aspetta(4) { self.davanti != "-" }
+                let ms = (CACurrentMediaTime() - t0) * 1000
+                await dormi(1.6)
+                riga[giro + "-max"] = Int(Self.fermoMax * 1000)
+                riga[giro + "-tot"] = Int(Self.fermoTot * 1000)
+                riga[giro + "-su"] = Int(ms)
+                if !su { riga["ok"] = false }
+            }
+            esito("apertura", riga)
+            await comanda(["avvisi": 1], attesa: 30)
+            scarica()
+        }
+    }
+
     // MARK: gli incroci a voce, nell'app vera
 
     private struct Incrocio { let davanti: Reparto?; let frase: String; let chi: String; let resta: String; var stato = ""; var si = false }
@@ -398,6 +432,9 @@ extension RegistaTocco {
         c(nil, "come arrivo allo studio", "app", "Satellite")
         c(.meteo, "rispondi alla mail di Marco", "cervello", "Meteo")
         c(.meteo, "scrivile un messaggio d'auguri", "cervello", "Meteo")
+        c(.meteo, "apri il laboratorio", "app", "Studio")
+        c(.spesa, "vai in traccia", "app", "Ricordi")
+        c(nil, "non ora", "app", "-")
         c(.meteo, "togli tutto", "app", "-")
         c(.spesa, "togli tutto", "app", "-")
         for x in casi where !robotMuto {

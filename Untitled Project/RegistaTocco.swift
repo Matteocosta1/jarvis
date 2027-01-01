@@ -190,7 +190,10 @@ final class RegistaTocco: NSObject, ObservableObject {
         fotogrammi += 1
         let ora = CACurrentMediaTime()
         if ultimoFotogramma > 0, ora - ultimoFotogramma > 0.045 { segna("F", String(format: "%.0f", (ora - ultimoFotogramma) * 1000)) }
-        if ultimoFotogramma > 0 { Self.fermoMax = max(Self.fermoMax, ora - ultimoFotogramma) }
+        if ultimoFotogramma > 0 {
+            Self.fermoMax = max(Self.fermoMax, ora - ultimoFotogramma)
+            if ora - ultimoFotogramma > 0.045 { Self.fermoTot += ora - ultimoFotogramma }
+        }
         ultimoFotogramma = ora
         for r in BattitoPrincipale.solo.batte() { segna("B", r) }
         if ora - ultimoScarico > 3 { ultimoScarico = ora; scarica() }                      // se si ferma tutto, la spia dice dove (29 dic, sull'iPad non lo diceva)
@@ -317,6 +320,7 @@ final class RegistaTocco: NSObject, ObservableObject {
     /// 29 dic · CIELO: ogni fotogramma del cielo (quanto è durato, quanto doveva, il lavoro dell'app, se il cielo si muoveva).
     /// Il buco più lungo fra due fotogrammi dell'app (secondi); chi prova lo azzera quando vuole.
     static var fermoMax = 0.0
+    static var fermoTot = 0.0          // la somma dei buchi sopra i 45 ms
     static var misureCielo: [(dt: Double, atteso: Double, lavoro: Double, svelto: Bool)] = []
     /// 28 dic: quanto le due tab si fanno da parte, a ogni fotogramma (la alta sparita, la bassa piccola, la bassa sparita, la ruota accesa).
     static var strisce: [(t: Double, alta: Double, bassa: Double, via: Double, viva: Bool)] = []
@@ -506,6 +510,7 @@ final class RegistaTocco: NSObject, ObservableObject {
             case "filo-svelto-ios": await provaFiloSvelto(true)
             case let q where q.hasPrefix("tocca-"): await provaTocca(Int(q.dropFirst(6)) ?? 1)
             case "incroci": await provaIncroci()
+            case "aperture": await provaAperture()
             case let q where q.hasPrefix("scimmia-"): await provaScimmia(Int(q.dropFirst(8)) ?? 1)
             case "workshop": await provaWorkshop("")
             case let q where q.hasPrefix("workshop-"): await provaWorkshop(String(q.dropFirst(9)))
