@@ -5,3 +5,16 @@
 1558.5911 E {"davanti":"Workshop","errore":"-","ferma-ms":770,"ms":2486,"ok":false,"presa":true,"prova":"ws-apre"}
 1559.6000 I isola del Workshop: senza gettone
 1559.8427 E {"frase":"crea un'app per i lotti in magazzino","ms":647,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+1591.0283 I isola del Workshop: senza gettone
+1591.0620 E {"frase":"crea un sito col listino delle serigrafie","ms":225,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+1625.4902 E {"alta":"(16.0, 244.0, 361.0, 64.0)","bassa":"(16.0, 422.0, 361.0, 64.0)","ok":true,"prova":"ws-scorri-righe"}
+1628.4813 E {"come":"in giù da una riga","da":"200,276","fatti":-388,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":500}
+1631.5448 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-410,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":500}
+1633.3881 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":500}
+1634.9148 E {"come":"in giù da una riga","da":"200,276","fatti":-191,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":500}
+1638.9146 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-417,"ok":true,"pan":"0 2","prima":843,"prova":"ws-colpo","velocità":500}
+1642.3412 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":500}
+1644.9499 E {"come":"in giù da una riga","da":"200,276","fatti":-361,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":800}
+1649.2147 E {"come":"in giù da sopra una riga","da":"350,232","fatti":-534,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":800}
+1652.0767 E {"come":"in su da una riga","da":"200,576","fatti":300,"ok":true,"pan":"0 1 2","prima":543,"prova":"ws-colpo","velocità":800}
+1655.4551 E {"come":"in giù da una riga","da":"200,276","fatti":-527,"ok":true,"pan":"0 1 2","prima":843,"prova":"ws-colpo","velocità":800}
