@@ -58,3 +58,9 @@
 2026.3563 E {"apre":"StratoSezioniVista×8 StratoPagine×7 StratoFilo×3","corpi":"","davanti":"Confidente","fermo":116,"ok":true,"prova":"riposo","sez":"confidente"}
 2039.0248 E {"apre":"StratoSezioniVista×8 StratoPagine×7 StratoFilo×3","corpi":"","davanti":"Ricordi","fermo":116,"ok":true,"prova":"riposo","sez":"ricordi"}
 2052.4866 E {"apre":"StratoSezioniVista×8 StratoPagine×7 StratoFilo×3","corpi":"","davanti":"Bea","fermo":127,"ok":true,"prova":"riposo","sez":"bea"}
+2065.2186 E {"apre":"CorniceScheda×9 StratoSezioniVista×8 StratoPagine×7 StratoFilo×3","corpi":"","davanti":"Serata","fermo":115,"ok":true,"prova":"riposo","sez":"serata"}
+2077.9475 E {"apre":"StratoSezioniVista×8 StratoPagine×7 StratoFilo×3 CorniceScheda×1","corpi":"","davanti":"Musica","fermo":182,"ok":true,"prova":"riposo","sez":"musica"}
+2092.3342 E {"apre":"StratoSezioniVista×8 StratoPagine×7 CorniceScheda×5 StratoFilo×3","corpi":"","davanti":"Foto","fermo":126,"ok":true,"prova":"riposo","sez":"foto"}
+2105.8733 E {"apre":"CorniceScheda×7 StratoSezioniVista×7 StratoPagine×6 StratoFilo×3","corpi":"","davanti":"Workshop","fermo":133,"ok":true,"prova":"riposo","sez":"app"}
+2120.2288 E {"apre":"StratoSezioniVista×8 StratoPagine×7 CorniceScheda×7 StratoFilo×3","corpi":"","davanti":"Obiettivi","fermo":116,"ok":true,"prova":"riposo","sez":"obiettivi"}
+2134.4951 E {"apre":"StratoSezioniVista×9 StratoPagine×8 CorniceScheda×5 StratoFilo×3","corpi":"CartellinoSat×852 AstaSat×705 HudSatellite×235 PuntoLei×147 MappaSatellite×78","davanti":"Satellite","fermo":133,"ok":true,"prova":"riposo","sez":"satellite"}
