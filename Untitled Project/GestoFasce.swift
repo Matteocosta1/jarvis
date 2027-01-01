@@ -25,7 +25,8 @@ extension UIPanGestureRecognizer {
 
 /// 31 dic e 1 gen (il robot, iOS 27): con `DragGesture` sulle righe (il Workshop, i messaggi della chat) un colpo svelto in su o in giù non faceva scorrere la
 /// pagina. Se il dito passa la distanza minima in un fotogramma solo, il gesto di SwiftUI parte insieme allo scorrimento e iOS annulla quest'ultimo. Questo è
-/// uno swipe di iOS che in verticale non comincia mai. Si usa dopo iOS 18: lì, provato con gli stessi colpi, non succede e resta `DragGesture`.
+/// uno swipe di iOS che in verticale non comincia mai. Si usa dopo iOS 18: lì, provato con gli stessi colpi, non succede e resta `DragGesture`. Nella chat no, anche
+/// su iOS 18: col gesto di SwiftUI, scorrendo di lato le foto di una risposta, se ne andava il messaggio.
 ///
 /// Lo swipe verso sinistra di una riga dentro una pagina che scorre. `muove`: di quanto il dito è a sinistra di dove si è appoggiato; `fine`: alzato,
 /// lo spostamento intero (nil se iOS l'ha interrotto).
