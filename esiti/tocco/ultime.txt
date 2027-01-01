@@ -1,40 +1,40 @@
-1419.2251 G fascia 1 riceve? accesa false spenta false rett (0.0, 385.0, 64.0, 230.0) dito (33.0, 786.0) dentro false foglio false stato 0
-1419.2261 F 58
-1419.6006 F 50
-1420.2449 F 59
-1420.3306 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"11,764 44×44","fermo":58,"foglio":"_UIContextMenuActionsOnlyViewContr","fuori":false,"nuove":13,"ok":true,"prova":"tocca","rumori":0,"sez":"occhi","tasto":"Fotocamera","tipo":9,"tolte":112}
-1421.1720 F 129
-1421.1719 S lib0 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1421.3050 F 47
-1421.3505 F 46
-1421.4505 F 59
-1421.5053 F 55
-1421.5517 F 46
-1421.6038 F 52
-1421.6038 S lib0 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-1421.7846 F 92
-1423.2684 F 51
-1423.2684 S lib1 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1423.4870 F 50
-1423.8258 F 72
-1424.0006 F 98
-1424.0718 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (33.0, 786.0) dentro false foglio false stato 0
-1424.0718 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (33.0, 786.0) dentro false foglio false stato 0
-1424.0527 T giu 33.0 786.0 arrivato 1424.0725
-1424.1194 T su 33.0 786.0 arrivato 1424.1350
-1424.1350 M 0
-1424.1609 G fascia -1 riceve? accesa false spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (33.0, 786.0) dentro false foglio false stato 0
-1424.1610 G fascia 1 riceve? accesa false spenta false rett (0.0, 385.0, 64.0, 230.0) dito (33.0, 786.0) dentro false foglio false stato 0
-1424.2173 F 55
-1424.4173 F 50
-1424.4672 F 50
-1424.5174 F 50
-1425.1550 F 53
-1425.2113 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"11,764 44×44","fermo":55,"foglio":"_UIContextMenuActionsOnlyViewContr","fuori":false,"nuove":13,"ok":true,"prova":"tocca","rumori":0,"sez":"occhi","tasto":"","tipo":9,"tolte":109}
-1425.4339 F 48
-1425.9012 F 51
-1426.0185 F 117
-1426.0185 S lib0 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1426.4592 S lib0 dita0 prem-1 att1 v1.00 m1.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezOcchi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-1426.5856 F 56
-1426.6785 F 73
+1486.1375 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (133.0, 309.0) dentro false foglio false stato 0
+1486.1227 T giu 133.0 309.0 arrivato 1486.1394
+1486.1891 T su 133.0 309.0 arrivato 1486.2012
+1486.2012 M 0
+1487.2137 F 46
+1487.3226 F 105
+1487.3885 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"114,290 38×38","fermo":31,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"lidar","tasto":"Messaggi","tipo":9,"tolte":0}
+1487.9338 F 89
+1487.9883 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (161.66665649414062, 313.6666564941406) dentro false foglio false stato 0
+1487.9883 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (161.66665649414062, 313.6666564941406) dentro false foglio false stato 0
+1487.9766 T giu 161.7 313.7 arrivato 1487.9894
+1488.0432 T su 161.7 313.7 arrivato 1488.0512
+1488.0512 M 0
+1489.1524 F 88
+1489.2233 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"142,294 38×38","fermo":33,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"lidar","tasto":"Spesa","tipo":9,"tolte":0}
+1489.6770 F 75
+1489.8364 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (231.66665649414062, 328.0) dentro false foglio false stato 0
+1489.8366 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (231.66665649414062, 328.0) dentro false foglio false stato 0
+1489.8182 T giu 231.7 328.0 arrivato 1489.8387
+1489.8846 T su 231.7 328.0 arrivato 1489.9017
+1489.9018 M 0
+1490.9750 F 72
+1491.0395 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"212,309 38×38","fermo":21,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"lidar","tasto":"Occhi","tipo":9,"tolte":0}
+1491.4682 F 64
+1491.5706 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (260.3333282470703, 351.3333282470703) dentro false foglio false stato 0
+1491.5707 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (260.3333282470703, 351.3333282470703) dentro false foglio false stato 0
+1491.5574 T giu 260.3 351.3 arrivato 1491.5720
+1491.6240 T su 260.3 351.3 arrivato 1491.6345
+1491.6345 M 0
+1492.7339 F 76
+1492.7798 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"241,332 38×38","fermo":22,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"lidar","tasto":"Cucina","tipo":9,"tolte":0}
+1493.2270 F 93
+1493.3722 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (286.6666564941406, 379.6666564941406) dentro false foglio false stato 0
+1493.3724 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (286.6666564941406, 379.6666564941406) dentro false foglio false stato 0
+1493.3623 T giu 286.7 379.7 arrivato 1493.3739
+1493.4290 T su 286.7 379.7 arrivato 1493.4353
+1493.4353 M 0
+1494.4711 F 54
+1494.5673 F 95
+1494.6059 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"267,360 38×38","fermo":24,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"lidar","tasto":"Scanner","tipo":9,"tolte":0}

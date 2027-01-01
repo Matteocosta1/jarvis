@@ -1,5 +1,5 @@
-total 84720
-drwxr-xr-x  226 runner  wheel    7232 Jan  1 12:22 .
+total 94064
+drwxr-xr-x  244 runner  wheel    7808 Jan  1 12:23 .
 drwxrwxrwt   19 root    wheel     608 Jan  1 12:20 ..
 -rw-r--r--    1 runner  wheel   28108 Jan  1 12:19 controllo-blocchi.txt
 -rw-r--r--    1 runner  wheel  189710 Jan  1 12:03 foto-inizio.jpg
@@ -91,6 +91,21 @@ drwxrwxrwt   19 root    wheel     608 Jan  1 12:20 ..
 -rw-r--r--    1 runner  wheel  195548 Jan  1 12:08 foto-tocca-interprete-44.jpg
 -rw-r--r--    1 runner  wheel  277834 Jan  1 12:07 foto-tocca-interprete-9.jpg
 -rw-r--r--    1 runner  wheel  277283 Jan  1 12:07 foto-tocca-interprete.jpg
+-rw-r--r--    1 runner  wheel  272098 Jan  1 12:22 foto-tocca-lidar-10.jpg
+-rw-r--r--    1 runner  wheel  272541 Jan  1 12:22 foto-tocca-lidar-11.jpg
+-rw-r--r--    1 runner  wheel  274065 Jan  1 12:22 foto-tocca-lidar-12.jpg
+-rw-r--r--    1 runner  wheel  272205 Jan  1 12:22 foto-tocca-lidar-13.jpg
+-rw-r--r--    1 runner  wheel  269885 Jan  1 12:22 foto-tocca-lidar-14.jpg
+-rw-r--r--    1 runner  wheel  269515 Jan  1 12:22 foto-tocca-lidar-15.jpg
+-rw-r--r--    1 runner  wheel  271605 Jan  1 12:23 foto-tocca-lidar-16.jpg
+-rw-r--r--    1 runner  wheel  272736 Jan  1 12:23 foto-tocca-lidar-17.jpg
+-rw-r--r--    1 runner  wheel  272219 Jan  1 12:23 foto-tocca-lidar-18.jpg
+-rw-r--r--    1 runner  wheel  269341 Jan  1 12:23 foto-tocca-lidar-19.jpg
+-rw-r--r--    1 runner  wheel  271961 Jan  1 12:23 foto-tocca-lidar-20.jpg
+-rw-r--r--    1 runner  wheel  273018 Jan  1 12:23 foto-tocca-lidar-21.jpg
+-rw-r--r--    1 runner  wheel  272470 Jan  1 12:23 foto-tocca-lidar-22.jpg
+-rw-r--r--    1 runner  wheel  273835 Jan  1 12:22 foto-tocca-lidar-9.jpg
+-rw-r--r--    1 runner  wheel  244929 Jan  1 12:22 foto-tocca-lidar.jpg
 -rw-r--r--    1 runner  wheel  221405 Jan  1 12:21 foto-tocca-occhi-15.jpg
 -rw-r--r--    1 runner  wheel  221405 Jan  1 12:21 foto-tocca-occhi-16.jpg
 -rw-r--r--    1 runner  wheel  221405 Jan  1 12:21 foto-tocca-occhi-17.jpg
@@ -105,6 +120,9 @@ drwxrwxrwt   19 root    wheel     608 Jan  1 12:20 ..
 -rw-r--r--    1 runner  wheel  192382 Jan  1 12:21 foto-tocca-occhi-29.jpg
 -rw-r--r--    1 runner  wheel  192344 Jan  1 12:21 foto-tocca-occhi-30.jpg
 -rw-r--r--    1 runner  wheel  192371 Jan  1 12:21 foto-tocca-occhi-32.jpg
+-rw-r--r--    1 runner  wheel  192498 Jan  1 12:22 foto-tocca-occhi-36.jpg
+-rw-r--r--    1 runner  wheel  221408 Jan  1 12:22 foto-tocca-occhi-38.jpg
+-rw-r--r--    1 runner  wheel  221408 Jan  1 12:22 foto-tocca-occhi-39.jpg
 -rw-r--r--    1 runner  wheel  221405 Jan  1 12:20 foto-tocca-occhi.jpg
 -rw-r--r--    1 runner  wheel  267634 Jan  1 12:17 foto-tocca-profiler-12.jpg
 -rw-r--r--    1 runner  wheel  221408 Jan  1 12:17 foto-tocca-profiler-15.jpg
@@ -224,4 +242,4 @@ drwxrwxrwt   19 root    wheel     608 Jan  1 12:20 ..
 -rw-r--r--    1 runner  wheel  192211 Jan  1 12:10 foto-tocca-wiretap.jpg
 -rw-r--r--    1 runner  wheel      18 Jan  1 11:59 prove.txt
 -rw-r--r--    1 runner  wheel     784 Jan  1 12:13 robot.log
--rw-r--r--    1 runner  wheel  633964 Jan  1 12:22 spia.log
+-rw-r--r--    1 runner  wheel  663742 Jan  1 12:23 spia.log
