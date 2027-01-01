@@ -1,0 +1,40 @@
+545.4788 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+545.5775 F 99
+545.5775 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+545.6673 F 90
+545.7838 F 66
+545.8446 F 61
+545.9056 F 61
+546.1264 F 186
+546.1672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+546.2480 F 81
+546.3418 F 94
+548.4686 F 151
+548.4685 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+548.5858 F 117
+548.5857 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+548.7339 F 54
+548.7867 F 53
+548.9771 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+549.0458 F 69
+549.1404 F 95
+549.2272 F 87
+549.3006 F 73
+549.4312 F 96
+551.3555 E {"ascolta":false,"attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":false,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
+551.5758 F 225
+551.5757 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+552.1057 F 237
+552.1057 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+552.1838 F 78
+552.2908 F 47
+552.2908 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+552.4022 F 81
+552.4813 F 79
+552.5676 F 86
+552.6937 F 126
+552.8119 F 118
+552.8911 F 79
+553.4088 F 145
+553.4088 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+553.5137 F 62
