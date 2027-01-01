@@ -1,9 +1,11 @@
-total 1416
-drwxr-xr-x   8 runner  wheel     256 Jan  1 00:58 .
+total 2064
+drwxr-xr-x  10 runner  wheel     320 Jan  1 01:00 .
 drwxrwxrwt  19 root    wheel     608 Jan  1 00:57 ..
+-rw-r--r--   1 runner  wheel   19030 Jan  1 01:00 censimento-ws-scorri.json
 -rw-r--r--   1 runner  wheel  208762 Jan  1 00:58 foto-filo-riga.jpg
 -rw-r--r--   1 runner  wheel  189443 Jan  1 00:58 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  246198 Jan  1 00:58 foto-ws-a1-elenco.jpg
+-rw-r--r--   1 runner  wheel  238460 Jan  1 01:00 foto-ws-s-fondo.jpg
 -rw-r--r--   1 runner  wheel      50 Jan  1 00:57 prove.txt
--rw-r--r--   1 runner  wheel     610 Jan  1 00:58 robot.log
--rw-r--r--   1 runner  wheel   63340 Jan  1 00:59 spia.log
+-rw-r--r--   1 runner  wheel     656 Jan  1 00:59 robot.log
+-rw-r--r--   1 runner  wheel   75322 Jan  1 01:00 spia.log
