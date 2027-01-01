@@ -1,0 +1,32 @@
+505.3867 V voci chieste
+511.1045 I regista partito
+511.1268 V iOS: le voci sono cambiate
+511.2789 V voci arrivate in 5893 ms
+512.3912 V iOS: le voci sono cambiate
+513.6446 V iOS: le voci sono cambiate
+520.0513 E {"angoli":[2.3561944901923448,2.5446900494077322,2.7331856086231197,2.9216811678385071,3.1101767270538945,3.2986722862692819,3.7384952577718527,3.9269908169872401,4.1154863762026279,4.3039819354180153,4.4924774946334027,4.9323004661359739,5.1207960253513614,5.3092915845667488,5.4977871437821362,5.6862827029975236,6.1261056745000948,6.3146012337154822,6.5030967929308696,6.691592352146257,6.8800879113616444,7.0685834705770318,7.476990515543708,7.6654860747590954,7.8539816339744828,8.0424771931898711,8.2309727524052576],"bassa":[10,425,117,150],"chat":[611.5,754],"corona":[-4.8500000000000227,143.16666666666666,402.70000000000016,372],"dock":[209.66666666666666,83,172.33333333333329,34.333333333333329],"fasciaAlta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"fasciaPagine":[0,385,64,230],"fila":[220.66666666666666,242.66666666666666,264.5,286.33333333333331,308.66666666666663,330.33333333333337,350.16666666666663,370.83333333333326],"lato":372,"nomi":["Diario","Confidente","Vitals","Sonno","Cuore","Trainer","Briefing","Meteo","Email","Messaggi","Spesa","Occhi","Cucina","Scanner","Shazam","Foto","Ricordi","Interprete","Browser","Serata","Telefono","LiDAR","Sentinella","Profiler","Wiretap","Satellite","Bea"],"prova":"geometria","schermo":[393,852],"sicura":[59,34],"sottoIcone":117.16666666666666}
+520.6026 I prova volo
+528.1549 E {"ascolta":false,"attesa":0.10000000000000001,"davanti":"Trainer","microfono":false,"modo":"dietro","ok":false,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
+532.6027 E {"attesa":0.10000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer"}
+539.6373 E {"ascolta":false,"attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":false,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
+543.9563 E {"attesa":0.5,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer"}
+551.3555 E {"ascolta":false,"attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":false,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
+556.3167 E {"attesa":1.1000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer"}
+564.2375 E {"ascolta":false,"attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":false,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
+569.5956 E {"attesa":1.6000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer"}
+579.3972 E {"ascolta":true,"attesa":0.10000000000000001,"davanti":"Scanner","microfono":true,"modo":"dietro","ok":false,"prova":"volo","sentinella":false,"sez":"Scanner","tornata":"Scanner"}
+583.3962 E {"attesa":0.10000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Scanner"}
+590.1967 E {"ascolta":true,"attesa":0.5,"davanti":"Scanner","microfono":true,"modo":"dietro","ok":false,"prova":"volo","sentinella":false,"sez":"Scanner","tornata":"Scanner"}
+594.5577 E {"attesa":0.5,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Scanner"}
+601.9567 E {"ascolta":true,"attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Scanner","tornata":"Scanner"}
+606.7968 E {"attesa":1.1000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Scanner"}
+614.6755 E {"ascolta":true,"attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Scanner","tornata":"Scanner"}
+620.0397 E {"attesa":1.6000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Scanner"}
+629.0741 E {"ascolta":true,"attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+632.7174 E {"attesa":0.10000000000000001,"davanti":"Interprete","microfono":true,"modo":"chiusa","ok":false,"prova":"volo","sentinella":false,"sez":"Interprete"}
+639.8372 E {"ascolta":false,"attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":false,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Meteo"}
+644.2301 E {"attesa":0.5,"davanti":"Interprete","microfono":true,"modo":"chiusa","ok":false,"prova":"volo","sentinella":false,"sez":"Interprete"}
+651.8845 E {"ascolta":false,"attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":false,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Meteo"}
+656.8491 E {"attesa":1.1000000000000001,"davanti":"Interprete","microfono":true,"modo":"chiusa","ok":false,"prova":"volo","sentinella":false,"sez":"Interprete"}
+665.0664 E {"ascolta":true,"attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
+670.2792 E {"attesa":1.6000000000000001,"davanti":"Interprete","microfono":true,"modo":"chiusa","ok":false,"prova":"volo","sentinella":false,"sez":"Interprete"}
