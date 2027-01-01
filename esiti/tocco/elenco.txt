@@ -1,5 +1,5 @@
-total 14056
-drwxr-xr-x  36 runner  wheel    1152 Jan  1 02:02 .
+total 15576
+drwxr-xr-x  40 runner  wheel    1280 Jan  1 02:03 .
 drwxrwxrwt  17 root    wheel     544 Jan  1 01:46 ..
 -rw-r--r--   1 runner  wheel  189680 Jan  1 01:48 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  265863 Jan  1 01:50 foto-olo-app-cuore.jpg
@@ -7,11 +7,13 @@ drwxrwxrwt  17 root    wheel     544 Jan  1 01:46 ..
 -rw-r--r--   1 runner  wheel  266090 Jan  1 01:54 foto-olo-ios-cuore.jpg
 -rw-r--r--   1 runner  wheel  250492 Jan  1 01:52 foto-olo-ios-email.jpg
 -rw-r--r--   1 runner  wheel  241347 Jan  1 02:00 foto-scorri-app.jpg
+-rw-r--r--   1 runner  wheel  135490 Jan  1 02:02 foto-scorri-archivio.jpg
 -rw-r--r--   1 runner  wheel  221899 Jan  1 02:00 foto-scorri-bea.jpg
 -rw-r--r--   1 runner  wheel  162826 Jan  1 01:57 foto-scorri-briefing.jpg
 -rw-r--r--   1 runner  wheel  250838 Jan  1 01:58 foto-scorri-confidente.jpg
 -rw-r--r--   1 runner  wheel  132201 Jan  1 01:57 foto-scorri-costi.jpg
 -rw-r--r--   1 runner  wheel  179711 Jan  1 01:58 foto-scorri-diario.jpg
+-rw-r--r--   1 runner  wheel  227746 Jan  1 02:03 foto-scorri-edith.jpg
 -rw-r--r--   1 runner  wheel  256561 Jan  1 01:57 foto-scorri-email.jpg
 -rw-r--r--   1 runner  wheel  157610 Jan  1 01:59 foto-scorri-foto.jpg
 -rw-r--r--   1 runner  wheel  132587 Jan  1 02:02 foto-scorri-github.jpg
@@ -26,7 +28,9 @@ drwxrwxrwt  17 root    wheel     544 Jan  1 01:46 ..
 -rw-r--r--   1 runner  wheel  137060 Jan  1 02:00 foto-scorri-serata.jpg
 -rw-r--r--   1 runner  wheel  159321 Jan  1 02:01 foto-scorri-shazam.jpg
 -rw-r--r--   1 runner  wheel  181142 Jan  1 01:57 foto-scorri-spesa.jpg
+-rw-r--r--   1 runner  wheel  135456 Jan  1 02:02 foto-scorri-supabase.jpg
 -rw-r--r--   1 runner  wheel  215699 Jan  1 01:58 foto-scorri-telefono.jpg
+-rw-r--r--   1 runner  wheel  266745 Jan  1 02:03 foto-scorri-vitals.jpg
 -rw-r--r--   1 runner  wheel  183202 Jan  1 02:01 foto-scorri-wiretap.jpg
 -rw-r--r--   1 runner  wheel  174472 Jan  1 01:51 foto-sordo-1.jpg
 -rw-r--r--   1 runner  wheel  251062 Jan  1 01:59 foto-sordo-2.jpg
@@ -34,4 +38,4 @@ drwxrwxrwt  17 root    wheel     544 Jan  1 01:46 ..
 -rw-r--r--   1 runner  wheel  159200 Jan  1 02:02 foto-sordo-4.jpg
 -rw-r--r--   1 runner  wheel      25 Jan  1 01:43 prove.txt
 -rw-r--r--   1 runner  wheel     841 Jan  1 02:02 robot.log
--rw-r--r--   1 runner  wheel  543655 Jan  1 02:02 spia.log
+-rw-r--r--   1 runner  wheel  586759 Jan  1 02:03 spia.log

@@ -1,40 +1,40 @@
-1232.4548 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 492.0) dentro false foglio false stato 0
-1232.4440 T giu 196.7 492.0 arrivato 1232.4576
-1232.5774 T su 199.3 321.7 arrivato 1232.5863
-1232.5863 M 5
-1233.0702 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 492.0) dentro false foglio false stato 0
-1233.0704 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.0, 492.0) dentro false foglio false stato 0
-1233.0658 T giu 330.0 492.0 arrivato 1233.0718
-1233.1992 T su 333.0 321.7 arrivato 1233.2182
-1233.2182 M 4
-1233.7039 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (63.0, 606.6666564941406) dentro false foglio false stato 0
-1233.7042 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (63.0, 606.6666564941406) dentro false foglio false stato 0
-1233.6853 T giu 63.0 606.7 arrivato 1233.7065
-1233.8187 T su 66.0 436.7 arrivato 1233.8350
-1233.8352 M 6
-1234.3194 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66665649414062, 606.6666564941406) dentro false foglio false stato 0
-1234.3194 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 606.6666564941406) dentro false foglio false stato 0
-1234.3161 T giu 196.7 606.7 arrivato 1234.3211
-1234.4495 T su 199.3 436.7 arrivato 1234.4683
-1234.4684 M 6
-1234.9536 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 606.6666564941406) dentro false foglio false stato 0
-1234.9539 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.0, 606.6666564941406) dentro false foglio false stato 0
-1234.9401 T giu 330.0 606.7 arrivato 1234.9560
-1235.0734 T su 333.0 436.7 arrivato 1235.0847
-1235.0848 M 6
-1235.5704 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (63.0, 721.3333282470703) dentro false foglio false stato 0
-1235.5707 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (63.0, 721.3333282470703) dentro false foglio false stato 0
-1235.5538 T giu 63.0 721.3 arrivato 1235.5729
-1235.6872 T su 66.0 551.3 arrivato 1235.7018
-1235.7018 M 6
-1236.2022 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66665649414062, 721.3333282470703) dentro false foglio false stato 0
-1236.2023 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 721.3333282470703) dentro false foglio false stato 0
-1236.1862 T giu 196.7 721.3 arrivato 1236.2035
-1236.3195 T su 199.3 551.3 arrivato 1236.3353
-1236.3353 M 6
-1236.8365 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 721.3333282470703) dentro false foglio false stato 0
-1236.8370 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.0, 721.3333282470703) dentro false foglio false stato 0
-1236.8232 T giu 330.0 721.3 arrivato 1236.8392
-1236.9565 T su 333.0 551.3 arrivato 1236.9680
-1236.9680 M 6
-1237.3216 E {"davanti":"GitHub","dove":"(0.0, 103.0, 393.0, 749.0)","fermi":"62,162↓-16[012] 196,162↓-16[012] 330,162↓-18[012] 62,262↓-18[012] 196,262↓-16[012] 330,262↓-18[012] 62,377↓-22[012] 196,377↓-18[012] 330,377↓-16[012] 62,491↑17[012] 196,491↑17[012] 330,491↑18[012] 62,606↑18[012] 196,606↑18[012] 330,606↑18[012] 62,721↑18[012] 196,721↑16[012] 330,721↑16[012]","giusti":0,"lunga":105,"ok":false,"pagina":true,"pagine":1,"prova":"scorri","sezione":"github","su":18}
+1300.2006 F 98
+1300.2841 F 58
+1300.4331 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 606.6666564941406) dentro false foglio false stato 0
+1300.4334 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.0, 606.6666564941406) dentro false foglio false stato 0
+1300.4095 T giu 330.0 606.7 arrivato 1300.4359
+1300.5428 T su 333.0 436.7 arrivato 1300.5559
+1300.5561 M 6
+1301.1465 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (63.0, 721.3333282470703) dentro false foglio false stato 0
+1301.1472 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (63.0, 721.3333282470703) dentro false foglio false stato 0
+1301.1248 T giu 63.0 721.3 arrivato 1301.1494
+1301.2405 F 54
+1301.2581 T su 66.0 551.3 arrivato 1301.2682
+1301.2682 M 4
+1301.8244 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66665649414062, 721.3333282470703) dentro false foglio false stato 0
+1301.8245 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 721.3333282470703) dentro false foglio false stato 0
+1301.8165 T giu 196.7 721.3 arrivato 1301.8258
+1301.9513 F 48
+1301.9498 T su 199.3 551.3 arrivato 1301.9753
+1301.9754 M 5
+1302.2883 F 82
+1302.4926 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 721.3333282470703) dentro false foglio false stato 0
+1302.4928 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.0, 721.3333282470703) dentro false foglio false stato 0
+1302.4831 T giu 330.0 721.3 arrivato 1302.4952
+1302.6164 T su 333.0 551.3 arrivato 1302.6373
+1302.6374 M 5
+1303.0531 E {"davanti":"Vitals","dove":"(0.0, 103.0, 393.0, 749.0)","fermi":"","giusti":18,"lunga":1177,"ok":true,"pagina":true,"pagine":1,"prova":"scorri","sezione":"vitals","su":18}
+1303.1885 F 155
+1303.1884 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1303.3096 F 74
+1303.9075 F 157
+1304.3566 F 449
+1304.3566 B 339 libsystem_kernel.dylib`__semwait_signal < libsystem_c.dylib`nanosleep < libsystem_c.dylib`usleep < RenderBox`_ZN2RB11SurfacePool16wait_image_queueEP13_CAImageQueue < RenderBox`_ZN2RB11SurfacePool5allocEPNS_6DeviceEDv2_i14MTLPixelFormatNS_10ColorSpaceEjS3_P13_CAImageQueue < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke_2.cold.1 < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke_2 < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke.25 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`-[RBLayer displayWithBounds:callback:] < RenderBox`-[RBLayer display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRun < UIKitCore`schedulerStepScheduledMainSection < UIKitCore`runloopSourceCallback < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1049e93d4 < 0x104afeb98
+1304.3566 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSonno n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1304.5925 F 49
+1304.6606 F 68
+1304.7676 F 80
+1304.7876 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSonno n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1304.8585 F 71
+1304.9673 F 66
+1305.4346 F 51
