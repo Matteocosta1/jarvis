@@ -1,40 +1,40 @@
-1203.8360 F 50
-1204.0673 F 53
-1204.2549 F 188
-1204.6914 F 437
-1204.6914 B 312 libsystem_kernel.dylib`__psynch_mutexwait < libsystem_pthread.dylib`_pthread_mutex_fairshare_lock_wait < libsystem_pthread.dylib`_pthread_mutex_fairshare_lock_slow < SceneKit`-[SCNView setScene:] < Untitled Project.debug.dylib`$s16Untitled_Project14VistaOlogrammaV15dismantleUIView_11coordinatorySo7SCNViewC_AC12CoordinatoreCtFZ < Untitled Project.debug.dylib`$s16Untitled_Project14VistaOlogrammaV7SwiftUI19UIViewRepresentableAadEP09dismantleG0_11coordinatory0G4TypeQz_11CoordinatorQztFZTW < SwiftUI`$s7SwiftUI32PlatformViewRepresentableAdaptor33_19642D833A8FE469B137699ED1426762LLV09dismantleD8Provider_11coordinatory10UIViewTypeQz_11CoordinatorQztFZ < SwiftUI`$s7SwiftUI17PlatformViewChildV7destroyyyFyyXEfU_TA < SwiftUICore`$s7SwiftUI6UpdateO8syncMainyyyyXEFZTf4nd_n < SwiftUI`$s7SwiftUI17PlatformViewChildV7destroyyyF < SwiftUI`$s7SwiftUI17PlatformViewChildVyxG14AttributeGraph01_F4BodyAaeFP12_destroySelfyySvFZTW < AttributeGraph`__swift_instantiateConcreteTypeFromMangledName < AttributeGraph`_ZN2AG4Node7destroyERNS_5GraphE < AttributeGraph`_ZN2AG8Subgraph14invalidate_nowERNS_5GraphE < AttributeGraph`_ZN2AG5Graph20invalidate_subgraphsEv < AttributeGraph`_ZN2AG8Subgraph6updateEj < SwiftUICore`$s7SwiftUI9ViewGraphC13updateOutputs33_7D9EDEF832940A362646A6E979F296C8LL5asyncySb_tF < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtFyyXEfU_yyXEfU0_ < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtFyyXEfU_ < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtF < SwiftUI`$s7SwiftUI17UIHostingViewBaseC14layoutSubviewsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14layoutSubviewsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14layoutSubviewsyyFTo < UIKitCore`-[UIView(CALayerDelegate) layoutSublayersOfLayer:] < QuartzCore`_ZN2CA5Layer16layout_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRun < UIKitCore`schedulerStepScheduledMainSection < UIKitCore`runloopSourceCallback < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1007593d4 < 0x1009b6b98
-1204.6913 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 accTrainer navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1204.7979 F 64
-1205.0735 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTrainer n1 accTrainer navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1205.3006 F 65
-1205.3513 F 51
-1206.1355 F 452
-1206.1356 B 322 0x1007929a8 < 0x100792984 < 0x10078ff34 < 0x1007927b4 < 0x10076cf10 < 0x1007761d8 < 0x10075ef5c < 0x100776094 < 0x100778304 < libunwind.dylib`_ZN9libunwind12UnwindCursorINS_17LocalAddressSpaceENS_15Registers_arm64EE24setInfoBasedOnIPRegisterEb < libunwind.dylib`_ZN9libunwind12UnwindCursorINS_17LocalAddressSpaceENS_15Registers_arm64EE4stepEb < libunwind.dylib`unwind_phase2 < libunwind.dylib`_Unwind_RaiseException < libc++abi.dylib`__cxa_throw < AudioCodecs`_ZN11ACBaseCodec11GetPropertyEjRjPv < AudioCodecs`_ZN19ACMP4AACBaseDecoder15GetPropertyInfoEjRjRh < AudioCodecs`_ZL15GetPropertyInfoPvjPjPh < AudioToolboxCore`_ZN4acv214CodecConverter21CodecSupportsPropertyEj < AudioToolboxCore`_ZN4acv214CodecConverter11SetPropertyEjjPKv < AudioToolboxCore`_ZN4acv219AudioConverterChain11SetPropertyEjjPKv < AudioToolboxCore`_ZN4acv216AudioConverterV211setPropertyEjjPKv < AudioToolboxCore`_ZL13with_resolvedP20OpaqueAudioConverterN5caulk12function_refIFiP17AudioConverterAPIEEE < AudioToolboxCore`AudioConverterSetProperty < AudioToolbox`_Z28applyCodecLoudnessPropertiesIP18AQConverterOrCodecEvRKT_RKN15LoudnessManager8SettingsE < AudioToolbox`_ZN16AudioQueueObject26SetCodecLoudnessParametersEPNS_19ConverterConnectionE < AudioToolbox`_ZN16AudioQueueObject19IONode_RouteChangedEv < AudioToolbox`_ZN10AQMEDevice23IO_DefaultDeviceChangedEb < AudioToolbox`_ZN10AQMEIO_HAL25HandleDefaultDeviceChangeEjb < AudioToolbox`_ZNSt3__110__function6__funcIZN10AQMEIO_HAL4InitEvE3$_1NS_9allocatorIS3_EEFbjRKN15CAListenerProxy27DeviceAggregateNotificationEEEclEOjS9_ < AudioToolbox`_ZN15CAListenerProxy23DeviceAggregateListener7calloutEjRKNS_12NotificationE < AudioToolbox`_ZN15CAListenerProxy20dispatchNotificationEbRNS_8ListenerERKNS_12NotificationE < AudioToolbox`_ZNSt3__110__function6__funcIZN15CAListenerProxy23DeviceAggregateListenerC1ERS2_NS_8functionIFbjRKNS2_27DeviceAggregateNotificationEEEEE3$_0NS_9allocatorISB_EEFvjEEclEOj < AudioToolbox`_ZN22DefaultDeviceAggregate13callObserversEv < AudioToolbox`_ZN22DefaultDeviceAggregate21buildDefaultAggregateEv < AudioToolbox`_ZN22DefaultDeviceAggregate39setPrimarySessionActiveAndRequiresInputEb < AudioToolbox`_ZZN5caulk15execution_queue4syncIZNS_7reactorI22DefaultDeviceAggregateE4syncIMS3_FvbEvJRbEEEDaT_DpOT1_EUlvE_EENSt3__113invoke_resultISA_JEE4typeEOSA_ENUlPvE_8__invokeESK_ < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < AudioToolbox`-[ATDefaultDeviceAggregate primarySessionIsActivatingWithInputCategory:] < AudioSession`-[AVAudioSession privateSetActive:withOptions:error:accessor:] < AudioSession`-[AVAudioSession setActive:withOptions:error:] < Untitled Project.debug.dylib`$s16Untitled_Project15OrecchioComandiC7accendi33_88D2FEF9928CBFDDA5970095C37BC472LLSbyF < Untitled Project.debug.dylib`$s16Untitled_Project15OrecchioComandiC5avviayyF < Untitled Project.debug.dylib`$s16Untitled_Project10AllenatoreV4bodyQrvgyyYacfU1_TY4_ < libswift_Concurrency.dylib`_ZN5swift34runJobInEstablishedExecutorContextEPNS_3JobE < libswift_Concurrency.dylib`_ZL17swift_job_runImplPN5swift3JobENS_17SerialExecutorRefE < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1007593d4 < 0x1009b6b98
-1206.9800 F 96
-1207.0992 F 48
-1207.2672 F 50
-1207.8096 E {"attesa":"cervello","attiva":false,"chi":"cervello","con":"allenatore","davanti":"Trainer","fermo":95,"frase":"metti in pausa la musica","ok":false,"prova":"incrocio","resta":"Trainer","si":"","stato":""}
-1208.1679 F 50
-1209.2418 F 91
-1209.2418 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1210.4853 F 126
-1210.4853 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 accProfiler navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1210.9216 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 accProfiler navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1211.1552 F 88
-1211.2185 F 63
-1212.6506 F 98
-1212.6505 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1213.1379 F 136
-1213.3267 F 189
-1213.3267 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1213.3732 F 47
-1213.4748 F 46
-1213.5228 F 48
-1213.5522 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1213.6573 F 84
-1213.7732 F 53
-1213.9010 F 50
-1213.9882 F 87
-1214.0672 F 79
-1214.1924 F 74
-1214.2919 E {"attesa":"app","attiva":false,"chi":"app","con":"profiler","davanti":"Meteo","fermo":188,"frase":"vai al meteo","ok":false,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1269.0386 E {"attesa":"app","attiva":false,"chi":"app","con":"spesa","davanti":"Ricordi","fermo":346,"frase":"vai in traccia","ok":false,"prova":"incrocio","resta":"Ricordi","si":"","stato":""}
+1269.1814 F 46
+1269.4868 F 191
+1269.6735 F 53
+1270.6689 F 217
+1270.6688 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1270.9761 F 55
+1271.0397 F 64
+1271.1118 F 72
+1271.3576 F 107
+1271.4642 F 107
+1271.5692 F 105
+1271.6768 F 108
+1271.7839 F 107
+1272.0584 F 257
+1272.9393 E {"attesa":"app","attiva":false,"chi":"app","con":"-","davanti":"-","fermo":257,"frase":"non ora","ok":false,"prova":"incrocio","resta":"-","si":"","stato":""}
+1274.9563 F 78
+1274.9563 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1275.1051 F 63
+1275.2093 F 69
+1275.2569 F 48
+1275.3840 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1275.5506 F 67
+1275.6145 F 64
+1277.6509 F 84
+1277.6509 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1278.5659 E {"attesa":"app","attiva":false,"chi":"app","con":"meteo","davanti":"-","fermo":83,"frase":"togli tutto","ok":false,"prova":"incrocio","resta":"-","si":"","stato":""}
+1280.3887 F 121
+1280.3887 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n1 accSpesa navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1280.4838 F 95
+1280.7549 F 253
+1280.8344 F 79
+1280.9173 F 83
+1280.9519 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n1 accSpesa navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1281.1341 F 125
+1281.2005 F 66
+1283.2429 F 226
+1283.2429 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1283.9172 F 67
+1284.2058 E {"attesa":"app","attiva":false,"chi":"app","con":"spesa","davanti":"-","fermo":225,"frase":"togli tutto","ok":false,"prova":"incrocio","resta":"-","si":"","stato":""}

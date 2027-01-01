@@ -231,3 +231,15 @@
 1201.5008 E {"attesa":"cervello","attiva":false,"chi":"cervello","con":"vitals","davanti":"Vitals","fermo":283,"frase":"ultimi commit di JARVIS","ok":false,"prova":"incrocio","resta":"Vitals","si":"","stato":""}
 1207.8096 E {"attesa":"cervello","attiva":false,"chi":"cervello","con":"allenatore","davanti":"Trainer","fermo":95,"frase":"metti in pausa la musica","ok":false,"prova":"incrocio","resta":"Trainer","si":"","stato":""}
 1214.2919 E {"attesa":"app","attiva":false,"chi":"app","con":"profiler","davanti":"Meteo","fermo":188,"frase":"vai al meteo","ok":false,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1220.8336 E {"attesa":"app","attiva":false,"chi":"app","con":"profiler","davanti":"Foto","fermo":257,"frase":"apri le foto","ok":false,"prova":"incrocio","resta":"Foto","si":"","stato":""}
+1227.1673 E {"attesa":"cervello","attiva":false,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":52,"frase":"apri la playlist allenamento","ok":false,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1233.1985 E {"attesa":"cervello","attiva":false,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":43,"frase":"guidami passo passo","ok":false,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1236.5574 E {"attesa":"cervello","attiva":false,"chi":"cervello","con":"-","davanti":"-","fermo":45,"frase":"come vado vestito stasera","ok":false,"prova":"incrocio","resta":"-","si":"","stato":""}
+1239.9964 E {"attesa":"app","attiva":false,"chi":"app","con":"-","davanti":"Satellite","fermo":237,"frase":"come arrivo allo studio","ok":false,"prova":"incrocio","resta":"Satellite","si":"","stato":""}
+1248.3998 E {"attesa":"cervello","attiva":false,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":51,"frase":"rispondi alla mail di Marco","ok":false,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1254.3268 E {"attesa":"cervello","attiva":false,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":42,"frase":"scrivile un messaggio d'auguri","ok":false,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1260.8161 E {"attesa":"app","attiva":false,"chi":"app","con":"meteo","davanti":"Studio","fermo":348,"frase":"apri il laboratorio","ok":false,"prova":"incrocio","resta":"Studio","si":"","stato":""}
+1269.0386 E {"attesa":"app","attiva":false,"chi":"app","con":"spesa","davanti":"Ricordi","fermo":346,"frase":"vai in traccia","ok":false,"prova":"incrocio","resta":"Ricordi","si":"","stato":""}
+1272.9393 E {"attesa":"app","attiva":false,"chi":"app","con":"-","davanti":"-","fermo":257,"frase":"non ora","ok":false,"prova":"incrocio","resta":"-","si":"","stato":""}
+1278.5659 E {"attesa":"app","attiva":false,"chi":"app","con":"meteo","davanti":"-","fermo":83,"frase":"togli tutto","ok":false,"prova":"incrocio","resta":"-","si":"","stato":""}
+1284.2058 E {"attesa":"app","attiva":false,"chi":"app","con":"spesa","davanti":"-","fermo":225,"frase":"togli tutto","ok":false,"prova":"incrocio","resta":"-","si":"","stato":""}
