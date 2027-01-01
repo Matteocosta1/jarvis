@@ -1,5 +1,5 @@
-total 153896
-drwxr-xr-x  306 runner  wheel     9792 Jan  1 12:36 .
+total 155288
+drwxr-xr-x  309 runner  wheel     9888 Jan  1 12:37 .
 drwxrwxrwt   17 root    wheel      544 Jan  1 12:06 ..
 -rw-r--r--    1 runner  wheel     7417 Jan  1 12:22 controllo-blocchi.txt
 -rw-r--r--    1 runner  wheel   189699 Jan  1 12:07 foto-inizio.jpg
@@ -40,6 +40,8 @@ drwxrwxrwt   17 root    wheel      544 Jan  1 12:06 ..
 -rw-r--r--    1 runner  wheel   248575 Jan  1 12:36 foto-tocca-archivio-22.jpg
 -rw-r--r--    1 runner  wheel   237833 Jan  1 12:36 foto-tocca-archivio-25.jpg
 -rw-r--r--    1 runner  wheel   237666 Jan  1 12:36 foto-tocca-archivio-26.jpg
+-rw-r--r--    1 runner  wheel   237507 Jan  1 12:36 foto-tocca-archivio-30.jpg
+-rw-r--r--    1 runner  wheel   245267 Jan  1 12:36 foto-tocca-archivio-36.jpg
 -rw-r--r--    1 runner  wheel   250161 Jan  1 12:35 foto-tocca-archivio-9.jpg
 -rw-r--r--    1 runner  wheel   250061 Jan  1 12:35 foto-tocca-archivio.jpg
 -rw-r--r--    1 runner  wheel   236518 Jan  1 12:15 foto-tocca-briefing-10.jpg
@@ -90,6 +92,7 @@ drwxrwxrwt   17 root    wheel      544 Jan  1 12:06 ..
 -rw-r--r--    1 runner  wheel   277051 Jan  1 12:14 foto-tocca-costi-40.jpg
 -rw-r--r--    1 runner  wheel   300825 Jan  1 12:13 foto-tocca-costi-9.jpg
 -rw-r--r--    1 runner  wheel   300796 Jan  1 12:12 foto-tocca-costi.jpg
+-rw-r--r--    1 runner  wheel   228742 Jan  1 12:37 foto-tocca-edith.jpg
 -rw-r--r--    1 runner  wheel   267325 Jan  1 12:17 foto-tocca-email-10.jpg
 -rw-r--r--    1 runner  wheel   268024 Jan  1 12:17 foto-tocca-email-11.jpg
 -rw-r--r--    1 runner  wheel   268546 Jan  1 12:17 foto-tocca-email-12.jpg
@@ -304,4 +307,4 @@ drwxrwxrwt   17 root    wheel      544 Jan  1 12:06 ..
 -rw-r--r--    1 runner  wheel   297452 Jan  1 12:32 foto-tocca-supabase.jpg
 -rw-r--r--    1 runner  wheel       16 Jan  1 12:04 prove.txt
 -rw-r--r--    1 runner  wheel      696 Jan  1 12:28 robot.log
--rw-r--r--    1 runner  wheel  1158939 Jan  1 12:36 spia.log
+-rw-r--r--    1 runner  wheel  1195025 Jan  1 12:37 spia.log
