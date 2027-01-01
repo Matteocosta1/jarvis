@@ -1,0 +1,40 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination id=1442687F-AE5F-49BC-AE2F-B5FC85664D17 -derivedDataPath ddRobot
+
+2027-01-01 18:25:41.114 xcodebuild[54504:133840] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2027-01-01 18:25:46.677704+0000 Dito-Runner[54923:135052] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+objc[54923]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.ZiZrkq/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x102a70310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.ZiZrkq/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x102aa4398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Test Suite 'All tests' started at 2027-01-01 18:26:10.834.
+Test Suite 'Dito.xctest' started at 2027-01-01 18:26:10.927.
+Test Suite 'DitoRobot' started at 2027-01-01 18:26:10.928.
+Test Case '-[DitoRobot testRobot]' started.
+    t =     0.01s Start Test at 2027-01-01 18:26:10.934
+    t =     7.22s Set Up
+    t =    25.28s Open it.discosizer.jarvis
+    t =    25.29s     Launch it.discosizer.jarvis
+/Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m:176: error: -[DitoRobot testRobot] : Application 'it.discosizer.jarvis' does not have a process ID
+    t =   148.70s Tear Down
+Test Case '-[DitoRobot testRobot]' failed (153.504 seconds).
+Test Suite 'DitoRobot' failed at 2027-01-01 18:28:44.441.
+	 Executed 1 test, with 1 failure (0 unexpected) in 153.504 (153.514) seconds
+Test Suite 'Dito.xctest' failed at 2027-01-01 18:28:44.447.
+	 Executed 1 test, with 1 failure (0 unexpected) in 153.504 (153.520) seconds
+Test Suite 'All tests' failed at 2027-01-01 18:28:44.447.
+	 Executed 1 test, with 1 failure (0 unexpected) in 153.504 (153.613) seconds
+2027-01-01 18:28:48.561 xcodebuild[54504:133840] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2027-01-01 18:28:48.862 xcodebuild[54504:133840] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2027-01-01 18:28:50.520 xcodebuild[54504:133840] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2027-01-01 18:29:59.159 xcodebuild[54504:133840] [MT] IDETestOperationsObserverDebug: 259.943 elapsed -- Testing started completed.
+2027-01-01 18:29:59.160 xcodebuild[54504:133840] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-01 18:29:59.160 xcodebuild[54504:133840] [MT] IDETestOperationsObserverDebug: 259.943 sec, +259.943 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/jarvis/jarvis/ddRobot/Logs/Test/Test-Dito-2027.01.01_18-25-38-+0000.xcresult
+
+Failing tests:
+	-[DitoRobot testRobot]
+
+** TEST EXECUTE FAILED **
+
+Testing started
