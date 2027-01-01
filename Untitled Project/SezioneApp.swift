@@ -1931,6 +1931,9 @@ private struct ScorriElimina: ViewModifier {
                 if s.orizzontale == nil { s.orizzontale = x < 0 && abs(x) > abs(y) * 2 }
                 guard s.orizzontale == true else { return }
                 s.dx = Self.elastico(x)
+                #if DEBUG && targetEnvironment(simulator)
+                RegistaTocco.posto("riga", s.dx)
+                #endif
             }
             .onEnded { v in
                 // lasciato oltre la soglia, ancora di lato: chiede (la riga torna da sola al suo posto)

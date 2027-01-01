@@ -870,7 +870,10 @@ extension RegistaTocco {
         await swipe("svelto", "Mostra", -200, 0, 0.1, chiede: true)
         await swipe("piano", "Mostra", -150, 0, 1.2, chiede: true)
         await swipe("un po' storto", "Mostra", -170, 50, 0.35, chiede: true)
-        await swipe("in diagonale", "Mostra", -110, 100, 0.35, chiede: false, si: false)
+        // fino a iOS 18 la regola è quella del 14 dic: lasciato più di lato che in giù, oltre la soglia, chiede anche se la riga è rimasta ferma
+        var diagonale = true
+        if #available(iOS 26.0, *) { diagonale = false }
+        await swipe("in diagonale", "Mostra", -110, 100, 0.35, chiede: diagonale, si: false)
         await swipe("a destra", "Mostra", 160, 0, 0.35, chiede: false, si: false)
         await swipe("un'altra riga", "Listino", -170, 0, 0.35, chiede: true)
         // il tocco sulla riga apre ancora il progetto; tornati, lo swipe funziona ancora
