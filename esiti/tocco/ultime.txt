@@ -1,40 +1,40 @@
-2137.6463 T giu 196.7 773.3 arrivato 2137.6628
-2137.7130 T su 196.7 773.3 arrivato 2137.7181
-2137.7182 M 0
-2137.7188 P tick
-2137.9098 F 74
-2138.7792 F 93
-2138.9506 F 116
-2139.0492 E {"arrivato":true,"chieste":1,"davanti":"EDITH","detti":0,"dove":"30,752 333×42","fermo":74,"foglio":"","fuori":false,"nuove":0,"ok":true,"prova":"tocca","rumori":1,"sez":"edith","tasto":"Controlla","tipo":9,"tolte":0}
-2139.1206 F 68
-2139.2507 F 115
-2139.4396 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (379.0, 171.66665649414062) dentro true foglio false stato 0
-2139.4416 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (379.0, 171.66665649414062) dentro false foglio false stato 0
-2139.4180 T giu 379.0 171.7 arrivato 2139.4440
-2139.4846 T su 379.0 171.7 arrivato 2139.5010
-2139.5011 M 0
-2140.5508 F 74
-2140.6839 F 116
-2140.8331 E {"arrivato":true,"chieste":0,"davanti":"EDITH","detti":0,"dove":"360,119 38×104","fermo":38,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"edith","tasto":"FILO","tipo":9,"tolte":0}
-2141.1841 F 48
-2141.2746 F 57
-2141.7688 F 85
-2142.0505 F 148
-2142.1395 F 56
-2142.2515 F 112
-2142.3558 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (221.0, 100.0) dentro false foglio false stato 0
-2142.3561 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (221.0, 100.0) dentro false foglio false stato 0
-2142.3347 T giu 221.0 100.0 arrivato 2142.3589
-2142.4014 T su 221.0 100.0 arrivato 2142.4176
-2142.4177 M 0
-2142.4369 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx221.00 dt1 ds0 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEDITH n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-2142.5237 F 71
-2142.7387 F 215
-2142.8312 F 93
-2142.9466 F 46
-2143.1069 F 59
-2143.3646 F 47
-2143.5011 F 49
-2143.5745 F 73
-2143.7340 F 115
-2143.8150 E {"arrivato":true,"chieste":0,"davanti":"EDITH","detti":0,"dove":"210,83 22×34","fermo":214,"foglio":"","fuori":false,"nuove":3,"ok":true,"prova":"tocca","rumori":1,"sez":"edith","tasto":"Workshop","tipo":9,"tolte":2}
+2213.4506 F 290
+2213.6867 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (64.33332824707031, 433.3333282470703) dentro false foglio false stato 0
+2213.6869 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (64.33332824707031, 433.3333282470703) dentro false foglio false stato 0
+2213.6559 T giu 64.3 433.3 arrivato 2213.6875
+2213.6915 F 54
+2213.7226 T su 64.3 433.3 arrivato 2213.7392
+2213.7393 M 0
+2213.7506 F 59
+2214.1182 F 99
+2214.3288 F 69
+2214.5281 F 67
+2214.5971 F 46
+2214.7174 F 66
+2214.8340 F 117
+2214.8921 F 58
+2215.2212 F 302
+2215.3404 F 50
+2215.4268 E {"arrivato":true,"chieste":0,"davanti":"Vitals","detti":0,"dove":"45,414 38×38","fermo":98,"foglio":"","fuori":false,"nuove":13,"ok":true,"prova":"tocca","rumori":0,"sez":"vitals","tasto":"Confidente","tipo":9,"tolte":15}
+2215.4760 F 48
+2215.5561 F 56
+2215.8842 F 328
+2215.8842 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+2215.9673 F 83
+2215.9673 B 317 AttributeGraph`_ZNK4util12UntypedTable8for_eachEPFvPKvS2_S2_ES2_ < AttributeGraph`_ZNK4util12UntypedTable8for_eachEPFvPKvS2_S2_ES2_ < AttributeGraph`_ZN2AG8Subgraph13cache_collectEv < AttributeGraph`_ZN2AG5Graph20invalidate_subgraphsEv < AttributeGraph`_ZN2AG8Subgraph6updateEj < SwiftUICore`$s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm < SwiftUICore`$s7SwiftUI9GraphHostC17flushTransactionsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14_renderForTest8intervalySd_tFyAA9GraphHostCXEfU_ < SwiftUICore`$s7SwiftUI17ViewGraphDelegatePAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlFqd__AA0cD0CXEfU_TA < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE06updateC5Graph4bodyqd__qd__AA0cG0CXE_tlF < SwiftUICore`$s7SwiftUI17ViewGraphDelegatePAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlF < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_yyXEfU_ < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_yyXEfU_TA < SwiftUICore`$s7SwiftUI6UpdateO6ensureyxxyKXEKlFZxyKXEfU_ < SwiftUICore`$s7SwiftUI6UpdateO6ensureyxxyKXEKlFZ < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_TA < SwiftUICore`$sIg_Ieg_TR < SwiftUICore`$sSo9NSRunLoopC7SwiftUIE11addObserveryyyycFZySo05CFRunbF3RefaSg_So0gB8ActivityVSvSgtcfU_Tf4ddd_n < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__ < CoreFoundation`__CFRunLoopDoObservers < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1005a13d4 < 0x1006aab98
+2216.2928 F 258
+2216.8848 F 592
+2216.8848 B 340 libsystem_kernel.dylib`__psynch_cvwait < libsystem_pthread.dylib`_pthread_cond_wait < libc++.1.dylib`_ZNSt3__118condition_variable4waitERNS_11unique_lockINS_5mutexEEE < RenderBox`_ZN2RB13ImageProvider10wait_phaseENS0_5PhaseE < RenderBox`_ZN2RB13ImageProvider20copy_image_block_setEP15CGImageProviderRK6CGRectRK6CGSizePK14__CFDictionary < CoreGraphics`imageProvider_retain_data < CoreGraphics`CGDataProviderRetainData < CoreGraphics`provider_for_destination_retain_data < CoreGraphics`CGDataProviderRetainData < CoreGraphics`CGAccessSessionCreate < CoreGraphics`img_data_lock < CoreGraphics`CGSImageDataLock < CoreGraphics`ripc_AcquireRIPImageData < CoreGraphics`ripc_DrawImage < CoreGraphics`CGContextDrawImageWithOptions < CoreGraphics`CGContextDrawImage < SceneKit`C3DCreateCGBitmapContextRefFromCGImageRef < SceneKit`C3DImageCacheBitmap < SceneKit`-[SCNMaterialProperty _updateC3DImageWithContents:] < Untitled Project.debug.dylib`$s16Untitled_Project18OlogrammaOrganismoC9etichetta33_A199FCF0A341CAE467567E6B11A9955CLLySo7SCNNodeCSgSS_AA12EtichettaOloV5StileOs5SIMD3VySfGtF < Untitled Project.debug.dylib`$s16Untitled_Project18OlogrammaOrganismoC8aggiornayyAA04DatiD0VF < Untitled Project.debug.dylib`$s16Untitled_Project17PannelloOrganismoV4bodyQrvgyycfU1_ < SwiftUICore`$s7SwiftUI25_AppearanceActionModifierV9MergedBox33_3EDE22C3B37C9BBEF12EC9D1A4B340F3LLC6updateyyFyycfU_ < SwiftUICore`$s7SwiftUI6UpdateO6ActionV14callAsFunctionyyF < SwiftUICore`$s7SwiftUI6UpdateO15dispatchActionsyyFZ < SwiftUICore`$s7SwiftUI6UpdateO3endyyFZ < SwiftUI`$s7SwiftUI16UIKitUpdateCycleO20addPreCommitObserveryyyycFZySvSg_SdSPySo15_UIUpdateTimingVGtcfU_ < SwiftUI`$sSvSgSdSPySo15_UIUpdateTimingVGIegyyy_AASdADIeyByyy_TR < UIKitCore`_UIUpdateSequenceRun < UIKitCore`schedulerStepScheduledMainSection < UIKitCore`runloopSourceCallback < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1005a13d4 < 0x1006aab98
+2216.8847 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezVitals n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+2216.9381 F 53
+2216.9380 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezVitals n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+2217.2461 F 308
+2217.3607 F 114
+2217.5839 F 183
+2217.6433 F 59
+2217.7339 F 60
+2217.7909 F 57
+2218.1173 F 57
+2218.2894 F 71
+2218.4172 F 45
+2218.4940 F 50

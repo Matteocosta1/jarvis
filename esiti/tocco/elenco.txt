@@ -1,7 +1,6 @@
-total 161704
-drwxr-xr-x  324 runner  wheel    10368 Jan  1 12:38 .
+total 162216
+drwxr-xr-x  324 runner  wheel    10368 Jan  1 12:40 .
 drwxrwxrwt   17 root    wheel      544 Jan  1 12:06 ..
--rw-r--r--    1 runner  wheel       28 Jan  1 12:38 cmd-2161.json
 -rw-r--r--    1 runner  wheel     7417 Jan  1 12:22 controllo-blocchi.txt
 -rw-r--r--    1 runner  wheel   189699 Jan  1 12:07 foto-inizio.jpg
 -rw-r--r--    1 runner  wheel   186821 Jan  1 12:14 foto-sordo-1.jpg
@@ -320,6 +319,7 @@ drwxrwxrwt   17 root    wheel      544 Jan  1 12:06 ..
 -rw-r--r--    1 runner  wheel   309996 Jan  1 12:34 foto-tocca-supabase-36.jpg
 -rw-r--r--    1 runner  wheel   297942 Jan  1 12:32 foto-tocca-supabase-9.jpg
 -rw-r--r--    1 runner  wheel   297452 Jan  1 12:32 foto-tocca-supabase.jpg
+-rw-r--r--    1 runner  wheel   265047 Jan  1 12:39 foto-tocca-vitals.jpg
 -rw-r--r--    1 runner  wheel       16 Jan  1 12:04 prove.txt
 -rw-r--r--    1 runner  wheel      696 Jan  1 12:28 robot.log
--rw-r--r--    1 runner  wheel  1230210 Jan  1 12:38 spia.log
+-rw-r--r--    1 runner  wheel  1382471 Jan  1 12:40 spia.log
