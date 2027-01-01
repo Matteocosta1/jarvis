@@ -1,10 +1,11 @@
-total 26808
-drwxr-xr-x  86 runner  wheel    2752 Jan  1 02:49 .
+total 30472
+drwxr-xr-x  97 runner  wheel    3104 Jan  1 02:51 .
 drwxrwxrwt  21 root    wheel     672 Jan  1 02:44 ..
 -rw-r--r--   1 runner  wheel    9210 Jan  1 02:46 censimento-reattorino.json
 -rw-r--r--   1 runner  wheel   23199 Jan  1 02:48 censimento-ws-ancora.json
 -rw-r--r--   1 runner  wheel   22350 Jan  1 02:47 censimento-ws-applica.json
 -rw-r--r--   1 runner  wheel   19880 Jan  1 02:43 censimento-ws-auto-vista.json
+-rw-r--r--   1 runner  wheel   24396 Jan  1 02:50 censimento-ws-correggi.json
 -rw-r--r--   1 runner  wheel   25019 Jan  1 02:49 censimento-ws-daolo.json
 -rw-r--r--   1 runner  wheel   22400 Jan  1 02:47 censimento-ws-dietro.json
 -rw-r--r--   1 runner  wheel   21820 Jan  1 02:47 censimento-ws-dock.json
@@ -17,6 +18,7 @@ drwxrwxrwt  21 root    wheel     672 Jan  1 02:44 ..
 -rw-r--r--   1 runner  wheel   19883 Jan  1 02:49 censimento-ws-olo.json
 -rw-r--r--   1 runner  wheel   24967 Jan  1 02:47 censimento-ws-pillola.json
 -rw-r--r--   1 runner  wheel   24496 Jan  1 02:47 censimento-ws-prove.json
+-rw-r--r--   1 runner  wheel   21726 Jan  1 02:50 censimento-ws-pubblica-storta.json
 -rw-r--r--   1 runner  wheel   23544 Jan  1 02:48 censimento-ws-pubblica.json
 -rw-r--r--   1 runner  wheel   23421 Jan  1 02:48 censimento-ws-resta.json
 -rw-r--r--   1 runner  wheel   18646 Jan  1 02:43 censimento-ws-riga-vista.json
@@ -26,7 +28,8 @@ drwxrwxrwt  21 root    wheel     672 Jan  1 02:44 ..
 -rw-r--r--   1 runner  wheel   21957 Jan  1 02:46 censimento-ws-scritta.json
 -rw-r--r--   1 runner  wheel   19530 Jan  1 02:43 censimento-ws-swipe.json
 -rw-r--r--   1 runner  wheel   24995 Jan  1 02:48 censimento-ws-versioni.json
--rw-r--r--   1 runner  wheel   25019 Jan  1 02:49 censimento-ws.json
+-rw-r--r--   1 runner  wheel   20650 Jan  1 02:50 censimento-ws.json
+-rw-r--r--   1 runner  wheel      23 Jan  1 02:51 cmd-413.json
 -rw-r--r--   1 runner  wheel   33416 Jan  1 02:44 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel  208740 Jan  1 02:40 foto-filo-riga.jpg
 -rw-r--r--   1 runner  wheel  189438 Jan  1 02:35 foto-inizio.jpg
@@ -63,12 +66,20 @@ drwxrwxrwt  21 root    wheel     672 Jan  1 02:44 ..
 -rw-r--r--   1 runner  wheel  291764 Jan  1 02:49 foto-ws-e-4-correggo-1-di-3.jpg
 -rw-r--r--   1 runner  wheel  280122 Jan  1 02:49 foto-ws-e-5-prova.jpg
 -rw-r--r--   1 runner  wheel  289506 Jan  1 02:49 foto-ws-e-6-non-finita.jpg
+-rw-r--r--   1 runner  wheel  183847 Jan  1 02:50 foto-ws-e-correggi.jpg
+-rw-r--r--   1 runner  wheel  193051 Jan  1 02:50 foto-ws-e-corretta.jpg
 -rw-r--r--   1 runner  wheel  259939 Jan  1 02:49 foto-ws-e-esploso.jpg
 -rw-r--r--   1 runner  wheel  287160 Jan  1 02:49 foto-ws-e-fine.jpg
 -rw-r--r--   1 runner  wheel  301820 Jan  1 02:49 foto-ws-e-fucina-1.jpg
 -rw-r--r--   1 runner  wheel  282818 Jan  1 02:49 foto-ws-e-fucina.jpg
 -rw-r--r--   1 runner  wheel  253400 Jan  1 02:49 foto-ws-e-orbita.jpg
 -rw-r--r--   1 runner  wheel  193010 Jan  1 02:49 foto-ws-e-prove.jpg
+-rw-r--r--   1 runner  wheel  117870 Jan  1 02:50 foto-ws-e-pubblica.jpg
+-rw-r--r--   1 runner  wheel  252914 Jan  1 02:50 foto-ws-f-1-capisco.jpg
+-rw-r--r--   1 runner  wheel  278715 Jan  1 02:50 foto-ws-f-2-codice.jpg
+-rw-r--r--   1 runner  wheel  272066 Jan  1 02:50 foto-ws-f-3-da-provare.jpg
+-rw-r--r--   1 runner  wheel  267902 Jan  1 02:50 foto-ws-f-fine.jpg
+-rw-r--r--   1 runner  wheel  243770 Jan  1 02:50 foto-ws-f-riga.jpg
 -rw-r--r--   1 runner  wheel  255426 Jan  1 02:43 foto-ws-s-auto-Acqua.jpg
 -rw-r--r--   1 runner  wheel  251468 Jan  1 02:43 foto-ws-s-auto-Denim.jpg
 -rw-r--r--   1 runner  wheel  217712 Jan  1 02:45 foto-ws-s-chat-dopo.jpg
@@ -84,4 +95,4 @@ drwxrwxrwt  21 root    wheel     672 Jan  1 02:44 ..
 -rw-r--r--   1 runner  wheel  249720 Jan  1 02:43 foto-ws-s-riga-ora.jpg
 -rw-r--r--   1 runner  wheel     112 Jan  1 02:34 prove.txt
 -rw-r--r--   1 runner  wheel     799 Jan  1 02:41 robot.log
--rw-r--r--   1 runner  wheel  751425 Jan  1 02:49 spia.log
+-rw-r--r--   1 runner  wheel  786495 Jan  1 02:51 spia.log

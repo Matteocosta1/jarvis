@@ -244,3 +244,21 @@
 2196.0471 E {"aperta":true,"ok":true,"prova":"ws-fucina-prove"}
 2197.6039 I isola del Workshop: senza gettone
 2198.3567 E {"dove":"199,759 180×39","ferma-ms":165,"ok":true,"prova":"ws-tocco","tasto":"Correggi"}
+2212.9506 E {"ok":true,"prova":"ws-correggi"}
+2224.8060 E {"dove":"263,756 59×52","ferma-ms":450,"ok":true,"prova":"ws-tocco","tasto":"Pubblica"}
+2227.2344 E {"frase":"JARVIS: «3 prove non passano: «SCHERMO», «TOCCO» e «Somma due lotti». La metto online lo stesso, Sir?»","ok":true,"prova":"ws-pubblica-storta"}
+2229.3026 E {"dove":"12,759 180×39","ferma-ms":138,"ok":true,"prova":"ws-tocco","tasto":"No"}
+2229.3038 E {"ok":true,"prova":"ws-non-pubblicata"}
+2231.3491 E {"dove":"305,59 76×44","ferma-ms":133,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+2233.5612 R pagina ferma dopo in cima: 529 ms, da -52 a 0 di 577
+2233.6634 I isola del Workshop: senza gettone
+2233.6914 E {"frase":"crea un sito vetrina per le tele","ms":129,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+2248.8153 E {"ferma-ms":439,"lavoro":"f","ok":true,"passi":["Capisco","Codice","Da provare"],"prova":"ws-segui","secondi":15}
+2251.0953 R pagina ferma dopo in cima: 617 ms, da -56 a 0 di 813
+2251.5727 E {"ok":true,"passi":["Capisco","Codice","Da provare"],"presa":true,"prova":"ws-da-provare"}
+2253.5616 R pagina ferma dopo trascinata: 0 ms, da 201 a 201 di 813
+2257.4177 R pagina ferma dopo trascinata: 1920 ms, da 425 a 632 di 813
+2259.1603 I isola del Workshop: senza gettone
+2259.7787 E {"dove":"303,580 62×22","ferma-ms":185,"ok":true,"prova":"ws-tocco","tasto":"Prova Vetrina"}
+2273.1707 E {"ferma-ms":187,"lavoro":"f2","ok":true,"passi":["Prova","Pronta"],"prova":"ws-segui","secondi":12}
+2273.1711 E {"ok":true,"passi":["Prova","Pronta"],"prova":"ws-provata-dopo"}
