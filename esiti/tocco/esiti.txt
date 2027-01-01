@@ -198,3 +198,13 @@
 1649.0994 E {"davanti":"Vitals","dove":"(0.0, 103.0, 393.0, 749.0)","fermi":"","giusti":18,"lunga":1177,"ok":true,"pagina":true,"pagine":1,"prova":"scorri","sezione":"vitals","su":18}
 1664.4452 E {"davanti":"Sonno","dove":"(0.0, 103.0, 393.0, 749.0)","fermi":"62,162↓0[05] 196,162↓0[05] 330,162↓0[05] 62,262↓0[05] 196,262↓0[05] 330,262↓0[05] 62,377↓0[05] 196,377↓0[05] 330,377↓0[05] 62,491↑18[012] 196,491↑20[012] 330,491↑18[012] 62,606↑18[012] 196,606↑22[012] 330,606↑18[012] 62,721↑15[012] 196,721↑17[012] 330,721↑18[012]","giusti":0,"lunga":579,"ok":false,"pagina":true,"pagine":1,"prova":"scorri","sezione":"sonno","su":18}
 1680.4581 E {"davanti":"Cuore","dove":"(0.0, 103.0, 393.0, 749.0)","fermi":"62,162↓0[05] 196,162↓0[05] 330,162↓0[05] 62,262↓0[05] 196,262↓0[05] 330,262↓0[05] 62,377↓0[05] 196,377↓0[05] 330,377↓0[05] 62,491↑12[012] 196,491↑20[012] 330,491↑18[012] 62,606↑21[012] 196,606↑16[012] 330,606↑16[012] 62,721↑18[012] 196,721↑14[012] 330,721↑16[012]","giusti":0,"lunga":703,"ok":false,"pagina":true,"pagine":1,"prova":"scorri","sezione":"cuore","su":18}
+1695.5687 E {"davanti":"Scanner","dove":"(0.0, 103.0, 393.0, 749.0)","fermi":"62,162↓-17[012] 196,162↓-20[012] 330,162↓-19[012] 62,262↓-18[012] 196,262↓-18[012] 330,262↓-20[012] 62,377↓-17[012] 196,377↓-17[012] 330,377↓-18[012] 62,491↑18[012] 62,606↑21[012] 196,606↑18[012] 330,606↑18[012] 62,721↑18[012] 196,721↑21[012] 330,721↑16[012]","giusti":2,"lunga":205,"ok":false,"pagina":true,"pagine":1,"prova":"scorri","sezione":"scanner","su":18}
+1699.9289 E {"davanti":"Sentinella","ok":true,"pagina":false,"prova":"scorri","sezione":"sentinella"}
+1704.1783 E {"davanti":"Profiler","ok":true,"pagina":false,"prova":"scorri","sezione":"profiler"}
+1708.3402 E {"davanti":"Trainer","ok":true,"pagina":false,"prova":"scorri","sezione":"allenatore"}
+1713.6896 R dita mai arrivate (5)
+1733.0549 E {"davanti":"LiDAR","dove":"(0.0, 103.0, 393.0, 749.0)","fermi":"196,491↑-146[012] 330,491↑-146[012] 62,606↑-149[012] 196,606↑-145[012] 330,606↑-146[012] 62,721↑-146[012] 196,721↑-146[012] 330,721↑-141[012]","giusti":10,"lunga":769,"ok":false,"pagina":true,"pagine":1,"prova":"scorri","sezione":"lidar","su":18}
+1737.2785 E {"davanti":"-","ok":true,"pagina":false,"prova":"scorri","sezione":"occhi"}
+1741.9715 E {"davanti":"Browser","ok":true,"pagina":false,"prova":"scorri","sezione":"browser"}
+1742.6879 I finita scorri-tutto in 511.3 s, fotogrammi 37790
+1742.6886 I fine
