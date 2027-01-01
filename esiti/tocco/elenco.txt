@@ -1,5 +1,5 @@
-total 94064
-drwxr-xr-x  244 runner  wheel    7808 Jan  1 12:23 .
+total 100488
+drwxr-xr-x  256 runner  wheel    8192 Jan  1 12:24 .
 drwxrwxrwt   19 root    wheel     608 Jan  1 12:20 ..
 -rw-r--r--    1 runner  wheel   28108 Jan  1 12:19 controllo-blocchi.txt
 -rw-r--r--    1 runner  wheel  189710 Jan  1 12:03 foto-inizio.jpg
@@ -104,6 +104,18 @@ drwxrwxrwt   19 root    wheel     608 Jan  1 12:20 ..
 -rw-r--r--    1 runner  wheel  271961 Jan  1 12:23 foto-tocca-lidar-20.jpg
 -rw-r--r--    1 runner  wheel  273018 Jan  1 12:23 foto-tocca-lidar-21.jpg
 -rw-r--r--    1 runner  wheel  272470 Jan  1 12:23 foto-tocca-lidar-22.jpg
+-rw-r--r--    1 runner  wheel  271937 Jan  1 12:23 foto-tocca-lidar-23.jpg
+-rw-r--r--    1 runner  wheel  271848 Jan  1 12:23 foto-tocca-lidar-24.jpg
+-rw-r--r--    1 runner  wheel  272902 Jan  1 12:23 foto-tocca-lidar-25.jpg
+-rw-r--r--    1 runner  wheel  273905 Jan  1 12:23 foto-tocca-lidar-26.jpg
+-rw-r--r--    1 runner  wheel  271903 Jan  1 12:23 foto-tocca-lidar-27.jpg
+-rw-r--r--    1 runner  wheel  272097 Jan  1 12:23 foto-tocca-lidar-28.jpg
+-rw-r--r--    1 runner  wheel  273142 Jan  1 12:23 foto-tocca-lidar-31.jpg
+-rw-r--r--    1 runner  wheel  271950 Jan  1 12:23 foto-tocca-lidar-32.jpg
+-rw-r--r--    1 runner  wheel  273679 Jan  1 12:23 foto-tocca-lidar-33.jpg
+-rw-r--r--    1 runner  wheel  273589 Jan  1 12:23 foto-tocca-lidar-34.jpg
+-rw-r--r--    1 runner  wheel  271352 Jan  1 12:23 foto-tocca-lidar-35.jpg
+-rw-r--r--    1 runner  wheel  269414 Jan  1 12:23 foto-tocca-lidar-36.jpg
 -rw-r--r--    1 runner  wheel  273835 Jan  1 12:22 foto-tocca-lidar-9.jpg
 -rw-r--r--    1 runner  wheel  244929 Jan  1 12:22 foto-tocca-lidar.jpg
 -rw-r--r--    1 runner  wheel  221405 Jan  1 12:21 foto-tocca-occhi-15.jpg
@@ -242,4 +254,4 @@ drwxrwxrwt   19 root    wheel     608 Jan  1 12:20 ..
 -rw-r--r--    1 runner  wheel  192211 Jan  1 12:10 foto-tocca-wiretap.jpg
 -rw-r--r--    1 runner  wheel      18 Jan  1 11:59 prove.txt
 -rw-r--r--    1 runner  wheel     784 Jan  1 12:13 robot.log
--rw-r--r--    1 runner  wheel  663742 Jan  1 12:23 spia.log
+-rw-r--r--    1 runner  wheel  718700 Jan  1 12:24 spia.log
