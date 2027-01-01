@@ -1,40 +1,40 @@
-541.9173 F 48
-542.0279 R pagina ferma dopo in cima: 579 ms, da -81 a 0 di 577
-542.0754 F 73
-542.2857 I isola del Workshop: senza gettone
-542.3359 E {"frase":"crea un sito vetrina per le tele","ms":307,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
-542.4354 F 318
-542.5074 F 72
-542.6189 F 84
-542.7061 F 69
-542.8678 F 67
-542.9131 F 45
-543.0339 F 56
-543.1216 F 68
-543.1839 F 62
-543.3684 F 71
-543.6634 F 108
-543.7374 F 51
-543.8068 F 55
-543.8812 F 46
-543.9626 F 60
-544.0508 F 66
-544.1312 F 62
-544.2471 F 92
-544.3766 F 81
-544.4686 F 66
-544.5780 F 92
-544.7412 F 120
-544.7874 F 46
-544.9408 F 68
-545.0339 F 65
-545.1384 F 83
-545.3073 F 107
-545.4005 F 65
-545.5380 F 69
-545.6899 F 114
-545.8390 F 79
-545.9341 F 65
-545.9977 F 46
-546.0870 F 68
-546.1866 F 85
+723.7218 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 640.0) dentro false foglio false stato 0
+723.7219 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 640.0) dentro false foglio false stato 0
+723.7074 T giu 200.0 640.0 arrivato 723.7227
+724.4741 T su 200.0 300.0 arrivato 724.4846
+724.4847 M 25
+725.2767 F 59
+725.3839 F 100
+725.4540 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 640.0) dentro false foglio false stato 0
+725.4541 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 640.0) dentro false foglio false stato 0
+725.4392 T giu 200.0 640.0 arrivato 725.4547
+726.2059 T su 200.0 300.0 arrivato 726.2177
+726.2178 M 28
+727.0541 F 80
+727.1567 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 640.0) dentro false foglio false stato 0
+727.1568 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 640.0) dentro false foglio false stato 0
+727.1420 T giu 200.0 640.0 arrivato 727.1578
+727.9086 T su 200.0 300.0 arrivato 727.9184
+727.9184 M 28
+728.7268 F 76
+728.8506 F 122
+728.9577 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 640.0) dentro false foglio false stato 0
+728.9580 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 640.0) dentro false foglio false stato 0
+728.9429 T giu 200.0 640.0 arrivato 728.9588
+729.7095 T su 200.0 300.0 arrivato 729.7176
+729.7176 M 28
+730.5839 F 93
+730.6719 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 640.0) dentro false foglio false stato 0
+730.6723 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (200.0, 640.0) dentro false foglio false stato 0
+730.6580 T giu 200.0 640.0 arrivato 730.6736
+731.4246 T su 200.0 300.0 arrivato 731.4352
+731.4353 M 28
+732.4653 E {"ok":false,"prova":"ws-impostazioni"}
+732.8683 F 434
+732.8683 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+733.0005 F 132
+733.0006 B 337 libobjc.A.dylib`_ZL23weak_entry_for_referentP12weak_table_tP11objc_object < libobjc.A.dylib`weak_unregister_no_lock < libobjc.A.dylib`weak_unregister_no_lock < libobjc.A.dylib`objc_destroyWeak < libswiftCore.dylib`_ZN5swift13WeakReference13unknownAssignEPv < libswiftCore.dylib`swift_unknownObjectWeakAssign < SwiftUI`$s7SwiftUI19PropertiesTransform33_71F62EDC1DAE3BBC7A74521E45BA5A66LLV10willRemove9attributeySo11AGAttributea_tFZ < SwiftUICore`$sSo13AGSubgraphRefa7SwiftUIE14willInvalidate10isInsertedySb_tFySo11AGAttributeaXEfU_ < AttributeGraph`_ZN2AG8Subgraph5applyEjNS_15ClosureFunctionIvJjEEE < SwiftUICore`$s7SwiftUI15PlaceholderInfo33_9B09D1820E97ECBB666F7560EA2A2D2CLLV9eraseItemyyF < SwiftUICore`$s7SwiftUI15PlaceholderInfo33_9B09D1820E97ECBB666F7560EA2A2D2CLLV8makeItem11placeholder4seedAD5ValueVAA010_ViewList_R0V_s6UInt32VtFyycfU0_ < AttributeGraph`_ZN2AG8Subgraph16notify_observersEv < AttributeGraph`_ZN2AG8Subgraph14invalidate_nowERNS_5GraphE < AttributeGraph`_ZN2AG5Graph20invalidate_subgraphsEv < AttributeGraph`_ZN2AG8Subgraph6updateEj < SwiftUICore`$s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm < SwiftUICore`$s7SwiftUI9GraphHostC17flushTransactionsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14_renderForTest8intervalySd_tFyAA9GraphHostCXEfU_ < SwiftUICore`$s7SwiftUI17ViewGraphDelegatePAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlFqd__AA0cD0CXEfU_TA < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE06updateC5Graph4bodyqd__qd__AA0cG0CXE_tlF < SwiftUICore`$s7SwiftUI17ViewGraphDelegatePAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlF < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_yyXEfU_ < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_yyXEfU_TA < SwiftUICore`$s7SwiftUI6UpdateO6ensureyxxyKXEKlFZxyKXEfU_ < SwiftUICore`$s7SwiftUI6UpdateO6ensureyxxyKXEKlFZ < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_TA < SwiftUICore`$sIg_Ieg_TR < SwiftUICore`$sSo9NSRunLoopC7SwiftUIE11addObserveryyyycFZySo05CFRunbF3RefaSg_So0gB8ActivityVSvSgtcfU_Tf4ddd_n < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__ < CoreFoundation`__CFRunLoopDoObservers < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1041f53d4 < 0x1042d2b98
+733.2339 F 98
+733.4913 I finita workshop in 450.4 s, fotogrammi 10598
+733.4924 I fine
+739.4852 F 132
