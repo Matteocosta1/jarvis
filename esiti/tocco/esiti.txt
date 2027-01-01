@@ -228,3 +228,19 @@
 2127.1797 E {"ok":true,"prova":"ws-resta","versione":2}
 2133.0893 E {"dove":"199,756 59×52","ferma-ms":225,"ok":true,"prova":"ws-tocco","tasto":"Versioni"}
 2135.3701 E {"ok":true,"prova":"ws-versioni"}
+2137.6339 E {"dove":"263,756 59×52","ferma-ms":148,"ok":true,"prova":"ws-tocco","tasto":"Pubblica"}
+2138.9303 E {"ok":true,"prova":"ws-pubblica-dati"}
+2141.7230 E {"dove":"305,59 76×44","ferma-ms":315,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+2142.0005 E {"ok":true,"prova":"ws-indietro"}
+2144.2997 R pagina ferma dopo in cima: 605 ms, da -72 a 0 di 681
+2144.4712 I isola del Workshop: senza gettone
+2144.5006 E {"frase":"crea un sito col listino delle serigrafie","ms":200,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+2176.5419 E {"ferma-ms":348,"lavoro":"e","ok":true,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Non finita"],"prova":"ws-segui","secondi":32}
+2179.0032 R pagina ferma dopo in cima: 677 ms, da -109 a 0 di 739
+2179.9958 E {"ok":true,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Non finita"],"presa":true,"prova":"ws-non-finita"}
+2181.5447 E {"dove":"26,383 109×26","ferma-ms":183,"ok":true,"prova":"ws-tocco","tasto":"ORBITA"}
+2184.9825 E {"dove":"257,383 109×26","ferma-ms":133,"ok":true,"prova":"ws-tocco","tasto":"ESPLOSO"}
+2188.4140 E {"dove":"141,383 109×26","ferma-ms":165,"ok":true,"prova":"ws-tocco","tasto":"FUCINA"}
+2196.0471 E {"aperta":true,"ok":true,"prova":"ws-fucina-prove"}
+2197.6039 I isola del Workshop: senza gettone
+2198.3567 E {"dove":"199,759 180×39","ferma-ms":165,"ok":true,"prova":"ws-tocco","tasto":"Correggi"}
