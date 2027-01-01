@@ -50,3 +50,11 @@
 1920.6360 E {"apre":"CorniceScheda×10 StratoSezioniVista×8 StratoPagine×7 StratoFilo×3","corpi":"","davanti":"Meteo","fermo":64,"ok":true,"prova":"riposo","sez":"meteo"}
 1933.8318 E {"apre":"StratoSezioniVista×7 StratoPagine×6 StratoFilo×3","corpi":"","davanti":"Spesa","fermo":99,"ok":true,"prova":"riposo","sez":"spesa"}
 1946.5216 E {"apre":"StratoSezioniVista×9 CorniceScheda×9 StratoPagine×8 StratoFilo×3","corpi":"","davanti":"Costi","fermo":98,"ok":true,"prova":"riposo","sez":"costi"}
+1959.3283 E {"apre":"StratoSezioniVista×7 StratoPagine×6 CorniceScheda×4 StratoFilo×3","corpi":"","davanti":"Briefing","fermo":133,"ok":true,"prova":"riposo","sez":"briefing"}
+1972.4543 E {"apre":"CorniceScheda×8 StratoSezioniVista×7 StratoPagine×6 StratoFilo×3","corpi":"","davanti":"Email","fermo":135,"ok":true,"prova":"riposo","sez":"email"}
+1987.6575 E {"apre":"StratoSezioniVista×9 CorniceScheda×8 StratoPagine×8 StratoFilo×3","corpi":"","davanti":"Messaggi","fermo":86,"ok":true,"prova":"riposo","sez":"messaggi"}
+2000.6756 E {"apre":"StratoSezioniVista×7 CorniceScheda×6 StratoPagine×6 StratoFilo×3","corpi":"","davanti":"Telefono","fermo":116,"ok":true,"prova":"riposo","sez":"telefono"}
+2013.3822 E {"apre":"CorniceScheda×7 StratoSezioniVista×7 StratoPagine×6 StratoFilo×3","corpi":"","davanti":"Diario","fermo":125,"ok":true,"prova":"riposo","sez":"diario"}
+2026.3563 E {"apre":"StratoSezioniVista×8 StratoPagine×7 StratoFilo×3","corpi":"","davanti":"Confidente","fermo":116,"ok":true,"prova":"riposo","sez":"confidente"}
+2039.0248 E {"apre":"StratoSezioniVista×8 StratoPagine×7 StratoFilo×3","corpi":"","davanti":"Ricordi","fermo":116,"ok":true,"prova":"riposo","sez":"ricordi"}
+2052.4866 E {"apre":"StratoSezioniVista×8 StratoPagine×7 StratoFilo×3","corpi":"","davanti":"Bea","fermo":127,"ok":true,"prova":"riposo","sez":"bea"}
