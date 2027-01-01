@@ -130,3 +130,12 @@
 2080.4082 E {"accesa":true,"attesa":1.6000000000000001,"davanti":"Obiettivi","modo":"progetto","ok":false,"prova":"detta","resta":true,"sez":"obiettivi"}
 2080.4090 I finita detta in 141.4 s, fotogrammi 23855
 2080.4094 I prova dietro
+2140.7790 E {"aperte":14,"corpi":"","davanti":"-","fermo":1083,"giro":0,"ok":true,"prova":"riposo-dietro"}
+2150.8134 E {"aperte":14,"corpi":"Pannello×6 TastoJarvis×2 BarraSezione×1 VistaSupabase×1 CorniceScheda×1","davanti":"-","fermo":316,"giro":1,"ok":true,"prova":"riposo-dietro"}
+2150.8146 I finita dietro in 70.4 s, fotogrammi 25411
+2150.8148 I prova incroci
+2152.6994 E {"attesa":"app","attiva":true,"chi":"app","con":"-","davanti":"Spesa","fermo":276,"frase":"Jarvis, apri la spesa","ok":true,"prova":"incrocio","resta":"Spesa","si":"","stato":""}
+2157.7104 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"Email","fermo":133,"frase":"Ok Jarvis, apri la posta","ok":true,"prova":"incrocio","resta":"Email","si":"","stato":""}
+2162.7460 E {"attesa":"app","attiva":true,"chi":"app","con":"cuore","davanti":"Spesa","fermo":201,"frase":"riapri la spesa","ok":true,"prova":"incrocio","resta":"Spesa","si":"","stato":""}
+2165.2671 E {"attesa":"app","attiva":true,"chi":"app","con":"-","davanti":"Telefono","fermo":219,"frase":"apri la rubrica","ok":true,"prova":"incrocio","resta":"Telefono","si":"","stato":"Sezione Telefono. pagina Rubrica"}
+2170.2571 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"Telefono","fermo":187,"frase":"apri le chiamate recenti","ok":true,"prova":"incrocio","resta":"Telefono","si":"","stato":"Sezione Telefono. pagina Recenti"}
