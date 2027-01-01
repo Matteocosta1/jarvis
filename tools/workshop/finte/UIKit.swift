@@ -14,7 +14,7 @@ public class UIFont { public struct Weight: Sendable { public static let bold = 
 @MainActor public class UIWindowScene: UIResponder {}
 @MainActor open class UIViewController: UIResponder { open func convert(_ p: CGPoint, from v: UIView?) -> CGPoint { p };}
 @MainActor public class UIWindow: UIView { public struct Level: Sendable { public init(rawValue: Double) {} }; public init(windowScene: UIWindowScene) { super.init(frame: .zero) }; public required init?(coder: NSCoder) { nil }; public var windowScene: UIWindowScene? { nil }; public var windowLevel = Level(rawValue: 0); public var rootViewController: UIViewController? }
-@MainActor open class UIView: UIResponder {
+@MainActor open class UIView: UIResponder { open func convert(_ p: CGPoint, from v: UIView?) -> CGPoint { p };
     public init(frame: CGRect) { super.init() }
     public required init?(coder: NSCoder) { super.init() }
     open class var layerClass: AnyClass { CALayer.self }
