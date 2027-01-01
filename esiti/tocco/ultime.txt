@@ -1,40 +1,40 @@
-2017.1838 F 183
-2017.2673 F 48
-2017.2922 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (330.3333333333333, 100.33333333333333) dentro false foglio false stato 0
-2017.2924 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.3333333333333, 100.33333333333333) dentro false foglio false stato 0
-2017.2743 T giu 330.3 100.3 arrivato 2017.2966
-2017.3410 T su 330.3 100.3 arrivato 2017.3737
-2017.3738 M 0
-2017.3761 P dock5
-2017.4172 F 99
-2017.4172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-2017.5172 F 67
-2017.5673 F 50
-2017.6505 F 50
-2017.7341 F 57
-2017.7840 F 50
-2017.8505 F 50
-2018.0172 F 49
-2018.2839 F 48
-2018.4268 F 126
-2018.5672 F 133
-2018.6305 E {"arrivato":true,"chieste":0,"davanti":"Email","detti":0,"dove":"320,85 20×29","fermo":99,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":0,"sez":"email","tasto":"Sistemi","tipo":9,"tolte":2}
-2018.7340 F 100
-2018.8672 F 133
-2019.0109 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (350.3333333333333, 100.0) dentro false foglio false stato 0
-2019.0111 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (350.3333333333333, 100.0) dentro false foglio false stato 0
-2018.9551 T giu 350.3 100.0 arrivato 2019.0125
-2019.0190 F 80
-2019.0218 T su 350.3 100.0 arrivato 2019.0301
-2019.0302 M 0
-2019.0308 P tick
-2019.1565 F 138
-2019.1565 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2019.2672 F 48
-2019.3173 F 50
-2019.3839 F 67
-2019.4677 F 65
-2019.6189 F 108
-2019.8172 F 116
-2020.1592 F 140
-2020.1821 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"340,83 19×34","fermo":137,"foglio":"","fuori":false,"nuove":11,"ok":true,"prova":"tocca","rumori":1,"sez":"email","tasto":"Pulisci la conversazione","tipo":9,"tolte":87}
+2085.2511 F 66
+2085.2762 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (255.33333333333331, 787.6666666666666) dentro false foglio false stato 0
+2085.2764 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (255.33333333333331, 787.6666666666666) dentro false foglio false stato 0
+2085.2573 T giu 255.3 787.7 arrivato 2085.2873
+2085.3240 T su 255.3 787.7 arrivato 2085.3349
+2085.3350 M 0
+2085.5509 F 46
+2085.6173 F 48
+2085.6839 F 50
+2085.7840 F 50
+2085.8839 F 48
+2085.9506 F 49
+2086.0172 F 48
+2086.1006 F 56
+2086.4339 F 127
+2086.5173 F 48
+2086.7339 F 217
+2086.8172 F 50
+2087.0528 E {"arrivato":true,"chieste":0,"davanti":"Email","detti":0,"dove":"236,768 38×38","fermo":66,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"email","tasto":"Sentinella","tipo":9,"tolte":0}
+2087.1339 F 67
+2087.2006 F 46
+2087.2839 F 48
+2087.5672 F 121
+2087.7102 F 126
+2087.8397 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (226.33333333333331, 810.0) dentro false foglio false stato 0
+2087.8399 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (226.33333333333331, 810.0) dentro false foglio false stato 0
+2087.8237 T giu 226.3 810.0 arrivato 2087.8462
+2087.8900 T su 226.3 810.0 arrivato 2087.9019
+2087.9020 M 0
+2088.3339 F 65
+2088.6009 F 54
+2088.6674 F 48
+2089.0112 F 166
+2089.3370 F 203
+2089.4173 F 48
+2089.5009 E {"arrivato":true,"chieste":0,"davanti":"Email","detti":0,"dove":"207,791 38×38","fermo":65,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"email","tasto":"Profiler","tipo":9,"tolte":0}
+2089.5172 F 48
+2089.6173 F 83
+2089.7339 F 49
+2089.9339 F 50
