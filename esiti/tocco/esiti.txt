@@ -45,3 +45,9 @@
 839.6300 E {"davanti":"Serata","ok":true,"ologramma":false,"prova":"olo","sezione":"serata"}
 852.4378 E {"davanti":"Musica","gesti":"di iOS","gira":"90:116 -120:-222 70:77","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:540 700:278 2600:541","sezione":"musica","tocchi":""}
 867.2458 E {"davanti":"Telefono","gesti":"di iOS","gira":"90:107 -120:-209 70:72","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:248 700:247 2600:250","sezione":"telefono","tocchi":"0→0 0→0 0→0"}
+880.5415 E {"davanti":"Workshop","gesti":"di iOS","gira":"90:112 -120:-225 70:65","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:218 700:220 2600:218","sezione":"app","tocchi":""}
+881.2997 I finita olo-ios in 253.0 s, fotogrammi 23497
+881.3001 I prova scorri-tutto
+895.7777 E {"davanti":"Impostazioni","dove":"(0.0, 103.0, 393.0, 749.0)","fermi":"","giusti":18,"lunga":1928,"ok":true,"pagina":true,"pagine":1,"prova":"scorri","sezione":"impostazioni","su":18}
+910.9472 E {"davanti":"Meteo","dove":"(0.0, 103.0, 393.0, 749.0)","fermi":"62,162↓-18[012] 196,162↓-18[012] 330,162↓-21[012] 62,262↓-21[012] 196,262↓-21[012] 330,262↓-18[012] 62,377↓-18[012] 196,377↓-20[012] 330,377↓-21[012] 62,491↑19[012] 196,491↑18[012] 330,491↑18[012] 330,606↑16[012] 62,721↑18[012] 196,721↑18[012] 330,721↑20[012]","giusti":2,"lunga":399,"ok":false,"pagina":true,"pagine":1,"prova":"scorri","sezione":"meteo","su":18}
+926.4998 E {"davanti":"Spesa","dove":"(0.0, 103.0, 393.0, 749.0)","fermi":"","giusti":18,"lunga":575,"ok":true,"pagina":true,"pagine":1,"prova":"scorri","sezione":"spesa","su":18}
