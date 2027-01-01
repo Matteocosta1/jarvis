@@ -1,40 +1,40 @@
-1642.2839 F 50
-1642.3673 F 65
-1642.4351 F 51
-1642.5008 F 48
-1642.5674 F 48
-1642.7341 F 144
-1642.8674 F 115
-1643.0081 E {"accese":"Meteo","ascolta":true,"attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Interprete","tornata":"Interprete"}
-1643.1018 F 135
-1643.1017 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1643.2007 F 67
-1643.3839 F 167
-1643.5339 F 133
-1643.5338 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 accInterprete navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1643.6715 I volo Interprete chiusa 1.1: davanti Interprete
-1643.7124 F 178
-1643.7118 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezInterprete n1 accInterprete navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1643.8505 F 100
-1643.8630 G orecchio interprete 4071 congedato: voluto true
-1644.0203 G orecchio via 4071
-1644.0683 F 218
-1644.0682 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezInterprete n1 accInterprete navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1644.1178 F 50
-1644.2007 F 67
-1644.3346 F 134
-1644.4235 F 89
-1644.5507 F 100
-1644.6124 G orecchio interprete 1163 chiesto: voluto false dietro false chiusa false
-1644.6513 F 84
-1644.7513 F 65
-1644.9007 F 133
-1644.9007 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1645.1072 F 107
-1645.2173 F 100
-1645.3180 F 74
-1645.4008 F 55
-1645.5839 F 117
-1645.5883 G orecchio interprete 1163 congedato: voluto true
-1645.7363 G orecchio via 1163
-1645.7507 F 167
+1706.9705 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 accProfiler navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1707.0720 I volo Profiler dietro 1.1: davanti Profiler
+1707.1173 F 147
+1707.1677 F 50
+1707.2839 F 116
+1707.3119 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 accProfiler navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1707.4505 F 139
+1707.5174 F 67
+1707.6594 F 142
+1707.7506 F 91
+1707.8173 F 67
+1707.9172 F 67
+1708.0006 F 60
+1708.1006 F 70
+1708.3726 F 244
+1708.3725 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1708.4826 F 81
+1708.5507 F 68
+1708.6821 F 112
+1708.7344 F 52
+1708.8007 F 67
+1708.8506 F 50
+1708.8505 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1709.0580 F 207
+1711.1927 E {"accese":"Meteo","attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+1711.2636 G orecchio ? 441 congedato: voluto false
+1711.3028 G orecchio via 441
+1711.3188 F 133
+1711.3188 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1711.8124 F 94
+1711.8124 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 accProfiler navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1711.9041 I volo Profiler chiusa 1.1: davanti Profiler
+1711.9415 F 129
+1712.0340 F 92
+1712.1356 F 102
+1712.2006 F 65
+1712.2005 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 accProfiler navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1712.3174 F 117
+1712.4172 F 100
+1712.6006 F 183
