@@ -317,3 +317,22 @@
 1104.6022 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"messaggi","tasti":44}
 1108.7507 I finita tocca-1 in 869.8 s, fotogrammi 30694
 1108.7511 I prova tocca-3
+1115.6318 E {"chieste":"","davanti":"Workshop","ok":true,"prova":"tocca-sezione","reparto":"app"}
+1118.6259 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"209,83 22×34","fermo":129,"foglio":"","fuori":false,"nuove":3,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"Workshop","tipo":9,"tolte":2}
+1120.7953 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"231,83 22×34","fermo":138,"foglio":"","fuori":false,"nuove":2,"ok":true,"prova":"tocca","rumori":0,"sez":"app","tasto":"Obiettivi","tipo":9,"tolte":3}
+1123.0052 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"253,83 21×34","fermo":114,"foglio":"","fuori":false,"nuove":2,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"Social","tipo":9,"tolte":1}
+1125.9110 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"275,83 22×34","fermo":398,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":0,"sez":"app","tasto":"Musica","tipo":9,"tolte":2}
+1128.3290 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"297,83 22×34","fermo":183,"foglio":"","fuori":false,"nuove":2,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"Studio","tipo":9,"tolte":1}
+1130.8744 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"320,85 20×29","fermo":138,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":0,"sez":"app","tasto":"Sistemi","tipo":9,"tolte":2}
+1132.8433 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"340,83 19×34","fermo":160,"foglio":"","fuori":false,"nuove":12,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"Pulisci la conversazione","tipo":9,"tolte":90}
+1138.2241 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"359,83 22×33","fermo":112,"foglio":"","fuori":false,"nuove":15,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"Impostazioni","tipo":9,"tolte":87}
+1143.9886 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"64,423 38×38","fermo":114,"foglio":"","fuori":false,"nuove":58,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"Diario","tipo":9,"tolte":56}
+1149.5528 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"45,414 38×38","fermo":175,"foglio":"","fuori":false,"nuove":58,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"Confidente","tipo":9,"tolte":56}
+1155.0071 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"30,402 38×38","fermo":107,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"app","tasto":"Vitals","tipo":9,"tolte":0}
+1157.4214 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"21,387 38×38","fermo":124,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"app","tasto":"Sonno","tipo":9,"tolte":0}
+1159.8101 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"17,371 38×38","fermo":83,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"app","tasto":"Cuore","tipo":9,"tolte":0}
+1162.2184 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"19,355 38×38","fermo":141,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"app","tasto":"Trainer","tipo":9,"tolte":0}
+1164.7682 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"45,304 38×38","fermo":99,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"app","tasto":"Briefing","tipo":9,"tolte":0}
+1167.3362 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"64,295 38×38","fermo":117,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"app","tasto":"Meteo","tipo":9,"tolte":0}
+1169.7724 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"87,290 38×38","fermo":151,"foglio":"","fuori":false,"nuove":0,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"Email","tipo":9,"tolte":0}
+1172.8308 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"114,290 38×38","fermo":780,"foglio":"","fuori":false,"nuove":15,"ok":false,"prova":"tocca","rumori":0,"sez":"app","tasto":"Messaggi","tipo":9,"tolte":0}

@@ -1,9 +1,18 @@
-total 87216
-drwxr-xr-x  188 runner  wheel    6016 Jan  1 12:21 .
+total 90976
+drwxr-xr-x  197 runner  wheel    6304 Jan  1 12:22 .
 drwxrwxrwt   17 root    wheel     544 Jan  1 12:06 ..
--rw-r--r--    1 runner  wheel    3405 Jan  1 12:18 controllo-blocchi.txt
+-rw-r--r--    1 runner  wheel      27 Jan  1 12:22 cmd-1150.json
+-rw-r--r--    1 runner  wheel    7417 Jan  1 12:22 controllo-blocchi.txt
 -rw-r--r--    1 runner  wheel  189699 Jan  1 12:07 foto-inizio.jpg
 -rw-r--r--    1 runner  wheel  186821 Jan  1 12:14 foto-sordo-1.jpg
+-rw-r--r--    1 runner  wheel  246902 Jan  1 12:22 foto-tocca-app-11.jpg
+-rw-r--r--    1 runner  wheel  246484 Jan  1 12:22 foto-tocca-app-12.jpg
+-rw-r--r--    1 runner  wheel  246240 Jan  1 12:22 foto-tocca-app-13.jpg
+-rw-r--r--    1 runner  wheel  246761 Jan  1 12:22 foto-tocca-app-14.jpg
+-rw-r--r--    1 runner  wheel  244610 Jan  1 12:22 foto-tocca-app-15.jpg
+-rw-r--r--    1 runner  wheel  244725 Jan  1 12:22 foto-tocca-app-16.jpg
+-rw-r--r--    1 runner  wheel  107858 Jan  1 12:22 foto-tocca-app-18.jpg
+-rw-r--r--    1 runner  wheel  246766 Jan  1 12:21 foto-tocca-app.jpg
 -rw-r--r--    1 runner  wheel  236518 Jan  1 12:15 foto-tocca-briefing-10.jpg
 -rw-r--r--    1 runner  wheel  236689 Jan  1 12:15 foto-tocca-briefing-11.jpg
 -rw-r--r--    1 runner  wheel  236010 Jan  1 12:15 foto-tocca-briefing-12.jpg
@@ -186,4 +195,4 @@ drwxrwxrwt   17 root    wheel     544 Jan  1 12:06 ..
 -rw-r--r--    1 runner  wheel  204427 Jan  1 12:10 foto-tocca-spesa.jpg
 -rw-r--r--    1 runner  wheel      16 Jan  1 12:04 prove.txt
 -rw-r--r--    1 runner  wheel     610 Jan  1 12:07 robot.log
--rw-r--r--    1 runner  wheel  473622 Jan  1 12:21 spia.log
+-rw-r--r--    1 runner  wheel  554287 Jan  1 12:22 spia.log
