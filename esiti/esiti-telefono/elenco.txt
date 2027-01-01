@@ -1,0 +1,16 @@
+total 8328
+drwxr-xr-x  15 runner  wheel      480 Jan  1 16:50 .
+drwxrwxrwt  25 root    wheel      800 Jan  1 16:50 ..
+-rw-r--r--   1 runner  wheel    73154 Jan  1 16:45 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel        4 Jan  1 16:47 fine.txt
+-rw-r--r--   1 runner  wheel   197480 Jan  1 16:38 foto-incrocio-aggiungi_il_burro.jpg
+-rw-r--r--   1 runner  wheel   189480 Jan  1 16:20 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel   221633 Jan  1 16:41 foto-scimmia-1-0.jpg
+-rw-r--r--   1 runner  wheel   208708 Jan  1 16:41 foto-scimmia-1-2.jpg
+-rw-r--r--   1 runner  wheel   288377 Jan  1 16:45 foto-scimmia-1-20.jpg
+-rw-r--r--   1 runner  wheel   415074 Jan  1 16:45 foto-scimmia-1-22.jpg
+-rw-r--r--   1 runner  wheel   217277 Jan  1 16:40 foto-sordo-1.jpg
+-rw-r--r--   1 runner  wheel   245859 Jan  1 16:41 foto-sordo-2.jpg
+-rw-r--r--   1 runner  wheel       37 Jan  1 16:19 prove.txt
+-rw-r--r--   1 runner  wheel     1561 Jan  1 16:47 robot.log
+-rw-r--r--   1 runner  wheel  1581331 Jan  1 16:49 spia.log
