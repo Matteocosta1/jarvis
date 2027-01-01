@@ -1,40 +1,40 @@
-532.1705 F 52
-532.2646 F 80
-532.3944 F 110
-532.4810 F 63
-532.5839 F 83
-532.6779 F 75
-532.7772 F 74
-532.8523 F 51
-532.9357 F 67
-533.1088 F 157
-533.3838 F 200
-533.6283 F 209
-533.6283 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-533.7087 F 80
-533.8347 F 99
-533.9173 F 59
-533.9952 F 52
-534.1297 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Workshop","fermo":226,"giro":14,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"bordo-sx · bordo-dx · tocco 123,289 · «apri il workshop» · scorre↓","tab":true,"voci":0}
-534.1383 F 47
-534.1382 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1010 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-534.2672 F 66
-534.3848 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-534.6249 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (151.3333282470703, 620.0) dentro false foglio false stato 0
-534.6249 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (151.3333282470703, 620.0) dentro false foglio false stato 0
-534.5479 T giu 151.3 620.0 arrivato 534.6258
-534.6286 F 115
-534.7516 F 123
-534.8479 T su 151.3 300.0 arrivato 534.8613
-534.8614 M 5
-534.8683 F 117
-535.5172 F 126
-535.5172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezGitHub n1 accGitHub navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-535.6212 F 52
-535.7891 F 51
-535.9673 F 67
-535.9673 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezGitHub n1 accGitHub navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-536.0443 F 47
-536.1481 F 104
-536.2370 F 89
-536.3839 F 147
+604.4876 T giu 166.0 708.3 arrivato 604.5073
+604.5543 T su 166.0 708.3 arrivato 604.5676
+604.5677 M 0
+605.6519 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (253.0, 620.0) dentro false foglio false stato 0
+605.6520 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (253.0, 620.0) dentro false foglio false stato 0
+605.6474 T giu 253.0 620.0 arrivato 605.6524
+605.9474 T su 253.0 300.0 arrivato 605.9510
+605.9510 M 13
+606.5698 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (390.0, 212.3333282470703) dentro true foglio false stato 0
+606.5700 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (390.0, 212.3333282470703) dentro false foglio false stato 0
+606.5620 T giu 390.0 212.3 arrivato 606.5711
+606.5719 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P-0.00 riv0.00 ks0 si0 fa105,230
+606.5844 G fascia -1 comincia? t (-26.666671752929688, 0.0) translation (-16.666671752929688, 0.0) v (-1600.0003051772364, 0.0) lavoro false
+606.6018 G fascia -1 stato 1 t (-57.66667175292969, 0.0) v (-1652.0002441421275, 0.0) fatto false
+606.6050 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 acc navnormale bor0.00 P-0.00 riv0.00 ks0 si0 fa105,230
+606.6593 G fascia -1 stato 2 t (-132.33334350585938, 0.0) v (-1786.6666870133436, 0.0) fatto true
+606.6597 G fascia -1 stato 2 t (-132.33334350585938, 0.0) v (-1786.6666870133436, 0.0) fatto true
+606.6598 F 55
+606.6924 G fascia -1 stato 2 t (-218.6666717529297, 0.0) v (-1712.6667175290877, 0.0) fatto true
+606.7014 G fascia -1 stato 2 t (-259.6666717529297, 0.0) v (-2563.9998779249527, 0.0) fatto true
+606.7287 T su 130.3 212.3 arrivato 606.7516
+606.7517 M 5
+606.7519 G fascia -1 stato 3 t (-259.6666717529297, 0.0) v (-2563.9998779249527, 0.0) fatto true
+606.7672 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 acc navnormale bor0.00 P-0.00 riv0.00 ks0 si0 fa105,230
+606.9844 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 acc navnormale bor0.00 P-0.00 riv0.00 ks0 si0 fa0,230
+607.8066 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (351.0, 76.0) dentro false foglio false stato 0
+607.8067 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (351.0, 76.0) dentro false foglio false stato 0
+607.7944 T giu 351.0 76.0 arrivato 607.8156
+607.8611 T su 351.0 76.0 arrivato 607.8688
+607.8689 M 0
+607.8733 F 51
+607.8733 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx350.17 dt1 ds6 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 acc navnormale bor0.00 P-0.00 riv0.00 ks0 si0 fa0,230
+608.1873 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (351.0, 76.0) dentro false foglio false stato 0
+608.1875 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (351.0, 76.0) dentro false foglio false stato 0
+608.1712 T giu 351.0 76.0 arrivato 608.1893
+608.2378 T su 351.0 76.0 arrivato 608.2511
+608.2511 M 0
+608.2517 P dock6
+608.2523 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 acc navnormale bor0.00 P-0.00 riv0.00 ks0 si0 fa0,230
+608.5451 F 77
