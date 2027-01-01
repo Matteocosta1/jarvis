@@ -56,3 +56,27 @@
 585.0520 R pagina ferma dopo in cima: 586 ms, da -81 a 0 di 607
 585.1772 I isola del Workshop: senza gettone
 585.2097 E {"frase":"crea un sito col listino delle serigrafie","ms":157,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+616.6324 E {"ferma-ms":151,"lavoro":"e","ok":true,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Non finita"],"prova":"ws-segui","secondi":31}
+619.0164 R pagina ferma dopo in cima: 687 ms, da -94 a 0 di 739
+620.1286 E {"ok":true,"passi":["Capisco","Codice","Prova","Correggo 1 di 3","Prova","Non finita"],"presa":true,"prova":"ws-non-finita"}
+621.3220 E {"dove":"26,383 109×26","ferma-ms":118,"ok":true,"prova":"ws-tocco","tasto":"ORBITA"}
+624.8639 E {"dove":"257,383 109×26","ferma-ms":71,"ok":true,"prova":"ws-tocco","tasto":"ESPLOSO"}
+628.5623 E {"dove":"141,383 109×26","ferma-ms":63,"ok":true,"prova":"ws-tocco","tasto":"FUCINA"}
+635.6458 E {"aperta":true,"ok":true,"prova":"ws-fucina-prove"}
+637.1742 I isola del Workshop: senza gettone
+637.6244 E {"dove":"199,759 180×39","ferma-ms":255,"ok":true,"prova":"ws-tocco","tasto":"Correggi"}
+653.0605 E {"ok":true,"prova":"ws-correggi"}
+664.1598 E {"dove":"263,756 59×52","ferma-ms":114,"ok":true,"prova":"ws-tocco","tasto":"Pubblica"}
+664.9905 E {"frase":"JARVIS: «3 prove non passano: «SCHERMO», «TOCCO» e «Somma due lotti». La metto online lo stesso, Sir?»","ok":true,"prova":"ws-pubblica-storta"}
+666.4821 E {"dove":"12,759 180×39","ferma-ms":146,"ok":true,"prova":"ws-tocco","tasto":"No"}
+666.4828 E {"ok":true,"prova":"ws-non-pubblicata"}
+667.6928 E {"dove":"305,59 76×44","ferma-ms":144,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+670.0734 R pagina ferma dopo in cima: 689 ms, da -168 a 0 di 577
+670.1775 I isola del Workshop: senza gettone
+670.2132 E {"frase":"crea un sito vetrina per le tele","ms":137,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+686.7986 E {"ferma-ms":155,"lavoro":"f","ok":true,"passi":["Capisco","Codice","Da provare"],"prova":"ws-segui","secondi":16}
+688.9500 R pagina ferma dopo in cima: 584 ms, da -69 a 0 di 813
+689.3207 E {"ok":true,"passi":["Capisco","Codice","Da provare"],"presa":true,"prova":"ws-da-provare"}
+693.6503 R pagina ferma dopo trascinata: 1862 ms, da 292 a 501 di 813
+695.5341 I isola del Workshop: senza gettone
+696.0983 E {"dove":"303,711 62×22","ferma-ms":192,"ok":true,"prova":"ws-tocco","tasto":"Prova Vetrina"}
