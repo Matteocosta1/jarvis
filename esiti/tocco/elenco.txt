@@ -1,5 +1,5 @@
-total 129680
-drwxr-xr-x  265 runner  wheel    8480 Jan  1 12:30 .
+total 130176
+drwxr-xr-x  266 runner  wheel    8512 Jan  1 12:31 .
 drwxrwxrwt   17 root    wheel     544 Jan  1 12:06 ..
 -rw-r--r--    1 runner  wheel    7417 Jan  1 12:22 controllo-blocchi.txt
 -rw-r--r--    1 runner  wheel  189699 Jan  1 12:07 foto-inizio.jpg
@@ -110,6 +110,7 @@ drwxrwxrwt   17 root    wheel     544 Jan  1 12:06 ..
 -rw-r--r--    1 runner  wheel  260465 Jan  1 12:30 foto-tocca-github-20.jpg
 -rw-r--r--    1 runner  wheel  261902 Jan  1 12:30 foto-tocca-github-21.jpg
 -rw-r--r--    1 runner  wheel  261036 Jan  1 12:30 foto-tocca-github-22.jpg
+-rw-r--r--    1 runner  wheel  250364 Jan  1 12:31 foto-tocca-github-35.jpg
 -rw-r--r--    1 runner  wheel  263889 Jan  1 12:29 foto-tocca-github.jpg
 -rw-r--r--    1 runner  wheel  277121 Jan  1 12:07 foto-tocca-impostazioni-1.jpg
 -rw-r--r--    1 runner  wheel  277035 Jan  1 12:07 foto-tocca-impostazioni-10.jpg
@@ -263,4 +264,4 @@ drwxrwxrwt   17 root    wheel     544 Jan  1 12:06 ..
 -rw-r--r--    1 runner  wheel  204427 Jan  1 12:10 foto-tocca-spesa.jpg
 -rw-r--r--    1 runner  wheel      16 Jan  1 12:04 prove.txt
 -rw-r--r--    1 runner  wheel     696 Jan  1 12:28 robot.log
--rw-r--r--    1 runner  wheel  944819 Jan  1 12:30 spia.log
+-rw-r--r--    1 runner  wheel  978152 Jan  1 12:31 spia.log

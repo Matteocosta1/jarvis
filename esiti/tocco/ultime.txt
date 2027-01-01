@@ -1,40 +1,40 @@
-1620.2459 F 95
-1620.2338 T su 309.7 413.0 arrivato 1620.3219
-1620.3220 M 0
-1620.3234 P tick
-1620.3558 F 110
-1620.5270 F 120
-1620.6673 F 111
-1620.7859 F 77
-1620.8910 F 62
-1621.0545 F 70
-1621.2409 F 105
-1621.3504 F 50
-1621.4044 F 48
-1621.5839 F 180
-1621.6643 E {"arrivato":true,"chieste":0,"davanti":"GitHub","detti":0,"dove":"290,394 38×38","fermo":119,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"github","tasto":"Shazam","tipo":9,"tolte":1}
-1621.7251 F 58
-1621.9010 F 176
-1622.0172 F 50
-1622.0363 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (328.6666564941406, 450.3333282470703) dentro false foglio false stato 0
-1622.0364 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (328.6666564941406, 450.3333282470703) dentro false foglio false stato 0
-1622.0329 T giu 328.7 450.3 arrivato 1622.0370
-1622.0996 T su 328.7 450.3 arrivato 1622.1277
-1622.1280 M 0
-1622.1296 P tick
-1622.1345 F 63
-1622.6273 F 493
-1622.6273 B 337 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < libxpc.dylib`_xpc_pipe_mach_msg < libxpc.dylib`_xpc_send_serializer < libxpc.dylib`_xpc_pipe_simpleroutine < libsystem_trace.dylib`___os_activity_stream_reflect_block_invoke_3 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_block_invoke_direct < libdispatch.dylib`dispatch_block_perform < libsystem_trace.dylib`_os_activity_stream_reflect < libsystem_trace.dylib`_os_log_impl_stream < libsystem_trace.dylib`_os_log_impl_flatten_and_send < libsystem_trace.dylib`_os_log < libsystem_trace.dylib`_os_log_impl < UIAccessibility`_UIAccessibilityBroadcastNotificationFunction < SwiftUI`$s7SwiftUI29AccessibilityCoreNotificationPAAE4postyyF < SwiftUI`$s7SwiftUI17AccessibilityNodeC33scheduleNotifyForAttachmentChange33_2F6327E72581B7F866C81F7546545BE8LL4from2toyAA0cH0V_AISgtFyyScMYccfU_ < SwiftUI`$sIeg_IeyB_TR < libdispatch.dylib`_dispatch_call_block_and_release < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_main_queue_drain.cold.7 < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1005a13d4 < 0x1006aab98
-1622.6273 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1622.7172 F 50
-1622.8716 F 121
-1622.9509 F 79
-1623.0177 F 49
-1623.1799 F 94
-1623.2800 F 74
-1623.3522 F 51
-1623.4245 F 72
-1623.5303 F 106
-1623.6608 F 130
-1623.7913 E {"arrivato":true,"chieste":1,"davanti":"-","detti":2,"dove":"309,431 38×38","fermo":492,"foglio":"","fuori":false,"nuove":18,"ok":true,"prova":"tocca","rumori":1,"sez":"github","tasto":"Foto","tipo":9,"tolte":55}
-1623.9839 F 82
+1699.4005 F 76
+1699.5839 F 167
+1699.7211 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (312.3333282470703, 396.0) dentro false foglio false stato 0
+1699.7214 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (312.3333282470703, 396.0) dentro false foglio false stato 0
+1699.6858 T giu 312.3 396.0 arrivato 1699.7245
+1699.7273 F 66
+1699.7525 T su 312.3 396.0 arrivato 1699.7679
+1699.7679 M 0
+1699.7683 P tick
+1699.7735 F 46
+1699.9008 F 66
+1700.3014 F 54
+1700.3512 F 50
+1700.9343 F 177
+1701.1175 F 149
+1701.4018 F 71
+1701.4942 E {"arrivato":true,"chieste":0,"davanti":"GitHub","detti":0,"dove":"257,383 109×26","fermo":66,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"github","tasto":"PULSAR","tipo":9,"tolte":1}
+1701.4966 F 59
+1701.5547 F 58
+1701.7172 F 163
+1701.8383 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (103.66665649414062, 459.0) dentro false foglio false stato 0
+1701.8385 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (103.66665649414062, 459.0) dentro false foglio false stato 0
+1701.8296 T giu 103.7 459.0 arrivato 1701.8407
+1701.8962 T su 103.7 459.0 arrivato 1701.9186
+1701.9188 M 0
+1701.9201 P tick
+1702.1925 F 271
+1702.1924 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1702.3086 F 116
+1702.4136 F 63
+1702.5785 F 165
+1702.7289 F 76
+1702.8458 F 53
+1702.9006 F 55
+1702.9780 F 77
+1703.1841 F 132
+1703.3371 E {"arrivato":true,"chieste":1,"davanti":"-","detti":2,"dove":"16,435 175×48","fermo":270,"foglio":"","fuori":false,"nuove":19,"ok":true,"prova":"tocca","rumori":1,"sez":"github","tasto":"A che punto siamo?","tipo":9,"tolte":51}
+1703.4589 F 91
+1703.5674 F 64
+1703.6210 F 54
