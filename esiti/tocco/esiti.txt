@@ -125,3 +125,13 @@
 1776.7507 I volo Sentinella dietro 1.6: davanti Sentinella
 1781.3923 E {"accese":"Meteo","attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
 1782.0422 I volo Sentinella chiusa 1.6: davanti Sentinella
+1786.7010 E {"accese":"","attesa":1.6000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+1786.8276 I volo Sentinella sua 1.6: davanti Sentinella
+1791.4714 E {"accese":"Meteo","attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+1793.3001 I finita volo in 409.4 s, fotogrammi 13182
+1793.3004 I prova detta
+1811.9929 E {"accesa":true,"attesa":2.5,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"app"}
+1819.6270 E {"accesa":true,"attesa":0.050000000000000003,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"app"}
+1826.8722 E {"accesa":true,"attesa":0.29999999999999999,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"app"}
+1835.5532 E {"accesa":true,"attesa":1.6000000000000001,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"app"}
+1842.4713 E {"accesa":true,"attesa":0.050000000000000003,"davanti":"-","foglio":false,"modo":"chiusa","ok":true,"prova":"detta","resta":false,"sez":"app"}
