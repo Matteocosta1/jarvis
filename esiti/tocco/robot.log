@@ -1,0 +1,12 @@
+475.069 neutro XCUIApplicationProcess waitForQuiescenceIncludingAnimationsIdle:isPreEvent: v24@0:8B16B20
+475.076 neutro XCUIApplicationProcess waitForQuiescenceIncludingAnimationsIdle:usingActivity:isPreEvent: v28@0:8B16B20B24
+475.102 neutro XCUIApplication _waitForQuiescence v16@0:8
+475.111 neutro XCUIApplication _waitForQuiescenceAsPreEvent: v20@0:8B16
+475.200 neutro XCAXClient_iOS waitForQuiescenceOnAllForegroundApplicationsAsPreEvent: v20@0:8B16
+475.203 neutralizzati 5
+475.224 lancio l'app
+479.283 app lanciata
+489.916 avviso «“Jarvis” Would Like to Send You Notifications» → Allow in 264,506
+497.918 avviso «“Jarvis” Would Like to Access the Camera» → Allow in 264,506
+517.772 avviso «“Jarvis” Would Like to Access Speech Recognition» → Allow in 264,538
+519.693 avviso «“Jarvis” Would Like to Access the Microphone» → Allow in 264,498
