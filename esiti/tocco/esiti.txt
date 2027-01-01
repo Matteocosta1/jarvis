@@ -238,3 +238,11 @@
 2648.0440 E {"attesa":"app","attiva":true,"chi":"app","con":"spesa","davanti":"Ricordi","fermo":324,"frase":"vai in traccia","ok":true,"prova":"incrocio","resta":"Ricordi","si":"","stato":""}
 2650.3794 E {"attesa":"app","attiva":true,"chi":"app","con":"-","davanti":"-","fermo":166,"frase":"non ora","ok":true,"prova":"incrocio","resta":"-","si":"","stato":""}
 2662.8548 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"-","fermo":136,"frase":"togli tutto","ok":true,"prova":"incrocio","resta":"-","si":"","stato":""}
+2667.3880 E {"attesa":"app","attiva":true,"chi":"app","con":"spesa","davanti":"-","fermo":186,"frase":"togli tutto","ok":true,"prova":"incrocio","resta":"-","si":"","stato":""}
+2667.3891 I finita incroci in 250.7 s, fotogrammi 42372
+2667.3893 I prova scimmia-1
+2669.6107 R dita mai arrivate (1)
+2687.6815 E {"attiva":true,"casa":true,"chiudi":false,"davanti":"-","fermo":959,"giro":0,"libero":true,"modo":"normale","ok":false,"prova":"scimmia","storia":"«quella di prima» · scorre↑ · bordo-dx · «apri GitHub»✗ · «scendi»✗ · «apri i ricordi»✗ · bordo-sx · dal-basso · «mostra le icone»✗","tab":true,"voci":0}
+2688.8526 R dita mai arrivate (2)
+2707.2031 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Spesa","fermo":285,"giro":1,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"bordo-sx · «apri la spesa» · dal-basso · tocco-chiudi · bordo-sx","tab":false,"voci":0}
+2719.3394 E {"attiva":true,"casa":true,"chiudi":false,"davanti":"-","fermo":1410,"giro":2,"libero":true,"modo":"normale","ok":false,"prova":"scimmia","storia":"«apri Supabase»✗ · «torna alla home»✗ · «torna alla home»✗ · «in fondo»✗ · «apri l'archivio»✗ · tocco-chiudi · «apri il cuore»✗ · «apri il satellite»✗","tab":false,"voci":0}
