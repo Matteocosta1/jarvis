@@ -5775,3 +5775,76 @@ Le risposte sono quelle vere del server coi loro tempi (`racconta.mjs`), le dita
 - **Controllo di GitHub:** giro 53077134331, commit `97b68c94`, verde alle 03:55, 16 minuti, 0 errori, 0 avvisi del codice.
 - **Il laboratorio acceso per tutti i progetti** e la telefonata «lavoro finito» accesa (1 gen, 03:56): `jarvis_cache` «workshop_prove» = `{"accese": true}`, `jarvis_chiamate_voci` «workshop» = vero. Erano spente dal 30 dicembre, in attesa della build.
 - **Costo:** 0 $ (repository pubblico). Crediti API: niente per questa voce; 1,14 $ le prove vere del laboratorio e 0,445 $ il cervello 347, il 31.
+
+## 1 gen 2027, 11:47–22:40 · 16.0 (1) · CONFLITTI FRA VOCE, DITO E SEZIONI, E L'APP PIÙ LEGGERA (il signore, 11:47: «ti e stato chiesto di trovare altri errori sicuri e correggerli con la "massima competenza" e consegnando solo quando hai la reale soluzione / quindi cerca conflitti ed errori, nuovamente sui comandi touch provando con macchine virtuali e robot, conflitti fra comandi vocali ed interazioni fra sezioni e possibili bug / controlla anche la nuova build e cerca di rendere tuttopiu fluido e piu veloce»; 11:50, sul numero: «restano nella 1»)
+**Il numero:** la 16.0 (1) delle 3:55 (`97b68c94`) non è mai stata caricata. Questa la sostituisce, con lo stesso numero: commit `571e1731`, controllo di GitHub 53194822927.
+
+**A · Il più serio: una cosa fatta che l'app non registrava** (trovato dal robot, su tutti e due gli iOS)
+- **Cosa succedeva.** Con lo schermo molto occupato (una sezione pesante che si apre) e un altro comando o un altro tocco nello stesso attimo, SwiftUI salta l'azione di un `.onChange` («tried to update multiple times per frame») e non la ripete più. Visto in tre modi: una sezione chiusa restava davanti, e da lì «Chiudi» non faceva più niente (per la schermata era già chiusa);
+  con una sezione aperta le icone di JARVIS sotto continuavano a prendere il dito; una sezione chiesta a voce non si apriva, e poi nemmeno richiedendola.
+- **Quanto spesso, sull'iPhone virtuale col suo iOS 18.6:** in 102 giri di dita, voce e chiusure a caso la ronda (qui sotto) è servita 30 volte, e sette volte davanti sarebbe rimasta la sezione sbagliata. Su iOS 27, prima della correzione, due intervalli di 21 e 6 secondi in cui si perdeva tutto. Il telefono vero è molto più svelto di un Mac virtuale: lì deve essere raro; può spiegare qualche «non risponde» che non si riesce a rifare, ma sul telefono vero non è misurato.
+- **La soluzione:** `seCambia` (`PaginaPiena.swift`), lo stesso `.onChange` con una ronda: il `body` gira anche quando l'azione è saltata, e lì si vede che l'ultimo valore detto non è quello di adesso. Se un attimo dopo è ancora così (due occhiate, a 40 millesimi) l'azione la fa girare lei, una volta sola, dall'ultimo valore detto a quello di adesso.
+  È al posto di `.onChange` dove lo stato non può restare indietro (108 punti, più le 26 sezioni e pagine che si fermano andando dietro): chi sta davanti e chi dietro, di chi sono le dita, le due tab, il microfono delle sezioni, le richieste a voce e da fuori, DETTA, il blocco del Browser, la scritta dell'avvio. `compitoPer` fa lo stesso per `.task(id:)` (il vetro della tab alta e quello della chat). Dove non serve è rimasto com'era.
+- **Le richieste sono un conto che sale** (`repartiChiesti`, `chiudiChiesto`), non più un valore che la schermata legge e azzera: azzerarlo era già un secondo cambio nello stesso fotogramma. Uguale al polso (`richieste`, in `JarvisOrologio 2.swift`).
+- **Dopo la correzione** (stesse prove): su iOS 18.6 mai più di 1,5 secondi fuori pari, cioè il tempo che il Mac virtuale resta fermo ad aprire una sezione pesante; su iOS 27 mai più di 2,5. Due o tre richieste nello stesso attimo: 40 su 40 su iOS 18.6 e su iOS 27. Le sezioni col microfono chiuse o mandate dietro mentre si accendono: 60 su 60 su tutti e due (punto C 9).
+
+**B · La voce: ogni frase con ogni sezione davanti** (banco nuovo `tools/controlli/incroci`, il codice vero, 5.182 combinazioni; poi 50 dette nell'app vera dal robot)
+1. **Una sezione rubava le frasi alle altre.** Le azioni col valore libero («apri *», «vai in *», «mostrami *») prendevano tutto: con la Posta davanti «vai in fondo» cercava una cartella «fondo», con il Telefono «apri la mappa» restava lì, con la Spesa «aggiungi un evento» finiva in lista,
+   con Supabase «ultime notizie» cambiava il periodo degli errori. Ora ogni azione così ha la sua prova (`AzioneRegia.solo`): la frase è sua solo se nomina una cosa che c'è davvero (una cartella, una pagina, un luogo, una serata, un repository).
+2. **Una cosa della sezione davanti se la prendeva l'app di Apple o il cervello:** «apri la posta in arrivo» apriva Mail, «indietro» con un repository aperto chiudeva GitHub, «apri la rubrica» da fuori apriva la tastiera, «chiamate recenti» andava al cervello.
+3. **«Sì, mandala», «va bene», «annulla» con qualcosa che aspetta il sì** andavano alla sezione davanti (con la Spesa mandavano la lista su WhatsApp). Ora sono di quello che aspetta, chiunque l'abbia preparato, app o cervello.
+4. **Una richiesta scambiata per il testo di un messaggio:** «rispondi alla mail di Marco», «scrivile un messaggio d'auguri», «rispondi tu» preparavano un messaggio con quelle parole dentro.
+5. **«Jarvis, apri la spesa» detto col nome e la virgola** passava per due comandi in fila e andava al cervello: più lento, e a pagamento.
+6. **Verbi e nomi che mancavano:** «riapri…», «apri la mappa», «i file», «i documenti», «la fotocamera», «gli incassi», «il rullino», «le app»: prima andavano al cervello.
+7. **Nel Profiler** «vai al meteo» faceva partire il profilo e «apri le foto» scattava; **nel Trainer** «metti in pausa la musica» fermava la serie; **negli Occhi** «registra l'appuntamento» registrava un video, e «leggi questo», «cosa c'è scritto?» leggevano l'ultimo messaggio invece di guardare.
+   «Guidami passo passo» e «come vado vestito?» aprivano la mappa. «Spegni la Sentinella» con un'altra davanti chiudeva quella davanti.
+8. **Pagate e buttate:** a ogni «non ora», «niente notifiche», «spegni il microfono», «rifammi vedere» partiva lo stesso la risposta anticipata del cervello.
+9. **Nel Trainer, nello Scanner, nel Profiler e nell'Interprete «Jarvis, apri la musica» cadeva nel vuoto** (la Sentinella e il Wiretap lo passavano già). Ora la sezione va dietro, viva, come da ogni altra parte.
+10. **«Chiudi tutto» e «protocollo notte» non chiudevano l'Interprete** con la lingua scelta.
+
+**C · Sezioni aperte, chiuse o mandate dietro al volo** (banco nuovo `tools/controlli/lampo`: le funzioni vere con fotocamera, microfono, voce e musica finti coi loro tempi, chiuse in ogni momento: 1.556 prove; rimessi gli errori uno per volta, visti tutti)
+1. **La Sentinella chiusa mentre la fotocamera partiva** si accendeva lo stesso e restava a sorvegliare, con gli allarmi, a schermata chiusa.
+2. **L'Interprete aperto senza scegliere la lingua e chiuso** lasciava sordo il «Jarvis» in attesa fino a 50 secondi; chiuso mentre traduceva, parlava e riapriva il microfono.
+3. **Shazam chiuso mentre ascolta** teneva il microfono fino a 12 secondi, e la canzone trovata partiva da sola. Anche al polso: la canzone partiva sul telefono.
+4. **Trainer, Musica, Occhi:** chiusi al volo, la voce, il brano o l'aggancio arrivavano dopo.
+5. **Una sezione col microfono mandata dietro mentre si apriva** lo prendeva da lì: sentivano in due.
+6. **Tradurre o riconoscere dalla tab alta:** il «Jarvis» in attesa ascoltava insieme.
+7. **DETTA restava acceso con la sezione dietro** (Messaggi, Workshop, Obiettivi, GitHub, Studio) o sotto un progetto appena aperto: JARVIS non sentiva più, lo schermo non si spegneva, e toccando il reattore diceva «Il microfono è del Wiretap che registra». E un DETTA fermato col Wiretap che registra dietro gli spegneva il microfono per un secondo.
+8. **La mia voce:** lasciata a metà, la registrazione finiva da sola venti secondi dopo e l'impronta fatta con quattro parole prendeva il posto di quella buona. Lasciata aperta dietro, JARVIS restava senza microfono.
+9. **Chiusa entro un secondo dall'apertura, una sezione col microfono lo accendeva lo stesso,** a sezione già scesa (Scanner, Interprete, Trainer). SwiftUI tiene viva una sezione chiusa finché non è scesa, e il suo avvio andava avanti: una sezione chiusa resta viva circa un secondo su iOS 18.6, fino a tre su iOS 27. Ora una sezione che non è più fra le aperte non accende niente (`OrecchioComandi.eChiusa`).
+   Alle 18 i no di questa prova erano stati letti male («è l'audio del Mac virtuale»): col codice corretto sono spariti tutti, 60 su 60. E il Profiler chiuso mentre la fotocamera parte non fa più il suo suono da chiuso.
+
+**D · Più leggera**
+- **Otto sezioni chiuse restavano in memoria** finché l'app era aperta (Trainer, Interprete, Profiler, Scanner, Sentinella, Wiretap, Workshop, Obiettivi), con l'audio, la fotocamera e i dati. Contate sull'iPhone virtuale dopo una settantina di aperture: 51 orecchi, 13 Interpreti, 12 Trainer ancora vivi; e ogni apertura del Workshop ne lasciava uno.
+  La causa: una funzione messa dentro un oggetto della sezione tiene la sezione, e la sezione tiene l'oggetto. Ora alla chiusura si lasciano andare (`congeda`). Ricontate sullo stesso iPhone, con la build definitiva e 200 prove (giri 53200331128 e 53200346560): zero orecchi, zero Interpreti, zero Trainer, zero Workshop. Dei Wiretap ne restavano 29 e degli Obiettivi 10: ora uno e uno, l'ultima sezione Obiettivi aperta, e non si sommano più.
+- **Il Meteo la prima volta:** la libreria di Apple Meteo si carica da dietro cinque secondi dopo l'avvio. Sull'iPhone virtuale con iOS 27 il fermo più lungo all'apertura scende da 2.911 a 367 millesimi; il Briefing da 610 a 439 (il calendario di iOS si apre da dietro).
+- **Shazam:** il tocco sul logo e la fine dell'ascolto non aspettano più l'audio sul filo dello schermo.
+- **Satellite e Traccia lasciati aperti dietro** si ridisegnavano di continuo col telefono in mano (la bussola, ogni 2 gradi). Ora la bussola gira solo davanti, e nel Satellite, che non la usa, mai.
+- **La ruota delle icone** non fa più rifare i conti allo schermo a ogni apertura.
+- **A riposo** (misurato dal robot, sezione per sezione, per cinque secondi): zero ridisegni in tutte, tranne il Satellite, che gira apposta. E con 14 sezioni aperte dietro: zero.
+
+**E · Le prove (0 $: repository pubblico)**
+- **Il robot su iOS 18.6, il suo** (giri 53158994359, 53164891379, 53164910573, 53164930194): ogni tasto di 37 sezioni (264 tasti diversi, 443 tocchi), 50 frasi con un'altra sezione davanti, 60 aperture chiuse o mandate dietro fra 0,1 e 2,5 secondi, 136 giri di dita, bordi, voce e chiusure a caso. Nessuna sezione rimasta davanti per sbaglio, nessun dito preso da sotto.
+- **Su iOS 27** (giri 53158994359 e 53181165418): le stesse frasi, aperture e richieste, più 68 giri a caso. Uguale.
+- **Col codice esatto della build:** su iOS 27 (giro 53191374651) microfoni al volo 60 su 60 e DETTA 14 su 16; su iOS 18.6 (giri 53200346560 e 53200331128) microfoni al volo 60 su 60, aperture 34 su 34, richieste insieme 40 su 40, DETTA 14 su 16, incroci 50 su 50. I due no di DETTA sono sempre gli stessi: gli Obiettivi coi dati finti, che non ne hanno da aprire. Fra gli incroci uno è segnato no in tutti i giri, «aggiungi il burro»: la frase va dove deve, è il server finto che non scrive la spesa.
+  Nei due giri su iOS 18.6 la ronda di `seCambia` è servita 57 volte: azioni che SwiftUI aveva saltato, rifatte. Nessuna chiusura improvvisa.
+- **Orologio** (giro 53166344461): compila, e le 29 schermate si aprono e si chiudono tutte su watchOS 27 (casse da 44 e 40) e su watchOS 11.5, il suo (Apple Watch SE, due giri da 44 e uno da 40): zero storte. Aperte e chiuse di corsa, due di fila, chiusa e riaperta: giuste. Dopo tre giri svelti la memoria resta fra 55 e 57 MB.
+- **Sul codice, senza telefono:** `tutto.sh` tutto verde, coi due banchi nuovi (`incroci` 5.182, `lampo` 1.556) e due ricerche nuove nel giro dei difetti (`cambi`, `resta`); voce 1.139, gesti 14.066. Rimessi otto errori uno per volta (sei in `seCambia`, due nell'orecchio): presi tutti.
+- **Tre volte l'app sull'iPhone virtuale con iOS 18.6 si è chiusa da sola** (giri 53142631615, 53164891379, 53191374651), sempre nello stesso punto: una sezione accende il microfono, l'audio del Mac virtuale è fermo, e dopo una decina di secondi senza risposta è iOS a chiudere l'app («RPC timeout» in `AURemoteIO`).
+  Letti i tre rapporti filo per filo: nel simulatore il servizio audio gira dentro l'app e aspetta la scheda audio del Mac (`AwaitIOCycle`); sul telefono vero è un altro processo, con l'audio vero. Mai successo su iOS 27. Non è una riga nostra e non c'è niente da correggere nell'app. La terza volta ha interrotto il giro di conferma: rifatto con la stessa app.
+- **I no del robot, letti uno per uno:** «apri» e «chiudi» nello stesso millesimo (l'apertura vince: è un solo istante, non si può dire quale viene prima); due prove sugli Obiettivi coi dati finti, che non ne hanno; i giri a caso in cui il Mac si è fermato più di 0,9 secondi (tutto al suo posto, ma la prova lo segna);
+  l'avviso dei permessi di iOS davanti; i tasti già scelti o spenti, che giustamente non cambiano niente; i «Chiudi» delle sezioni messe da parte, che il robot contava ancora.
+
+**Visto e lasciato così**
+- **Su iOS 27, chiusa una sezione col microfono già acceso e aperta subito un'altra,** quella chiusa se ne va con due o tre secondi di ritardo, e fino ad allora il microfono resta acceso anche da lei (6 volte su 33). Sul suo iOS 18.6 no: un secondo, come sempre. «Jarvis» intanto sente lo stesso. Da riguardare quando passa al 16 Pro Max (dossier, sezione 11, C bis).
+- **Accendere il microfono di una sezione** (`OrecchioComandi.accendi`) passa dal filo dello schermo: iOS 27 lo segnala («AVAudioSession Hang Risk»). Sul Mac virtuale costa da 0,3 secondi in su; sul telefono vero non è misurato, e quello è il cuore dell'ascolto: non si tocca senza una misura.
+- **Il primo Satellite, il primo Browser, il primo LiDAR** costano quello che costano a iOS (mappe, pagine web, grafica 3D): non c'è codice nostro in mezzo.
+- **La notte scorsa le lamentele di SwiftUI sul 18.6 le avevo lette come innocue** (voce qui sopra). Non lo erano: erano la stessa causa del punto A, vista dal lato meno grave.
+- **Le notifiche di stamattina sul suo telefono** non sono di JARVIS: le manda l'app delle serate (`notifiche_coda`), che ha la sua chat.
+
+**Il resto della consegna**
+- **Mockup** «JARVIS Avvio»: non toccato, resta `1798766697-8779`. Sono correzioni interne (microfoni, tempi, a chi va una frase): nessuna schermata, nessun suono e nessuna animazione sono cambiati.
+- **Server:** niente pubblicato. Database solo letto.
+- **Controllo di GitHub:** giro 53194822927, commit `571e1731`, verde alle 21:45, 20 minuti, 0 errori, 0 avvisi del codice.
+- **Costo:** 0 $ (repository pubblico), crediti API: niente.
+- **Due proposte, coi numeri, da decidere lui** (dossier, sezione 11): la risposta anticipata anche nelle pause a metà frase, e la misura delle aperture delle sezioni sul suo telefono.
