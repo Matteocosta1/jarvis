@@ -417,6 +417,8 @@ struct AppAperta: View {
         .onChange(of: dettatura.testo) { _, nuovo in if sente { detto = nuovo } }
         .onAppear { registraTorna() }
         .onChange(of: dietro) { registraTorna() }
+        // 1 gen 2027: VOCE senza ancora una parola non resta in ascolto da dietro (con una frase già detta finisce da sé, 1,4 s)
+        .chiudiFoglioDietro { if sente, detto.isEmpty { chiudiFoglio() } }
         .onDisappear {
             if AppAperta.tornaDi == mio { AppAperta.torna = nil; AppAperta.tornaDi = nil }
             dettatura.ferma()

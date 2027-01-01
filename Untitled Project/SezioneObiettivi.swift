@@ -221,6 +221,7 @@ struct VistaObiettivi: View {
             }
         }
         .onDisappear { dettatura.ferma() }
+        .chiudiFoglioDietro { dettatura.ferma() }                     // 1 gen 2027: come i Messaggi
         .onChange(of: dettatura.testo) { _, nuovo in
             guard dettatura.attivo else { return }
             desc = (baseDettatura + " " + nuovo).trimmingCharacters(in: .whitespaces)
@@ -310,7 +311,7 @@ struct VistaObiettivi: View {
     /// CREA: la regola capita e il costo prima di partire (proponiObi del mockup); «Avvia» salva e fa il primo giro.
     private func capisci(_ testo: String) async {
         guard !lavoro else { return }                  // un secondo Crea mentre capisce il primo non spende due volte
-        if dettatura.attivo { dettatura.ferma() }
+        dettatura.ferma()                              // 1 gen 2027: anche se DETTA si stava ancora accendendo
         let d = testo.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !d.isEmpty else { scrive = true; return }
         scrive = false
@@ -398,7 +399,7 @@ struct VistaObiettivi: View {
     }
 
     private func apriObiettivo(_ id: Int) {
-        if dettatura.attivo { dettatura.ferma() }
+        dettatura.ferma()
         scelto = id
         aperto = id
     }
@@ -577,6 +578,7 @@ struct PaginaObiettivo: View {
             if PaginaObiettivo.tornaDi == mio { PaginaObiettivo.torna = nil; PaginaObiettivo.tornaDi = nil }
             dettatura.ferma()
         }
+        .chiudiFoglioDietro { if sente, detto.isEmpty { chiudiFoglio() } }        // 1 gen 2027: VOCE senza una parola non resta in ascolto da dietro
     }
 
     private func registraTorna() {

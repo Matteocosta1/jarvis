@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """APERTE E CHIUSE AL VOLO (1 gen 2027, il signore: «interazioni fra sezioni e possibili bug»).
 Una sezione con la fotocamera o il microfono ci mette un attimo ad accendersi, a tradurre, a scaricare la voce: se in quell'attimo la si chiude o la si
-manda dietro, niente deve accendersi, parlare o ascoltare dopo. Prende le funzioni VERE di Sentinella, Interprete, Trainer, Shazam e dell'orecchio dei
-comandi, ci mette sotto una fotocamera, un microfono e una voce finti coi loro tempi, e prova tutti i momenti (gratis, pochi secondi).
+manda dietro, niente deve accendersi, parlare o ascoltare dopo. Prende le funzioni VERE di Sentinella, Interprete, Trainer, Shazam, Musica, Wiretap (e
+DETTA, che è lo stesso) e dell'orecchio dei comandi, ci mette sotto una fotocamera, un microfono e una voce finti coi loro tempi, e prova tutti i momenti (gratis, pochi secondi).
    python3 tools/controlli/lampo/prova.py
 Se si ferma, un pezzo ha cambiato nome: si aggiorna qui insieme al codice."""
 import os, pathlib, re, subprocess, sys
@@ -61,6 +61,7 @@ pezzi = {
     "ORECCHIO": prendi("ComandiVocali.swift", r"final class OrecchioComandi", ["var voluto", "var dietro", r"func vaDietro\(", r"func tornaDavanti\(", r"func avvia\(\)", r"func ferma\(\)"]),
     "MUSICA": prendi("MusicaJarvis.swift", r"final class LettoreMusica", ["var voluta", r"func ferma\(\)", r"func playPausa\(", r"func play\(\)", r"func avvia\(\)", r"func pausa\(\)", r"func metti<T: PlayableMusicItem>\(_ lista"]),
     "RICONOSCI": prendi("Musica 2.swift", r"enum Musica\b|struct Musica\b|class Musica\b", ["var corrente", "var fermata", "var inPartenza", r"func ferma\(\)", r"func riconosci\("]),
+    "WIRETAP": prendi("Wiretap.swift", r"final class Wiretap: ObservableObject", ["var partenza", "var fermataAlla", "final class Debole", "var accesi", "var unAltroAscolta", r"func avvia\(da", r"func ferma\(\)"]),
     "SHAZAM": prendi("AscoltoShazam.swift", r"final class AscoltoShazam", [r"func chiudiMicrofono\(\)"]),
 }
 m = (QUI / "Lampo.swift").read_text(encoding="utf-8")

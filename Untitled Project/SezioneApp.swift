@@ -606,6 +606,7 @@ struct VistaApp: View {
             dettatura.ferma()
             if alLavoro { officina.esco() }
         }
+        .chiudiFoglioDietro { if !daTab { dettatura.ferma() } }         // 1 gen 2027: come i Messaggi (CREA A VOCE della tab alta invece ascolta da dietro)
         .onChange(of: dettatura.testo) { _, nuovo in
             guard dettatura.attivo, !daTab else { return }          // dalla tab la frase non va nel campo CREA di qui
             desc = (baseDettatura + " " + nuovo).trimmingCharacters(in: .whitespaces)
@@ -1016,7 +1017,7 @@ struct VistaApp: View {
     private func creaApp(stanotte: Bool, detta: String? = nil, campo: Bool = true) async -> ProgettoApp? {
         // 13 dic (debug): un secondo Crea mentre parte il primo non ne costruisce due (due spese)
         guard !lavoro else { dice("Un momento, Sir: sto già creando l'altra."); return nil }
-        if dettatura.attivo { dettatura.ferma() }
+        if !daTab || dettatura.attivo { dettatura.ferma() }        // 1 gen 2027: anche se DETTA si stava ancora accendendo (prima si accendeva dopo CREA)
         let d = (detta ?? desc).trimmingCharacters(in: .whitespacesAndNewlines)
         guard !d.isEmpty else {
             dice("Cosa le costruisco, Sir? Me lo descriva qui sotto o lo detti.")
@@ -1400,6 +1401,7 @@ struct VistaApp: View {
     /// L'app pronta (o non finita: si apre lo stesso), a schermo pieno (VOCE · MODIFICA · PROVE · VERSIONI · PUBBLICA · CODICE):
     /// AppAperta.swift. `foglio`: già su quel foglio (PROVE).
     private func apri(_ a: ProgettoApp, foglio: String = "") {
+        if !daTab { dettatura.ferma() }                            // 1 gen 2027: DETTA restava in ascolto sotto il progetto
         dice("")
         foglioApri = foglio
         aperta = a
