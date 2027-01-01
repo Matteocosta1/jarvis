@@ -1444,6 +1444,9 @@ struct ContentView: View {
                 .opacity(acceso ? 1 : 0)
                 .position(x: r.midX, y: r.midY)
                 .highPriorityGesture(tiraGiuTendina)                    // giù col dito dal reattore: la tendina PROTOCOLLI, come prima
+                // 1 gen (il robot, iOS 18.6): da piccolo, preso in pieno, il tocco non arrivava (di lato sì, 4 volte su 4). Lo prende il tasto della testata che gli
+                // sta sotto (`intestazione`, il suo posto): chiude la tastiera allo stesso modo, e da lì si tira giù anche la tendina
+                .allowsHitTesting(!piccolo)
                 .accessibilityLabel(piccolo ? "Chiudi la tastiera" : "Parla con Jarvis")
                 .modifier(VeloRuota(ruota: ruota))
                 if !piccolo {
@@ -3035,7 +3038,7 @@ struct ImpostazioniView: View {
             })
             .background(SfondoSezione())                     // dietro anche alla riga di «Fatto», come nelle altre sezioni
             .navigationBarTitleDisplayMode(.inline)
-            .onAppear { voci = Jarvis.vociItaliane() }
+            .task { voci = await Jarvis.vociPronte() }               // 1 gen: l'elenco da dietro: sul filo principale, su iOS 27, poteva fermare la pagina
         }
         // 4 nov (il signore: «ciano come il resto, mai il blu di iOS»): interruttori, «Fatto», il ritorno da «La mia voce» e il
         // cursore in ciano, come nel mockup

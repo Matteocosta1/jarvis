@@ -34,7 +34,10 @@ final class Wiretap: ObservableObject {
     var verbaleAVoce: (() -> Void)?
 
     private var motore = AVAudioEngine()
-    private let riconoscitore = SFSpeechRecognizer(locale: Locale(identifier: "it-IT"))
+    /// 1 gen 2027 (il robot, iOS 18.6): uno per tutta l'app. Ogni pagina con DETTA aveva il suo: chiusa la pagina, iOS lo liberava aspettando sul filo
+    /// principale il suo servizio vocale, e il primo tocco dopo restava fermo (0,3–0,7 secondi, una volta 20).
+    private static let italiano = SFSpeechRecognizer(locale: Locale(identifier: "it-IT"))
+    private let riconoscitore = Wiretap.italiano
     private let presa = PresaRichiesta()
     private var compito: SFSpeechRecognitionTask?
     private var turno = 0

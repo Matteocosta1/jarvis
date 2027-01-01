@@ -339,6 +339,73 @@ private struct SchedaFilo: View {
         return vetro && filo.fuoco ? TintaTab.vetroDavanti : (filo.fuoco ? TintaTab.vetroAperta : TintaTab.vetroPiccola)
     }
 
+    /// Via con lo swipe a destra, fino a iOS 18.
+    private var trascinaVia: some Gesture {
+        DragGesture(minimumDistance: 20)
+            .updating($trascina) { _, stato, _ in stato = true }
+            .onChanged { v in
+                if abs(v.translation.width) > abs(v.translation.height) * 1.5 { Filo.condiviso.corre() }      // 26 dic: alzandosi non apre la riga
+                guard !andata else { return }
+                // 5 dic: col pizzico la tab non scivola; 14.0 (36): nemmeno mentre il dito gira la stanza di LiDAR
+                if ZoomTab.tocchiFermi || Trascina.condiviso.attiva || GiraModello.attivo { dx = 0; return }
+                if v.translation.width > 0, v.translation.width > abs(v.translation.height) * 2.5 { dx = v.translation.width }
+                // 15.0 (4) (il signore, 11 dic 10:31: «l'aggancio sia immediato nell'uscita e nell'entrata»): appena il dito è
+                // andato deciso (80 punti, orizzontale) va via subito, senza aspettare che si alzi
+                if v.translation.width > 80, v.translation.width > abs(v.translation.height) * 2.5 {
+                    andata = true
+                    Suoni.tabVia()                                             // 15.0 (4): il suono della tab che va via
+                    withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: TempiTab.via)) { Filo.condiviso.rimandaVia() }
+                    // 15.0 (5): il dito resta dov'è (prima tornava a 0 mentre andava via: un saltino); la scheda se ne va
+                }
+            }
+            .onEnded { v in
+                if abs(v.translation.width) > abs(v.translation.height) * 1.5 { Filo.condiviso.corre() }
+                if andata { andata = false; return }                        // 15.0 (4): è già andata col dito che si muoveva
+                // 5 dic: un dito del pizzico che va a destra non la manda via
+                if ZoomTab.tocchiFermi || Trascina.condiviso.attiva || GiraModello.attivo { withAnimation(.easeOut(duration: 0.2)) { dx = 0 }; return }
+                // 14 nov: basta anche un colpo veloce verso destra (corto ma lanciato), come le notifiche di iOS
+                let lanciata = v.translation.width > 30 && v.predictedEndTranslation.width > 170
+                if v.translation.width > 80 || lanciata, v.translation.width > abs(v.translation.height) * 2.5 {
+                    Suoni.tabVia()                                             // 15.0 (4): il suono della tab che va via
+                    withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: TempiTab.via)) { Filo.condiviso.rimandaVia() }
+                    return                                                     // 15.0 (5): rientra da dove l'ha lasciata il dito
+                }
+                withAnimation(.easeOut(duration: 0.2)) { dx = 0 }
+            }
+    }
+
+    /// 1 gen (il robot, iOS 27): dopo iOS 18 lo stesso di `trascinaVia`, passo per passo, con lo swipe di iOS (SwipeDiLato, in GestoFasce): col trascinamento di
+    /// SwiftUI un colpo svelto in su o in giù non faceva scorrere le notifiche (4 giusti su 12).
+    private func segueVia(_ s: CGPoint) {
+        Filo.condiviso.toccato(true, da: "trascina")
+        Filo.condiviso.corre()
+        guard !andata else { return }
+        if ZoomTab.tocchiFermi || Trascina.condiviso.attiva || GiraModello.attivo { dx = 0; return }
+        let deciso = s.x > abs(s.y) * 2.5
+        if s.x > 0, deciso { dx = s.x }
+        if s.x > 80, deciso {
+            andata = true
+            Suoni.tabVia()
+            withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: TempiTab.via)) { Filo.condiviso.rimandaVia() }
+        }
+    }
+    private func lasciaVia(_ s: CGPoint?, _ v: CGPoint) {
+        defer {
+            Filo.condiviso.toccato(false, da: "trascina")
+            Filo.condiviso.corsaFinita()
+        }
+        if andata { andata = false; return }
+        if let s, !ZoomTab.tocchiFermi, !Trascina.condiviso.attiva, !GiraModello.attivo {
+            let lanciata = s.x > 30 && s.x + v.x * 0.25 > 170           // come `predictedEndTranslation`
+            if s.x > 80 || lanciata, s.x > abs(s.y) * 2.5 {
+                Suoni.tabVia()
+                withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: TempiTab.via)) { Filo.condiviso.rimandaVia() }
+                return
+            }
+        }
+        if dx != 0, !nascosta { withAnimation(.easeOut(duration: 0.2)) { dx = 0 } }
+    }
+
     var body: some View {
         let conFoto = argomenti.contains { $0.righe.contains { !$0.media.isEmpty } }
         let massima = conFoto && filo.fuoco ? Self.altezzaConFoto : Self.altezzaMassima
@@ -466,39 +533,7 @@ private struct SchedaFilo: View {
         // sfumava col dito: a 80 punti era al 60 % e attraverso il vetro si vedevano le icone sotto, col filo sopra sembrava doppia)
         .offset(x: dx)
         // via con lo swipe a destra: solo un gesto chiaramente orizzontale (su e giù è per scorrere)
-        .simultaneousGesture(
-            DragGesture(minimumDistance: 20)
-                .updating($trascina) { _, stato, _ in stato = true }
-                .onChanged { v in
-                    if abs(v.translation.width) > abs(v.translation.height) * 1.5 { Filo.condiviso.corre() }      // 26 dic: alzandosi non apre la riga
-                    guard !andata else { return }
-                    // 5 dic: col pizzico la tab non scivola; 14.0 (36): nemmeno mentre il dito gira la stanza di LiDAR
-                    if ZoomTab.tocchiFermi || Trascina.condiviso.attiva || GiraModello.attivo { dx = 0; return }
-                    if v.translation.width > 0, v.translation.width > abs(v.translation.height) * 2.5 { dx = v.translation.width }
-                    // 15.0 (4) (il signore, 11 dic 10:31: «l'aggancio sia immediato nell'uscita e nell'entrata»): appena il dito è
-                    // andato deciso (80 punti, orizzontale) va via subito, senza aspettare che si alzi
-                    if v.translation.width > 80, v.translation.width > abs(v.translation.height) * 2.5 {
-                        andata = true
-                        Suoni.tabVia()                                             // 15.0 (4): il suono della tab che va via
-                        withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: TempiTab.via)) { Filo.condiviso.rimandaVia() }
-                        // 15.0 (5): il dito resta dov'è (prima tornava a 0 mentre andava via: un saltino); la scheda se ne va
-                    }
-                }
-                .onEnded { v in
-                    if abs(v.translation.width) > abs(v.translation.height) * 1.5 { Filo.condiviso.corre() }
-                    if andata { andata = false; return }                        // 15.0 (4): è già andata col dito che si muoveva
-                    // 5 dic: un dito del pizzico che va a destra non la manda via
-                    if ZoomTab.tocchiFermi || Trascina.condiviso.attiva || GiraModello.attivo { withAnimation(.easeOut(duration: 0.2)) { dx = 0 }; return }
-                    // 14 nov: basta anche un colpo veloce verso destra (corto ma lanciato), come le notifiche di iOS
-                    let lanciata = v.translation.width > 30 && v.predictedEndTranslation.width > 170
-                    if v.translation.width > 80 || lanciata, v.translation.width > abs(v.translation.height) * 2.5 {
-                        Suoni.tabVia()                                             // 15.0 (4): il suono della tab che va via
-                        withAnimation(.timingCurve(0.4, 0, 0.8, 0.4, duration: TempiTab.via)) { Filo.condiviso.rimandaVia() }
-                        return                                                     // 15.0 (5): rientra da dove l'ha lasciata il dito
-                    }
-                    withAnimation(.easeOut(duration: 0.2)) { dx = 0 }
-                }
-        )
+        .modifier(TrascinaDiLato(verso: 1, rapporto: 2.5, diSempre: trascinaVia, muove: segueVia, fine: lasciaVia))
         // 14 nov (come il mockup): sul Mac e con il trackpad dell'iPad, due dita verso destra sulla tab la mandano via
         .modifier(DueDitaFilo { dx in
             guard dx > 60 else { return }
@@ -684,25 +719,33 @@ private struct ArgomentoVista: View {
         )
         // 13.7: il dito che corre verso sinistra sull'argomento lo chiude (esce a sinistra). Verso destra resta il gesto che manda
         // via tutta la tab. Come il mockup: almeno 40 punti, orizzontale (il doppio del verticale), lungo (70) o svelto
-        .simultaneousGesture(
-            DragGesture(minimumDistance: 20)
-                .onEnded { v in
-                    let dx = v.translation.width, dy = abs(v.translation.height)
-                    let svelto = -v.predictedEndTranslation.width > 170                 // circa 0,35 punti al millisecondo
-                    guard dx < -40, -dx > dy * 2, -dx > 70 || svelto else { return }
-                    // 26 dic: con un movimento calmo la tab esce a destra mentre il dito è ancora giù: visto da qui dentro il dito va a sinistra e
-                    // la notifica si cancellava invece di nascondersi (richiamata: «NESSUNA NOTIFICA»). La tab già via: niente
-                    guard Filo.condiviso.visti.contains(where: { $0.nome == a.nome }) else { return }
-                    guard !ZoomTab.tocchiFermi else { return }                  // 5 dic: un dito del pizzico che va a sinistra non chiude
-                    guard !Trascina.condiviso.attiva else { return }            // 14.0 (31): la scheda in mano va verso la tab bassa
-                    guard !GiraModello.attivo else { return }                  // 14.0 (36): il dito girava la stanza di LiDAR
-                    chiudiASinistra()
-                }
-        )
+        .modifier(TrascinaDiLato(verso: -1, rapporto: 2,
+                                 diSempre: DragGesture(minimumDistance: 20).onEnded { v in
+                                     lasciato(CGPoint(x: v.translation.width, y: v.translation.height), previsto: v.predictedEndTranslation.width)
+                                 },
+                                 muove: { _ in Filo.condiviso.corre() },
+                                 fine: { s, v in
+                                     Filo.condiviso.corsaFinita()
+                                     if let s { lasciato(s, previsto: s.x + v.x * 0.25) }      // un quarto di secondo, come `predictedEndTranslation`
+                                 }))
         // appena arrivato (o aggiornato) si accende un attimo; richiamato col dito dal bordo no (come il mockup)
         .brightness(accesa ? 0.35 : 0)
         .onAppear { if Date().timeIntervalSince(a.aggiornato) < 0.6 { accendi() } }
         .onChange(of: a.giro) { accendi() }
+    }
+
+    /// Il dito lasciato dopo uno swipe sull'argomento.
+    private func lasciato(_ spostato: CGPoint, previsto: CGFloat) {
+        let dx = spostato.x, dy = abs(spostato.y)
+        let svelto = -previsto > 170                                // circa 0,35 punti al millisecondo
+        guard dx < -40, -dx > dy * 2, -dx > 70 || svelto else { return }
+        // 26 dic: con un movimento calmo la tab esce a destra mentre il dito è ancora giù: visto da qui dentro il dito va a sinistra e
+        // la notifica si cancellava invece di nascondersi (richiamata: «NESSUNA NOTIFICA»). La tab già via: niente
+        guard Filo.condiviso.visti.contains(where: { $0.nome == a.nome }) else { return }
+        guard !ZoomTab.tocchiFermi else { return }                  // 5 dic: un dito del pizzico che va a sinistra non chiude
+        guard !Trascina.condiviso.attiva else { return }            // 14.0 (31): la scheda in mano va verso la tab bassa
+        guard !GiraModello.attivo else { return }                  // 14.0 (36): il dito girava la stanza di LiDAR
+        chiudiASinistra()
     }
 
     /// Una riga: toccata apre la sua sezione; mentre JARVIS la dice è accesa (come `.f2-r.detta` del mockup).

@@ -687,16 +687,11 @@ struct MappaSatellite: View {
                 // il dito in orizzontale fa girare la camera (come il mockup: −0,008 rad per punto); in verticale la pagina scorre
                 Color.clear
                     .contentShape(Rectangle())
-                    .simultaneousGesture(
-                        DragGesture(minimumDistance: 4)
-                            .onChanged { g in
-                                let x = g.location.x
-                                if let d = dito { giro += Double(d - x) * 0.008 * 180 / .pi }
-                                dito = x
-                                ultimoTocco = Date()
-                            }
-                            .onEnded { _ in dito = nil; ultimoTocco = Date() }
-                    )
+                    // 1 gen (il robot, iOS 27): dopo iOS 18 lo swipe di iOS: un colpo svelto in verticale cominciato sulla mappa non faceva scorrere la pagina
+                    .modifier(TrascinaDiLato(verso: 0, rapporto: 1,
+                                             diSempre: DragGesture(minimumDistance: 4).onChanged { g in gira(col: g.location.x) }.onEnded { _ in lasciaCamera() },
+                                             muove: { s in gira(col: s.x) },
+                                             fine: { _, _ in lasciaCamera() }))
                 HudSatellite(camera: camera, meteo: meteo).allowsHitTesting(false)
             }
             .coordinateSpace(.named(MappaSatellite.spazio))
@@ -740,6 +735,17 @@ struct MappaSatellite: View {
         giro = giro.truncatingRemainder(dividingBy: 360)
         if giro < 0 { giro += 360 }
         posizione = .camera(MapCamera(centerCoordinate: c, distance: distanza + quota, heading: giro, pitch: inclinazione))
+    }
+
+    /// Il dito si è spostato di lato: la camera gira con lui.
+    private func gira(col x: CGFloat) {
+        if let d = dito { giro += Double(d - x) * 0.008 * 180 / .pi }
+        dito = x
+        ultimoTocco = Date()
+    }
+    private func lasciaCamera() {
+        dito = nil
+        ultimoTocco = Date()
     }
 }
 

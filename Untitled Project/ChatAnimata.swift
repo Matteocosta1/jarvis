@@ -424,8 +424,9 @@ struct ScivolaVia: ViewModifier {
 
     func body(content: Content) -> some View {
         Group {
-            if #available(iOS 26.0, *) {
-                // 1 gen (il robot, iOS 27): un colpo svelto cominciato su un messaggio non faceva scorrere la chat (vedi SwipeSinistra, in GestoFasce)
+            if #available(iOS 18.0, *) {
+                // 1 gen (il robot). Su iOS 27 un colpo svelto cominciato su un messaggio non faceva scorrere la chat (vedi SwipeSinistra, in GestoFasce); su iOS 18,
+                // scorrendo le foto di una risposta, il messaggio si toglieva
                 riga(content)
                     .gesture(SwipeSinistra(attivo: attivo && !esce) { x in
                         guard attivo, !esce else { return }
@@ -455,7 +456,7 @@ struct ScivolaVia: ViewModifier {
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { larghezza = max(1, $0) }
     }
 
-    /// Fino a iOS 18.
+    /// Fino a iOS 17.
     private func conTrascinamento(_ riga: some View) -> some View {
         riga
             .simultaneousGesture(

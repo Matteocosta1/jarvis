@@ -427,6 +427,14 @@ final class MotoreInterprete: NSObject, ObservableObject {
 
     private let motore = AVAudioEngine()
     private var riconoscitore: SFSpeechRecognizer?
+    /// 1 gen 2027: uno per lingua, e resta. Prima ne nasceva uno a ogni turno, e liberare quello di prima ferma l'app sul servizio vocale di iOS (vedi Wiretap).
+    private static var perLingua: [String: SFSpeechRecognizer] = [:]
+    private static func riconoscitore(_ loc: String) -> SFSpeechRecognizer? {
+        if let r = perLingua[loc] { return r }
+        let r = SFSpeechRecognizer(locale: Locale(identifier: loc))
+        perLingua[loc] = r
+        return r
+    }
     private var richiesta: SFSpeechAudioBufferRecognitionRequest?
     private var compito: SFSpeechRecognitionTask?
     private var timer: Timer?
@@ -468,7 +476,7 @@ final class MotoreInterprete: NSObject, ObservableObject {
         self.lingua = lingua
         lato = chi
         let loc = chi == .io ? Lingua.italiano.locale : lingua.locale
-        guard let ric = SFSpeechRecognizer(locale: Locale(identifier: loc)), ric.isAvailable else {
+        guard let ric = Self.riconoscitore(loc), ric.isAvailable else {
             stato = "RICONOSCIMENTO NON DISPONIBILE PER \(lingua.nome.uppercased())"
             Suoni.errore()
             return
