@@ -1,40 +1,40 @@
-1018.3839 F 65
-1018.4172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezArchivio n2 accArchivio navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1018.4839 F 67
-1018.5672 F 50
-1018.6631 F 96
-1018.7339 F 57
-1018.8841 F 80
-1018.9375 E {"attesa":"app","attiva":true,"chi":"app","con":"email","davanti":"Archivio","fermo":115,"frase":"apri i documenti","ok":true,"prova":"incrocio","resta":"Archivio","si":"","stato":""}
-1019.0506 F 139
-1019.0506 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1019.1177 F 67
-1019.2006 F 83
-1019.2673 F 48
-1019.6339 F 46
-1020.2406 F 110
-1020.2405 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSerata n1 accSerata navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1020.3006 F 49
-1020.4152 F 81
-1020.5362 F 51
-1020.6672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSerata n1 accSerata navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1020.9009 F 209
-1020.9506 F 50
-1021.0006 F 50
-1022.9249 F 106
-1023.1006 F 50
-1023.2672 F 50
-1023.4841 F 47
-1023.6006 F 71
-1023.6506 F 50
-1023.7489 E {"attesa":"app","attiva":true,"chi":"app","con":"serata","davanti":"Serata","fermo":106,"frase":"apri gli incassi","ok":true,"prova":"incrocio","resta":"Serata","si":"","stato":""}
-1023.8176 F 100
-1023.8176 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1023.9874 F 123
-1024.0672 F 58
-1024.4505 F 47
-1024.5006 F 50
-1025.0133 F 62
-1025.0133 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 accEmail navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1025.0832 F 70
-1025.1505 F 50
+1086.1672 F 50
+1086.3005 F 48
+1086.3672 F 48
+1086.4339 F 50
+1086.5006 F 48
+1086.5672 F 48
+1086.6340 F 48
+1086.7005 F 49
+1086.7570 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"spesa","davanti":"Spesa","fermo":75,"frase":"aggiungi un evento","ok":true,"prova":"incrocio","resta":"Spesa","si":"","stato":""}
+1086.8537 F 136
+1086.8536 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1086.9171 F 63
+1087.0005 F 50
+1088.0672 F 149
+1088.0672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n1 accSpesa navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1088.1703 F 80
+1088.2368 F 51
+1088.3205 F 69
+1088.3673 F 47
+1088.4339 F 49
+1088.5350 F 47
+1088.5583 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n1 accSpesa navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1088.6331 F 75
+1088.6956 F 63
+1088.7506 F 46
+1088.8173 F 50
+1090.6444 P tick
+1090.6821 F 48
+1090.8006 F 82
+1090.8746 F 56
+1090.9507 F 50
+1091.0339 F 50
+1091.1506 F 54
+1091.2506 F 50
+1091.3339 F 65
+1091.5538 F 79
+1091.6313 E {"attesa":"app","attiva":true,"chi":"app","con":"spesa","davanti":"Spesa","fermo":81,"frase":"aggiungi il burro","ok":false,"prova":"incrocio","resta":"Spesa","si":"","stato":"Sezione Spesa. da comprare: latte, uova, pane, pasta, caffè"}
+1091.6839 F 50
+1091.7339 F 50
+1091.8505 F 46
