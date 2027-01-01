@@ -114,7 +114,7 @@ struct BloccoMediaFilo: View {
         return Array(qui.prefix(4))
     }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Cella");
         TimelineView(.animation(minimumInterval: nil, paused: fermo)) { tl in
             let t = tl.date.timeIntervalSince(nato)
             VStack(alignment: .leading, spacing: 5) {
@@ -336,7 +336,7 @@ private struct MediaTab: View {
         return i
     }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("MediaTab");
         ZStack(alignment: .bottomTrailing) {
             // 15.0 (2) (il signore, 10 dic 12:59: «la foto grande non si vede, quelle piccole sì»): la miniatura riempie il posto che
             // le danno e non oltre. Prima una foto verticale (quasi tutte quelle del telefono: 9:19,5 contro il 16:10 del grande)
@@ -384,7 +384,7 @@ private struct MediaTab: View {
 /// La barra del video grande: segue il video vero (anche se il video da iCloud arriva più tardi).
 private struct BarraVideoFilo: View {
     let lettore: LettoreFilo
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("BarraVideoFilo");
         TimelineView(.animation(minimumInterval: 1 / 30)) { _ in
             GeometryReader { g in
                 ZStack(alignment: .leading) {

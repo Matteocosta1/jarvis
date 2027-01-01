@@ -225,7 +225,7 @@ struct PassiLab: View {
     var ferma = false
     @Environment(\.accessibilityReduceMotion) private var riduci
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("PassiLab");
         HStack(alignment: .top, spacing: 6) {
             ForEach(passi) { p in uno(p) }
         }
@@ -250,7 +250,7 @@ struct PassiLab: View {
 
 /// La luce che scorre sul passo di adesso (1,2 s).
 private struct LucePasso: View {
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("LucePasso");
         TimelineView(.animation(minimumInterval: nil)) { t in
             GeometryReader { g in
                 let u = CGFloat(t.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1.2) / 1.2), w = g.size.width * 0.45
@@ -267,7 +267,7 @@ private struct LucePasso: View {
 /// Una prova che non passa (`.lab-no`): la croce, il nome in arancione, la frase che dice cosa succede.
 struct RigaNonPassa: View {
     let prova: ProvaFatta
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("RigaNonPassa");
         HStack(alignment: .top, spacing: 10) {
             SegnoLab(si: false).stroke(Color.arancioLab, style: StrokeStyle(lineWidth: 1.75, lineCap: .round))
                 .frame(width: 16, height: 16).padding(.top, 1)
@@ -314,7 +314,7 @@ struct ProvePassate: View {
     let prove: [ProvaFatta]
     @Binding var guardata: String
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("ProvePassate");
         let si = prove.filter(\.ok)
         if !si.isEmpty {
             VStack(alignment: .leading, spacing: 10) {
@@ -353,7 +353,7 @@ struct ProvePassate: View {
 struct AnteprimaAvviso: View {
     let testo: String
     let chiama: Bool
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("AnteprimaAvviso");
         HStack(alignment: .top, spacing: 10) {
             Image(systemName: chiama ? "phone" : "bell").font(.system(size: 14, weight: .medium)).foregroundStyle(Color.ciano)
                 .frame(width: 30, height: 30)
@@ -378,7 +378,7 @@ struct AvvisiWorkshop: View {
     let tinta: Color
     @ObservedObject private var voci = VociChiamate.condivise
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("AvvisiWorkshop");
         Pannello(titolo: "AVVISI", tinta: tinta) {
             HStack(spacing: 10) {
                 una("bell", "Notifiche", VociChiamate.workshopAvvisi)

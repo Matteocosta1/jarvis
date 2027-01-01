@@ -710,7 +710,7 @@ struct VistaAnello: View {
     @ObservedObject private var battito: BattitoPalco
     init(palco: PalcoIcone) { self.palco = palco; _battito = ObservedObject(wrappedValue: palco.anello) }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VistaAnello");
         Canvas { gc, size in
             var g = gc
             g.translateBy(x: size.width / 2, y: size.height / 2)
@@ -728,7 +728,7 @@ struct VistaCerchi: View {
     @ObservedObject private var battito: BattitoPalco
     init(palco: PalcoIcone) { self.palco = palco; _battito = ObservedObject(wrappedValue: palco.cerchi) }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VistaCerchi");
         Canvas { gc, size in
             guard palco.fisica.attiva else { return }
             var g = gc
@@ -750,7 +750,7 @@ struct TastoVista: View {
     @ObservedObject private var battito: BattitoPalco
     init(palco: PalcoIcone, nascosto: Bool) { self.palco = palco; self.nascosto = nascosto; _battito = ObservedObject(wrappedValue: palco.intorno) }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("TastoVista");
         let f = palco.fisica, v = f.disegnoVista
         let coperto = f.attiva && f.cerchi.contains { hypot($0.x - 160, $0.y - 243) < $0.r + 16 }
         let via = nascosto || coperto || !f.avviata

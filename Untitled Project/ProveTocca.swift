@@ -375,6 +375,39 @@ extension RegistaTocco {
         }
     }
 
+    // MARK: cosa lavora a vuoto
+
+    /// La casa e ogni sezione aperte e ferme: in cinque secondi senza toccare niente, quali viste si ridisegnano e quante volte.
+    func provaRiposo() async {
+        guard let g = ganci else { return }
+        FintoCervello.parti()
+        FintoWorkshop.parti()
+        let tutte: [Reparto?] = [nil] + Self.gruppiTocca.flatMap({ $0 }).map { Optional($0) }
+        for r in tutte where !robotMuto {
+            FintoCervello.azzera()
+            foglio()?.dismiss(animated: false)
+            g.chiudiSezioni()
+            await taci()
+            await pulito()
+            await dormi(1)
+            Self.corpi = [:]
+            if let r {
+                _ = g.jarvis.comandoScritto("apri " + (["app": "il workshop", "bea": "Bea", "allenatore": "il trainer", "serata": "la serata", "email": "la posta", "foto": "le foto", "spesa": "la spesa"][r.rawValue] ?? r.rawValue))
+                _ = await aspetta(4) { self.davanti != "-" }
+            }
+            await dormi(4)
+            let apre = Self.corpi.filter { ["ContentView", "StratoSezioniVista", "CorniceScheda", "StratoFilo", "StratoPagine"].contains($0.key) }
+            Self.corpi = [:]
+            Self.fermoMax = 0
+            await dormi(5)
+            let v = Self.corpi.sorted { $0.value > $1.value }.prefix(14).map { "\($0.key)×\($0.value)" }.joined(separator: " ")
+            esito("riposo", ["ok": true, "sez": r?.rawValue ?? "casa", "davanti": davanti, "apre": apre.sorted { $0.value > $1.value }.map { "\($0.key)×\($0.value)" }.joined(separator: " "),
+                             "fermo": Int(Self.fermoMax * 1000), "corpi": v])
+            await comanda(["avvisi": 1], attesa: 30)
+            scarica()
+        }
+    }
+
     // MARK: aperte e chiuse al volo
 
     /// Le sezioni col microfono coperte da un'altra (o chiuse) in vari momenti dopo l'apertura: il microfono non deve restare loro; tornate davanti sì.

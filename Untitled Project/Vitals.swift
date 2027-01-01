@@ -18,7 +18,7 @@ struct VistaVitals: View {
     @State private var confermaTutto = false
     @State private var storia: [Date: SaluteStorica.Valori] = [:]      // 9 nov: per l'ologramma (sonno medio, battito, passi di ieri)
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VistaVitals");
         ZStack {
             SfondoSezione()   // 7 nov: lo sfondo di tutte le sezioni
             ScrollView {

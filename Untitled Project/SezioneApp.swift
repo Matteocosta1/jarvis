@@ -462,7 +462,7 @@ private enum FormatoDollariApp {
 /// Il segno di un tipo (APP, SITO, NEGOZIO, PORTFOLIO, PROGRAMMA, AUTOMAZIONE), come `SEGNO` del mockup.
 struct SegnoApp: View {
     let tipo: String
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("SegnoApp");
         Canvas { gc, size in
             let k = min(size.width, size.height) / 24
             gc.stroke(SegnoApp.percorso(tipo, k: k, dx: (size.width - 24 * k) / 2, dy: (size.height - 24 * k) / 2), with: .foreground,
@@ -531,7 +531,7 @@ struct VistaApp: View {
 
     // 15.0 (13) (debug): il corpo diviso in tre pezzi (la pagina, i lavori di sottofondo, il resto): con tutti i modificatori in una catena
     // sola il compilatore rischiava di non finire il controllo dei tipi
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("TastoLab");
         conLavori
             .onChange(of: desc) { _, _ in leggiTipo() }
             // 15.0 (13): la notifica toccata apre l'app di cui parla (pronta) o dice com'è andata (errore), come il mockup
@@ -1698,7 +1698,7 @@ struct VistaApp: View {
 /// Le staffe agli angoli dei riquadri STATO · IDEE · COSTI (in alto a destra e in basso a sinistra, come il mockup).
 private struct StaffeHUD: View {
     let tinta: Color
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("StaffeHUD");
         Canvas { gc, size in
             var p = Path()
             let w = size.width, h = size.height, l: CGFloat = 8
@@ -1716,7 +1716,7 @@ private struct ScansioneHUD: View {
     let colpo: Int
     let tinta: Color
     @State private var y: CGFloat = -1.1
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("ScansioneHUD");
         GeometryReader { g in
             LinearGradient(colors: [.clear, tinta.opacity(0.22), .clear], startPoint: .top, endPoint: .bottom)
                 .frame(height: g.size.height * 0.4)
@@ -1739,7 +1739,7 @@ private struct IconaStatoHUD: View {
     let lavora: Bool
     let ferma: Bool
     var no = false                    // 30 dic: qualcosa non è finito: l'arco arancione
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("IconaStatoHUD");
         ZStack {
             Circle().stroke(Color.ciano.opacity(0.2), lineWidth: 2).padding(3)
             Circle().trim(from: 0, to: CGFloat(pct) / 100).stroke(no ? Color.arancioLab : Color.ciano, style: StrokeStyle(lineWidth: 2, lineCap: .round))
@@ -1765,7 +1765,7 @@ private struct IconaStatoHUD: View {
 /// IDEE: la scintilla che respira (2,4 s) e la piccola accanto.
 private struct IconaIdeeHUD: View {
     let ferma: Bool
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("IconaIdeeHUD");
         TimelineView(.animation(minimumInterval: nil, paused: ferma)) { t in
             let f = (1 - cos(t.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 2.4) / 2.4 * 2 * .pi)) / 2
             Canvas { gc, size in
@@ -1790,7 +1790,7 @@ private struct IconaIdeeHUD: View {
 
 /// COSTI: la base e quattro barre.
 private struct IconaCostiHUD: View {
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("IconaCostiHUD");
         Canvas { gc, size in
             let k = size.width / 24
             let stile = StrokeStyle(lineWidth: 1.6 * k, lineCap: .round)
@@ -1811,7 +1811,7 @@ private struct IconaCostiHUD: View {
 private struct PuntoVivo: View {
     let tinta: Color
     let fermo: Bool
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("PuntoVivo");
         TimelineView(.animation(minimumInterval: nil, paused: fermo)) { t in
             let f = (1 + cos(t.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1.6) / 1.6 * 2 * .pi)) / 2
             Circle().fill(tinta).frame(width: 6, height: 6).shadow(color: tinta, radius: 4).opacity(0.35 + 0.65 * f)
@@ -1826,7 +1826,7 @@ struct LevaApp: View {
     let tinta: Color
     let tocca: () -> Void
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("LevaApp");
         Button(action: tocca) {
             ZStack(alignment: .leading) {
                 Capsule().fill(tinta.opacity(0.03))

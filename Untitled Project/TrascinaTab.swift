@@ -672,7 +672,7 @@ final class Trascina: ObservableObject {
 struct StratoTrascina: View {
     @ObservedObject private var t = Trascina.condiviso
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("StratoTrascina");
         GeometryReader { geo in
             let o = geo.frame(in: .global).origin
             if t.attiva {
@@ -699,7 +699,7 @@ private struct OlografiaPresa: View {
     let alone: UIImage?
     let misura: CGSize
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("OlografiaPresa");
         let forma = RoundedRectangle(cornerRadius: 4)
         ZStack {
             if let immagine {
@@ -743,7 +743,7 @@ struct SchedaTabVista: View {
     @State private var natoFoto = Date()
     private static let testo = Color(red: 230 / 255, green: 244 / 255, blue: 248 / 255)
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("SchedaTabVista");
         let k = Regia.chiave(s.sezione)
         VStack(alignment: .leading, spacing: 6) {
             if k == "musica" {
@@ -1405,7 +1405,7 @@ extension View {
 private struct TastoPioggia: View {
     @ObservedObject private var posizione = PosizioneSfondo.condiviso
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("TastoPioggia");
         VStack(alignment: .leading, spacing: 0) {
             TastoScheda(testo: posizione.sempre ? "AVVISO PIOGGIA ACCESO" : "AVVISAMI QUANDO PIOVE", acceso: posizione.sempre) {
                 guard !posizione.sempre else { return }
@@ -1429,7 +1429,7 @@ struct LettorePosta: View {
     @ObservedObject private var mini = MiniSezioni.condivise
     private static let chiaro = Color(red: 230 / 255, green: 244 / 255, blue: 248 / 255)
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("LettorePosta");
         ZStack {
             if let l = mini.lettura {
                 Color.black.opacity(0.35)
@@ -1496,7 +1496,7 @@ private struct MiniRicordi: View {
     @ObservedObject var bussola: Bussola
     private static let chiaro = Color(red: 230 / 255, green: 244 / 255, blue: 248 / 255)
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("MiniRicordi");
         let p = mini.posto
         let rotta = p.flatMap { bussola.verso(lat: $0.lat, lon: $0.lon) }
         VStack(alignment: .leading, spacing: 6) {
@@ -1548,7 +1548,7 @@ struct TastoScheda: View {
     let fai: () -> Void
     private static let rossoChiaro = Color(red: 1, green: 107 / 255, blue: 122 / 255)
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("TastoScheda");
         Button {
             Suoni.tocco()
             fai()
@@ -1577,7 +1577,7 @@ private struct VoceScheda: View {
     let fai: () -> Void
     private static let colore = Color(red: 230 / 255, green: 244 / 255, blue: 248 / 255)
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VoceScheda");
         Button(action: fai) {
             HStack(spacing: 7) {
                 if let spunta {
@@ -1612,7 +1612,7 @@ private struct VoceScheda: View {
 private struct EsitoScheda: View {
     let testo: String
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("EsitoScheda");
         Text(testo)
             .font(.system(size: 10))
             .foregroundStyle(Olo.ciano)
@@ -1626,7 +1626,7 @@ private struct EsitoScheda: View {
 private struct CodaScheda: View {
     let testo: String
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("CodaScheda");
         Text(testo)
             .font(.system(size: 9, weight: .semibold, design: .monospaced))
             .foregroundStyle(Olo.ciano.opacity(0.6))
@@ -1697,7 +1697,7 @@ private struct BoxCercaWeb: View {
     @State private var testo = ""
     @FocusState private var attivo: Bool
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("BoxCercaWeb");
         HStack(spacing: 6) {
             Image(systemName: "magnifyingglass")
                 .font(.system(size: 9, weight: .semibold))
@@ -1733,7 +1733,7 @@ private struct RigaLocale<Contenuto: View>: View {
     @ViewBuilder let contenuto: (SchedeLocali.Riga?) -> Contenuto
     @State private var r: SchedeLocali.Riga?
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("RigaLocale");
         contenuto(r)
             .task(id: k) {
                 let chiave = k
@@ -1751,7 +1751,7 @@ private struct TestiVivi<Contenuto: View>: View {
     @State private var grande: String?
     @State private var piccole: [String]?
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("TestiVivi");
         contenuto(grande ?? s.grande, piccole ?? s.piccole)
             .task(id: s.sezione) {
                 guard vivi else { return }
@@ -1771,7 +1771,7 @@ private struct TestiVivi<Contenuto: View>: View {
 private struct OloScheda: View {
     let immagine: UIImage?
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("OloScheda");
         Group {
             if let immagine {
                 Image(uiImage: immagine).resizable().scaledToFill()
@@ -1796,7 +1796,7 @@ private struct MiniMusica: View {
     @ObservedObject private var lettore = LettoreMusica.condiviso
     private static let testo = Color(red: 230 / 255, green: 244 / 255, blue: 248 / 255)
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("MiniMusica");
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .top, spacing: 8) {
                 CopertinaMusica(artwork: lettore.copertina, lato: 46, raggio: 3, nome: lettore.voce == nil ? "Musica" : lettore.titolo)
@@ -1907,7 +1907,7 @@ private struct MiniLidar: View {
     @State private var giraOra: Double = 0                  // dopo iOS 18 (TrascinaDiLato)
     private static let testo = Color(red: 230 / 255, green: 244 / 255, blue: 248 / 255)
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("MiniLidar");
         // 14.0 (36) (il signore, 10 dic: «il modellino è veramente troppo grande… fallo più piccolo che lo possiamo girare, ma non va a
         // dare noia ad altre cose e non rischia di far chiudere la sezione con un movimento sbagliato»): come le altre schede, la stanza
         // al posto dell'ologramma (66 × 46) e i dati accanto. Si gira col dito di lato; in su e in giù la lista scorre; mentre gira, lo
@@ -2012,7 +2012,7 @@ private struct MiniLidar: View {
 private struct MiniVideo: View {
     let video: VideoTab
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("MiniVideo");
         VStack(alignment: .leading, spacing: 4) {
             LettoreYouTube(id: video.id, inizio: video.da)
                 .frame(width: BloccoMediaFilo.largo, height: (BloccoMediaFilo.largo * 9 / 16).rounded())

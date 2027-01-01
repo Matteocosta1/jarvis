@@ -28,7 +28,7 @@ struct VistaProfiler: View {
     @FocusState private var campo: Bool
     @State private var orecchio = OrecchioComandi()   // «Jarvis, scatta», «Jarvis, si chiama Marco Rossi», «Jarvis, profila»
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VistaProfiler");
         ZStack {
             Color.black.ignoresSafeArea()
             if let foto {
@@ -323,7 +323,7 @@ struct MirinoProfiler: View {
     let acquisito: Bool
     @Environment(\.sezioneDietro) private var dietro          // 4 nov: dietro (MARK XI) il mirino si ferma
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("MirinoProfiler");
         TimelineView(.animation(minimumInterval: nil, paused: dietro)) { ctx in
             let t = ctx.date.timeIntervalSinceReferenceDate
             Canvas { gc, size in

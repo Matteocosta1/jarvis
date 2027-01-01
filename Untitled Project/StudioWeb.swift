@@ -57,7 +57,7 @@ struct VistaStudio: View {
     /// 14.0 (4): il banco di Studio per la regia di JARVIS (cosa c'è sopra e i suoi comandi).
     @ObservedObject private var banco = BancoStudio.condiviso
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VistaStudio");
         ZStack {
             SfondoSezione()
             // 8 nov mattina (video del signore 06:34): la pagina web va a tutto schermo da sé (sotto l'ora e fino in fondo); la
@@ -239,7 +239,7 @@ final class TelecomandoStudio {
 /// Il suono lo fa la pagina, come prima.
 private struct TastoArchivioStudio: View {
     let azione: () -> Void
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("TastoArchivioStudio");
         Button(action: azione) {
             HStack(spacing: 4) {
                 IconaArchivioStudio()
@@ -1273,7 +1273,7 @@ struct IconaStudio: View {
         (0.85, [[P(4.98, 9.85), P(7, 11.02), P(7, 13.37), P(4.98, 12.19)], [P(4.98, 12.64), P(7, 13.81), P(7, 16.15), P(4.98, 14.98)], [P(4.98, 15.43), P(7, 16.6), P(7, 18.94), P(4.98, 17.77)], [P(7.39, 11.25), P(9.4, 12.42), P(9.4, 14.76), P(7.39, 13.59)], [P(7.39, 14.03), P(9.4, 15.21), P(9.4, 17.55), P(7.39, 16.38)], [P(7.39, 16.82), P(9.4, 17.99), P(9.4, 20.34), P(7.39, 19.17)], [P(9.79, 12.64), P(11.81, 13.81), P(11.81, 16.15), P(9.79, 14.98)], [P(9.79, 15.43), P(11.81, 16.6), P(11.81, 18.94), P(9.79, 17.77)], [P(9.79, 18.22), P(11.81, 19.39), P(11.81, 21.73), P(9.79, 20.56)]]),
         (1, [[P(5.18, 9.52), P(7.19, 8.35), P(9.21, 9.52), P(7.19, 10.69)], [P(7.58, 10.91), P(9.6, 9.74), P(11.62, 10.91), P(9.6, 12.08)], [P(9.98, 12.31), P(12, 11.13), P(14.02, 12.31), P(12, 13.48)], [P(7.58, 8.12), P(9.6, 6.95), P(11.62, 8.12), P(9.6, 9.29)], [P(9.98, 9.52), P(12, 8.35), P(14.02, 9.52), P(12, 10.69)], [P(12.38, 10.91), P(14.4, 9.74), P(16.42, 10.91), P(14.4, 12.08)], [P(9.98, 6.73), P(12, 5.56), P(14.02, 6.73), P(12, 7.9)], [P(12.38, 8.12), P(14.4, 6.95), P(16.42, 8.12), P(14.4, 9.29)], [P(14.79, 9.52), P(16.81, 8.35), P(18.82, 9.52), P(16.81, 10.69)]]),
     ]
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("IconaStudio");
         Canvas { c, size in
             let lato = min(size.width, size.height)
             // pieno (in alto): il cubo grande e le frecce corte, tutto dentro il riquadro (da 2,5 a 21,5 e da 3,1 a 22,3)

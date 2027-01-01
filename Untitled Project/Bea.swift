@@ -44,7 +44,7 @@ struct VistaBea: View {
     @State private var caricamentoVia = false
     @State private var apertaDa = Date()
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VistaBea");
         ZStack {
             SfondoSezione(tinta: tinta)                 // 7 nov: lo stesso sfondo in ogni sezione (SfondoSezione)
             ScrollViewReader { lettore in
@@ -772,7 +772,7 @@ struct TiPenso: View {
         self.altro = altro
     }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("TiPenso");
         VStack(alignment: .leading, spacing: 14) {
             Text("TI PENSO").font(.system(size: 11, weight: .semibold, design: .monospaced)).tracking(2).foregroundStyle(Color.ciano)
             TextField("", text: $testo, axis: .vertical)
@@ -846,7 +846,7 @@ struct VistaAiutoBea: View {
     @State private var chiama112 = false
     private let rosso = Color(red: 1.0, green: 0.27, blue: 0.32)
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VistaAiutoBea");
         ZStack {
             Color.fondo.ignoresSafeArea()
             // 27 ott: la pulsazione la dà l'orologio (come gli anelli), non un'animazione infinita: niente più cose che vagano
@@ -1063,7 +1063,7 @@ struct SceltaContattoBea: View {
         return c.isEmpty ? tutti : tutti.filter { $0.nome.localizedCaseInsensitiveContains(c) }
     }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("SceltaContattoBea");
         NavigationStack {
             List {
                 ForEach(trovati) { c in

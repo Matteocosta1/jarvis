@@ -1072,7 +1072,7 @@ struct CatturaStatua: View {
     @State private var avviata = false
     @State private var regia: Task<Void, Never>?
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("CatturaStatua");
         ZStack {
             Color.clear                               // la cornice è piena anche prima che la sessione esista, come negli altri modi
             if let s = sessione, !finito { ObjectCaptureView(session: s) }

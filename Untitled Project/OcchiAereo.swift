@@ -452,7 +452,7 @@ struct VistaCieloOcchi: View {
     let apriFoglio: () -> Void
     @Environment(\.sezioneDietro) private var dietro          // 4 nov: Occhi dietro (MARK XI): il disegno si ferma
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VistaCieloOcchi");
         GeometryReader { g in
             TimelineView(.animation(paused: !cielo.acceso || dietro)) { tl in
                 let adesso = tl.date
@@ -492,7 +492,7 @@ struct VistaCieloOcchi: View {
 /// Il radar della ricerca: un cerchio con la scia che gira e la N in cima.
 private struct RadarOcchi: View {
     @Environment(\.sezioneDietro) private var dietro          // 4 nov: dietro (MARK XI) si ferma
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("RadarOcchi");
         TimelineView(.animation(minimumInterval: nil, paused: dietro)) { tl in
             let a = tl.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 2.4) / 2.4 * 360
             ZStack {
@@ -515,7 +515,7 @@ private struct MirinoAereo: View {
     let larghezza: CGFloat
     let t: Double
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("MirinoAereo");
         let k = larghezza / 108, h = 64 * k
         ZStack(alignment: .topLeading) {
             if agganciato {
@@ -576,7 +576,7 @@ struct SagomaAereo: Shape {
 private struct FiloAereo: View {
     let da: CGPoint
     let a: CGPoint
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("FiloAereo");
         ZStack {
             Path { p in p.move(to: da); p.addLine(to: a) }.stroke(Color.ciano, lineWidth: 1.2)
             Circle().fill(Color.ciano).frame(width: 6, height: 6).position(da)
@@ -590,7 +590,7 @@ private struct SchedaAereo: View {
     let apri: () -> Void
     @Environment(\.sezioneDietro) private var dietro          // 4 nov: dietro (MARK XI) la riga di scansione si ferma
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("SchedaAereo");
         Button { Suoni.tocco(); apri() } label: {
             VStack(alignment: .leading, spacing: 4) {
                 ZStack(alignment: .top) {
@@ -644,7 +644,7 @@ struct FoglioVoloOcchi: View {
     let chiesto: String
     let chiudi: () -> Void
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("FoglioVoloOcchi");
         let r = cielo.rottaScelta, a = cielo.agganciato
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 10) {

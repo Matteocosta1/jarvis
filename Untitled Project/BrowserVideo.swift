@@ -49,7 +49,7 @@ enum CercaVideo {
 
 /// L'icona VIDEO del mockup (schermo con il triangolo del play), in ciano come le altre.
 struct IconaVideoWeb: View {
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("IconaVideoWeb");
         GeometryReader { g in
             let k = min(g.size.width, g.size.height) / 24
             ZStack {
@@ -80,7 +80,7 @@ struct VisoreVideo: View {
     @State private var cornici = false
     @Environment(\.sezioneDietro) private var dietro    // 4 nov: il Browser dietro (MARK XI): la scansione si ferma
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VisoreVideo");
         ZStack {
             Color.black.opacity(0.92).ignoresSafeArea()
             VStack(spacing: 10) {

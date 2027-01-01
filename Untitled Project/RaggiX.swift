@@ -3719,7 +3719,7 @@ struct PannelloRaggiX: View {
     private let colonne = Array(repeating: GridItem(.flexible(minimum: 0), spacing: 5), count: 3)
     private let chiaro = Color(red: 0.87, green: 0.97, blue: 1)
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("PannelloRaggiX");
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 6) {
                 Button { Suoni.tocco(); cambiaModo(stato.modo == .corpo ? .selfie : .corpo) } label: {

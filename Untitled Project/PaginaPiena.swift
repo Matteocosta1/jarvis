@@ -198,7 +198,7 @@ struct StratoPagina: View {
         durata > 0.3 ? .spring(response: 0.33, dampingFraction: 1) : .easeOut(duration: durata)
     }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("StratoPagina");
         VistaStudio(apertura: apertura, parla: parla, chiudi: { vaGiu(0.35) })
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Color.fondo)
@@ -242,7 +242,7 @@ struct StratoPagina: View {
 /// 27 ott (il signore): la quadrettatura della pagina d'avvio anche sullo sfondo di ogni sezione, più leggera e sfumata verso i bordi:
 /// «si vede e non si vede», dà profondità. Ferma (non scorre come quella dell'avvio).
 struct GrigliaSfumata: View {
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("GrigliaSfumata");
         Canvas { gc, size in
             let passo: CGFloat = 22                       // come il mockup approvato (.foglio::after): 22 pt, linea 1, 0,03
             var g = Path()
@@ -271,7 +271,7 @@ struct SfondoSezione: View {
     @Environment(\.foglioPagina) private var nelFoglio
     @Environment(\.isPresented) private var presentata
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("SfondoSezione");
         if nelFoglio && !presentata {
             SfondoAncorato(tinta: tinta)
         } else {
@@ -290,7 +290,7 @@ struct SfondoSezione: View {
 struct SfondoAncorato: View {
     var tinta: Color = .ciano
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("SfondoAncorato");
         // la GeometryReader rifà il disegno se cambia la finestra (iPad, Mac, rotazione)
         GeometryReader { _ in
             let schermo = FasciaAlta.schermo
@@ -314,7 +314,7 @@ struct SfondoAncorato: View {
 struct SfondoFoglio: View {
     var tinta: Color = .ciano
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("SfondoFoglio");
         let luce = tinta
         Canvas { gc, size in
             let tutto = CGRect(origin: .zero, size: size)

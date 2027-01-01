@@ -47,7 +47,7 @@ struct OlogrammaRuota: View {
     private static let glifi = Array("ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&*+=<>/\\|▪▫░▒")
     private static let bianco = Color(red: 0.753, green: 0.98, blue: 0.98)
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("OlogrammaRuota");
         let k = ruota.scelta
         let vivo = ruota.vivo && k >= 0 && k < voci.count
         let etichetta: String = vivo ? "Apri \(voci[k].nome)" : ""

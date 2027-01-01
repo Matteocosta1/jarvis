@@ -31,7 +31,7 @@ struct CorniceScheda<Contenuto: View>: View {
     @State private var apertaDa = Date()
     @State private var tastieraAperta = false           // 12 nov: la tastiera di iOS è su (vedi CampoInAlto)
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("CorniceScheda");
         ZStack {
             SfondoSezione(tinta: tinta)                 // 7 nov: lo stesso sfondo in ogni sezione (SfondoSezione)
             // 4 nov (regola fissa): la scheda con la fotocamera (Scanner) si chiude con la X nel cerchio (vedi tastoX).
@@ -160,7 +160,7 @@ struct TestataScheda: View {
     /// 4 nov: la sezione è dietro (MARK XI, invisibile o pagina olografica non davanti): l'arco si ferma, davanti riparte.
     @Environment(\.sezioneDietro) private var dietro
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("TestataScheda");
         HStack(alignment: riga == nil ? .center : .top, spacing: 14) {
             ZStack {
                 Circle().stroke(tinta.opacity(0.25), lineWidth: 1)
@@ -258,7 +258,7 @@ struct BarraSezione<Tasti: View>: View {
     /// Debug 13.8 (8), punto 4: dove finisce la riga (coordinate della finestra), per la fascia della tendina dalla testata.
     @State private var fondo: CGFloat?
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("BarraSezione");
         // con una riga in più sotto il sottotitolo i tasti restano in alto, centrati sull'icona
         HStack(alignment: testata?.riga == nil ? .center : .top, spacing: 0) {
             if let t = testata {
@@ -361,7 +361,7 @@ struct CaricamentoHUD: View {
     @State private var inizio = Date()
     @Environment(\.sezioneDietro) private var dietro          // 4 nov: dietro si ferma (MARK XI)
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("CaricamentoHUD");
         TimelineView(.animation(minimumInterval: nil, paused: dietro)) { ctx in
             let t = ctx.date.timeIntervalSinceReferenceDate
             let passato = ctx.date.timeIntervalSince(inizio)
@@ -500,7 +500,7 @@ struct TaglioStampa: Shape {
 /// La riga di luce della stampa, come .scan del mockup: alta 2, ciano, con l'alone (box-shadow 0 0 8px e 0 0 18px).
 struct RigaDiStampa: View {
     var tinta: Color = .ciano
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("RigaDiStampa");
         Rectangle().fill(tinta).frame(height: 2)
             .shadow(color: tinta, radius: 4)
             .shadow(color: tinta, radius: 9)
@@ -543,7 +543,7 @@ extension EnvironmentValues {
 struct TondoX: View {
     var simbolo = "xmark"
     var tinta: Color = .ciano
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("TondoX");
         Image(systemName: simbolo)
             .font(.system(size: 10, weight: .semibold))   // 7 nov: «le X ancora più piccole»: 24 a vista (prima 44, poi 32, 28)
             .foregroundStyle(tinta)
@@ -592,7 +592,7 @@ struct SchermoCaricamento: View {
 
     // 8 nov mattina: anche in Studio e Social sta nel margine sicuro della sezione, come in tutte le altre (prima lì prendeva il
     // margine dell'ora dalla finestra sopra la pagina web: a fine salita saltava)
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("SchermoCaricamento");
         ZStack {
             SfondoSezione()
             if conTestata {
@@ -668,7 +668,7 @@ struct Pannello<Contenuto: View>: View {
     var olografico = false           // 27 ott: gli angoli del visore olografico (Diario, come Browser e Confidente)
     @ViewBuilder let contenuto: () -> Contenuto
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Pannello");
         VStack(alignment: .leading, spacing: 10) {
             if let titolo {
                 Text(titolo).font(.system(size: 10, weight: .semibold, design: .monospaced)).tracking(2).foregroundStyle(tinta)
@@ -691,7 +691,7 @@ struct Valore: View {
     var sotto: String? = nil
     let tinta: Color
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Valore");
         VStack(alignment: .leading, spacing: 4) {
             Text(titolo).font(.system(size: 9, weight: .semibold, design: .monospaced)).tracking(1.5).foregroundStyle(tinta.opacity(0.85))
             Text(valore).font(.system(size: 24, weight: .semibold, design: .rounded)).foregroundStyle(.white)
@@ -713,7 +713,7 @@ struct TastoJarvis: View {
     let tinta: Color
     let azione: () -> Void
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("TastoJarvis");
         Button { Suoni.tocco(); azione() } label: {
             Label(testo, systemImage: icona)
                 .font(.system(size: 14, weight: .semibold, design: .monospaced))
@@ -743,7 +743,7 @@ struct FoglioSalva<Extra: View>: View {
     private static var grigio: Color { Color(red: 159 / 255, green: 179 / 255, blue: 185 / 255) }   // #9fb3b9
     private static var testo: Color { Color(red: 230 / 255, green: 244 / 255, blue: 248 / 255) }    // #e6f4f8
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("FoglioSalva");
         VStack(spacing: 12) {
             Capsule().fill(Color.white.opacity(0.25)).frame(width: 40, height: 5)
             HStack(spacing: 12) {
@@ -878,7 +878,7 @@ struct VistaDiario: View {
     @State private var daCancellare: Pagina?
     @State private var cancellaTutto = false
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Pagina");
         CorniceScheda(titolo: "Diario", sottotitolo: sottotitolo, icona: "book.closed", tinta: tinta, pronto: pagine != nil || errore != nil) {
             // 11.0 (6), come il mockup v264: l'ologramma del diario con le sue tre prove (ELICA, RILIEVO, ORBITA), scelte con le chip
             if let p = pagine {
@@ -1154,7 +1154,7 @@ struct VistaSonno: View {
     @State private var caricato = false
     @State private var sveglia = SvegliaIdeale.messa       // 14.0 (34): la sveglia ideale messa dalla scheda della 3V
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VistaSonno");
         CorniceScheda(titolo: "Sonno", sottotitolo: oggi?.orari.map { "stanotte \($0)" } ?? "la notte scorsa", icona: "bed.double", tinta: tinta, pronto: caricato) {
             // 11.0 (6), come il mockup v264: l'ologramma della notte con le sue tre prove (LETTO, CICLI, NOTTI), scelte con le chip.
             // 5 nov sera (il signore: «sonno nell'app non ha ologrammi, perché?»): c'era solo con i dati della notte; ora c'è sempre,
@@ -1326,7 +1326,7 @@ struct VistaCuoreTelefono: View {
     @ObservedObject private var polso = StatoPolso.condiviso       // 14.0 (34): il battito misurato adesso dall'orologio
     @State private var misuraDa: Date?
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VistaCuoreTelefono");
         CorniceScheda(titolo: "Cuore", sottotitolo: ultimo.map { "ultimo battito \(Int($0.1)) bpm · \($0.0.formatted(date: .omitted, time: .shortened))" } ?? "ascolto il polso",
                       icona: "heart", tinta: tinta, pronto: caricato) {
             // 11.0 (3), come il mockup approvato: il cuore in ologramma batte al ritmo di adesso; l'anello va da 40 a 180 battiti,
@@ -1630,7 +1630,7 @@ struct TestoCodice: View {
     @State private var lettaDa = Date.distantPast    // da quando la scritta mostrata è tutta leggibile
     @State private var voluta = ""                   // l'ultima scritta chiesta (se cambia ancora durante l'attesa, vale quella)
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("TestoCodice");
         Text(mostrato)
             .opacity(dentro ? 1 : 0)
             .offset(x: dentro ? 0 : (daSinistra ? 60 : -40))      // entra da sinistra, poi scorre via a destra

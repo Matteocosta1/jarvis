@@ -60,7 +60,7 @@ struct VistaConfidente: View {
         }
     }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VistaConfidente");
         ZStack {
             SfondoSezione()   // 7 nov: lo sfondo di tutte le sezioni
             ScrollViewReader { lettore in

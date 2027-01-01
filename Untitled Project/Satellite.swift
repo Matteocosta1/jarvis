@@ -84,7 +84,7 @@ struct AttribuzioneMeteo: View {
     @State private var marchio: URL?
     @State private var legale: URL?
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("AttribuzioneMeteo");
         HStack(spacing: 10) {
             Spacer(minLength: 0)
             AsyncImage(url: marchio) { img in img.resizable().scaledToFit() } placeholder: {
@@ -178,7 +178,7 @@ struct VistaSatellite: View {
     private func categoria(_ l: LuogoSat) -> CategoriaSat { l.tipo == "ricognizione" ? .luoghi : CategorieSat.categoria(l, note) }
     private var visibili: [LuogoSat] { tutti.filter { filtro == .tutti || categoria($0) == filtro } }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VistaSatellite");
         CorniceScheda(titolo: "Satellite", sottotitolo: "pronta", icona: "satellite", tinta: tinta, pronto: caricato) {
             ScrollViewReader { lettore in
                 VStack(alignment: .leading, spacing: 16) {
@@ -604,7 +604,7 @@ struct ChipSat: View {
     let testo: String
     let acceso: Bool
     let azione: () -> Void
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("ChipSat");
         Button(action: azione) {
             Text(testo)
                 .font(.system(size: 11, weight: .semibold, design: .monospaced)).tracking(1)
@@ -668,7 +668,7 @@ struct MappaSatellite: View {
         return CGSize(width: x - p.x, height: y - basso)
     }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("MappaSatellite");
         MapReader { mappa in
             ZStack {
                 Map(position: $posizione, interactionModes: []) {
@@ -781,7 +781,7 @@ private struct HudSatellite: View {
     let camera: MapCamera?
     let meteo: String?
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("HudSatellite");
         ZStack {
             // il mirino: un cerchio di 46 punti con la croce che esce di 8
             ZStack {
@@ -833,7 +833,7 @@ struct CartellinoSat: View {
     var scritta: Color = ColoriHUD.chiaro
     var alone = false
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("CartellinoSat");
         Text(testo)
             .font(.system(size: 10, weight: .bold, design: .monospaced)).tracking(1)
             .foregroundStyle(scritta)
@@ -856,7 +856,7 @@ private struct AstaSat: View {
     static let alta: CGFloat = 12 + 64
     @Environment(\.sezioneDietro) private var dietro                       // 4 nov: dietro (MARK XI) l'anello si ferma
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("AstaSat");
         let tinta = scelta ? AstaSat.arancio : Color.ciano
         VStack(spacing: 0) {
             CartellinoSat(testo: testo, tinta: tinta, scritta: scelta ? Color(red: 1, green: 0.85, blue: 0.66) : ColoriHUD.chiaro, alone: scelta)
@@ -883,7 +883,7 @@ private struct PuntoLei: View {
     /// Il punto con l'anello sotto il cartellino LEI (che poggia 4 punti più su).
     static let alto: CGFloat = 30
     @Environment(\.sezioneDietro) private var dietro                       // 4 nov: dietro (MARK XI) l'anello si ferma
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("PuntoLei");
         VStack(spacing: 4) {
             CartellinoSat(testo: "LEI", tinta: PuntoLei.verde, scritta: Color(red: 0.79, green: 0.96, blue: 0.84))
                 .offset(sposta)

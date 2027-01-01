@@ -15,7 +15,7 @@ struct PannelloAnalisi: View {
     let completa: Bool
     @State private var misure: [(Date, Int)] = []
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("PannelloAnalisi");
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(intestazione)
@@ -169,7 +169,7 @@ struct OlogrammaAnalisi: View {
     @Environment(\.accessibilityReduceMotion) private var riduci
     @Environment(\.sezioneDietro) private var dietro  // 4 nov: la sezione dietro (MARK XI): l'ologramma si ferma
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("OlogrammaAnalisi");
         // 7 nov sera: a galleria finita, con la rilettura delle ultime foto, l'ologramma continua a girare (non si ferma sull'ultima)
         let finita = !analisi.attivo && !analisi.rilettura, avanti = analisi.totale > 0 ? min(1, Double(analisi.fatte) / Double(analisi.totale)) : 0
         TimelineView(.animation(minimumInterval: nil, paused: riduci || dietro)) { ctx in
@@ -493,7 +493,7 @@ struct ParoleCapite: View {
         riduci ? .opacity : .asymmetric(insertion: .modifier(active: Aggancio(p: 0), identity: Aggancio(p: 1)), removal: .opacity)
     }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Voce");
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 6) {
                 ForEach(voci) { v in

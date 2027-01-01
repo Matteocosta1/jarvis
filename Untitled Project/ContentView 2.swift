@@ -143,7 +143,7 @@ struct ContentView: View {
         return pagina || occhi || interprete || jarvis.allenatore || aiutoBea != nil
     }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("ModoCorona");
         // 4 nov: la catena dei collegamenti di `body` è divisa in tre pezzi (schermata, collegata e qui), che il compilatore
         // controlla uno alla volta: tutta insieme era troppo lunga («unable to type-check this expression in reasonable time»).
         // Stesso ordine e stesse cose di prima. MARK XVI: in mezzo c'è il palco (icone, cerchi, dita).
@@ -909,7 +909,7 @@ struct ContentView: View {
         @State private var alta = 1                   // quante righe servirebbero
         @State private var righe = 1                  // quante sono aperte
 
-        var body: some View {
+        var body: some View { let _ = RegistaTocco.conta("DettoInChat");
             let rullo = dock.x != nil
             Group {
                 if rullo {
@@ -2681,7 +2681,7 @@ struct ContentView: View {
 /// si disegna una volta, e quando JARVIS lavora o parla passa dal ciano al caldo.
 struct VetroReattore: View {
     let caldo: Bool
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VetroReattore");
         ZStack {
             vetro(CaloreVetro.fondo(0), Color.ciano).opacity(caldo ? 0 : 1)
             vetro(CaloreVetro.fondo(1), Color.orange).opacity(caldo ? 1 : 0)
@@ -2710,7 +2710,7 @@ struct VetroReattore: View {
 struct AnelliHUD: View {
     let fase: Fase
     @Environment(\.jarvisCoperto) private var coperto    // 26 ott sera: sotto Studio o Social si ferma sull'ultimo fotogramma
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("AnelliHUD");
         TimelineView(.animation(minimumInterval: nil, paused: coperto)) { ctx in
             let t = ctx.date.timeIntervalSinceReferenceDate
             let caldo = fase == .elaboro || fase == .parlo
@@ -2763,7 +2763,7 @@ struct AnelliHUD: View {
 struct EtichetteGhiera: View {
     let fase: Fase
     let palco: PalcoIcone
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("EtichetteGhiera");
         let base = fase == .elaboro || fase == .parlo ? Color.orange : Color.ciano
         GeometryReader { g in
             let R = Double(min(g.size.width, g.size.height)) / 2
@@ -2789,7 +2789,7 @@ struct EtichetteGhiera: View {
 /// Una riga di telemetria che cambia ogni pochi secondi, come i dati che scorrono nell'armatura.
 struct TelemetriaHUD: View {
     let fase: Fase
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("TelemetriaHUD");
         TimelineView(.periodic(from: .now, by: 2.5)) { ctx in
             let k = Int(ctx.date.timeIntervalSinceReferenceDate / 2.5)
             let ora = Date().formatted(.dateTime.hour().minute().second())
@@ -2810,7 +2810,7 @@ struct TelemetriaHUD: View {
 /// Tasti alla Stark: si schiacciano, si illuminano e tornano su con una molla.
 /// L'icona del Profiler, disegnata a mano: il fascicolo del dossier con la sagoma e le righe della scheda. Ferma.
 struct IconaProfiler: View {
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("IconaProfiler");
         ZStack(alignment: .topLeading) {
             Path { p in
                 p.move(to: CGPoint(x: 0, y: 0)); p.addLine(to: CGPoint(x: 7, y: 0)); p.addLine(to: CGPoint(x: 9, y: 2.5))
@@ -2831,7 +2831,7 @@ struct IconaProfiler: View {
 
 /// Archivio: una cartella con una piccola nuvola, nello stile delle altre icone.
 struct IconaArchivio: View {
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("IconaArchivio");
         ZStack(alignment: .topLeading) {
             Path { p in
                 p.move(to: CGPoint(x: 0, y: 5)); p.addLine(to: CGPoint(x: 6.5, y: 5)); p.addLine(to: CGPoint(x: 8.5, y: 7.5))
@@ -2858,7 +2858,7 @@ struct StileStark: ButtonStyle {
 /// Una riga di luce che scorre dall'alto in basso sull'icona in lavorazione, come una scansione.
 struct AnelloScansione: View {
     let attivo: Bool
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("AnelloScansione");
         if attivo {
             TimelineView(.animation(minimumInterval: nil)) { ctx in
                 let t = ctx.date.timeIntervalSinceReferenceDate
@@ -2879,7 +2879,7 @@ struct AnelloScansione: View {
 struct VetroBarra: View {
     let caldo: Bool
     var vivo = false
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VetroBarra");
         let forma = RoundedRectangle(cornerRadius: 12)
         ZStack {
             forma.fill(CaloreVetro.fondo(caldo ? 1 : 0).opacity(0.62))
@@ -2893,7 +2893,7 @@ struct VetroBarra: View {
 struct RigaMessaggio: View {
     let m: Messaggio
     var rimescola: Double = 0          // 0 = testo vero, 1 = caratteri da computer (chat che carica o si svuota)
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("RigaMessaggio");
         let jarvis = m.ruolo == "assistant"
         HStack(alignment: .top, spacing: 10) {
             Rectangle()
@@ -2948,7 +2948,7 @@ struct ImpostazioniView: View {
     @State private var vociCloud: [VoceRemota] = []
     @State private var statoCloud = ""
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("ImpostazioniView");
         NavigationStack {
             Form {
                 // 7 nov (il signore: «falle tutte uguali»): le righe come i pannelli delle altre sezioni (velo ciano), non il grigio di iOS
@@ -3158,7 +3158,7 @@ func descriviAzioni(_ azioni: [String]) -> String {
 /// rifà. Prima stava scritta nelle schermate e si riapriva da capo a ogni parola sentita, mentre la foto aspettava la domanda.
 struct FotoDaDati: View {
     let dati: Data
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("FotoDaDati");
         if let img = UIImage(data: dati) { Image(uiImage: img).resizable().scaledToFill() }
     }
 }
@@ -3167,7 +3167,7 @@ struct FotoDaDati: View {
 private struct MiniaturaVideo: View {
     let dati: Data?
     let durata: String
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("MiniaturaVideo");
         ZStack(alignment: .bottomTrailing) {
             if let dati, let img = UIImage(data: dati) {
                 Image(uiImage: img).resizable().scaledToFill().frame(width: 44, height: 44)
@@ -3193,7 +3193,7 @@ private struct MiniaturaVideo: View {
 private struct MiniaturaPronta: View {
     let dati: Data
     let togli: () -> Void
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("MiniaturaPronta");
         FotoDaDati(dati: dati)
             .frame(width: 44, height: 44).clipShape(RoundedRectangle(cornerRadius: 8))
             .overlay(alignment: .topTrailing) {

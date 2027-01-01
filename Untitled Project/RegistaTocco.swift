@@ -320,6 +320,9 @@ final class RegistaTocco: NSObject, ObservableObject {
     /// 29 dic · CIELO: ogni fotogramma del cielo (quanto è durato, quanto doveva, il lavoro dell'app, se il cielo si muoveva).
     /// Il buco più lungo fra due fotogrammi dell'app (secondi); chi prova lo azzera quando vuole.
     static var fermoMax = 0.0
+    /// Quante volte si è ridisegnata ogni vista (le conta ogni `body`, solo in questo ramo).
+    static var corpi: [String: Int] = [:]
+    static func conta(_ v: String) { corpi[v, default: 0] += 1 }
     static var fermoTot = 0.0          // la somma dei buchi sopra i 45 ms
     static var misureCielo: [(dt: Double, atteso: Double, lavoro: Double, svelto: Bool)] = []
     /// 28 dic: quanto le due tab si fanno da parte, a ogni fotogramma (la alta sparita, la bassa piccola, la bassa sparita, la ruota accesa).
@@ -512,6 +515,7 @@ final class RegistaTocco: NSObject, ObservableObject {
             case "incroci": await provaIncroci()
             case "aperture": await provaAperture()
             case "volo": await provaVolo()
+            case "riposo": await provaRiposo()
             case let q where q.hasPrefix("scimmia-"): await provaScimmia(Int(q.dropFirst(8)) ?? 1)
             case "workshop": await provaWorkshop("")
             case let q where q.hasPrefix("workshop-"): await provaWorkshop(String(q.dropFirst(9)))

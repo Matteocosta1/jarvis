@@ -340,7 +340,7 @@ struct AppAperta: View {
         _foglio = State(initialValue: foglio.isEmpty ? nil : foglio)
     }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("AppAperta");
         ZStack(alignment: .bottom) {
             SfondoSezione(tinta: tinta)
             VStack(spacing: 0) {
@@ -1081,7 +1081,7 @@ struct AppAperta: View {
 private struct PuntoProve: View {
     let no: Bool
     let respira: Bool
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("PuntoProve");
         let colore = no ? Color.arancioLab : Color.ciano
         TimelineView(.animation(minimumInterval: nil, paused: !respira)) { t in
             let f = respira ? (1 + cos(t.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1.1) / 1.1 * 2 * .pi)) / 2 : 1

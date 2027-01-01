@@ -18,7 +18,7 @@ struct FoglioCancella: View {
     private static var testo: Color { Color(red: 230 / 255, green: 244 / 255, blue: 248 / 255) }    // #e6f4f8
     private static var rosso: Color { Color(red: 1, green: 69 / 255, blue: 58 / 255) }                // #ff453a
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("FoglioCancella");
         VStack(spacing: 12) {
             Capsule().fill(Color.white.opacity(0.25)).frame(width: 40, height: 5)
             HStack(spacing: 12) {

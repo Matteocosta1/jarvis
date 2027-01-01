@@ -13,7 +13,7 @@ import CoreGraphics
 /// Il vetro scuro olografico delle tab, davanti a una sezione.
 private struct VetroCielo<Forma: InsettableShape>: View {
     let forma: Forma
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VetroCielo");
         ZStack {
             forma.fill(Color(red: 3 / 255, green: 12 / 255, blue: 16 / 255).opacity(StileOlo.scelto.fondoDavanti))
             LuceOlografica(forma: forma)
@@ -27,7 +27,7 @@ struct CieloDegliOcchi: View {
     let regia: RegiaCielo
     let risorse: RisorseCielo
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("CieloDegliOcchi");
         ZStack(alignment: .topLeading) {
             CieloSullaRipresa(regia: regia, risorse: risorse)
             SchedaCieloVista(regia: regia, risorse: risorse, viva: regia.scheda)
@@ -43,7 +43,7 @@ private struct SchedaCieloVista: View {
     let risorse: RisorseCielo
     @ObservedObject var viva: SchedaCieloViva
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("SchedaCieloVista");
         Button { regia.toccaScheda() } label: {
             VStack(alignment: .leading, spacing: 0) {
                 OlogrammaSullaScheda(regia: regia, risorse: risorse)
@@ -111,7 +111,7 @@ private struct AngoliChiari: Shape {
 /// Le righe sotto OCCHI · CIELO: cosa è agganciato e dove si guarda.
 struct RigheCieloVista: View {
     @ObservedObject var righe: RigheCielo
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("RigheCieloVista");
         RigheOcchi(righe: righe.righe)
             .shadow(color: Color.ciano.opacity(0.6), radius: 6)
     }
@@ -128,7 +128,7 @@ struct ComandiCielo<Zoom: View>: View {
     /// Lo zoom degli Occhi: sta sopra il pannello, e lascia il posto a quello che si apre.
     let zoom: Zoom
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("ComandiCielo");
         let foglio = dati.foglio
         VStack(spacing: 0) {
             AltoQuantoServe(massimo: 200, quanto: foglio.aperto ? 0 : 1) { zoom.padding(.bottom, 14) }
@@ -185,7 +185,7 @@ nonisolated struct AltoQuantoServe: Layout {
 /// SEGUI: compare quando il cielo è girato a mano, lo riporta dove punta il telefono.
 private struct TastoSeguiCielo: View {
     let azione: () -> Void
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("TastoSeguiCielo");
         Button(action: azione) {
             VStack(spacing: 4) {
                 FrecciaSegui().stroke(Color.ciano, style: StrokeStyle(lineWidth: 1.3, lineJoin: .round))
@@ -250,7 +250,7 @@ private struct PannelloCielo: View {
     private let prima: [PannelloCieloVivo.Tasto] = [.stelle, .pianeti, .satelliti, .costellazioni]
     private let seconda: [PannelloCieloVivo.Tasto] = [.eventi, .posizione, .mito]
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("PannelloCielo");
         VStack(alignment: .leading, spacing: 0) {
             VStack(spacing: 5) {
                 FilaElastica(spazio: 4) { ForEach(prima, id: \.self) { tasto($0) } }
@@ -312,7 +312,7 @@ private struct ContenutoCielo: View {
     private let colonne = Array(repeating: GridItem(.flexible(minimum: 0), spacing: 5), count: 3)
     private let chiaro = Color(red: 0.87, green: 0.97, blue: 1)
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("ContenutoCielo");
         ViewThatFits(in: .vertical) {
             contenuto
             ScrollViewReader { p in
@@ -437,7 +437,7 @@ private struct CellaCielo: View {
     let puntino: Bool, scelta: Bool
     let azione: () -> Void
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("CellaCielo");
         let n = voce.nome.count, su = voce.su
         Button(action: azione) {
             HStack(spacing: 7) {
@@ -472,7 +472,7 @@ private struct RigaCieloVista: View {
     let voce: VoceCielo
     let scelta: Bool
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("RigaCieloVista");
         VStack(alignment: .leading, spacing: 1) {
             Text(voce.nome).font(.system(size: 12, weight: .semibold)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.8)
             Text(voce.sotto).font(.system(size: 8, weight: .bold, design: .monospaced)).tracking(0.5).foregroundStyle(Color.ciano).lineLimit(1).minimumScaleFactor(0.75)
@@ -492,7 +492,7 @@ private struct ArcoCielo: View {
     let adesso: Double
     let satellite: Bool
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("ArcoCielo");
         Canvas { gc, size in
             let W = size.width, H = size.height, base = H - 25
             var terra = Path()

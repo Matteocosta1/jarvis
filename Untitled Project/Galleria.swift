@@ -46,7 +46,7 @@ struct GalleriaMessaggio: View {
 
     init(immagini: [Immagine]) { self.immagini = immagini }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("GalleriaMessaggio");
         ScrollView(.horizontal, showsIndicators: false) {
             LazyHStack(spacing: 8) {
                 ForEach(Array(immagini.enumerated()), id: \.offset) { k, img in
@@ -76,7 +76,7 @@ struct Miniatura: View {
     var adatta = false
     @State private var locale: UIImage?
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Miniatura");
         Group {
             if immagine.locale != nil {
                 if let locale {
@@ -139,7 +139,7 @@ struct VistaImmagini: View {
     /// valgono qui, senza il cervello: «il prossimo», «quello prima», «chiudi il video» (chiude il visore, non la sezione), «chiudi».
     static var aVoce: ((Jarvis.AzioneFlusso) -> Bool)?
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VistaImmagini");
         NavigationStack {
             TabView(selection: $iniziale) {
                 ForEach(Array(immagini.enumerated()), id: \.offset) { k, img in
@@ -209,7 +209,7 @@ struct VideoRullino: View {
     @State private var lettore: AVPlayer?
     @State private var finito = false
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VideoRullino");
         ZStack {
             if let lettore {
                 VideoPlayer(player: lettore)
@@ -251,7 +251,7 @@ struct PaginaHTML: View {
 
     private var nome: String { url.lastPathComponent.removingPercentEncoding ?? url.lastPathComponent }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("PaginaHTML");
         ZStack {
             if let html {
                 VistaHTML(html: html, base: url)

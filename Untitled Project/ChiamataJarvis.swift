@@ -556,7 +556,7 @@ struct SezioneChiamate: View {
     @ObservedObject private var voci = VociChiamate.condivise
     @State private var inProva = false
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("SezioneChiamate");
         Section {
             ForEach(VociChiamate.elenco) { v in
                 Toggle(v.nome, isOn: Binding(get: { voci.accese[v.id] ?? true }, set: { voci.cambia(v.id, $0) }))

@@ -24,7 +24,7 @@ struct VistaRicordi: View {
     @State private var guidaAccesa = false
     @State private var salvaDaFare = false        // «ricorda questo luogo»: una volta sola, anche cambiando scheda
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Scheda");
         ZStack {
             SfondoSezione()   // 7 nov: lo sfondo di tutte le sezioni
             VStack(spacing: 0) {

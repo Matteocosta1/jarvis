@@ -28,7 +28,7 @@ struct Allenatore: View {
     @StateObject private var motore = MotoreAllenatore()
     @State private var orecchio = OrecchioComandi()   // «Jarvis, fine serie», «Jarvis, quante ripetizioni?», «Jarvis, pausa»…
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Allenatore");
         ZStack {
             Color.black.ignoresSafeArea()
             AnteprimaAllenatore(sessione: motore.sessione).ignoresSafeArea()
@@ -198,7 +198,7 @@ struct ScheletroHUD: View {
     ]
     @Environment(\.sezioneDietro) private var dietro          // 4 nov: dietro (MARK XI) il disegno si ferma
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("ScheletroHUD");
         TimelineView(.animation(minimumInterval: nil, paused: dietro)) { ctx in
             let t = ctx.date.timeIntervalSinceReferenceDate
             Canvas { gc, size in
@@ -287,7 +287,7 @@ struct OlogrammaHUD: View {
     private static let dita: [[Int]] = [[0, 1, 2, 3, 4], [0, 5, 6, 7, 8], [5, 9, 10, 11, 12], [9, 13, 14, 15, 16], [13, 17], [0, 17, 18, 19, 20]]
     @Environment(\.sezioneDietro) private var dietro          // 4 nov: dietro (MARK XI) il disegno si ferma
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("OlogrammaHUD");
         TimelineView(.animation(minimumInterval: nil, paused: dietro)) { ctx in    // 4 nov: a 120 Hz come tutta l'app (prima 60)
             Canvas { gc, size in
                 DisegnoOlo.vignetta(gc, W: size.width, H: size.height, interno: 0.35, alfa: 0.55)

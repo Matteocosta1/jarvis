@@ -69,7 +69,7 @@ struct ProiezioneMail<Contenuto: View>: View {
         return min(altezza - 8, max(8, r.midY - schermo.minY - cima))
     }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("ProiezioneMail");
         let larga = schermo.width
         let alta = altezza
         ZStack(alignment: .topLeading) {
@@ -288,7 +288,7 @@ private struct SenzaMargini<Contenuto: View>: UIViewControllerRepresentable {
 
 /// Una scansione: 2 punti di luce ciano-bianca, sfumata ai lati, con l'alone (come .lmo-riga del mockup).
 private struct LineaScansione: View {
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("LineaScansione");
         LinearGradient(stops: [.init(color: Color(red: 0.753, green: 0.98, blue: 0.98).opacity(0), location: 0),
                                .init(color: Color(red: 0.753, green: 0.98, blue: 0.98).opacity(0.95), location: 0.1),
                                .init(color: Color(red: 0.753, green: 0.98, blue: 0.98).opacity(0.95), location: 0.9),
@@ -319,7 +319,7 @@ private struct SoloAperta: ViewModifier, Animatable {
 struct PelleLuce: View {
     let tinta: Color
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("PelleLuce");
         let forma = UnevenRoundedRectangle(topLeadingRadius: 32, topTrailingRadius: 32, style: .continuous)
         ZStack(alignment: .topLeading) {
             forma.fill(Color(red: 3 / 255, green: 12 / 255, blue: 16 / 255).opacity(StileOlo.scelto.fondoDavanti))
@@ -334,7 +334,7 @@ struct PelleLuce: View {
 
 /// Gli angoli da mirino: L di 16 punti, spesse 1,5, a 12 dai lati; in alto a 52 (sotto la riga di «Chiudi»), in basso sopra i tasti.
 private struct AngoliLuce: View {
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("AngoliLuce");
         Canvas { gc, size in
             let W = size.width, H = size.height, l: CGFloat = 16, s: CGFloat = 1.5
             var p = Path()

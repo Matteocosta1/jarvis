@@ -77,7 +77,7 @@ struct VistaScanner: View {
     }
     @Environment(\.chiudiOVia) private var chiudiScheda
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Passato");
         CorniceScheda(titolo: "Scanner", sottotitolo: sottotitolo, icona: "barcode.viewfinder", tinta: tinta, fotocamera: true) {
             if leggo { lettore } else { Button { ricomincia() } label: { scansionaAncora }.buttonStyle(StileStark()) }
             if carico {

@@ -504,7 +504,7 @@ struct VistaSentinella: View {
 
     private var colore: Color { s.violato ? .red : (s.notte ? Color(red: 0.35, green: 1, blue: 0.45) : .ciano) }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VistaSentinella");
         ZStack {
             Color.black.ignoresSafeArea()
 
@@ -708,7 +708,7 @@ struct AngoliMirino: Shape {
 struct RadarSentinella: View {
     let colore: Color
     @Environment(\.sezioneDietro) private var dietro    // 4 nov: dietro (MARK XI) il radar si ferma
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("RadarSentinella");
         TimelineView(.animation(minimumInterval: nil, paused: dietro)) { ctx in
             let a = ctx.date.timeIntervalSinceReferenceDate * 1.2
             Canvas { gc, size in
@@ -731,7 +731,7 @@ struct RegistroSentinella: View {
     @ObservedObject private var s = Sentinella.condiviso
     @Environment(\.chiudiOVia) private var chiudi
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("RegistroSentinella");
         ZStack {
             SfondoSezione()   // 7 nov: lo sfondo di tutte le sezioni
             VStack(spacing: 0) {

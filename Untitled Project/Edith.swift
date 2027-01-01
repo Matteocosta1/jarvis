@@ -27,7 +27,7 @@ struct VistaEdith: View {
     /// toccato il tasto, la tastiera scende e si vede il risultato (NUMERO e IP hanno tastiere senza «Invio»).
     @FocusState private var campoAttivo: String?
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VistaEdith");
         CorniceScheda(titolo: "EDITH", sottotitolo: "Difesa e Riconoscimento", icona: "eyeglasses", tinta: tinta) {
             // 9 nov (build 19, il signore: «falli tutti J»): in testa l'ologramma con le prove OCCHIALI, DRONI, SCUDO (i nove controlli;
             // toccato due volte, un controllo col campo scritto parte, come il suo tasto)

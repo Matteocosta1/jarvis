@@ -212,7 +212,7 @@ struct VistaLidar: View {
         return DatiTestata(titolo: "LiDAR", sottotitolo: sotto, icona: "cube.transparent")
     }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Vista");
         ZStack {
             SfondoSezione()   // 7 nov: lo sfondo di tutte le sezioni
             VStack(spacing: 0) {
@@ -795,7 +795,7 @@ struct PiantaLidar: View {
     var animata = true
     @State private var stampa: CGFloat = 0
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("PiantaLidar");
         Canvas { gc, size in
             let tutti = scansione.pareti + scansione.porte + scansione.finestre + scansione.aperture
             guard !tutti.isEmpty else { return }
@@ -877,7 +877,7 @@ enum LidarCondivisione {
 /// La pianta per la condivisione: su fondo scuro, con titolo e misure.
 private struct PiantaLidarStampa: View {
     let scansione: ScansioneLidar
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("PiantaLidarStampa");
         VStack(alignment: .leading, spacing: 8) {
             Text("J.A.R.V.I.S. · LIDAR").font(.system(size: 10, weight: .bold, design: .monospaced)).tracking(3).foregroundStyle(Color.ciano)
             Text(scansione.nome).font(.system(size: 16, weight: .semibold)).foregroundStyle(.white)

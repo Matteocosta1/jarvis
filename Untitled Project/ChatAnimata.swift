@@ -108,7 +108,7 @@ struct RigaAnimata<Contenuto: View>: View {
     @State private var cornice = CorniceRiga()
     let contenuto: (Double) -> Contenuto          // riceve quanto rimescolare il testo (0…1)
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("RigaAnimata");
         Group {
             switch regia.fase {
             case .normale:
@@ -155,7 +155,7 @@ struct RigaChat: View {
     /// Serve solo per togliere il messaggio: qui non si osserva.
     let jarvis: Jarvis
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("RigaChat");
         RigaAnimata { q in RigaMessaggio(m: m, rimescola: q) }
             .modifier(ScivolaVia(attivo: attivo) {                             // 13.9 (16): via dallo schermo
                 withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.22)) { jarvis.togliDalloSchermo(m.id) }
@@ -208,7 +208,7 @@ struct CaricamentoChat: View {
     private let voci = ["COLLEGAMENTO AL CERVELLO", "RECUPERO CONVERSAZIONE", "DECODIFICA"]
     @State private var inizio = Date()
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("CaricamentoChat");
         TimelineView(.animation(minimumInterval: nil)) { ctx in
             let t = ctx.date.timeIntervalSinceReferenceDate
             let passato = max(0, ctx.date.timeIntervalSince(inizio))        // il primo fotogramma può essere un attimo prima: mai «-7%»
@@ -251,7 +251,7 @@ struct BarraSvuota: View {
     let inizio: Date
     private let voci = ["ARCHIVIO CONVERSAZIONE", "PULIZIA SCHERMO", "MEMORIA LIBERA"]
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("BarraSvuota");
         TimelineView(.animation(minimumInterval: nil)) { ctx in
             let q = max(0, min(1, ctx.date.timeIntervalSince(inizio) / (TempiChat.svuotaScala + TempiChat.svuotaRiga)))
             VStack(spacing: 6) {
@@ -274,7 +274,7 @@ struct BarraSvuota: View {
 /// Barra di avanzamento in una linea sola, senza tacche.
 struct LineaProgresso: View {
     let valore: Double
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("LineaProgresso");
         GeometryReader { g in
             ZStack(alignment: .leading) {
                 Capsule().fill(Color.ciano.opacity(0.15))
@@ -364,7 +364,7 @@ struct SfondoChatTab: View {
     @State private var quieta = false
     private struct Momento: Equatable { let ferma: Bool, nata: Date?, caldo: Bool }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Momento");
         vetro
             .task(id: Momento(ferma: regia.fase == .nascosta || regia.fase == .carica, nata: regia.nata, caldo: calore.caldo)) {
                 quieta = false

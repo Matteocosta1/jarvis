@@ -13,7 +13,7 @@ struct ArchivioWiretap: View {
     @State private var daEliminare: String?
     @State private var giro = 0
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("ArchivioWiretap");
         Pannello(titolo: "ARCHIVIO", tinta: .ciano) {
             if let errore {
                 AvvisoJarvis(testo: errore, errore: true)   // 15.0 (20)

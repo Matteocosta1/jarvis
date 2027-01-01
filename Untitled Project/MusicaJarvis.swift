@@ -550,7 +550,7 @@ struct VistaMusica: View {
     @FocusState private var cercaAttivo: Bool            // 12 nov: la tastiera di CERCA è aperta
     @State private var conti: [String: Int] = [:]        // quanti brani ha ogni playlist / album (id → numero)
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Scheda");
         CorniceScheda(titolo: "Musica", sottotitolo: "sound · apple music", icona: "vinile", tinta: .ciano, pronto: pronto) {   // 7 nov sera: come tutte le sezioni (prima col marchio J.A.R.V.I.S.)   // 26 ott notte: JARVIS Sound (Studio · Sound · Social), testata di Studio e Social
             // 10 nov (il signore: «fai come le altre, 3 diversi ologrammi»): in testa l'ologramma con VINILE, ONDA, CODA, come il mockup
             OlogrammaMusicaProve(lettore: lettore)
@@ -1034,7 +1034,7 @@ struct CopertinaMusica: View {
     let raggio: CGFloat
     let nome: String
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("CopertinaMusica");
         Group {
             if let artwork {
                 ArtworkImage(artwork, width: lato, height: lato)
@@ -1062,7 +1062,7 @@ struct OlogrammaMusicaProve: View {
     @ObservedObject var lettore: LettoreMusica
     @State private var prove = ProveMusica()
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("OlogrammaMusicaProve");
         let copertine: [Artwork?] = [lettore.copertina] + (0..<6).map { $0 < lettore.prossimi.count ? lettore.prossimi[$0].artwork : nil }
         ProveOloVista(sezione: .musica, altezza: 260, crea: { prove.crea($0) },
                       disegna: { k, gc, W, H, t, M in prove.disegna(k, &gc, W, H, t, M, LettoreMusica.condiviso.datiOlo, piccolo: false) },
@@ -1079,7 +1079,7 @@ struct OlogrammaMusicaProve: View {
 struct PannelloOraMusica: View {
     @ObservedObject var lettore: LettoreMusica
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("PannelloOraMusica");
         // 10 nov: il disco è passato nell'ologramma (VINILE), come il mockup (tolto `.mu-disco`)
         VStack(spacing: 10) {
             VStack(spacing: 2) {
@@ -1139,7 +1139,7 @@ struct PannelloOraMusica: View {
 private struct BarraTempoMusica: View {
     @ObservedObject var lettore: LettoreMusica
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("BarraTempoMusica");
         TimelineView(.periodic(from: .now, by: 0.25)) { _ in
             let t = lettore.tempo
             let d = lettore.durata ?? 0
@@ -1178,7 +1178,7 @@ struct DiscoMusica: View {
     @ObservedObject var lettore: LettoreMusica
     @Environment(\.sezioneDietro) private var dietro          // 4 nov: dietro (MARK XI) la musica suona, il disco non si disegna
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("DiscoMusica");
         GeometryReader { g in
             let W = min(g.size.width, g.size.height)
             TimelineView(.animation(minimumInterval: nil, paused: dietro)) { ctx in
@@ -1245,7 +1245,7 @@ struct DiscoMusica: View {
 
 /// L'icona di MUSICA: il vinile olografico (ICONE.Musica del mockup). Prende il colore dal foregroundStyle.
 struct IconaVinile: View {
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("IconaVinile");
         Canvas { gc, size in
             let k = min(size.width, size.height) / 24
             let dx = (size.width - 24 * k) / 2, dy = (size.height - 24 * k) / 2
@@ -1283,7 +1283,7 @@ struct VinileDock: View {
     @State private var base: Double = 0                // dove si è fermato (gradi)
     @State private var da: Date?                       // da quando gira
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VinileDock");
         TimelineView(.animation(minimumInterval: nil, paused: da == nil)) { t in
             IconaVinile().rotationEffect(.degrees(angolo(t.date)))
         }
@@ -1305,7 +1305,7 @@ struct IconaTastoMusica: View {
     enum Tipo { case casuale, precedente, play, pausa, successivo, ripeti }
     let tipo: Tipo
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Tipo");
         Canvas { gc, size in
             let k = min(size.width, size.height) / 24
             let dx = (size.width - 24 * k) / 2, dy = (size.height - 24 * k) / 2

@@ -359,7 +359,7 @@ struct MiniaturaFoto: View {
     let apri: () -> Void
     @ObservedObject private var foto = FotoOcchi.condivise
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("MiniaturaFoto");
         let lista = foto.inAttesa
         if let ultima = lista.last {
             Button(action: apri) {
@@ -421,7 +421,7 @@ struct FotoInChat: View {
     let ids: [UUID]
     @ObservedObject private var foto = FotoOcchi.condivise
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("FotoInChat");
         let gruppo = ids.compactMap { foto.scatto($0) }
         if let ultima = gruppo.last, let a = foto.anteprima(ultima.id) {
             let archivio = gruppo.allSatisfy { $0.stato == .archivio }
@@ -480,7 +480,7 @@ struct FotoInChat: View {
 /// FOTO aperto dalla chat: sopra la schermata, si chiude con «Chiudi» (qui non c'è la fotocamera).
 struct FotoDallaChat: View {
     @ObservedObject private var foto = FotoOcchi.condivise
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("FotoDallaChat");
         if let k = foto.dallaChat {
             // 13.9 (28): le foto mandate dalla libreria si guardano soltanto (niente archivio né scarta)
             let vedi = k.ids.allSatisfy { foto.scatto($0)?.stato == .chat }
@@ -520,7 +520,7 @@ struct FlussoFoto: View {
 
     private enum Asse { case nessuno, lato, su, nulla }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Asse");
         VStack(spacing: 0) {
             testata
             Text("↑ ARCHIVIO")
@@ -897,7 +897,7 @@ final class VistaGiraVideo: UIView {
 struct VideoIntero: View {
     let url: URL
     @State private var lettore: AVPlayer?
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VideoIntero");
         VideoPlayer(player: lettore)
             .onAppear { let p = AVPlayer(url: url); lettore = p; p.play() }
             .onDisappear { lettore?.pause(); lettore = nil }
@@ -908,7 +908,7 @@ struct VideoIntero: View {
 struct DurataVideo: View {
     let secondi: Double
     let misura: CGFloat
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("DurataVideo");
         Text(VideoBreve.durata(secondi))
             .font(.system(size: misura, weight: .bold, design: .monospaced))
             .foregroundStyle(Color.ciano)

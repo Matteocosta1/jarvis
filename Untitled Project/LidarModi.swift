@@ -373,7 +373,7 @@ struct ChipLidar: View {
     var piccolo = false                 // .modi-l.sei: 10 pt
     let azione: () -> Void
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("ChipLidar");
         Button { Suoni.tocco(); azione() } label: {
             Text(testo).font(.system(size: piccolo ? 10 : 11, weight: .semibold, design: .monospaced)).tracking(1)
                 .lineLimit(1).minimumScaleFactor(0.8)
@@ -395,7 +395,7 @@ struct TastoLidar: View {
     var attivo = true
     let azione: () -> Void
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("TastoLidar");
         Button { Suoni.tocco(); azione() } label: {
             Text(testo.uppercased()).font(.system(size: 12, weight: .semibold, design: .monospaced)).tracking(1.5)
                 .lineLimit(1).minimumScaleFactor(0.8)
@@ -414,7 +414,7 @@ struct TavolaLidar<Contenuto: View>: View {
     let proporzione: CGFloat?             // 720/420 nel menu, 720/560 nel risultato; nil: alta quanto il contenuto (l'archivio)
     @ViewBuilder let contenuto: () -> Contenuto
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("TavolaLidar");
         Group {
             if let proporzione { contenuto().aspectRatio(proporzione, contentMode: .fit) } else { contenuto() }
         }
@@ -430,7 +430,7 @@ struct TavolaLidar<Contenuto: View>: View {
 struct ChiudiLidar: View {
     var testata: DatiTestata? = nil
     let azione: () -> Void
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("ChiudiLidar");
         BarraSezione(testata: testata, tinta: .ciano, conX: true, chiudi: azione)
     }
 }
@@ -447,7 +447,7 @@ struct CorniceScansione<Camera: View>: View {
     var riprova: () -> Void = {}
     @ViewBuilder let camera: () -> Camera
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("CorniceScansione");
         ZStack(alignment: .bottom) {
             camera()
             VStack(spacing: 10) {
@@ -514,7 +514,7 @@ struct MenuLidar: View {
         return modo.nome.uppercased()
     }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("MenuLidar");
         VStack(alignment: .leading, spacing: 16) {
             VStack(spacing: 10) {
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 3), spacing: 6) {
@@ -564,7 +564,7 @@ struct RisultatoModoVista: View {
     private var conStile: Bool { r.modo != .corpo && r.modo != .misura }
     private var stile3D: StileLidar? { r.modo == .corpo ? nil : (r.modo == .misura ? .foto : stile) }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("RisultatoModoVista");
         VStack(alignment: .leading, spacing: 16) {
             if conStile {
                 HStack(spacing: 6) {
@@ -597,7 +597,7 @@ struct StatoArchivioLidar: View {
     let gruppo: String
     @ObservedObject private var coda = CodaArchivio.condivisa
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("StatoArchivioLidar");
         if let testo {
             AvvisoJarvis(etichetta: "JARVIS · ARCHIVIO", testo: testo)
                 .animation(.easeOut(duration: 0.25), value: testo)
@@ -663,7 +663,7 @@ struct ArchivioLidarMenu: View {
         (stanze.scansioni.map { Voce.stanza($0) } + modi.map { Voce.modo($0) }).sorted { $0.data > $1.data }
     }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Voce");
         Pannello(titolo: "ARCHIVIO", tinta: .ciano) {
             if voci.isEmpty {
                 Text("Ancora niente di salvato. Ogni scansione salvata resta qui (e nell'Archivio, cartella lidar).")

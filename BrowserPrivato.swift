@@ -268,7 +268,7 @@ struct BrowserPrivato: View {
     @State private var sblocco = false
     @State private var errore: String?
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("BrowserPrivato");
         PaginaBrowser(incognito: $incognito, conFaceID: $conFaceID, attivo: sbloccato || !conFaceID) { chiudi() }
             .id(incognito)
             .overlay { if (conFaceID && !sbloccato) || fase != .active { copertura } }
@@ -392,7 +392,7 @@ struct PaginaBrowser: View {
         }
     }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("PaginaBrowser");
         VStack(spacing: 0) {
             // 26 ott notte (il signore: «come le altre, stile olografico»): la testata di Studio, Sound e Social (icona animata,
             // J.A.R.V.I.S. · BROWSER, «Chiudi» sulla riga: niente fotocamera), poi la barra, la pagina nella cornice olografica
@@ -640,7 +640,7 @@ struct VistaCronologiaBrowser: View {
         return gruppi.keys.sorted(by: >).map { ($0, gruppi[$0] ?? []) }
     }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VistaCronologiaBrowser");
         NavigationStack {
             List {
                 if incognito {
@@ -720,7 +720,7 @@ struct VistaCronologiaBrowser: View {
 /// Gli angoli olografici del visore (come il mirino delle altre sezioni): quattro L ciano sui bordi della pagina.
 struct AngoliOlo: View {
     let tinta: Color
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("AngoliOlo");
         GeometryReader { g in
             let w = g.size.width, h = g.size.height, l: CGFloat = 18
             Path { p in
@@ -738,7 +738,7 @@ struct AngoliOlo: View {
 struct GloboOlo: View {
     let tinta: Color
     @Environment(\.sezioneDietro) private var dietro    // 4 nov: il Browser dietro (MARK XI): il globo si ferma
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("GloboOlo");
         TimelineView(.animation(minimumInterval: nil, paused: dietro)) { t in
             Canvas { gc, size in
                 let r = min(size.width, size.height) / 2 - 1, c = CGPoint(x: size.width / 2, y: size.height / 2)

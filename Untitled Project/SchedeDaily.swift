@@ -19,7 +19,7 @@ struct VistaMeteo: View {
     @State private var radar: DatiRadar?          // build 22: la pioggia in arrivo, dal cervello
     @State private var radarFinito = false
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VistaMeteo");
         CorniceScheda(titolo: "Meteo", sottotitolo: luogo, icona: "cloud.sun", tinta: tinta, pronto: meteo != nil || errore != nil) {
             // 9 nov (build 19, il signore: «falli tutti J»): in testa l'ologramma con le prove CELLA, GLOBO, VENTO, come il mockup
             if let m = meteo {
@@ -239,7 +239,7 @@ struct VistaBriefing: View {
     @State private var dove: (lat: Double, lon: Double) = (lat: 45.4642, lon: 9.19)
     @State private var luogo = "MILANO"
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VistaBriefing");
         CorniceScheda(titolo: "Briefing", sottotitolo: Date.now.formatted(.dateTime.weekday(.wide).day().month(.wide)), icona: "sun.horizon", tinta: tinta, pronto: caricato) {
             // 11.0 (6), come il mockup v264: l'ologramma della giornata con le sue tre prove (RADAR, GLOBO, PISTA), scelte con le chip
             OlogrammaBriefingProve(dati: briefingOlo).corniceOlo(tinta)
@@ -461,7 +461,7 @@ struct VistaPosta: View {
     @State private var lampo: String?                 // 8 nov: la riga che si accende quando la mail si apre o si richiude
     @State private var lampoLuce = 0.0
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Mail");
         CorniceScheda(titolo: "Email", sottotitolo: posta.map { p in
                           inArrivo ? "\(p.filter { !$0.letta }.count) non lette · ultime \(ore / 24 == 1 ? "24 ore" : "\(ore / 24) giorni")" : "\(nomeCartella) · ultimi 30 giorni" } ?? "apro la casella iCloud",
                       icona: "envelope", tinta: tinta, pronto: posta != nil || errore != nil) {
@@ -781,7 +781,7 @@ struct LettoreMail: View {
     // «Chiudi» (alta 44, come quella di tutte le sezioni); sotto scorre la mail (margine 16, 14 fra i pezzi): il titolo, DA · A ·
     // DATA, la linea, il testo; in fondo i due tasti alti 48 come quelli della Posta, sopra la barretta di iOS. Mentre il cervello
     // legge, l'anello del mockup (non la rotella di iOS).
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Letta");
         VStack(spacing: 0) {
             BarraSezione(testata: nil, tinta: tinta, chiudi: { chiudi() })
             ScrollView {
@@ -893,7 +893,7 @@ struct AttesaAnello: View {
     var tinta: Color = .ciano
     @Environment(\.sezioneDietro) private var dietro
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("AttesaAnello");
         TimelineView(.animation(minimumInterval: nil, paused: dietro)) { t in
             ZStack {
                 Circle().strokeBorder(tinta.opacity(0.25), lineWidth: 2)
@@ -933,7 +933,7 @@ struct VistaSpesa: View {
     @State private var caricamentoVia = false
     @State private var apertaDa = Date()
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Voce");
         ZStack {
             SfondoSezione(tinta: tinta)                 // 7 nov (il signore): anche la Spesa con la quadrettatura, come le altre
             List {

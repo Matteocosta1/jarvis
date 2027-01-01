@@ -33,7 +33,7 @@ struct VistaLaMiaVoce: View {
         "Uno, due, tre, quattro, cinque. Prova, prova. Questa è la mia voce, Jarvis.",
     ]
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("FaseVoce");
         Form {
             Group {
                 Section {
@@ -188,7 +188,7 @@ struct PaginaVoceCloud: View {
     let voci: [VoceRemota]
     @AppStorage("idVoceCloud") private var scelta = ""
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("PaginaVoceCloud");
         Form {
             Group {
                 RigaVoceCloud(testo: "Predefinita", accesa: scelta.isEmpty) { scelta = "" }
@@ -209,7 +209,7 @@ private struct RigaVoceCloud: View {
     let scegli: () -> Void
     @Environment(\.dismiss) private var indietro          // letto dalla riga, non dalla pagina: cambia spesso, e la pagina non si rifà per questo
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("RigaVoceCloud");
         Button { scegli(); indietro() } label: {
             HStack(spacing: 10) {
                 Text(testo).foregroundStyle(Color.primary)

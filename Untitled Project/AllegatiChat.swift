@@ -71,7 +71,7 @@ nonisolated struct FileAllegato: Codable, Equatable, Sendable {
 /// Il riquadro del file sopra il campo (44 punti, come la miniatura della foto pronta): il foglio e la sigla (ZIP, PDF, TXT).
 struct IconaFile: View {
     let sigla: String
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("IconaFile");
         ZStack(alignment: .bottom) {
             RoundedRectangle(cornerRadius: 8).fill(Color(red: 0.04, green: 0.08, blue: 0.09))
             RoundedRectangle(cornerRadius: 8).stroke(Color.ciano.opacity(0.35), lineWidth: 1)
@@ -94,7 +94,7 @@ struct IconaFile: View {
 /// Sotto la domanda in chat (come la pila delle foto): il foglio e cosa era («Chat con Bea · 1.240 messaggi»).
 struct ChipFile: View {
     let file: FileAllegato
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("ChipFile");
         HStack(spacing: 6) {
             Image(systemName: "doc")
                 .font(.system(size: 11, weight: .semibold))

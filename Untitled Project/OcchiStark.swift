@@ -600,7 +600,7 @@ struct RiconoscimentoHUD: View {
     let guida: GuidaCondivisa.Stato?
     @Environment(\.sezioneDietro) private var dietro          // 4 nov: Occhi dietro (MARK XI): il disegno si ferma
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("RiconoscimentoHUD");
         TimelineView(.animation(minimumInterval: nil, paused: dietro)) { ctx in    // 4 nov: a 120 Hz come tutta l'app (prima 60)
             Canvas { gc, size in
                 let adesso = ctx.date
@@ -780,7 +780,7 @@ enum SchedaOcchi {
 struct RigheOcchi: View {
     let righe: [(chiave: String, testo: String)]
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("RigheOcchi");
         VStack(alignment: .leading, spacing: 4) {
             ForEach(Array(righe.enumerated()), id: \.element.chiave) { j, r in
                 HStack(spacing: 7) {
@@ -889,7 +889,7 @@ struct TastoOcchi: View {
     var stretto = false
     let azione: () -> Void
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("TastoOcchi");
         Button(action: azione) {
             VStack(spacing: 4) {
                 // 8 nov (il signore: «ridurre la dimensione delle icone»): cerchio 34 (era 40), simbolo 15 (era 18), larghezza 46
@@ -931,7 +931,7 @@ struct FoglioWebOcchi: View {
     let chiudi: () -> Void
     @State private var punti = 1
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("FoglioWebOcchi");
         // il foglio è alto quanto serve; se il testo è lungo, scorre (al massimo poco più di metà schermo)
         ViewThatFits(in: .vertical) {
             contenuto

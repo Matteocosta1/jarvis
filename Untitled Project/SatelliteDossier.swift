@@ -117,7 +117,7 @@ struct SchermoDossier: View {
     private var tutte: [FotoSat] { archivio.di(luogo.chiave) }
     private var mostrate: [FotoSat] { tutte.filter { $0.archiviata == archivioAperto } }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("SchermoDossier");
         ZStack {
             SfondoSezione()   // 7 nov: lo sfondo di tutte le sezioni
             VStack(spacing: 0) {
@@ -297,7 +297,7 @@ struct MiniaturaSat: View {
 
     static func da(_ d: String) -> String { ["naviga": "NAVIGA", "guida": "GUIDA", "dossier": "DOSSIER"][d] ?? d.uppercased() }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("MiniaturaSat");
         Color(red: 0.03, green: 0.07, blue: 0.08)
             .aspectRatio(4.0 / 3.0, contentMode: .fit)
             .overlay { if let img { Image(uiImage: img).resizable().scaledToFill() } }
@@ -325,7 +325,7 @@ struct VistaFotoSat: View {
     @State private var sicuro = false
     @State private var giro = 0
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VistaFotoSat");
         ZStack {
             Color(red: 0.008, green: 0.024, blue: 0.027).opacity(0.96).ignoresSafeArea()
             VStack(alignment: .leading, spacing: 12) {

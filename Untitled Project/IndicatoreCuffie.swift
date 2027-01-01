@@ -16,7 +16,7 @@ struct IndicatoreCuffie: View {
     @State private var scollegate = false
     @State private var giro = 0
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("IndicatoreCuffie");
         let testo = scollegate ? "SCOLLEGATE" : nome
         HStack(alignment: .firstTextBaseline, spacing: 4) {
             Text("·").font(.system(size: 10, weight: .medium, design: .monospaced)).padding(.leading, 3).padding(.trailing, 2)

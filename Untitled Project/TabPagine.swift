@@ -715,7 +715,7 @@ struct StratoPagine: View {
     /// fermava (3–9 fotogrammi persi, buchi fino a 65 ms nella 15.0 (4)); ogni rientro la smontava.
     @State private var pronta = false
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("StratoPagine");
             GeometryReader { geo in
                 let _ = giroPosto                                       // il ricontrollo del posto ridisegna solo quando serve
                 let o = geo.frame(in: .global).origin
@@ -859,7 +859,7 @@ private struct FasciaPagine: View {
     let ultima: Int
     /// Dove sta (coordinate dello schermo).
     let rett: CGRect
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("FasciaPagine");
         // 15.0 (1) · MARK XV (il signore, 11:30: sì alla correzione delle fasce): la fascia non prende più i tocchi della sezione
         // sotto; lo swipe verso destra lo prende la finestra (GestoFascia.pagine), solo se parte qui dentro, come il bordo di iOS
         Color.clear
@@ -929,7 +929,7 @@ private struct TabPagineVista: View {
         l.da + (l.a - l.da) * Olo.liscia(min(1, max(0, ora.timeIntervalSince(l.t0) / l.dura)))
     }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("TabPagineVista");
         let piccola = p.piccola
         ZStack(alignment: .topLeading) {
             // il vetro: sfocatura, fondo scuro (aperta 50 %, piccola 45 %), luce olografica, poi la cornice
@@ -1332,7 +1332,7 @@ private struct LibroPagine: View {
         return da..<max(da, min(n, Int((off + 3.4).rounded(.down)) + 1))
     }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Asse");
         GeometryReader { g in
             let W = Double(g.size.width), H = Double(g.size.height)
             let CH = max(26, min(88, H - 8)), CW = (CH * 0.74).rounded()
@@ -1603,7 +1603,7 @@ private struct CartaPagina: View {
     let cur: Bool
     let lum: Double
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("CartaPagina");
         let forma = RoundedRectangle(cornerRadius: 4)
         // 13.8 (4) (il signore, 22 nov 12:12, con la foto di una pagina olografica sopra JARVIS: «le carte vanno rese trasparenti
         // olografiche, più luminose quando selezionate; trasparenze vere»): la carta non ha più il fondo pieno né il nero dei lati:
@@ -1642,7 +1642,7 @@ private struct CartaPagina: View {
 
 /// Il velo della miniatura: un riflesso in diagonale (23 nov: senza più le righe di scansione).
 private struct VeloCarta: View {
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VeloCarta");
         Canvas { gc, size in
             let W = Double(size.width), H = Double(size.height)
             let a = 120.0 * .pi / 180, dx = sin(a), dy = -cos(a), l = abs(W * dx) + abs(H * dy)
@@ -1763,7 +1763,7 @@ private struct ChiusuraPagine: ViewModifier, Animatable {
 struct GlifoSezione: View {
     let icona: String
     let lato: CGFloat
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("GlifoSezione");
         Group {
             switch icona {
             case "profiler": IconaProfiler().scaleEffect(lato / 15)
@@ -1798,7 +1798,7 @@ struct GlifoSezione: View {
 private struct GlifoTab: View {
     enum Disegno { case telefono, orologio, onde }
     let disegno: Disegno
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Disegno");
         Canvas { gc, size in
             let (vw, vh): (Double, Double) = disegno == .telefono ? (8, 14) : (disegno == .orologio ? (10, 14) : (14, 10))
             let k = min(Double(size.width) / vw, Double(size.height) / vh)

@@ -120,7 +120,7 @@ struct AvvioOlografico: View {
     /// Il riquadro dell'anello (raggio 58 + le tacche), come `S` del mockup.
     private static let latoAnello: CGFloat = AvvioOlo.raggio * 2 + 8
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("AvvioOlografico");
         TimelineView(.animation) { ctx in
             scena(ctx.date.timeIntervalSince(inizio), spento: spegniDa.map { ctx.date.timeIntervalSince($0) })
         }
@@ -255,7 +255,7 @@ struct AvvioOlografico: View {
 /// L'anello sottile con 60 tacche (una più lunga ogni cinque) e l'arco pieno della percentuale, da ore 12 in senso orario.
 private struct Anello: View {
     let percento: Double
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Anello");
         Canvas { c, size in
             let centro = CGPoint(x: size.width / 2, y: size.height / 2), r = AvvioOlo.raggio
             let cerchio = Path(ellipseIn: CGRect(x: centro.x - r, y: centro.y - r, width: 2 * r, height: 2 * r))
@@ -278,7 +278,7 @@ private struct Anello: View {
 
 /// Le righe di scansione di un ologramma, come il mockup: ogni 3 punti una riga di 1 punto che resta al 45 % (dal basso).
 private struct RigheScansione: View {
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("RigheScansione");
         Canvas { c, size in
             var y: CGFloat = size.height
             while y > 0 {
@@ -306,7 +306,7 @@ struct ScrittaAvvio: View {
     @State private var acceso = ""                // il nome che si vede, dal suo click
     @State private var click = Date()
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("ScrittaAvvio");
         // la scritta ferma tiene il posto (e la linea di base) anche durante i passaggi: arrivata, prende il suo posto senza salti
         Text(testo)
             .foregroundStyle(testo == ferma ? (testo == ScrittaAvvio.linea ? Color.ciano : Color.tenue) : Color.clear)

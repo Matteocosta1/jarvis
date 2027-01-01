@@ -32,7 +32,7 @@ struct PannelliTraccia: View {
     /// Il luogo puntato: quello scelto, se c'è ancora; altrimenti il più recente.
     private var scelto: DatiRicordi.Riga? { luoghi.first { $0.id == sceltoId } ?? luoghi.first }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("PannelliTraccia");
         VStack(alignment: .leading, spacing: 16) {
             // v270 (il signore: «crea anche un ologramma per Traccia»): SENTIERO, in testa come nel mockup
             let luogo = scelto, metri = luogo.flatMap { l in l.lat.flatMap { la in l.lon.flatMap { lo in bussola.verso(lat: la, lon: lo)?.metri } } }
@@ -325,7 +325,7 @@ private struct BussolaTraccia: View {
     let rilevamento: Double?
     let direzione: Double?
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("BussolaTraccia");
         Canvas { gc, size in disegna(gc, size) }
             .allowsHitTesting(false)
     }
@@ -379,7 +379,7 @@ struct VistaAR: View {
     @State private var camera = false
     @Environment(\.sezioneDietro) private var dietro          // 4 nov: Ricordi dietro (MARK XI): frecce e fotocamera in pausa
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VistaAR");
         ZStack {
             Color(red: 0.02, green: 0.03, blue: 0.035)          // #050809, se la fotocamera non c'è
             if camera, let m = motore { AnteprimaOcchi(sessione: m.sessione) }

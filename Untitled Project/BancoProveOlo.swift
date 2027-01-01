@@ -11,7 +11,7 @@ struct BancoProveOlo: View {
     let sezione: String
     private let tinta = Color.ciano
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("BancoProveOlo");
         ZStack(alignment: .top) {
             Color.black.ignoresSafeArea()
             VStack(alignment: .leading, spacing: 12) {
@@ -183,7 +183,7 @@ private struct BancoTraccia: View {
     private let luoghi: [LuogoOlo] = [LuogoOlo(nome: "Studio", via: "Via Tortona 12", quando: "ven 23 ott, 21:40", metri: 180),
                                       LuogoOlo(nome: "Bar Basso", via: "Via Plinio 39", quando: "lun 19 ott, 16:05", metri: 950),
                                       LuogoOlo(nome: "Casa di Luca", via: "Viale Coni Zugna 41", quando: "lun 12 ott, 20:10", metri: 2300)]
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("BancoTraccia");
         ProveOloVista(sezione: .traccia, altezza: 260, crea: { _ in }) { k, gc, W, H, t, M in
             switch k {
             case 1: ProveRicordiTavola.barf(&gc, W, H, t, M, ricordi, piccolo: false)
@@ -198,7 +198,7 @@ private struct BancoTraccia: View {
 private struct BancoInterprete: View {
     private let frasi = [PonteInterprete.Frase(altro: false, testo: "Buonasera, un tavolo per due", trad: "Good evening, a table for two"),
                          PonteInterprete.Frase(altro: true, testo: "Of course, follow me please", trad: "Certo, mi segua prego.")]
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("BancoInterprete");
         ProveOloVista(sezione: .interprete, altezza: 250, crea: { _ in }) { k, gc, W, H, t, M in
             switch k {
             case 1: ProveInterpreteTavola.globo(&gc, W, H, t, M, codice: "EN", frasi: frasi, piccolo: false)

@@ -155,7 +155,7 @@ struct VistaObiettivi: View {
     private var lista: [Obiettivo] { registro.obiettivi }
     private var inGiro: Bool { lista.contains { $0.gira } }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VistaObiettivi");
         conLavori
             .onChange(of: registro.daAprire, initial: true) { _, _ in apriDaNotifica() }
             .onChange(of: registro.obiettivi) { _, nuovi in
@@ -533,7 +533,7 @@ struct PaginaObiettivo: View {
 
     private var o: Obiettivo? { registro.obiettivi.first { $0.id == id } }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("PaginaObiettivo");
         ZStack(alignment: .bottom) {
             SfondoSezione(tinta: tinta)
             VStack(spacing: 0) {
@@ -1020,7 +1020,7 @@ struct PaginaObiettivo: View {
 private struct TesseraObiettivi: View {
     let titolo: String
     let valore: String
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("TesseraObiettivi");
         VStack(alignment: .leading, spacing: 8) {
             Text(titolo).font(.system(size: 9.5, weight: .bold, design: .monospaced)).tracking(2).foregroundStyle(Color.ciano)
                 .lineLimit(1).minimumScaleFactor(0.8)
@@ -1042,7 +1042,7 @@ private struct TesseraObiettivi: View {
 private struct TestaGruppoObiettivi: View {
     let nome: String
     let n: Int
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("TestaGruppoObiettivi");
         HStack(spacing: 10) {
             Text(nome).font(.system(size: 10, weight: .bold, design: .monospaced)).tracking(2.8).foregroundStyle(Color.ciano)
             LinearGradient(colors: [Color.ciano.opacity(0.5), Color.ciano.opacity(0.04)], startPoint: .leading, endPoint: .trailing).frame(height: 1)
@@ -1056,7 +1056,7 @@ private struct TestaGruppoObiettivi: View {
 /// «2 NUOVE», «NUOVA»: il bordo ciano a pillola (come `.ob-nuova`).
 private struct BadgeNuova: View {
     let testo: String
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("BadgeNuova");
         Text(testo).font(.system(size: 9, weight: .bold, design: .monospaced)).tracking(1).foregroundStyle(Color.ciano)
             .lineLimit(1).fixedSize()
             .padding(.vertical, 3).padding(.horizontal, 8)
@@ -1069,7 +1069,7 @@ private struct PassoGiro: View {
     let testo: String
     let fatto: Bool
     let adesso: Bool
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("PassoGiro");
         VStack(alignment: .leading, spacing: 7) {
             Rectangle().fill(adesso ? Color.ciano : fatto ? Color.ciano.opacity(0.6) : Color.ciano.opacity(0.18)).frame(height: 2)
             Text(testo).font(.system(size: 9, weight: .bold, design: .monospaced)).tracking(0.8)
@@ -1085,7 +1085,7 @@ private struct PassoGiro: View {
 struct RegoleObiettivo: View {
     let voci: [String]
     let tinta: Color
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("RegoleObiettivo");
         let piene = voci.filter { !$0.isEmpty }
         return FlussoObiettivi(spazio: 7) {
             ForEach(piene.indices, id: \.self) { i in
@@ -1134,7 +1134,7 @@ private struct MirinoObiettivo: View {
     let tinta: Color
     let tocca: (VoceObiettivo) -> Void
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("MirinoObiettivo");
         let o = obiettivo, V = o.voci.filter { $0.v != nil }
         let soglia = o.soglia ?? 0
         let valori = V.compactMap(\.v)

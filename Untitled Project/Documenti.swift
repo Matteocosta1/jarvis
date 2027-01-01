@@ -354,7 +354,7 @@ struct VistaDocumento: View {
     @State private var pdf: Data?
     @State private var anteprima: UIImage?
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VistaDocumento");
         CorniceScheda(titolo: "Documenti", sottotitolo: doc.nomeTipo.lowercased(), icona: "doc.text", tinta: .ciano, pronto: anteprima != nil) {
             if let a = anteprima {
                 Image(uiImage: a)

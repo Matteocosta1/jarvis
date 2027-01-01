@@ -261,7 +261,7 @@ struct ScannerApp: View {
     @State private var chiuso = false
     @Environment(\.sezioneDietro) private var dietro
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("ScannerApp");
         VStack(spacing: 0) {
             HStack {
                 Text("SCANSIONA").font(.system(size: 13, weight: .bold, design: .monospaced)).tracking(3).foregroundStyle(tinta)

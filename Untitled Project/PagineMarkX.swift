@@ -103,7 +103,7 @@ extension Notification.Name {
 
 /// L'icona SOCIAL in alto: il glifo ufficiale di Instagram (scaricato da Meta), in ciano come le altre (regole di Meta: un colore pieno va bene).
 struct IconaSocial: View {
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("IconaSocial");
         Image("GlifoInstagram")
             .renderingMode(.template)
             .resizable()
@@ -119,7 +119,7 @@ struct TastoOcchiStudio: View {
     var acceso = false
     var stretto = false                                    // 29 dic: con CIELO le icone sono otto (TastoOcchi)
     let azione: () -> Void
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("TastoOcchiStudio");
         Button(action: azione) {
             VStack(spacing: 4) {
                 IconaStudio()                              // 8 nov: come le altre icone degli Occhi, 15 in un cerchio da 34
@@ -144,7 +144,7 @@ struct TastoOcchiStudio: View {
 /// Il tasto STUDIO nei risultati di LiDAR (come «.comando.con-ico» del mockup): il cubo dello Studio e la scritta.
 struct TastoLidarStudio: View {
     let azione: () -> Void
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("TastoLidarStudio");
         Button { Suoni.tocco(); azione() } label: {
             HStack(spacing: 6) {
                 IconaStudio().frame(width: 15, height: 15)
@@ -165,7 +165,7 @@ struct TastoLidarStudio: View {
 struct TastiMandaOcchi: View {
     let studio: () -> Void
     let social: () -> Void
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("TastiMandaOcchi");
         VStack(spacing: 10) {
             tasto("MANDA ALLO STUDIO", studio)
             tasto("PUBBLICA SU SOCIAL", social)

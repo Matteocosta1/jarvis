@@ -233,7 +233,7 @@ nonisolated struct Proiezione: GeometryEffect {
 /// `riga` va da 0 (cima) a 1 (fondo); da 1,015 in su non taglia niente.
 struct MascheraLaser: View {
     let riga: Double
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("MascheraLaser");
         if riga >= 1.015 {
             Rectangle().padding(-3000)                        // fermo: non taglia niente (nemmeno l'ombra)
         } else {
@@ -305,7 +305,7 @@ struct StratoSezioniVista<Vista: View>: View {
     /// A quante pagine dal centro sta la pagina (negativo: a sinistra), con lo scarto che si chiude dopo una chiusura.
     private func scarto(_ id: UUID) -> Double { Double(rango(id)) - naviga.P + (naviga.scosta[id] ?? 0) }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("StratoSezioniVista");
         ZStack {
             // il fondo olografico (sfuma con l'opacità, senza entrare e uscire): nelle pagine prende tocchi e sfoglio anche fuori
             FondoVivo(tiro: tiro, tocca: naviga.modo == .sfoglio)
@@ -1611,7 +1611,7 @@ struct LuceAggancio: View {
         return out
     }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Luce");
         let tau = orologio.tau
         GeometryReader { g in
             let o = g.frame(in: .global).origin
@@ -1905,7 +1905,7 @@ struct LuceAggancio: View {
 
 /// Il fondo delle pagine olografiche, come nel mockup: il blu scurissimo che sfuma dal centro e la griglia ciano di 22 punti.
 struct FondoOlo: View {
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("FondoOlo");
         ZStack {
             EllipticalGradient(colors: [Color(red: 6 / 255, green: 27 / 255, blue: 34 / 255), Color(red: 1 / 255, green: 5 / 255, blue: 7 / 255)],
                                center: UnitPoint(x: 0.5, y: 0.46), startRadiusFraction: 0, endRadiusFraction: 1)
@@ -1926,7 +1926,7 @@ struct FondoOlo: View {
 struct FondoVivo: View {
     @ObservedObject var tiro: TiroPagina
     let tocca: Bool
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("FondoVivo");
         // 5 nov sera (PILA, scelta del signore «JARVIS sfocato, come iOS»): al posto del fondo a griglia, JARVIS che sta sotto,
         // molto sfocato e scurito, come la Home dietro le app
         // 23 nov (il signore: «sì, prova» e «vetro scuro su tutto»): niente più sfocatura dietro la PILA (era la parte che faceva
@@ -1959,7 +1959,7 @@ struct VeloOlo: View {
     var raggio: CGFloat = 28
     /// PILA (5 nov sera, come il mockup v268): la tinta è luce ciano sul vetro (VetroOlo), non «color»; righe più leggere.
     var pila = false
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VeloOlo");
         // 23 nov (il signore: «ologrammi tutti con lo stesso stile identico, senza righine»; «vetro scuro su tutto»): il vetro unico
         // (StileOlo, LuceOlografica): la luce ciano dall'alto, il bagliore dai bordi e il bordo di luce, sulla forma della pagina.
         // Via la tinta ciano «color» e le righe; come il mockup (.olo-tinta: la luce, .olo-righe: niente). `web` e `pila` restano
@@ -1978,7 +1978,7 @@ struct VetroOlo: View {
     let fuoco: Double
     var forza: Double = 1
     let raggio: CGFloat
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VetroOlo");
         let forma = RoundedRectangle(cornerRadius: raggio, style: .continuous)
         ZStack {
             // 13.8 (4) (il signore, 12:45: «quell'effetto sfocato di Apple deve sparire da ogni ologramma»): niente sfocatura né tinta
@@ -2057,7 +2057,7 @@ struct EtichettePila: View {
         return w
     }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Dove");
         let pose = dati.map { dove($0) }
         ZStack(alignment: .topLeading) {
             ForEach(Array(dati.enumerated()), id: \.element.id) { i, d in
@@ -2118,7 +2118,7 @@ extension Sezione {
 /// L'icona dell'etichetta della PILA: il simbolo della sezione (come sulla corona) in ciano, in un quadrato di 26 punti col bordo di luce.
 struct IconaPila: View {
     let icona: String
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("IconaPila");
         let forma = RoundedRectangle(cornerRadius: 7, style: .continuous)
         Group {
             switch icona {
@@ -2221,7 +2221,7 @@ struct MaterializzaOlo: View {
     let fatto: () -> Void
     @State private var inizio = Date()
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("MaterializzaOlo");
         TimelineView(.animation) { ctx in
             let t = ctx.date.timeIntervalSince(inizio)
             let q = min(1, t / 0.43), e = q < 0.5 ? 2 * q * q : 1 - pow(-2 * q + 2, 2) / 2, y = e * 1.06 - 0.03
@@ -2257,7 +2257,7 @@ struct StaffeOlo: View {
     let t: Double
     let misura: CGSize
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("StaffeOlo");
         let u = min(1, t / 0.62), m = min(1, u / 0.7), e = 1 - pow(1 - m, 3)
         let alfa = u < 0.3 ? u / 0.3 : u < 0.7 ? 1 : max(0, 1 - (u - 0.7) / 0.3)
         let w = misura.width, h = misura.height, l: CGFloat = 28, d: CGFloat = 20

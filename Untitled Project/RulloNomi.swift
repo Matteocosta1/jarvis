@@ -248,7 +248,7 @@ struct RulloNomi: View {
     @StateObject private var motore = MotoreRullo()
     static let nomi: [String] = ["WORKSHOP", "OBIETTIVI", "SOCIAL", "MUSICA", "STUDIO", "SISTEMI", "PULIZIA", "IMPOSTAZIONI"]
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("RulloNomi");
         GeometryReader { g in
             if let u = motore.u, let posto = dock.posto {
                 let o = g.frame(in: .global).origin

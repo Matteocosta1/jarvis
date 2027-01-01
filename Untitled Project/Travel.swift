@@ -141,7 +141,7 @@ struct SchermoTravel: View {
     private let verde = Color(red: 95 / 255, green: 227 / 255, blue: 161 / 255)
     private let ambra = Color(red: 1, green: 159 / 255, blue: 67 / 255)
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("SchermoTravel");
         ZStack(alignment: .top) {
             SfondoSezione()   // 7 nov: lo sfondo di tutte le sezioni
             VStack(spacing: 0) {
@@ -549,7 +549,7 @@ struct SchermoTravel: View {
 /// Il filo tratteggiato che scorre tra una tratta e l'altra (tvScorre del mockup).
 private struct FiloTratta: View {
     @Environment(\.sezioneDietro) private var dietro          // 16.0 (1) (24 dic): dietro si ferma, come gli altri disegni
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("FiloTratta");
         TimelineView(.animation(minimumInterval: nil, paused: dietro)) { tl in
             let f = tl.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 0.9) / 0.9 * 8
             GeometryReader { g in

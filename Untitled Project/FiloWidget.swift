@@ -90,7 +90,7 @@ struct StratoFilo: View {
     /// MARK XVI: il rullo dei nomi (le icone in alto ingrandite): la tab scende e gli fa posto.
     let dock: LenteDock
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("StratoFilo");
         let visti = filo.visti
         // 26 dic: nel primo istante (la testata non è ancora misurata) un valore fisso. Prima si leggeva il margine della finestra: iOS 27 non lo
         // permette mentre disegna, e la tab restava bloccata per sempre, mai più a schermo (visto sull'iPhone virtuale). Su iOS 18 è uguale a prima
@@ -181,7 +181,7 @@ private struct FasciaFilo: View {
         return max(cima + alto, giu)
     }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("FasciaFilo");
         // 15.0 (1) · MARK XV (il signore, 11:30: sì alla correzione delle fasce): la fascia qui misura e basta (non prende più i
         // tocchi della sezione sotto); lo swipe verso sinistra e le due dita del trackpad li prende la finestra (GestoFascia.filo),
         // solo se partono qui dentro, come il bordo di iOS
@@ -406,7 +406,7 @@ private struct SchedaFilo: View {
         if dx != 0, !nascosta { withAnimation(.easeOut(duration: 0.2)) { dx = 0 } }
     }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Momento");
         let conFoto = argomenti.contains { $0.righe.contains { !$0.media.isEmpty } }
         let massima = conFoto && filo.fuoco ? Self.altezzaConFoto : Self.altezzaMassima
         let altezza = min(massima, max(30, contenuto), listaMassima)
@@ -632,7 +632,7 @@ private struct ArgomentoVista: View {
     @ObservedObject private var filo = Filo.condiviso
     @State private var accesa = false
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("ArgomentoVista");
         let tutte = righe
         VStack(alignment: .leading, spacing: 1) {
             if !primo {
@@ -907,7 +907,7 @@ struct TastiTab: View {
     let riduci: () -> Void
     let apri: () -> Void
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Oltre");
         HStack(spacing: spazio) {
             tasto("Chiudi la tab", sinistra: oltre.sinistra, destra: oltre.fra, azione: chiudi) { p in
                 p.move(to: CGPoint(x: 3.6, y: 3.6)); p.addLine(to: CGPoint(x: 8.4, y: 8.4))
@@ -1002,7 +1002,7 @@ private struct RigaVista: Identifiable {
 private struct Sfuma: View {
     let sopra: Bool
     let sotto: Bool
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Sfuma");
         LinearGradient(stops: [.init(color: sopra ? .clear : .black, location: 0),
                                .init(color: .black, location: sopra ? 0.18 : 0),
                                .init(color: .black, location: sotto ? 0.78 : 1),
@@ -1065,7 +1065,7 @@ enum CorniceFilo {
 struct Puntina: View {
     var lato: CGFloat = 8
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Puntina");
         Image(systemName: "pin.fill")
             .font(.system(size: lato, weight: .bold))
             .rotationEffect(.degrees(45))
@@ -1132,7 +1132,7 @@ struct LuceOlografica<Forma: InsettableShape>: View {
     /// 13.9 (18): il bordo di luce (il campo di testo della chat tiene il suo contorno di sempre e non lo vuole).
     var conBordo = true
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("LuceOlografica");
         let s = StileOlo.scelto
         let ciano = Color(red: 72 / 255, green: 226 / 255, blue: 232 / 255)
         ZStack {

@@ -46,7 +46,7 @@ struct VistaShazam: View {
     @ObservedObject private var lettore = LettoreMusica.condiviso
     @Environment(\.sezioneDietro) private var dietro    // 4 nov: dietro (MARK XI) il logo olografico si ferma
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Stato");
         CorniceScheda(titolo: "Shazam", sottotitolo: sottotitolo, icona: "shazam.logo", tinta: tinta) {
             logoOlografico
             if case .niente(let motivo) = stato {
@@ -602,7 +602,7 @@ struct VistaFotoScheda: View {
     @Environment(\.accessibilityReduceMotion) private var riduci
     @Environment(\.sezioneDietro) private var dietro    // dietro (MARK XI) la rilettura delle foto si ferma
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Periodo");
         CorniceScheda(titolo: "Foto", sottotitolo: foto.map { (f: [Immagine]) -> String in
             let v = f.filter { $0.secondi != nil }.count                  // 5 dic: anche i video («10 foto e 5 video · tutte»)
             return "\(f.count - v) foto\(v > 0 ? " e \(v) video" : "") · \(periodo.rawValue.lowercased())"
@@ -859,7 +859,7 @@ struct VistaSerata: View {
     @State private var conti: [String: Any]?
     @State private var errore: String?
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Serata");
         CorniceScheda(titolo: "Serata", sottotitolo: scelta.map { "\($0.nome) · \($0.giorno?.formatted(date: .abbreviated, time: .omitted) ?? $0.data)" } ?? "apro i conti",
                       icona: "music.note.list", tinta: tinta, pronto: conti != nil || errore != nil) {
             if !serate.isEmpty {

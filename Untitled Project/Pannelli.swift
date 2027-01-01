@@ -21,7 +21,7 @@ struct RigaHUD: View {
         self.etichetta = etichetta; self.valore = valore; self.valoreSuUnaRiga = valoreSuUnaRiga
     }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("RigaHUD");
         HStack(alignment: .firstTextBaseline, spacing: 10) {
             if valoreSuUnaRiga {
                 // a sinistra almeno 100 punti: un posto lunghissimo non si mangia tutto il testo del ricordo
@@ -48,7 +48,7 @@ struct PannelloAVoce: View {
     let frasi: [String]
     var nota: String? = nil
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("PannelloAVoce");
         Pannello(titolo: "A VOCE", tinta: .ciano) {
             VStack(alignment: .leading, spacing: 4) {
                 ForEach(frasi, id: \.self) { Text($0).font(.system(size: 14)).foregroundStyle(ColoriHUD.testo) }
@@ -68,7 +68,7 @@ struct TastoComando: View {
     var attivo = true
     let azione: () -> Void
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("TastoComando");
         Button(action: azione) {
             Text(testo)
                 .font(.system(size: compatto ? 11 : 12, weight: .semibold, design: .monospaced)).tracking(compatto ? 0.5 : 1.5)
@@ -97,7 +97,7 @@ struct AvvisoJarvis: View {
 
     private var tinta: Color { errore ? .orange : .ciano }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("AvvisoJarvis");
         VStack(alignment: .leading, spacing: 3) {
             Text(etichetta).font(.system(size: 10, weight: .bold, design: .monospaced)).tracking(2).foregroundStyle(tinta)
             Text(testo).font(.system(size: 14)).foregroundStyle(ColoriHUD.chiaro).fixedSize(horizontal: false, vertical: true)

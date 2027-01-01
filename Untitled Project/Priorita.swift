@@ -10,7 +10,7 @@ struct PannelloPriorita: View {
     let errore: String?
     private let tinta = Color.ciano
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("PannelloPriorita");
         VStack(alignment: .leading, spacing: 16) {
             Pannello(titolo: "PRIORITÀ", tinta: tinta) {
                 if let posta {
@@ -67,7 +67,7 @@ private struct MailPriorita: View {
         _bozza = State(initialValue: PostaPriorita.senzaVirgolette(mail.risposta ?? ""))   // la risposta proposta, senza «»
     }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Invio");
         VStack(alignment: .leading, spacing: 6) {
             if !prima { Rectangle().fill(ColoriHUD.filo).frame(height: 1).padding(.bottom, 4) }
             HStack(alignment: .firstTextBaseline, spacing: 10) {

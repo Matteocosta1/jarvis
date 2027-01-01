@@ -44,7 +44,7 @@ struct VistaGitHub: View {
     @State private var baseIssue = ""
     @State private var dettagliOlo: [String: Voce] = [:]          // 9 nov: i primi repository per l'ologramma (commit e 14 giorni)
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VistaGitHub");
         CorniceScheda(titolo: "GitHub", sottotitolo: sottotitolo, icona: "chevron.left.forwardslash.chevron.right", tinta: tinta, pronto: pagina != nil || errore != nil) {
             if let errore {
                 Pannello(tinta: tinta) { Text(errore).font(.footnote).foregroundStyle(.orange) }
@@ -329,7 +329,7 @@ struct VistaSupabase: View {
     @State private var battito: Voce?
     @State private var saltaRicarica = false      // 12.0 (10): il periodo cambiato dalla regia si ricarica una volta sola
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VistaSupabase");
         CorniceScheda(titolo: "Supabase", sottotitolo: stato.map { "\($0.voce("progetto")?.s("nome") ?? "") · \($0.voce("progetto")?.s("stato") ?? "")".lowercased() } ?? "entro in sala macchine",
                       icona: "cylinder.split.1x2", tinta: tinta, pronto: stato != nil || errore != nil) {
             if let errore {
@@ -649,7 +649,7 @@ struct VistaArchivio: View {
     @State private var cartellaTab: String?
     @State private var fileTab: [Voce]?
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VistaArchivio");
         CorniceScheda(titolo: "Archivio", sottotitolo: file.map { "\($0.count) file · \(Battute.quanti(cartelle.count, "cartella", "cartelle"))" } ?? "apro il disco nel cloud",
                       icona: "externaldrive.badge.icloud", tinta: tinta, pronto: file != nil || errore != nil) {
             if let errore {
@@ -968,7 +968,7 @@ struct VistaCosti: View {
     @State private var errore: String?
     @State private var periodoTab = 0          // 14.0 (33): il periodo scelto nella scheda della 3V (oggi, ieri, 7 giorni, mese)
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VistaCosti");
         CorniceScheda(titolo: "Costi", sottotitolo: dati.map { "mese \($0.s("mese")) · stima dai token" } ?? "conto la spesa",
                       icona: "gauge.with.dots.needle.33percent", tinta: tinta, pronto: dati != nil || errore != nil) {
             if let errore {

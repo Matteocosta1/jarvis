@@ -231,7 +231,7 @@ struct Occhi: View {
         return raggiDisponibili ? max(0, min(5, (largo - 352) / 7)) : max(2, min(5, (largo - 322) / 6))
     }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Occhi");
         ZStack {
             Color.black.ignoresSafeArea()
             AnteprimaOcchi(sessione: motore.sessione)
@@ -1599,7 +1599,7 @@ struct MirinoHUD: View {
     var tinta: Color = .ciano
     @Environment(\.sezioneDietro) private var dietro          // 4 nov: dietro (MARK XI) il mirino si ferma
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("MirinoHUD");
         TimelineView(.animation(minimumInterval: nil, paused: dietro)) { ctx in
             let t = ctx.date.timeIntervalSinceReferenceDate
             Canvas { gc, size in
@@ -1938,7 +1938,7 @@ struct AnelloOcchi: View {
     let icona: String
     let tinta: Color
     @Environment(\.sezioneDietro) private var dietro          // 4 nov: dietro (MARK XI) l'arco si ferma
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("AnelloOcchi");
         ZStack {
             Circle().stroke(tinta.opacity(0.25), lineWidth: 1)
             TimelineView(.animation(minimumInterval: nil, paused: dietro)) { t in

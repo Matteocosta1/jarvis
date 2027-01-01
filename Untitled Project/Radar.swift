@@ -111,7 +111,7 @@ struct PannelloRadar: View {
     @Environment(\.openURL) private var apriLink
     private let tinta = Color.ciano
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("PannelloRadar");
         VStack(alignment: .leading, spacing: 16) {
             if let r = radar, let e = r.errore { AvvisoJarvis(testo: e, errore: true) }       // 15.0 (20): l'errore dove va l'avviso
             else if radar == nil, finito { AvvisoJarvis(testo: "Il radar non risponde, Sir.", errore: true) }   // 15.0 (20): anche senza risposta

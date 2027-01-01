@@ -164,7 +164,7 @@ struct RigaContatto: View {
     let c: Contatto
     var sotto: String? = nil
     let tinta: Color
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("RigaContatto");
         HStack(spacing: 12) {
             ZStack {
                 Circle().fill(tinta.opacity(0.18))
@@ -235,7 +235,7 @@ struct VistaMessaggi: View {
     @State private var apertoTab: String?             // 14.0 (37): il messaggio toccato nella 3V (LEGGI · RISPONDI)
     @FocusState private var scrivendo: Bool
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Canale");
         CorniceScheda(titolo: "Messaggi", sottotitolo: scelto.map { "a \($0.nome) · \(canale.rawValue)" } ?? "scelga a chi scrivere", icona: "message", tinta: tinta, pronto: caricato) {
             OlogrammaMessaggi(dati: messaggiOlo).corniceOlo(tinta)          // v267: BOLLE, in testa come nelle altre sezioni
             if let s = scelto {
@@ -626,7 +626,7 @@ struct VistaTelefono: View {
     @State private var premuto: (k: String, quando: Date)?        // 9 nov: per l'ologramma (il tasto appena premuto)
     @State private var chiamata: Date?                               // e quando è partita l'ultima chiamata
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Pagina");
         CorniceScheda(titolo: "Telefono", sottotitolo: pagina.rawValue.lowercased(), icona: "phone", tinta: tinta, pronto: caricato) {
             // 9 nov (build 19, il signore: «un ologramma per la sezione telefono e farla un po' più carina»): in testa l'ologramma con
             // le prove (ANTENNA, STARKPHONE, SATELLITI) e sotto le schede a chip come Musica, al posto del selettore di iOS

@@ -419,7 +419,7 @@ struct VistaWiretap: View {
     @Environment(\.scenePhase) private var scena
     @Environment(\.sezioneDietro) private var dietro      // MARK XI: dietro registra ancora, e i comandi valgono per la sezione davanti
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VistaWiretap");
         ZStack {
             SfondoSezione()   // 7 nov: lo sfondo di tutte le sezioni
             VStack(spacing: 14) {
@@ -777,7 +777,7 @@ struct OndaWiretap: View {
     let livello: Float
     let attivo: Bool
     @Environment(\.sezioneDietro) private var dietro          // 4 nov: dietro (MARK XI) registra ancora, ma l'onda non si disegna
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("OndaWiretap");
         TimelineView(.animation(minimumInterval: nil, paused: !attivo || dietro)) { ctx in
             let t = ctx.date.timeIntervalSinceReferenceDate
             Canvas { gc, size in

@@ -129,7 +129,7 @@ struct Vista3DLidar: View {
     let fase: FaseScenaLidar
     let stile: StileLidar?
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Vista3DLidar");
         Superficie3DLidar(modello: modello, fase: fase, stile: stile)
             .overlay(alignment: .bottomTrailing) {
                 Text("360°").font(.system(size: 9, weight: .semibold, design: .monospaced)).tracking(1.5)

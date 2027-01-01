@@ -22,7 +22,7 @@ struct TestaSat: View {
     var conFotocamera = false
     let chiudi: () -> Void
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("TestaSat");
         HStack(spacing: 10) {
             VStack(alignment: .leading, spacing: 2) {
                 Text("J.A.R.V.I.S.").font(.system(size: 16, weight: .bold, design: .monospaced)).tracking(4)
@@ -63,7 +63,7 @@ struct TastoSat: View {
     private static let rossoChiaro = Color(red: 1.0, green: 0.54, blue: 0.50)     // #ff8a80
     private static let rossoPieno = Color(red: 1.0, green: 0.353, blue: 0.314)     // #ff5a50
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("TastoSat");
         Button(action: azione) {
             Text(testo)
                 .font(pieno ? .system(size: 14, weight: .semibold, design: .monospaced) : .system(size: 12, weight: .semibold, design: .monospaced))
@@ -100,7 +100,7 @@ struct ScattoSat: View {
     @State private var davanti = false
     @State private var occupato = false
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("ScattoSat");
         HStack(spacing: 10) {
             Spacer(minLength: 0)
             // 9 nov notte: sopra la vista da strada la scritta si perdeva: nella capsula scura, come la bussola in alto
@@ -162,7 +162,7 @@ struct ScattoSat: View {
 struct LampoSat: View {
     @Binding var acceso: Bool
     @State private var luce = 0.0
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("LampoSat");
         Color.white.opacity(luce).ignoresSafeArea().allowsHitTesting(false)
             .onChange(of: acceso) { _, si in
                 guard si else { return }
@@ -262,7 +262,7 @@ struct FrecceNaviga: View {
     let svolta: GuidaCondivisa.Svolta
     let testo: String
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("FrecceNaviga");
         // a tutto schermo (chi la usa ignora la zona sicura): i bordi sicuri servono a tenere dentro il cartellino (decisione 42)
         GeometryReader { g in
             let bordi = g.safeAreaInsets
@@ -333,7 +333,7 @@ struct FrecceGuida: View {
     let testo: String
     let arrivato: Bool
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("FrecceGuida");
         // a tutto schermo (chi la usa ignora la zona sicura): i bordi sicuri servono a tenere dentro il cartellino (decisione 42)
         GeometryReader { g in
             let bordi = g.safeAreaInsets
@@ -415,7 +415,7 @@ private func disegnaCartellino(_ gc: GraphicsContext, testo: String, x: Double, 
 struct VeliSat: View {
     let sotto: CGFloat
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("VeliSat");
         VStack(spacing: 0) {
             LinearGradient(stops: [.init(color: .black.opacity(0.72), location: 0), .init(color: .black.opacity(0.45), location: 0.55),
                                    .init(color: .black.opacity(0), location: 1)], startPoint: .top, endPoint: .bottom)
@@ -449,7 +449,7 @@ struct SchermoNaviga: View {
 
     private var tappa: TappaSat? { percorso.flatMap { $0.tappe.indices.contains(tappaVista) ? $0.tappe[tappaVista] : nil } }
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("SchermoNaviga");
         ZStack {
             Color.black.ignoresSafeArea()
             VistaLookAround(scena: scene[tappaVista], sopra: 60, sotto: altoGiu).ignoresSafeArea()
@@ -613,7 +613,7 @@ struct SchermoGuida: View {
     @State private var visibile = false
     @State private var altoGiu: CGFloat = 0           // 9 nov: quanto sono alti i comandi in fondo (il velo scuro ci sta dietro)
 
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("SchermoGuida");
         ZStack {
             Color.black.ignoresSafeArea()
             if cameraAccesa, let m = camera { AnteprimaOcchi(sessione: m.sessione).ignoresSafeArea() }

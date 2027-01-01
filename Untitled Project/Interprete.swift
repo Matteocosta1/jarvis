@@ -62,7 +62,7 @@ struct Interprete: View {
     // in testa l'ologramma PONTE; sotto, senza lingua, il pannello LINGUA; scelta la lingua, al suo posto i due lati (LEI ⇄ L'ALTRO),
     // lo stato, la conversazione in un riquadro olografico, i turni automatici e i due tasti ASCOLTA. Prima la lingua si sceglieva in
     // una scheda a parte (SceltaLingua) che si chiudeva, e poi saliva l'Interprete col suo caricamento: due aperture.
-    var body: some View {
+    var body: some View { let _ = RegistaTocco.conta("Interprete");
         let frasi = motore.scambi.map { PonteInterprete.Frase(altro: $0.chi == .altro, testo: $0.originale, trad: $0.tradotto) }
         CorniceScheda(titolo: "Interprete", sottotitolo: lin.map { $0.nome.lowercased() } ?? "scelga la lingua",
                       icona: "globe.europe.africa", tinta: Color.ciano, fondo: motore.scambi.count) {
