@@ -679,3 +679,12 @@
 2366.2789 E {"arrivato":true,"chieste":0,"davanti":"Vitals","detti":0,"dove":"334,550 44×44","fermo":90,"foglio":"","fuori":false,"nuove":14,"ok":true,"prova":"tocca","rumori":0,"sez":"vitals","tasto":"Vista a cerchi","tipo":9,"tolte":14}
 2372.1627 E {"arrivato":true,"chieste":0,"davanti":"Vitals","detti":0,"dove":"21,383 113×26","fermo":50,"foglio":"","fuori":false,"nuove":14,"ok":true,"prova":"tocca","rumori":1,"sez":"vitals","tasto":"SCANSIONE","tipo":9,"tolte":14}
 2377.7186 E {"arrivato":true,"chieste":0,"davanti":"Vitals","detti":0,"dove":"140,383 112×26","fermo":47,"foglio":"","fuori":false,"nuove":16,"ok":true,"prova":"tocca","rumori":1,"sez":"vitals","tasto":"ANELLI","tipo":9,"tolte":15}
+2383.6242 E {"arrivato":true,"chieste":0,"davanti":"Vitals","detti":0,"dove":"259,383 113×26","fermo":69,"foglio":"","fuori":false,"nuove":15,"ok":true,"prova":"tocca","rumori":1,"sez":"vitals","tasto":"RADAR","tipo":9,"tolte":15}
+2389.6335 E {"arrivato":true,"chieste":0,"davanti":"Vitals","detti":0,"dove":"360,119 38×104","fermo":81,"foglio":"","fuori":false,"nuove":13,"ok":true,"prova":"tocca","rumori":0,"sez":"vitals","tasto":"FILO","tipo":9,"tolte":13}
+2397.5181 E {"arrivato":true,"chieste":0,"davanti":"Vitals","detti":0,"dove":"210,83 22×34","fermo":132,"foglio":"","fuori":false,"nuove":18,"ok":true,"prova":"tocca","rumori":1,"sez":"vitals","tasto":"Workshop","tipo":9,"tolte":17}
+2403.8732 E {"arrivato":true,"chieste":0,"davanti":"Vitals","detti":0,"dove":"232,83 22×34","fermo":45,"foglio":"","fuori":false,"nuove":19,"ok":true,"prova":"tocca","rumori":1,"sez":"vitals","tasto":"Obiettivi","tipo":9,"tolte":17}
+2410.0364 E {"arrivato":true,"chieste":0,"davanti":"Vitals","detti":0,"dove":"254,83 21×34","fermo":43,"foglio":"","fuori":false,"nuove":18,"ok":true,"prova":"tocca","rumori":1,"sez":"vitals","tasto":"Social","tipo":9,"tolte":17}
+2415.9542 E {"arrivato":true,"chieste":0,"davanti":"Vitals","detti":0,"dove":"275,83 22×34","fermo":169,"foglio":"","fuori":false,"nuove":18,"ok":true,"prova":"tocca","rumori":1,"sez":"vitals","tasto":"Musica","tipo":9,"tolte":18}
+2420.3508 E {"ok":true,"prova":"tocca-finita","schermate":2,"sez":"vitals","tasti":44}
+2424.5576 I finita tocca-3 in 1315.8 s, fotogrammi 64702
+2424.5593 I fine
