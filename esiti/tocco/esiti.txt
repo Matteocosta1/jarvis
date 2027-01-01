@@ -64,3 +64,17 @@
 576.6448 I volo Trainer chiusa 0.5: davanti Trainer
 580.1616 E {"accese":"","attesa":0.5,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer"}
 580.4311 I volo Trainer sua 0.5: davanti Trainer
+586.9894 E {"accese":"Meteo","ascolta":true,"attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
+587.6453 I volo Trainer dietro 1.1: davanti Trainer
+599.8827 E {"accese":"Meteo","ascolta":true,"attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
+600.4929 I volo Trainer chiusa 1.1: davanti Trainer
+607.1627 E {"accese":"","attesa":1.1000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer"}
+607.3578 I volo Trainer sua 1.1: davanti Trainer
+617.0314 E {"accese":"Meteo","ascolta":true,"attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
+617.7217 I volo Trainer dietro 1.6: davanti Trainer
+628.0420 E {"accese":"Meteo","ascolta":true,"attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
+628.6710 I volo Trainer chiusa 1.6: davanti Trainer
+633.2821 E {"accese":"","attesa":1.6000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer"}
+636.0338 I volo Trainer sua 1.6: davanti Trainer
+646.0328 E {"accese":"Meteo","ascolta":true,"attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
+648.5521 I volo Scanner dietro 0.1: davanti Scanner
