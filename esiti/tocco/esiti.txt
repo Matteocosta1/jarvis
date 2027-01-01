@@ -150,3 +150,7 @@
 1125.8075 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"Studio","fermo":577,"frase":"apri il laboratorio","ok":true,"prova":"incrocio","resta":"Studio","si":"","stato":""}
 1131.3855 E {"attesa":"app","attiva":true,"chi":"app","con":"spesa","davanti":"Ricordi","fermo":770,"frase":"vai in traccia","ok":true,"prova":"incrocio","resta":"Ricordi","si":"","stato":""}
 1133.6341 E {"attesa":"app","attiva":true,"chi":"app","con":"-","davanti":"-","fermo":102,"frase":"non ora","ok":true,"prova":"incrocio","resta":"-","si":"","stato":""}
+1138.1065 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"-","fermo":136,"frase":"togli tutto","ok":true,"prova":"incrocio","resta":"-","si":"","stato":""}
+1142.8043 E {"attesa":"app","attiva":true,"chi":"app","con":"spesa","davanti":"-","fermo":282,"frase":"togli tutto","ok":true,"prova":"incrocio","resta":"-","si":"","stato":""}
+1142.8052 I finita incroci in 235.7 s, fotogrammi 31249
+1142.8054 I fine
