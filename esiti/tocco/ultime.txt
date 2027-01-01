@@ -1,40 +1,40 @@
-515.4139 F 46
-515.6172 F 170
-515.7183 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 454.0) dentro false foglio false stato 0
-515.7184 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.0, 454.0) dentro false foglio false stato 0
-515.7016 T giu 330.0 454.0 arrivato 515.7194
-515.9357 F 46
-515.9839 F 48
-516.1361 F 50
-516.2016 T su 160.0 454.0 arrivato 516.2262
-516.2262 M 19
-516.2264 P tick
-516.2909 F 90
-516.7673 F 50
-516.8173 F 50
-516.9339 F 50
-517.0507 F 50
-517.2262 F 97
-517.3839 F 133
-517.5528 E {"aperto":false,"chiesto":true,"come":"lungo","ok":true,"passi":17,"più a sinistra":-99,"prova":"ws-swipe","torna":16}
-518.0108 E {"frase":"a che punto è Magazzino","ms":3,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
-518.0551 F 67
-518.2741 F 98
-518.5340 F 165
-518.7523 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (330.0, 454.0) dentro false foglio false stato 0
-518.7524 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (330.0, 454.0) dentro false foglio false stato 0
-518.7267 T giu 330.0 454.0 arrivato 518.7530
-518.9267 T su 130.0 454.0 arrivato 518.9320
-518.9320 M 7
-518.9330 P tick
-518.9745 F 72
-519.3027 F 45
-519.4006 F 50
-519.5173 F 50
-519.6006 F 50
-520.0146 F 106
-520.4172 F 148
-520.4701 E {"aperto":false,"chiesto":true,"come":"svelto","ok":true,"passi":7,"più a sinistra":-107,"prova":"ws-swipe","torna":16}
-520.4731 E {"frase":"a che punto è Magazzino","ms":2,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
-520.7362 F 98
-520.9172 F 148
+573.6839 F 100
+573.8506 F 167
+574.6673 F 817
+574.6674 B 324 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < libdispatch.dylib`_dispatch_mach_send_and_wait_for_reply < libdispatch.dylib`dispatch_mach_send_with_result_and_wait_for_reply < libxpc.dylib`xpc_connection_send_message_with_reply_sync < Metal`_ZN21XPCCompilerConnection20BuildRequestInternalEP18MTLCompilerRequestPKcPU27objcproto16OS_dispatch_data8NSObjectibU13block_pointerFvjPKvmS3_E < Metal`___ZN21XPCCompilerConnection12BuildRequestEP18MTLCompilerRequestPKcPU27objcproto16OS_dispatch_data8NSObjectibU13block_pointerFvjPKvmS3_E_block_invoke < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < Metal`_ZN21XPCCompilerConnection12BuildRequestEP18MTLCompilerRequestPKcPU27objcproto16OS_dispatch_data8NSObjectibU13block_pointerFvjPKvmS3_E < Metal`_ZN35MTLCompilerConnectionManagerPrivate12buildRequestEjP18MTLCompilerRequestbU13block_pointerFv16MTLCompilerErrorPU27objcproto16OS_dispatch_data8NSObjectPKcE < Metal`-[_MTLFunctionInternal newSpecializedFunctionWithDescriptor:destinationArchive:functionCache:sync:completionHandler:] < Metal`-[_MTLFunctionInternal newSpecializedFunctionWithDescriptor:destinationArchive:functionCache:error:] < Metal`-[_MTLLibrary newSpecializedFunctionWithDescriptorInternal:destinationArchive:functionCache:error:] < Metal`-[_MTLLibrary newFunctionWithDescriptor:destinationArchive:error:] < RenderBox`_ZZN2RB6Device31make_render_pipeline_descriptorENS_20FormattedRenderStateEPU21objcproto10MTLLibrary11objc_objectPU27objcproto16MTLBinaryArchive11objc_objectP27MTLRenderPipelineDescriptorPNS_16JSONPipelineDataEPNS_8objc_ptrIP25MTLFunctionConstantValuesEEENK3$_0clINS_12_GLOBAL__N_118shader_description2FnEP21MTLFunctionDescriptorEEDacRKT_T0_ < RenderBox`_ZN2RB6Device31make_render_pipeline_descriptorENS_20FormattedRenderStateEPU21objcproto10MTLLibrary11objc_objectPU27objcproto16MTLBinaryArchive11objc_objectP27MTLRenderPipelineDescriptorPNS_16JSONPipelineDataEPNS_8objc_ptrIP25MTLFunctionConstantValuesEE < RenderBox`_ZN2RB6Device21render_pipeline_stateENS_20FormattedRenderStateERKNS_13shared_vectorIPKNS_8FunctionEE8snapshotE < RenderBox`_ZN2RB11RenderQueue6encodeERNS0_12EncoderStateE < RenderBox`_ZN2RB11RenderFrame6encodeERNS0_11EncoderDataERNS_11RenderQueueE < RenderBox`_ZZN2RB11RenderFrame10flush_passERNS_10RenderPassEbEN3$_08__invokeEPv < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`_ZN2RB11RenderFrame10flush_passERNS_10RenderPassEb < RenderBox`_ZN2RB10RenderPassD2Ev < RenderBox`_ZN2RB11DisplayList11RootTexture6renderEPv < RenderBox`_ZN2RB11DisplayList11render_manyERKNS_12RenderParamsEU13block_pointerFPU21objcproto10MTLTexture11objc_objectvEmPKNS0_10RenderableE < RenderBox`_ZN2RB11DisplayList6renderERKNS0_8ContentsERKNS_12RenderParamsEU13block_pointerFPU21objcproto10MTLTexture11objc_objectvENS_6BoundsENS_10RenderPass12InitialStateEDv4_fPv < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke.25 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`-[RBLayer displayWithBounds:callback:] < RenderBox`-[RBLayer display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRun < UIKitCore`schedulerStepScheduledMainSection < UIKitCore`runloopSourceCallback < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x10113d3d4 < 0x1012e6b98
+574.6674 B 723 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < libdispatch.dylib`_dispatch_mach_send_and_wait_for_reply < libdispatch.dylib`dispatch_mach_send_with_result_and_wait_for_reply < libxpc.dylib`xpc_connection_send_message_with_reply_sync < MTLSimDriver`_Z27sendXPCMessageWithReplySyncPU24objcproto13OS_xpc_object8NSObjectS1_ < MTLSimDriver`_Z25dispatchOperationWihReplyPU24objcproto13OS_xpc_object8NSObjectPU27objcproto16OS_dispatch_dataS_yU13block_pointerFvS1_EU13block_pointerFvPKvmE < MTLSimDriver`-[MTLSimDevice newRenderPipelineWithDescriptor:vertexVariant:fragmentVariant:errorMessage:] < Metal`_Z17newRenderPipelineP16MTLProgramObjectP18MTLFunctionVariantS0_S2_S0_S2_PU27objcproto16OS_dispatch_data8NSObjectS0_S2_S5_P10_MTLDeviceS5_P27MTLRenderPipelineDescriptormmPP27MTLRenderPipelineReflectionP19NSMutableDictionaryS5_S5_U13block_pointerFvPU33objcproto22MTLRenderPipelineState11objc_objectSB_P7NSErrorEPSI_ < Metal`__266-[MTLCompiler createVertexStageAndLinkPipelineWithFragment:fragmentVariant:vertexFunction:serializedVertexDescriptor:descriptor:airDescriptor:destinationArchive:options:reflection:compileStatistics:fragmentCompileTimeData:pipelineArchiverId:error:completionHandler:]_block_invoke_5 < Metal`-[MTLCompiler createVertexStageAndLinkPipelineWithFragment:fragmentVariant:vertexFunction:serializedVertexDescriptor:descriptor:airDescriptor:destinationArchive:options:reflection:compileStatistics:fragmentCompileTimeData:pipelineArchiverId:error:completionHandler:] < Metal`__128-[MTLCompiler newRenderPipelineStateWithDescriptorInternal:options:reflection:destinationBinaryArchive:error:completionHandler:]_block_invoke_5 < Metal`-[MTLCompiler newRenderPipelineStateWithDescriptorInternal:options:reflection:destinationBinaryArchive:error:completionHandler:] < RenderBox`_ZN2RB6Device21render_pipeline_stateENS_20FormattedRenderStateERKNS_13shared_vectorIPKNS_8FunctionEE8snapshotE < RenderBox`_ZN2RB11RenderQueue6encodeERNS0_12EncoderStateE < RenderBox`_ZN2RB11RenderFrame6encodeERNS0_11EncoderDataERNS_11RenderQueueE < RenderBox`_ZZN2RB11RenderFrame10flush_passERNS_10RenderPassEbEN3$_08__invokeEPv < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`_ZN2RB11RenderFrame10flush_passERNS_10RenderPassEb < RenderBox`_ZN2RB10RenderPassD2Ev < RenderBox`_ZN2RB11DisplayList11RootTexture6renderEPv < RenderBox`_ZN2RB11DisplayList11render_manyERKNS_12RenderParamsEU13block_pointerFPU21objcproto10MTLTexture11objc_objectvEmPKNS0_10RenderableE < RenderBox`_ZN2RB11DisplayList6renderERKNS0_8ContentsERKNS_12RenderParamsEU13block_pointerFPU21objcproto10MTLTexture11objc_objectvENS_6BoundsENS_10RenderPass12InitialStateEDv4_fPv < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke.25 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`-[RBLayer displayWithBounds:callback:] < RenderBox`-[RBLayer display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRun < UIKitCore`schedulerStepScheduledMainSection < UIKitCore`runloopSourceCallback < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x10113d3d4 < 0x1012e6b98
+574.7339 F 67
+575.1006 F 92
+575.2672 F 133
+575.3521 E {"ok":true,"prova":"ws-obi-tastiera","sotto":253,"tastiera":516,"tasto":"Crea"}
+575.3531 E {"ok":true,"prova":"ws-obi-tastiera","sotto":253,"tastiera":516,"tasto":"Detta"}
+575.4172 F 48
+575.9731 F 239
+576.0594 F 58
+576.1060 F 47
+576.1625 F 57
+576.2232 F 61
+576.3841 F 50
+576.5230 F 77
+576.8804 F 178
+576.8804 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+577.1029 F 81
+577.5401 F 106
+577.6460 F 106
+577.7516 F 106
+577.8552 F 104
+577.9613 F 106
+578.9838 F 117
+580.5277 E {"dove":"(7.0, 637.6666666666666, 379.0, 110.33333333333337)","lunga":1017,"ok":true,"prova":"ws-chat-c'è"}
+580.7222 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 671.6666564941406) dentro false foglio false stato 0
+580.7222 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (200.0, 671.6666564941406) dentro false foglio false stato 0
+580.7031 T giu 200.0 671.7 arrivato 580.7232
+581.1365 T su 200.0 821.7 arrivato 581.1509
+581.1510 M 24
+583.1939 E {"come":"chat in giù","da":"200,671","fatti":-372,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+583.3865 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 724.0) dentro false foglio false stato 0
+583.3866 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (200.0, 724.0) dentro false foglio false stato 0
+583.3689 T giu 200.0 724.0 arrivato 583.3872
+583.8022 T su 200.0 574.0 arrivato 583.8178
+583.8178 M 24
+585.8636 E {"come":"chat in su","da":"200,724","fatti":372,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}

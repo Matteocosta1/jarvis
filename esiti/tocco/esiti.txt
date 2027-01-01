@@ -81,3 +81,33 @@
 518.0108 E {"frase":"a che punto è Magazzino","ms":3,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
 520.4701 E {"aperto":false,"chiesto":true,"come":"svelto","ok":true,"passi":7,"più a sinistra":-107,"prova":"ws-swipe","torna":16}
 520.4731 E {"frase":"a che punto è Magazzino","ms":2,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+524.0968 E {"aperto":false,"chiesto":true,"come":"piano","ok":true,"passi":56,"più a sinistra":-94,"prova":"ws-swipe","torna":16}
+524.0994 E {"frase":"a che punto è Magazzino","ms":2,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+527.0723 E {"aperto":false,"chiesto":true,"come":"un po' storto","ok":true,"passi":15,"più a sinistra":-99,"prova":"ws-swipe","torna":16}
+527.0777 E {"frase":"a che punto è Magazzino","ms":4,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+529.6422 E {"aperto":false,"chiesto":false,"come":"in diagonale","ok":false,"passi":0,"più a sinistra":0,"prova":"ws-swipe","torna":16}
+529.6457 E {"frase":"a che punto è Magazzino","ms":2,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+532.5655 E {"aperto":false,"chiesto":false,"come":"a destra","ok":true,"passi":0,"più a sinistra":0,"prova":"ws-swipe","torna":16}
+532.5707 E {"frase":"a che punto è Magazzino","ms":4,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+534.7899 E {"aperto":false,"chiesto":true,"come":"un'altra riga","ok":true,"passi":18,"più a sinistra":-99,"prova":"ws-swipe","torna":16}
+536.3757 E {"dove":"82,259 77×18","ferma-ms":293,"ok":true,"prova":"ws-tocco","tasto":"Magazzino"}
+536.3764 E {"ok":true,"prova":"ws-tocco-riga"}
+539.5947 E {"dove":"305,59 76×44","ferma-ms":91,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+540.4410 E {"frase":"a che punto è Magazzino","ms":4,"ok":true,"prova":"ws-voce","risposta":"Magazzino è pronta, Sir: 11 prove su 11."}
+545.4835 E {"aperto":false,"chiesto":true,"come":"dopo il tocco","ok":true,"passi":14,"più a sinistra":-99,"prova":"ws-swipe","torna":16}
+545.8051 E {"ok":true,"prova":"ws-conferma"}
+550.1985 E {"dove":"82,646 45×18","ferma-ms":147,"ok":true,"prova":"ws-tocco","tasto":"Acqua"}
+551.7523 E {"chi":"Acqua","dove":"139","ok":true,"pagina":448,"prova":"ws-auto-vista"}
+556.4910 E {"dove":"82,722 46×18","ferma-ms":51,"ok":true,"prova":"ws-tocco","tasto":"Denim"}
+558.0352 E {"chi":"Denim","dove":"139","ok":true,"pagina":448,"prova":"ws-auto-vista"}
+560.5040 E {"dove":"82,541 76×18","ferma-ms":50,"ok":true,"prova":"ws-tocco","tasto":"Gestionale"}
+562.6412 E {"chi":"Gestionale","dove":"139","ok":true,"pagina":448,"prova":"ws-riga-vista"}
+565.4879 E {"dove":"318,547 47×22","ferma-ms":48,"ok":true,"prova":"ws-tocco","tasto":"Costruisci ora Gestionale"}
+567.7319 E {"chi":"Costruisci ora Gestionale","dove":"139","ok":true,"pagina":448,"prova":"ws-riga-vista"}
+571.8214 E {"davanti":"Obiettivi","ok":true,"prova":"ws-obiettivi"}
+573.5822 E {"dove":"40,565 313×38","ferma-ms":354,"ok":true,"prova":"ws-tocco","tasto":"Cosa cerco"}
+575.3521 E {"ok":true,"prova":"ws-obi-tastiera","sotto":253,"tastiera":516,"tasto":"Crea"}
+575.3531 E {"ok":true,"prova":"ws-obi-tastiera","sotto":253,"tastiera":516,"tasto":"Detta"}
+580.5277 E {"dove":"(7.0, 637.6666666666666, 379.0, 110.33333333333337)","lunga":1017,"ok":true,"prova":"ws-chat-c'è"}
+583.1939 E {"come":"chat in giù","da":"200,671","fatti":-372,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+585.8636 E {"come":"chat in su","da":"200,724","fatti":372,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
