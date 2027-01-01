@@ -1,6 +1,3 @@
-1102.7343 F 81
-1102.8641 F 130
-1102.8641 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSerata n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
 1102.9640 F 100
 1103.0181 F 54
 1103.1591 F 117
@@ -38,3 +35,6 @@
 1153.3339 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
 1153.9582 I finita tocca-2 in 844.9 s, fotogrammi 29986
 1153.9590 I fine
+1164.0642 F 53
+1166.7292 F 144
+1166.7789 F 50

@@ -1,7 +1,6 @@
 total 70360
-drwxr-xr-x  151 runner  wheel    4832 Jan  1 12:41 .
-drwxrwxrwt   17 root    wheel     544 Jan  1 12:26 ..
--rw-r--r--    1 runner  wheel      12 Jan  1 12:41 cmd-954.json
+drwxr-xr-x  151 runner  wheel    4832 Jan  1 12:42 .
+drwxrwxrwt   18 root    wheel     576 Jan  1 12:42 ..
 -rw-r--r--    1 runner  wheel    2514 Jan  1 12:33 controllo-blocchi.txt
 -rw-r--r--    1 runner  wheel       4 Jan  1 12:41 fine.txt
 -rw-r--r--    1 runner  wheel  189699 Jan  1 12:27 foto-inizio.jpg
@@ -147,6 +146,7 @@ drwxrwxrwt   17 root    wheel     544 Jan  1 12:26 ..
 -rw-r--r--    1 runner  wheel  245842 Jan  1 12:29 foto-tocca-telefono-36.jpg
 -rw-r--r--    1 runner  wheel  246224 Jan  1 12:29 foto-tocca-telefono-37.jpg
 -rw-r--r--    1 runner  wheel  217316 Jan  1 12:27 foto-tocca-telefono.jpg
+-rw-r--r--@   1 runner  wheel       8 Jan  1 12:42 ok-954.txt
 -rw-r--r--    1 runner  wheel      18 Jan  1 12:23 prove.txt
--rw-r--r--    1 runner  wheel     752 Jan  1 12:42 robot.log
--rw-r--r--    1 runner  wheel  488914 Jan  1 12:41 spia.log
+-rw-r--r--    1 runner  wheel     947 Jan  1 12:42 robot.log
+-rw-r--r--    1 runner  wheel  488960 Jan  1 12:42 spia.log
