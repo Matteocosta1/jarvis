@@ -1,40 +1,40 @@
-520.0638 F 47
-520.1302 F 45
-520.3839 F 77
-520.4564 F 56
-521.0015 F 50
-521.0873 F 59
-521.1739 F 53
-521.2910 F 54
-521.5954 F 116
-521.8839 F 224
-521.9753 F 58
-522.0509 F 49
-522.1348 F 66
-522.2180 F 66
-522.4114 E {"ok":true,"prova":"ws-resta","versione":2}
-522.4128 F 61
-522.5096 F 55
-522.7126 F 62
-522.9025 F 50
-522.9888 F 70
-523.4340 F 65
-523.5339 F 67
-523.6674 F 72
-523.7510 F 56
-523.8172 F 45
-523.9559 F 54
-524.3479 F 81
-524.5006 F 65
-524.6224 F 72
-524.7201 F 68
-524.8547 F 54
-524.9846 F 48
-525.0808 F 47
-525.1975 F 62
-525.2722 F 54
-525.5707 F 56
-525.6358 F 50
-525.7067 F 54
-525.8339 F 57
-525.9097 F 48
+626.0410 F 71
+626.1142 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (343.6666564941406, 81.0) dentro false foglio false stato 0
+626.1144 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (343.6666564941406, 81.0) dentro false foglio false stato 0
+626.0641 T giu 343.7 81.0 arrivato 626.1156
+626.1197 F 51
+626.1307 T su 343.7 81.0 arrivato 626.1728
+626.1729 M 0
+626.1740 P tick
+626.2184 F 82
+626.4172 F 59
+626.5014 F 66
+626.5761 F 54
+626.7843 F 140
+626.8703 F 52
+626.9161 E {"dove":"305,59 76×44","ferma-ms":140,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+626.9177 F 47
+627.0972 F 47
+627.2231 F 62
+627.3840 F 66
+627.7312 F 46
+627.8181 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (350.0, 260.0) dentro false foglio false stato 0
+627.8184 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (350.0, 260.0) dentro false foglio false stato 0
+627.7779 T giu 350.0 260.0 arrivato 627.8213
+627.8302 F 78
+627.8780 F 48
+627.9361 F 58
+628.0279 T su 350.0 700.0 arrivato 628.0440
+628.0440 M 8
+628.0482 F 79
+628.1294 F 59
+628.2309 F 77
+628.3684 F 51
+628.4339 F 47
+628.5230 F 67
+628.6612 F 58
+628.8127 F 51
+629.0615 R pagina ferma dopo in cima: 575 ms, da -48 a 0 di 577
+629.1018 F 83
+629.1827 I isola del Workshop: senza gettone
+629.2111 E {"frase":"crea un sito vetrina per le tele","ms":149,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
