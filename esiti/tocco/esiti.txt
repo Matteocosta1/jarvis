@@ -14,3 +14,27 @@
 446.9989 E {"ok":true,"prova":"ws-riquadro-in-vista"}
 448.5008 R pagina ferma dopo in cima: 757 ms, da 133 a 0 di 749
 450.6995 E {"dove":"141,383 109×26","ferma-ms":332,"ok":true,"prova":"ws-tocco","tasto":"FUCINA"}
+477.1374 E {"ferma-ms":313,"lavoro":"b","ok":true,"passi":["Codice","Prova","Correggo 1 di 3","Prova","Pronta"],"prova":"ws-segui","secondi":26}
+477.1387 E {"ok":true,"passi":["Codice","Prova","Correggo 1 di 3","Prova","Pronta"],"prova":"ws-crea"}
+479.6447 E {"apri":true,"ok":true,"prova":"ws-pronta"}
+482.2411 E {"dove":"30,616 72×34","ferma-ms":817,"ok":false,"prova":"ws-tocco","tasto":"APRI"}
+485.5243 E {"dove":"5,756 59×52","ok":true,"prova":"ws-dock","tasto":"Voce"}
+485.5266 E {"dove":"69,756 59×52","ok":true,"prova":"ws-dock","tasto":"Modifica"}
+485.5274 E {"dove":"134,756 59×52","ok":true,"prova":"ws-dock","tasto":"Prove"}
+485.5427 E {"dove":"199,756 59×52","ok":true,"prova":"ws-dock","tasto":"Versioni"}
+485.5446 E {"dove":"263,756 59×52","ok":true,"prova":"ws-dock","tasto":"Pubblica"}
+485.5457 E {"dove":"328,756 59×52","ok":true,"prova":"ws-dock","tasto":"Codice"}
+487.1500 E {"dove":"134,756 59×52","ferma-ms":391,"ok":true,"prova":"ws-tocco","tasto":"Prove"}
+489.4601 E {"correggi":false,"ok":true,"prova":"ws-foglio-prove"}
+491.3433 E {"dove":"164,686 131×28","ferma-ms":304,"ok":true,"prova":"ws-tocco","tasto":"Somma due lotti, passata"}
+492.4960 E {"ok":true,"prova":"ws-pillola"}
+493.8275 I isola del Workshop: senza gettone
+494.2532 E {"dove":"12,759 367×39","ferma-ms":444,"ok":true,"prova":"ws-tocco","tasto":"Prova"}
+497.1017 E {"lavora":true,"ok":true,"prova":"ws-riprova"}
+513.2794 E {"dove":"69,756 59×52","ferma-ms":133,"ok":true,"prova":"ws-tocco","tasto":"Modifica"}
+516.3373 E {"ok":true,"prova":"ws-sopra-tastiera","sotto":496,"tastiera":516,"tasto":"Applica"}
+517.3263 I isola del Workshop: senza gettone
+517.9475 E {"dove":"199,457 180×39","ferma-ms":227,"ok":true,"prova":"ws-tocco","tasto":"Applica"}
+520.3865 E {"ok":true,"prova":"ws-modifica-parte"}
+522.5390 E {"ok":true,"prova":"ws-foglio-chiuso","sotto":"-"}
+548.3440 E {"ok":true,"prova":"ws-modificata","versione":2}
