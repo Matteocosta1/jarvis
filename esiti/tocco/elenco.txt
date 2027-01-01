@@ -1,7 +1,29 @@
-total 48
-drwxr-xr-x   6 runner  wheel   192 Jan  1 02:21 .
-drwxrwxrwt  17 root    wheel   544 Jan  1 02:20 ..
--rw-r--r--   1 runner  wheel    12 Jan  1 02:21 cmd-1.json
--rw-r--r--   1 runner  wheel     9 Jan  1 02:17 prove.txt
--rw-r--r--   1 runner  wheel   520 Jan  1 02:21 robot.log
--rw-r--r--   1 runner  wheel  8800 Jan  1 02:21 spia.log
+total 7424
+drwxr-xr-x  28 runner  wheel     896 Jan  1 02:22 .
+drwxrwxrwt  17 root    wheel     544 Jan  1 02:20 ..
+-rw-r--r--   1 runner  wheel   20848 Jan  1 02:22 censimento-ws-dock.json
+-rw-r--r--   1 runner  wheel   19364 Jan  1 02:21 censimento-ws-dopo-crea.json
+-rw-r--r--   1 runner  wheel   18875 Jan  1 02:22 censimento-ws-fine.json
+-rw-r--r--   1 runner  wheel   24829 Jan  1 02:22 censimento-ws-pillola.json
+-rw-r--r--   1 runner  wheel   24358 Jan  1 02:22 censimento-ws-prove.json
+-rw-r--r--   1 runner  wheel   20307 Jan  1 02:21 censimento-ws-scritta.json
+-rw-r--r--   1 runner  wheel   24829 Jan  1 02:22 censimento-ws.json
+-rw-r--r--   1 runner  wheel      27 Jan  1 02:22 cmd-38.json
+-rw-r--r--   1 runner  wheel  189706 Jan  1 02:21 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel  246033 Jan  1 02:21 foto-ws-a1-elenco.jpg
+-rw-r--r--   1 runner  wheel  247353 Jan  1 02:21 foto-ws-a2-scritta.jpg
+-rw-r--r--   1 runner  wheel  254580 Jan  1 02:21 foto-ws-a3-dopo-crea.jpg
+-rw-r--r--   1 runner  wheel  256271 Jan  1 02:21 foto-ws-b-1-capisco.jpg
+-rw-r--r--   1 runner  wheel  281827 Jan  1 02:21 foto-ws-b-2-codice.jpg
+-rw-r--r--   1 runner  wheel  283125 Jan  1 02:22 foto-ws-b-3-prova.jpg
+-rw-r--r--   1 runner  wheel  293564 Jan  1 02:22 foto-ws-b-4-correggo-1-di-3.jpg
+-rw-r--r--   1 runner  wheel  280788 Jan  1 02:22 foto-ws-b-5-prova.jpg
+-rw-r--r--   1 runner  wheel  242277 Jan  1 02:22 foto-ws-b-6-pronta.jpg
+-rw-r--r--   1 runner  wheel  241331 Jan  1 02:22 foto-ws-b-fine.jpg
+-rw-r--r--   1 runner  wheel  111902 Jan  1 02:22 foto-ws-c1-aperta.jpg
+-rw-r--r--   1 runner  wheel  187697 Jan  1 02:22 foto-ws-c2-prove.jpg
+-rw-r--r--   1 runner  wheel  203002 Jan  1 02:22 foto-ws-c3-pillola.jpg
+-rw-r--r--   1 runner  wheel  127784 Jan  1 02:22 foto-ws-c4-riprova.jpg
+-rw-r--r--   1 runner  wheel       9 Jan  1 02:17 prove.txt
+-rw-r--r--   1 runner  wheel     610 Jan  1 02:21 robot.log
+-rw-r--r--   1 runner  wheel   88681 Jan  1 02:22 spia.log
