@@ -1,10 +1,11 @@
-total 37912
-drwxr-xr-x  79 runner  wheel    2528 Jan  1 16:38 .
+total 39424
+drwxr-xr-x  82 runner  wheel    2624 Jan  1 16:39 .
 drwxrwxrwt  17 root    wheel     544 Jan  1 16:23 ..
 -rw-r--r--   1 runner  wheel    1207 Jan  1 16:27 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel  189696 Jan  1 16:25 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  233493 Jan  1 16:28 foto-sordo-1.jpg
 -rw-r--r--   1 runner  wheel   76153 Jan  1 16:37 foto-sordo-2.jpg
+-rw-r--r--   1 runner  wheel  227406 Jan  1 16:39 foto-sordo-3.jpg
 -rw-r--r--   1 runner  wheel  162342 Jan  1 16:30 foto-tocca-briefing.jpg
 -rw-r--r--   1 runner  wheel  248710 Jan  1 16:37 foto-tocca-confidente-1.jpg
 -rw-r--r--   1 runner  wheel  249340 Jan  1 16:37 foto-tocca-confidente.jpg
@@ -59,6 +60,8 @@ drwxrwxrwt  17 root    wheel     544 Jan  1 16:23 ..
 -rw-r--r--   1 runner  wheel  216628 Jan  1 16:33 foto-tocca-messaggi-1.jpg
 -rw-r--r--   1 runner  wheel  216710 Jan  1 16:33 foto-tocca-messaggi.jpg
 -rw-r--r--   1 runner  wheel  160695 Jan  1 16:27 foto-tocca-meteo.jpg
+-rw-r--r--   1 runner  wheel  237779 Jan  1 16:38 foto-tocca-ricordi-4.jpg
+-rw-r--r--   1 runner  wheel  237275 Jan  1 16:38 foto-tocca-ricordi.jpg
 -rw-r--r--   1 runner  wheel  200189 Jan  1 16:27 foto-tocca-spesa-1.jpg
 -rw-r--r--   1 runner  wheel  218384 Jan  1 16:28 foto-tocca-spesa-10.jpg
 -rw-r--r--   1 runner  wheel  233164 Jan  1 16:28 foto-tocca-spesa-15.jpg
@@ -76,5 +79,5 @@ drwxrwxrwt  17 root    wheel     544 Jan  1 16:23 ..
 -rw-r--r--   1 runner  wheel  216068 Jan  1 16:36 foto-tocca-telefono-35.jpg
 -rw-r--r--   1 runner  wheel  217903 Jan  1 16:35 foto-tocca-telefono.jpg
 -rw-r--r--   1 runner  wheel      32 Jan  1 16:19 prove.txt
--rw-r--r--   1 runner  wheel     715 Jan  1 16:30 robot.log
--rw-r--r--   1 runner  wheel  390554 Jan  1 16:38 spia.log
+-rw-r--r--   1 runner  wheel     801 Jan  1 16:39 robot.log
+-rw-r--r--   1 runner  wheel  406993 Jan  1 16:39 spia.log

@@ -1,40 +1,40 @@
-1194.5177 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezConfidente n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-1194.6174 F 100
-1194.6174 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1194.7006 F 83
-1194.7672 F 50
-1195.1838 F 165
-1195.1838 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezConfidente n1 accConfidente navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1195.2610 F 77
-1195.3965 F 46
-1195.4234 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezConfidente n1 accConfidente navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-1195.5146 F 91
-1195.5644 F 50
-1195.7172 F 48
-1195.7929 F 76
-1195.8759 F 83
-1197.2697 F 69
-1197.4173 F 46
-1197.6716 F 83
-1197.8173 F 45
-1198.0173 F 122
-1198.1724 E {"ok":true,"prova":"tocca-finita","schermate":2,"sez":"confidente","tasti":10}
-1198.4612 F 149
-1198.4612 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1198.9792 F 145
-1198.9791 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezConfidente n1 accConfidente navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1199.0449 F 66
-1199.1614 F 49
-1199.2428 F 56
-1199.2428 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezConfidente n1 accConfidente navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-1199.3547 F 71
-1199.4006 F 46
-1199.5245 F 62
-1199.6559 F 72
-1199.7120 F 56
-1201.2506 F 100
-1201.6672 F 115
-1201.6672 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1202.3072 F 107
-1202.4126 F 105
-1202.5361 F 124
+1257.0839 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezRicordi n1 accRicordi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1257.2940 F 210
+1257.3949 F 61
+1257.3948 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezRicordi n1 accRicordi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1257.4426 F 48
+1257.5408 F 56
+1257.6965 F 121
+1257.7791 F 83
+1257.8476 F 45
+1260.1043 F 69
+1260.1838 F 79
+1260.2939 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (313.3333282470703, 477.6666564941406) dentro false foglio false stato 0
+1260.2945 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (313.3333282470703, 477.6666564941406) dentro false foglio false stato 0
+1260.2802 T giu 313.3 477.7 arrivato 1260.2982
+1260.3469 T su 313.3 477.7 arrivato 1260.3515
+1260.3516 M 0
+1261.4077 F 56
+1261.4839 F 76
+1261.5171 E {"arrivato":true,"chieste":1,"davanti":"Ricordi","detti":0,"dove":"258,458 110×39","fermo":39,"foglio":"","fuori":false,"nuove":27,"ok":true,"prova":"tocca","rumori":1,"sez":"ricordi","tasto":"Salva","tipo":9,"tolte":25}
+1261.7672 F 98
+1261.7672 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1262.3251 F 140
+1262.3251 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezRicordi n1 accRicordi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1262.4005 F 75
+1262.5005 F 76
+1262.5622 F 62
+1262.5936 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezRicordi n1 accRicordi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1262.6601 F 66
+1262.7125 F 52
+1262.8076 F 52
+1262.8673 F 60
+1262.9467 F 80
+1263.0015 F 55
+1265.0176 F 124
+1265.3640 E {"ok":true,"prova":"tocca-finita","schermate":2,"sez":"ricordi","tasti":12}
+1265.6339 F 116
+1265.6339 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1266.1549 F 121
+1266.1548 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezRicordi n1 accRicordi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1266.3173 F 162
