@@ -1,40 +1,40 @@
-1154.7171 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1154.7901 F 73
-1154.9419 F 69
-1155.0392 F 97
-1155.0958 F 57
-1155.3130 F 76
-1155.4672 F 154
-1155.7172 F 49
-1155.7633 F 46
-1155.9045 F 141
-1156.0912 F 187
-1156.0912 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 accEmail navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1156.2007 F 109
-1156.2775 F 77
-1156.3298 F 52
-1156.3800 F 50
-1156.5173 F 49
-1156.6222 F 105
-1156.7357 F 113
-1156.7356 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 accEmail navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1156.8115 F 76
-1157.1097 F 76
-1157.9881 F 51
-1158.1568 F 105
-1158.2731 F 54
-1158.3845 F 49
-1158.5352 F 76
-1158.5486 P tick
-1158.6682 F 133
-1158.7695 F 48
-1158.8918 F 104
-1159.0269 F 92
-1159.1707 F 118
-1159.3005 F 64
-1159.4506 F 82
-1159.4711 E {"attesa":"app","attiva":true,"chi":"app","con":"email","davanti":"Email","fermo":133,"frase":"apri la cartella inviata","ok":true,"prova":"incrocio","resta":"Email","si":"","stato":"Sezione Email. cartella Inviata, ultimi 30 giorni · 8 mail a schermo (dall'alto) · 1. lui@prova.it – «Oggetto di prova 1» – oggi 08:10 – NON LETTA · 2. lui@prov"}
-1159.5910 F 140
-1159.5909 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1159.6376 F 46
-1159.7691 F 50
+1242.8755 E {"attesa":"app","attiva":false,"chi":"app","con":"meteo","davanti":"Meteo","fermo":22,"frase":"chiudi la sentinella","ok":false,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1244.4700 F 203
+1244.4699 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1245.0176 F 67
+1245.0937 F 76
+1245.6646 F 212
+1245.6645 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezGitHub n1 accGitHub navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1245.8506 F 186
+1246.0459 F 140
+1246.0922 F 46
+1246.1422 F 50
+1246.2294 F 61
+1246.3174 F 88
+1246.3172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezGitHub n1 accGitHub navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1246.4832 F 166
+1246.6356 F 152
+1246.7674 F 113
+1247.1351 F 60
+1247.2800 F 112
+1247.3935 F 76
+1247.4873 F 68
+1247.5641 F 77
+1247.7236 F 78
+1247.9903 F 50
+1248.0451 F 55
+1248.1371 F 92
+1248.2099 F 51
+1248.3727 F 163
+1248.3727 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1248.4209 F 48
+1248.5173 F 82
+1248.6676 F 89
+1248.7458 F 78
+1249.0530 F 117
+1249.1643 F 111
+1249.2734 F 109
+1249.3805 E {"attesa":"app","attiva":false,"chi":"app","con":"github","davanti":"-","fermo":162,"frase":"indietro","ok":false,"prova":"incrocio","resta":"-","si":"","stato":""}
+1249.3839 F 111
+1249.4961 F 112
+1251.2466 F 62
