@@ -115,7 +115,7 @@ struct VistaScanner: View {
         .onDisappear { orecchio.ferma() }
         // MARK XI: dietro i comandi a voce in pausa; 7 nov (screenshot del signore: tornato davanti il lettore era nero) anche la
         // fotocamera si ferma e davanti riparte da capo
-        .pausaDietro(ferma: { orecchio.ferma(); inPausa = true }, riprendi: { inPausa = false; orecchio.avvia() })
+        .pausaDietro(ferma: { orecchio.vaDietro(); inPausa = true }, riprendi: { inPausa = false; orecchio.tornaDavanti(); orecchio.avvia() })
         // 14.0 (34): la scheda nella 3V (come la pagina di prova): l'ultimo prodotto e il voto; se è nella Spesa, SPUNTA lo spunta lì
         .onChange(of: prodotto?.s("codice")) { Task { await cercaNellaSpesa() } }
         .schedaTab("Scanner", perLaTab) { id in

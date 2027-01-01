@@ -941,8 +941,19 @@ final class OrecchioComandi {
     private var ultimaRipartenza = Date.distantPast
     private var inizioFrase = Date.distantPast
 
+    /// 1 gen 2027: la sezione è andata dietro. Un'accensione rimasta in attesa (il suono d'apertura, la fotocamera che parte, la fine di un turno)
+    /// prima prendeva il microfono da lì: con le sezioni fatte girare in fretta dal bordo sentivano in due, JARVIS e la sezione nascosta, che
+    /// eseguiva i comandi detti a lui.
+    private var dietro = false
+    func vaDietro() {
+        dietro = true
+        ferma()
+    }
+    /// Di nuovo davanti: si può riaccendere (lo fa la sezione, quando è pronta).
+    func tornaDavanti() { dietro = false }
+
     func avvia() {
-        guard !voluto else { return }
+        guard !voluto, !dietro else { return }
         voluto = true
         MicrofonoSezioni.entra(self)
         sorveglia()

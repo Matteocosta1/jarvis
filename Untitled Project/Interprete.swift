@@ -93,7 +93,7 @@ struct Interprete: View {
         .task {
             try? await Task.sleep(for: .seconds(Apertura.orecchio))      // dopo il suono d'apertura, come nella Sentinella
             // senza lingua il microfono resta a JARVIS («Jarvis, inglese»): quello dell'Interprete parte con la lingua
-            if !Task.isCancelled, !chiuso, lin != nil, motore.fase == .attesa { orecchio.avvia() }
+            if !Task.isCancelled { accendiOrecchio() }
         }
         // il microfono dei comandi resta acceso solo tra un turno e l'altro: nei turni il microfono è dell'Interprete
         .onChange(of: motore.fase) { _, f in
@@ -110,8 +110,8 @@ struct Interprete: View {
         }
         .onChange(of: automatico) { _, v in motore.automatico = v }
         .onDisappear { chiuso = true; orecchio.ferma(); motore.ferma() }
-        .pausaDietro(ferma: { orecchio.ferma(); motore.ferma() },          // MARK XI: dietro in pausa
-                     riprendi: { if !chiuso, lin != nil, motore.fase == .attesa { orecchio.avvia() } })
+        .pausaDietro(ferma: { orecchio.vaDietro(); motore.ferma() },       // MARK XI: dietro in pausa
+                     riprendi: { orecchio.tornaDavanti(); accendiOrecchio() })
         // 14.0 (37) (il signore, 10 dic: «scelgo la lingua e parlo e la gestisce JARVIS, senza aprire la sezione»): nella 3V la lingua
         // si sceglie lì (la sezione la prende quando torna davanti); PARLO traduce lui, ASCOLTA l'altra persona, una frase per volta
         // (niente cambio di lato automatico), col microfono preso come fa l'Interprete davanti (MicrofonoSezioni) e poi lasciato a JARVIS
@@ -234,8 +234,14 @@ struct Interprete: View {
     private func riaccendiOrecchio() {
         Task {
             try? await Task.sleep(for: .milliseconds(400))
-            if !chiuso, lin != nil, motore.fase == .attesa { orecchio.avvia() }
+            accendiOrecchio()
         }
+    }
+
+    private func accendiOrecchio() {
+        guard !chiuso, lin != nil, motore.fase == .attesa else { return }
+        motore.prendeAudio()
+        orecchio.avvia()
     }
 
     /// I comandi a voce dentro l'Interprete.
@@ -260,7 +266,7 @@ struct Interprete: View {
                 case .ascoltaAltro: orecchio.ferma(); motore.ascolta(.altro, lingua: l)
                 default:                                    // niente da ripetere: l'ascolto dei comandi resta acceso
                     orecchio.ferma(); motore.ripeti(l)
-                    if motore.fase == .attesa { orecchio.avvia() }
+                    accendiOrecchio()
                 }
             }
         case .interprete(let codice):                         // «Jarvis, traduci in tedesco» anche da qui
@@ -443,6 +449,10 @@ final class MotoreInterprete: NSObject, ObservableObject {
     private var lettore: AVAudioPlayer?
     private let sintesi = AVSpeechSynthesizer()
     private var attesaVoce: CheckedContinuation<Void, Never>?
+    /// 1 gen 2027: l'audio dell'iPhone l'ha preso l'Interprete (un turno, la voce, i comandi). Solo allora `ferma` lo spegne: senza la lingua scelta
+    /// il microfono è ancora del «Jarvis» in attesa, e spegnere l'audio (chiudendo, o con la sezione dietro) lo lasciava sordo fino a 50 secondi.
+    private var audioPreso = false
+    func prendeAudio() { audioPreso = true }
 
     var faseHUD: Fase { fase == .ascolto ? .ascolto : (fase == .attesa ? .attesa : .parlo) }
 
@@ -466,6 +476,9 @@ final class MotoreInterprete: NSObject, ObservableObject {
         sintesi.stopSpeaking(at: .immediate)
         rilasciaVoce()
         fase = .attesa
+        guard audioPreso else { return }
+        audioPreso = false
+        guard Jarvis.attivo?.richiamoAcceso != true else { return }        // il «Jarvis» in attesa è già tornato: l'audio è suo
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
 
@@ -482,6 +495,7 @@ final class MotoreInterprete: NSObject, ObservableObject {
             return
         }
         riconoscitore = ric
+        audioPreso = true
         do {
             let s = AVAudioSession.sharedInstance()
             try s.setCategory(.playAndRecord, mode: .measurement, options: [.defaultToSpeaker, .duckOthers])
@@ -550,10 +564,14 @@ final class MotoreInterprete: NSObject, ObservableObject {
             suComando?(c)
             return
         }
-        Task { await traduciEParla(testo) }
+        let mio = turno
+        Task { await traduciEParla(testo, turno: mio) }
     }
 
-    private func traduciEParla(_ testo: String) async {
+    /// 1 gen 2027: `turno` cambia quando l'Interprete si ferma (chiuso, o un'altra sezione davanti). La traduzione che arriva dopo resta scritta, ma
+    /// JARVIS non parla più da una sezione che non c'è e il microfono del turno dell'altro non si apre (prima sì).
+    private func traduciEParla(_ testo: String, turno mio: Int) async {
+        guard mio == turno else { return }
         fase = .traduco
         stato = "TRADUCO"
         let chi = lato
@@ -564,13 +582,16 @@ final class MotoreInterprete: NSObject, ObservableObject {
         let idx = scambi.count - 1
         guard let tradotto = await MotoreInterprete.traduci(testo, da: da, a: a), !tradotto.isEmpty else {
             scambi[idx].tradotto = "(traduzione non riuscita)"
+            guard mio == turno else { return }
             fase = .attesa; stato = "CERVELLO NON RAGGIUNGIBILE"; Suoni.errore()
             return
         }
         scambi[idx].tradotto = tradotto
+        guard mio == turno else { return }
         fase = .parlo
         stato = chi == .io ? "PARLO IN \(lingua.nome.uppercased())" : "TRADUCO IN ITALIANO"
-        await parla(tradotto, lingua: chi == .io ? lingua : Lingua.italiano)
+        await parla(tradotto, lingua: chi == .io ? lingua : Lingua.italiano, turno: mio)
+        guard mio == turno else { return }
         fase = .attesa
         stato = "PRONTO"
         // a turni: dopo aver parlato per il signore, ascolta subito la risposta dell'altro
@@ -580,10 +601,13 @@ final class MotoreInterprete: NSObject, ObservableObject {
     /// «Jarvis, ripeti»: ridice l'ultima traduzione, nella lingua in cui era stata detta.
     func ripeti(_ straniera: Lingua) {
         guard fase == .attesa, let u = scambi.last, !u.tradotto.isEmpty, u.tradotto != "(traduzione non riuscita)" else { return }
+        let mio = turno
         Task {
+            guard mio == turno else { return }
             fase = .parlo
             stato = "RIPETO"
-            await parla(u.tradotto, lingua: u.chi == .io ? straniera : Lingua.italiano)
+            await parla(u.tradotto, lingua: u.chi == .io ? straniera : Lingua.italiano, turno: mio)
+            guard mio == turno else { return }
             fase = .attesa
             stato = "PRONTO"
         }
@@ -592,20 +616,25 @@ final class MotoreInterprete: NSObject, ObservableObject {
     /// Una frase breve di JARVIS in italiano (la lingua scelta, i turni).
     func annuncia(_ testo: String) {
         guard fase == .attesa else { return }
+        let mio = turno
         Task {
+            guard mio == turno else { return }
             fase = .parlo
-            await parla(testo, lingua: Lingua.italiano)
+            await parla(testo, lingua: Lingua.italiano, turno: mio)
+            guard mio == turno else { return }
             fase = .attesa
             stato = "PRONTO"
         }
     }
 
-    private func parla(_ testo: String, lingua: Lingua) async {
+    private func parla(_ testo: String, lingua: Lingua, turno mio: Int) async {
+        audioPreso = true
         let s = AVAudioSession.sharedInstance()
         try? s.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
         try? s.setActive(true)
         if Impostazioni.voceCloud, let url = URL(string: Impostazioni.indirizzo) {
             let (dati, _) = await VoceCloud.scarica(testo, id: Impostazioni.idVoceCloud, url: url, token: Portachiavi.leggi())
+            guard mio == turno else { return }
             if let dati, let p = try? AVAudioPlayer(data: dati) {
                 p.delegate = self
                 lettore = p

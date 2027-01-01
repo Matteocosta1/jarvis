@@ -466,6 +466,8 @@ final class Jarvis: NSObject, ObservableObject {
     private let cloud = VoceCloud()
     private var vocePerCloud = false    // decisa a inizio discorso: tutte le frasi passano dalla stessa voce, in ordine
     private let richiamo = Richiamo()   // in attesa: «Jarvis, …» e lui ascolta, senza toccare
+    /// 1 gen 2027: il «Jarvis» in attesa ha il microfono: una sezione che finisce col suo non spegne l'audio dell'iPhone, lo lascerebbe sordo.
+    var richiamoAcceso: Bool { Jarvis.usaAscoltoCloud ? attesaMac.attivo : richiamo.attivo }
     private var avvioRichiamo: Task<Void, Never>?
     /// La schermata principale è in primo piano, senza fotocamera, interprete o altre schede aperte (lo decide ContentView).
     /// Qualcosa è aperto sopra la schermata principale (lo dice ContentView): prima di aprire Occhi si chiude.

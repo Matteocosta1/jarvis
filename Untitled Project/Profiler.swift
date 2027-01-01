@@ -64,7 +64,7 @@ struct VistaProfiler: View {
         .statusBarHidden()
         .task { await avvia() }
         .onDisappear { orecchio.ferma(); motore.ferma() }
-        .pausaDietro(ferma: { orecchio.ferma(); motore.ferma() }, riprendi: { Task { await avvia() } })   // MARK XI: dietro in pausa
+        .pausaDietro(ferma: { orecchio.vaDietro(); motore.ferma() }, riprendi: { orecchio.tornaDavanti(); Task { await avvia() } })   // MARK XI: dietro in pausa
         // 14.0 (44) (il signore, 10 dic 10:49: «il Profiler della tab alta va fatto»): la scheda nella tab alta. CHI È? porta il
         // Profiler davanti con la fotocamera a tutto schermo; dopo PROFILA si chiude come sempre e JARVIS risponde
         .schedaTab("Profiler", MiniSezioni.Dati(grande: "Profiler", piccole: ["CHI È? apre la fotocamera"],
