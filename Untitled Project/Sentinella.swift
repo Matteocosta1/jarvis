@@ -484,6 +484,7 @@ struct VistaSentinella: View {
     /// Comandi a voce dentro la Sentinella: «Jarvis, torna», «Jarvis, apri il Wiretap»…
     var comando: (ComandoVocale) -> Void = { _ in }
     @ObservedObject private var s = Sentinella.condiviso
+    @Environment(\.sezioneAperta) private var io
     @State private var orecchio = OrecchioComandi()
     @State private var oscurato = false
     @State private var registro = false
@@ -580,6 +581,7 @@ struct VistaSentinella: View {
         .statusBarHidden()
         .task {
             let aperta = Date()
+            orecchio.sezione = io
             orecchio.dentro = .sentinella
             orecchio.comando = { c in
                 switch c {
@@ -610,7 +612,7 @@ struct VistaSentinella: View {
             }
         }
         .seCambia(oscurato) { _, nero in s.mostraImmagine(!nero) }      // 13.9 (4): con lo schermo nero l'immagine non si prepara
-        .onDisappear { orecchio.ferma(); s.ferma() }
+        .onDisappear { orecchio.congeda(); s.ferma() }
         .pausaDietro(ferma: { orecchio.vaDietro(); s.ferma(); registro = false },         // MARK XI: dietro in pausa (4 nov: e il Registro si chiude)
                      riprendi: { orecchio.tornaDavanti(); Task { if await s.avvia() { s.mostraImmagine(!oscurato); Suoni.aperturaCamera(); orecchio.avvia() } } })
         .aperturaHUD("Sentinella", icona: "dot.radiowaves.left.and.right", conX: true, fotocamera: true)

@@ -59,7 +59,7 @@ pezzi = {
     "INTERPRETE": prendi("Interprete.swift", r"final class MotoreInterprete:", ["var audioPreso", "func prendeAudio", r"func ferma\(\)", r"func ascolta\(", r"func aggiorna\(", r"func arma\(", r"func fermaAscolto\(",
                   r"func concludiAscolto\(", r"func traduciEParla\(", r"func ripeti\(", r"func annuncia\(", r"func parla\(", r"func rilasciaVoce\("]),
     "TRAINER": prendi("Allenatore.swift", r"final class MotoreAllenatore:", [r"func avvia\(\) async", r"func ferma\(\)", "var fermato", r"func parla\("]),
-    "ORECCHIO": prendi("ComandiVocali.swift", r"final class OrecchioComandi", ["var voluto", "var dietro", r"func vaDietro\(", r"func tornaDavanti\(", r"func avvia\(\)", r"func ferma\(\)"]),
+    "ORECCHIO": prendi("ComandiVocali.swift", r"final class OrecchioComandi", ["var voluto", "var attivo", "var dietro", "var sezione", r"func eChiusa\(", r"func vaDietro\(", r"func tornaDavanti\(", r"func congeda\(", r"func avvia\(\)", r"func ferma\(\)"]),
     "MUSICA": prendi("MusicaJarvis.swift", r"final class LettoreMusica", ["var voluta", r"func ferma\(\)", r"func playPausa\(", r"func play\(\)", r"func avvia\(\)", r"func pausa\(\)", r"func metti<T: PlayableMusicItem>\(_ lista"]),
     "RICONOSCI": prendi("Musica 2.swift", r"enum Musica\b|struct Musica\b|class Musica\b", ["var corrente", "var fermata", "var inPartenza", r"func ferma\(\)", r"func riconosci\("]),
     "WIRETAP": prendi("Wiretap.swift", r"final class Wiretap: ObservableObject", ["var partenza", "var fermataAlla", "final class Debole", "var accesi", "var unAltroAscolta", r"func avvia\(da", r"func ferma\(\)"]),
