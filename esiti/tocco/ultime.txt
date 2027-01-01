@@ -1,40 +1,40 @@
-402.1119 F 60
-402.3422 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (289.0, 297.6666564941406) dentro false foglio false stato 0
-402.3424 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (289.0, 297.6666564941406) dentro false foglio false stato 0
-402.3330 T giu 289.0 297.7 arrivato 402.3437
-402.4664 T su 291.0 127.7 arrivato 402.4848
-402.4849 M 5
-403.1697 F 69
-403.3867 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (278.6666564941406, 351.3333282470703) dentro false foglio false stato 0
-403.3870 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (278.6666564941406, 351.3333282470703) dentro false foglio false stato 0
-403.3677 T giu 278.7 351.3 arrivato 403.3900
-403.4343 T su 278.7 351.3 arrivato 403.4515
-403.4515 M 0
-403.4525 P tick
-404.0706 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (151.3333282470703, 310.3333282470703) dentro false foglio false stato 0
-404.0708 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (151.3333282470703, 310.3333282470703) dentro false foglio false stato 0
-404.0579 T giu 151.3 310.3 arrivato 404.0741
-404.5079 T su 241.3 313.3 arrivato 404.5177
-404.5178 M 23
-405.2787 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (256.3333282470703, 310.3333282470703) dentro false foglio false stato 0
-405.2789 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (256.3333282470703, 310.3333282470703) dentro false foglio false stato 0
-405.2415 T giu 256.3 310.3 arrivato 405.2801
-405.2810 F 47
-405.4415 T su 136.3 313.3 arrivato 405.4513
-405.4514 M 10
-406.2189 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (161.3333282470703, 310.3333282470703) dentro false foglio false stato 0
-406.2190 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (161.3333282470703, 310.3333282470703) dentro false foglio false stato 0
-406.2158 T giu 161.3 310.3 arrivato 406.2204
-406.3552 F 53
-407.4158 T su 231.3 313.3 arrivato 407.4262
-407.4262 M 58
-408.1451 E {"davanti":"Confidente","gesti":"app","gira":"90:109 -120:-216 70:66","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[11,185.33333333333331,370.66666666666663,250],"resta":true,"scorre":"1900:198 700:196 2600:198","sezione":"confidente","tocchi":"1→1 1→1 1→1"}
-408.2507 F 115
-408.2506 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-408.4672 F 66
-409.1731 F 388
-409.1731 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-409.3749 F 202
-409.3749 B 300 libobjc.A.dylib`_ZL23getMethodNoSuper_nolockP10objc_classP13objc_selector < libobjc.A.dylib`lookUpImpOrForward < libobjc.A.dylib`lookUpImpOrForward < libobjc.A.dylib`_objc_msgSend_uncached < GeoServicesCore`-[geo_state_capture_handle init] < GeoServicesCore`_GEORegisterPListStateCaptureAtFrequency < GeoServicesCore`GEORegisterPListStateCaptureAtFrequency < GeoServices`-[GEOFilePaths init] < GeoServices`__47+[GEOFilePaths registerStateCaptureIfNecessary]_block_invoke < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_once_callout < GeoServices`+[GEOFilePaths pathFor:] < GeoServices`+[GEOFilePaths urlFor:] < GeoServices`_initStorageReadOnly < GeoServices`_GEOConfigStorageDirectSystemReadOnly < GeoServices`-[GEOConfigStorageCached initForSource:] < GeoServices`-[GEOConfigRemoteProxy configStoreForSource:] < GeoServices`_getValue < GeoServices`+[_GEOCountryConfigurationInfo get] < GeoServices`_GEOReadStoredCountryCodeWithFallback < GeoServices`GEOReadStoredCountryCode < GeoServices`___initKeyChangeListeners_block_invoke < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_once_callout < GeoServices`_GEOConfigAddListenerForKey < GeoServices`_GEOConfigAddDelegateListenerForKey < GeoServices`-[_GEOCountryConfigurationRemoteProxy initWithDelegate:delegateQueue:] < GeoServices`-[GEOCountryConfiguration init] < GeoServices`__46+[GEOCountryConfiguration sharedConfiguration]_block_invoke < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_once_callout < GeoServices`+[GEOCountryConfiguration sharedConfiguration] < WeatherKit`OUTLINED_FUNCTION_7 < WeatherKit`OUTLINED_FUNCTION_130 < WeatherKit`OUTLINED_FUNCTION_130 < WeatherKit`OUTLINED_FUNCTION_130 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_once_callout < WeatherKit`OUTLINED_FUNCTION_130 < Untitled Project.debug.dylib`$s16Untitled_Project10VistaMeteoV6carica33_0EBDD98C951D2E9D74F08C9BDD339B72LLyyYaFTY2_ < libswift_Concurrency.dylib`_ZN5swift34runJobInEstablishedExecutorContextEPNS_3JobE < libswift_Concurrency.dylib`_ZL17swift_job_runImplPN5swift3JobENS_17SerialExecutorRefE < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1049e93d4 < 0x104afeb98
-409.3748 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-409.6506 F 67
+464.8684 M 0
+464.8686 P tick
+464.9212 F 52
+465.4715 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (151.3333282470703, 244.0) dentro false foglio false stato 0
+465.4715 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (151.3333282470703, 244.0) dentro false foglio false stato 0
+465.4598 T giu 151.3 244.0 arrivato 465.4745
+465.9098 T su 241.3 247.0 arrivato 465.9180
+465.9182 M 25
+466.6934 F 109
+466.7216 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (256.3333282470703, 244.0) dentro false foglio false stato 0
+466.7217 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (256.3333282470703, 244.0) dentro false foglio false stato 0
+466.7159 T giu 256.3 244.0 arrivato 466.7238
+466.9159 T su 136.3 247.0 arrivato 466.9347
+466.9347 M 7
+467.7095 F 92
+467.7713 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (161.3333282470703, 244.0) dentro false foglio false stato 0
+467.7715 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (161.3333282470703, 244.0) dentro false foglio false stato 0
+467.7558 T giu 161.3 244.0 arrivato 467.7742
+468.2185 F 46
+468.7642 F 63
+468.9558 T su 231.3 247.0 arrivato 468.9681
+468.9682 M 62
+469.7261 E {"davanti":"Interprete","gesti":"app","gira":"90:108 -120:-223 70:69","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,250],"resta":true,"scorre":"1900:65 700:64 2600:64","sezione":"interprete","tocchi":"11→11 11→11 11→11"}
+469.8189 F 152
+469.8189 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+470.5123 F 160
+470.9735 F 461
+470.9735 B 333 libsystem_kernel.dylib`__psynch_cvwait < libsystem_pthread.dylib`_pthread_cond_wait < Metal`-[_MTLCommandBuffer waitUntilScheduled] < RenderBox`_ZN2RB11RenderFrameD2Ev < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke.25 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`-[RBLayer displayWithBounds:callback:] < RenderBox`-[RBLayer display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRun < UIKitCore`schedulerStepScheduledMainSection < UIKitCore`runloopSourceCallback < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1049e93d4 < 0x104afeb98
+470.9734 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezObiettivi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+471.0237 F 50
+471.1142 F 45
+471.2118 F 61
+471.3638 F 113
+471.4575 F 94
+471.4574 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezObiettivi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+471.5174 F 60
+471.5673 F 50
+471.7560 F 68
+472.7943 F 50
+473.8373 F 53
