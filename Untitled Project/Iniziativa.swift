@@ -390,47 +390,59 @@ final class Iniziativa {
                 "mi devo concentrare", "fammi concentrare", "lasciami concentrare"].contains { nuda.contains($0) }
     }
 
-    /// «Non ora», «basta iniziative», «riprendi le iniziative»: la battuta di JARVIS (nil: non è un comando delle iniziative).
-    func comando(_ frase: String) -> String? {
+    /// Gli ordini che capiscono le iniziative da sole.
+    enum Ordine { case comeVanno, nonOra, basta, notificheVia, notificheSi, riprendi }
+
+    /// Che ordine è questa frase (nil: non è delle iniziative), senza fare niente. 1 gen 2027: lo chiede anche la risposta anticipata: a ogni
+    /// «non ora» il cervello ne preparava una, pagata e buttata.
+    static func ordine(_ frase: String) -> Ordine? {
         let n = Regia.paroleComando(frase).joined(separator: " ")
-        if ["come vanno le iniziative", "come vanno le tue iniziative", "come stanno le iniziative", "a che punto sono le iniziative"].contains(n) {
-            Regia.condivisa.evento("iniziative: i punteggi")
-            return comeVanno()
-        }
+        if ["come vanno le iniziative", "come vanno le tue iniziative", "come stanno le iniziative", "a che punto sono le iniziative"].contains(n) { return .comeVanno }
         // 14.0 (16): paroleComando toglie l'«ora» finale («non ora» → «non»): il comando non scattava mai e la frase andava al cervello
         let nuda = FineFrase.paroleNude(frase).joined(separator: " ")
-        if n == "non ora" || nuda == "non ora" || nuda == "non adesso" || Self.chiedeConcentrazione(nuda) {
+        if n == "non ora" || nuda == "non ora" || nuda == "non adesso" || chiedeConcentrazione(nuda) { return .nonOra }
+        if ["basta iniziative", "basta le iniziative", "basta proposte", "basta le proposte", "niente iniziative", "niente piu iniziative"].contains(n) { return .basta }
+        // 13.1 (2): le notifiche con la voce fuori dall'app (AvvisiVoce): «niente notifiche oggi», «riaccendi le notifiche»
+        if ["niente notifiche oggi", "niente notifiche", "nessuna notifica oggi", "basta notifiche", "basta notifiche oggi", "stop notifiche",
+            "niente avvisi oggi", "niente avvisi", "basta avvisi oggi"].contains(n) { return .notificheVia }
+        if ["riaccendi le notifiche", "riattiva le notifiche", "rimetti le notifiche", "riaccendi gli avvisi", "riattiva gli avvisi", "notifiche si"].contains(n) { return .notificheSi }
+        if ["riprendi le iniziative", "riattiva le iniziative", "rimetti le iniziative", "riprendi le proposte", "riattiva le proposte",
+            "rimetti le proposte", "iniziative si"].contains(n) { return .riprendi }
+        return nil
+    }
+
+    /// «Non ora», «basta iniziative», «riprendi le iniziative»: la battuta di JARVIS (nil: non è un comando delle iniziative).
+    func comando(_ frase: String) -> String? {
+        switch Self.ordine(frase) {
+        case .comeVanno:
+            Regia.condivisa.evento("iniziative: i punteggi")
+            return comeVanno()
+        case .nonOra:
             pausaFino = Date().addingTimeInterval(3600)
             coda.removeAll { !$0.urgente && $0.tipo == .messaggio }
             Regia.condivisa.evento("iniziative: zitto per un'ora")
             return Battute.una("nonOra", ["Come vuole: per un'ora niente iniziative.", "Ricevuto, Sir. Per un'ora me ne sto buono.", "Silenzio per un'ora, Sir."])
-        }
-        if ["basta iniziative", "basta le iniziative", "basta proposte", "basta le proposte", "niente iniziative", "niente piu iniziative"].contains(n) {
+        case .basta:
             spente = true
             coda.removeAll()
             Regia.condivisa.evento("iniziative spente")
             return "Va bene, Sir: niente più iniziative. Quando le rivuole, me lo dica."
-        }
-        // 13.1 (2): le notifiche con la voce fuori dall'app (AvvisiVoce): «niente notifiche oggi», «riaccendi le notifiche»
-        if ["niente notifiche oggi", "niente notifiche", "nessuna notifica oggi", "basta notifiche", "basta notifiche oggi", "stop notifiche",
-            "niente avvisi oggi", "niente avvisi", "basta avvisi oggi"].contains(n) {
+        case .notificheVia:
             AvvisiVoce.spegniOggi()
             Regia.condivisa.evento("notifiche spente fino a domattina")
             return "Niente notifiche fino a domattina, Sir. Qui dentro le parlo come sempre."
-        }
-        if ["riaccendi le notifiche", "riattiva le notifiche", "rimetti le notifiche", "riaccendi gli avvisi", "riattiva gli avvisi", "notifiche si"].contains(n) {
+        case .notificheSi:
             AvvisiVoce.riaccendi()
             Regia.condivisa.evento("notifiche riaccese")
             return "Notifiche riaccese, Sir."
-        }
-        if ["riprendi le iniziative", "riattiva le iniziative", "rimetti le iniziative", "riprendi le proposte", "riattiva le proposte",
-            "rimetti le proposte", "iniziative si"].contains(n) {
+        case .riprendi:
             spente = false
             pausaFino = .distantPast
             Regia.condivisa.evento("iniziative accese")
             return Battute.una("riprendo", ["Bentornate. Solo cose utili, promesso.", "Iniziative di nuovo accese, Sir: poche e utili."])
+        case nil:
+            return nil
         }
-        return nil
     }
 
     // MARK: - 14.0 (16) · IL PUNTEGGIO (il signore, 5–6 dic: «autoimparante, una entra e una esce, come la memoria umana»)

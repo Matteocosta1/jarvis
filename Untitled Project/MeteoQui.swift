@@ -9,6 +9,15 @@ import WeatherKit
 enum MeteoQui {
     private static let posizione = CLLocationManager()
 
+    /// 1 gen 2027 (il robot, iPhone virtuale): il primo uso di Apple Meteo carica la sua libreria e teneva fermo lo schermo, all'apertura del Meteo o
+    /// quando le iniziative guardano la pioggia. Si carica da dietro, a icone arrivate: dopo, tutti lo trovano pronto.
+    static func scalda() {
+        Task.detached(priority: .utility) {
+            try? await Task.sleep(for: .seconds(5))
+            _ = WeatherService.shared
+        }
+    }
+
     static func adesso(ore: Int) async -> (String, Bool) {
         if posizione.authorizationStatus == .notDetermined { posizione.requestWhenInUseAuthorization() }
         let dove = await luogoAttuale() ?? CLLocation(latitude: 45.4642, longitude: 9.19)   // senza posizione: Milano

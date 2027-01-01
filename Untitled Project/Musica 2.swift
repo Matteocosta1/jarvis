@@ -22,8 +22,10 @@ nonisolated enum Musica {
     /// 14.0 (36) (il signore, 10 dic: «ci ascolta ma non c'è il tasto per smettere di ascoltare»): l'ascolto in corso e FERMA.
     nonisolated(unsafe) private static var corrente: SHManagedSession?
     nonisolated(unsafe) private(set) static var fermata = false
-    /// Ferma l'ascolto in corso (se c'è): `riconosci` restituisce subito, come senza risultato.
+    nonisolated(unsafe) private static var inPartenza = false
+    /// Ferma l'ascolto in corso (se c'è, o se sta partendo): `riconosci` restituisce subito, come senza risultato.
     static func ferma() {
+        if inPartenza { fermata = true; return }
         guard let s = corrente else { return }
         fermata = true
         s.cancel()
@@ -31,18 +33,24 @@ nonisolated enum Musica {
 
     static func riconosci(secondi: Double) async -> Esito {
         guard await AVAudioApplication.requestRecordPermission() else { return .errore("manca il permesso del microfono") }
-        // musica di altre app: la lasciamo suonare (mixWithOthers), così Shazam la sente
-        let s = AVAudioSession.sharedInstance()
-        #if os(iOS)
-        try? s.setCategory(.playAndRecord, mode: .default, options: [.mixWithOthers, .defaultToSpeaker, .allowBluetoothA2DP])
-        #else
-        try? s.setCategory(.playAndRecord, mode: .default)
-        #endif
-        try? s.setActive(true)
-
-        let sessione = SHManagedSession()
-        corrente = sessione                                             // 14.0 (36): FERMA la può interrompere
         fermata = false
+        inPartenza = true
+        // 1 gen 2027 (il robot: il tocco sul logo teneva fermo lo schermo): l'audio si accende e Shazam si prepara fuori dal filo dello schermo, come il
+        // REC del Wiretap (14.0 (36)): possono aspettare l'hardware
+        let sessione = await Task.detached(priority: .userInitiated) { () -> SHManagedSession in
+            // musica di altre app: la lasciamo suonare (mixWithOthers), così Shazam la sente
+            let s = AVAudioSession.sharedInstance()
+            #if os(iOS)
+            try? s.setCategory(.playAndRecord, mode: .default, options: [.mixWithOthers, .defaultToSpeaker, .allowBluetoothA2DP])
+            #else
+            try? s.setCategory(.playAndRecord, mode: .default)
+            #endif
+            try? s.setActive(true)
+            return SHManagedSession()
+        }.value
+        inPartenza = false
+        if fermata { sessione.cancel(); return .nessuno }               // FERMA mentre si accendeva
+        corrente = sessione                                             // 14.0 (36): FERMA la può interrompere
         defer { corrente = nil }
         let durata = min(max(secondi, 5), 20)
         let inizio = Date()

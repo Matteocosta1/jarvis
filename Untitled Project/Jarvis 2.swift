@@ -555,6 +555,7 @@ final class Jarvis: NSObject, ObservableObject {
         }
         cloud.finita = { [weak self] chiave in self?.fraseFinita(chiave, detta: true) }   // il cloud avvisa solo le frasi suonate fino in fondo
         Jarvis.preparaVoce()                                                             // 1 gen: la voce dell'iPhone, chiesta da dietro
+        MeteoQui.scalda()                                                                // 1 gen: e Apple Meteo
         NotificationCenter.default.addObserver(forName: AVSpeechSynthesizer.availableVoicesDidChangeNotification, object: nil, queue: .main) { _ in
             Task { @MainActor in Jarvis.vociCambiate() }                                 // scaricata (o tolta) una voce da Impostazioni di iOS
         }
@@ -1706,6 +1707,12 @@ final class Jarvis: NSObject, ObservableObject {
         return fatto
     }
 
+    /// «Spegni il microfono» (anche per `comandoLocale`).
+    private static func chiedeMicrofonoSpento(_ frase: String) -> Bool {
+        let ordine = frase.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: " ,.!?;:"))
+        return ["spegni il microfono", "spegni microfono", "microfono spento", "chiudi il microfono"].contains(ordine)
+    }
+
     /// Qualcosa aspetta il sì del signore: un messaggio o una chiamata preparati, un invio o un tasto lasciati in sospeso dal cervello, un
     /// passo del piano.
     private var aspettaUnSi: Bool {
@@ -1769,8 +1776,7 @@ final class Jarvis: NSObject, ObservableObject {
         if MiniSezioni.condivise.aVoce(detta) { return true }
         if Benvenuto.eFraseDiTony(frase) { fraseDiTony(); return true }
         // 9 nov (logica approvata dal signore): «spegni il microfono» = SPENTO (come la pressione lunga sul reattore)
-        let ordine = frase.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: " ,.!?;:"))
-        if ["spegni il microfono", "spegni microfono", "microfono spento", "chiudi il microfono"].contains(ordine) {
+        if Jarvis.chiedeMicrofonoSpento(frase) {
             spegniMicrofono()
             annuncia("Microfono spento, Sir. Un tocco sul reattore e torno ad ascoltarla.")
             return true
@@ -3201,7 +3207,7 @@ final class Jarvis: NSObject, ObservableObject {
         if Pronunce.modalitaDelCervello(frase) { return false }     // 13.9 (29): le modalità del cervello sono sue
         // 1 gen 2027: il sì a quello che aspetta (come in eseguiComandoLocale): lo fa la regia, o il cervello
         if siOppureNo(FineFrase.ultimaIntenzione(frase), aspettaSi: aspettaUnSi) { return Regia.condivisa.forseLocale(frase) }
-        if Dialogo.volume(frase).cambio != nil || Benvenuto.eFraseDiTony(frase) { return true }
+        if Dialogo.volume(frase).cambio != nil || Benvenuto.eFraseDiTony(frase) || Jarvis.chiedeMicrofonoSpento(frase) { return true }
         if ComandoDedicato.riconosci(frase) != nil || ComandoOcchi.riconosci(frase) != nil || Storpiature.cerca(frase) != nil { return true }
         if BrowserVoce.aperto || LidarAperta.aperta || lidarAperto { return true }
         let dentro: Reparto? = occhi != nil ? .occhi : (lidarAperto ? .lidar : sezioneAperta)

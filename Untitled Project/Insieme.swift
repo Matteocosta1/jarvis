@@ -142,7 +142,8 @@ final class Insieme {
         switch i {
         case .sessione: return false                                  // la sessione la propone il cervello
         case .mostra(let cosa, let pron): return mostraLocale(cosa, pron: pron, frase: frase)
-        case .togli, .richiama: return !filo.argomenti.isEmpty           // FILO vuoto: «toglilo» è forse della sezione davanti
+        case .togli: return !filo.argomenti.isEmpty                      // FILO vuoto: «toglilo» è forse della sezione davanti
+        case .richiama: return true                                   // (1 gen 2027: risponde sempre l'app, anche senza niente da riportare)
         case .togliTutti: return !filo.argomenti.isEmpty || filo.vuota || Pagine.condivisa.su   // 14.0 (27): anche la tab bassa
         case .salva(let q):
             let r = q.nome != nil ? filo.cosa(nome: q.nome) : filo.cosa(genere: q.genere, plurale: q.plurale)

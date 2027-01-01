@@ -817,7 +817,14 @@ final class Regia {
             if e.ok { evento("\(d): \(Regia.taglia(e.dato, 80))") }
             return e.battuta?() ?? ""
         }
-        return await intenzione(frase)
+        if let b = await intenzione(frase) { return b }
+        // 1 gen 2027: «apri il laboratorio», «vai in traccia», «riportami la mappa»: i nomi delle sezioni che conosceva solo dentro una fila («apri la
+        // mappa e…»); da soli andavano al cervello, e senza la risposta anticipata perché `forseLocale` li credeva suoi
+        if case .apri(let n)? = riconosci(frase, davanti: nomeDavanti) {
+            let e = await apri(n)
+            if e.ok { return Regia.aperturaDi(n) }
+        }
+        return nil
     }
 
     /// Le azioni con le loro frasi, nell'ordine in cui si provano: le frasi scritte uguali, poi quelle col valore libero, prima le più precise
@@ -1068,6 +1075,7 @@ final class Regia {
         // 1 gen 2027: come in `subito`: il sì a quello che ha lasciato in sospeso il cervello è suo
         if !propostaFresca, !Insieme.condiviso.aspettaIlSi, aspettaIlSi || ManiJarvis.aspettaIlSi || Piano.condiviso.passoInAttesa != nil, Regia.eAssenso(frase) { return false }
         if Insieme.condiviso.sua(frase) { return true }               // 12.0 (16): il dialogo
+        if Iniziativa.ordine(frase) != nil { return true }             // 1 gen 2027: «non ora», «niente notifiche»
         let f = FineFrase.ultimaIntenzione(frase)
         if f.isEmpty { return true }
         if inSospeso != nil, Regia.eAnnulla(f) { return true }
