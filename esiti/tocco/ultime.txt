@@ -1,40 +1,40 @@
-1078.1505 F 74
-1078.2223 P tick
-1078.3205 F 170
-1078.6855 F 58
-1078.7600 F 52
-1079.0918 F 64
-1079.2466 E {"attesa":"app","attiva":true,"chi":"app","con":"email","davanti":"Email","fermo":169,"frase":"mostrami i fascicoli","ok":true,"prova":"incrocio","resta":"Email","si":"","stato":""}
-1079.3724 F 236
-1079.3723 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1079.5108 F 50
-1079.9509 F 45
-1080.0292 F 78
-1080.2689 F 52
-1080.5060 F 72
-1080.6505 F 145
-1080.6505 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 accEmail navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1080.7641 F 71
-1080.8123 F 48
-1080.9696 F 61
-1081.1006 F 50
-1081.1585 F 58
-1081.1585 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 accEmail navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1081.2637 F 75
-1081.3778 F 114
-1082.3447 F 86
-1082.5840 F 46
-1082.7948 F 53
-1082.9125 F 60
-1083.2506 F 66
-1083.5235 F 54
-1083.6568 F 81
-1083.8442 F 58
-1084.0339 F 67
-1084.1539 E {"attesa":"app","attiva":true,"chi":"app","con":"email","davanti":"Email","fermo":81,"frase":"apri la posta in arrivo","ok":true,"prova":"incrocio","resta":"Email","si":"","stato":"Sezione Email. cartella Arrivo, ultime 72 ore · 8 mail a schermo (dall'alto) · 1. lui@prova.it – «Oggetto di prova 1» – oggi 08:10 – NON LETTA · 2. lui@prova.it"}
-1084.3048 F 230
-1084.3046 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1084.8672 F 60
-1084.9506 F 83
-1085.4930 F 175
-1085.6839 F 191
+1143.3984 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n2 accMessaggi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1143.4838 F 85
+1143.6610 F 155
+1143.7172 F 56
+1143.7882 F 49
+1143.9130 F 82
+1144.0673 F 154
+1144.0672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n2 accMessaggi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1144.1526 F 85
+1144.2927 E {"attesa":"app","attiva":true,"chi":"app","con":"spesa","davanti":"Messaggi","fermo":531,"frase":"apri WhatsApp","ok":true,"prova":"incrocio","resta":"Messaggi","si":"","stato":""}
+1144.4377 F 174
+1144.4377 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1144.7863 F 80
+1145.0040 F 52
+1145.0672 F 63
+1145.2388 F 105
+1145.3455 F 107
+1145.4505 F 105
+1145.5913 F 141
+1145.7020 F 111
+1145.7020 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n1 accSpesa navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1145.8839 F 182
+1146.0594 F 83
+1146.2008 F 76
+1146.3340 F 112
+1146.3886 F 55
+1146.3885 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n1 accSpesa navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1146.4507 F 62
+1147.5047 F 52
+1147.7199 F 52
+1147.8231 F 54
+1147.9447 F 75
+1148.0391 F 72
+1148.2874 F 52
+1148.3840 F 49
+1148.4813 F 47
+1148.9955 F 107
+1149.2014 E {"attesa":"app","attiva":true,"chi":"app","con":"spesa","davanti":"Spesa","fermo":107,"frase":"sì, mandala","ok":true,"prova":"incrocio","resta":"Spesa","si":"fatta","stato":""}
+1149.3507 F 160
+1149.3506 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
