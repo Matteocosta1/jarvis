@@ -43,3 +43,11 @@
 582.2847 E {"gesti":"di iOS","mossa":-205,"ok":true,"prova":"filo-scorre","su":false,"velocità":1900}
 583.4841 E {"gesti":"di iOS","mossa":206,"ok":true,"prova":"filo-scorre","su":true,"velocità":2600}
 584.6741 E {"gesti":"di iOS","mossa":-205,"ok":true,"prova":"filo-scorre","su":false,"velocità":2600}
+585.2832 I finita filo-svelto-ios in 116.7 s, fotogrammi 12774
+585.2835 I prova workshop-scorri
+585.3002 E {"ok":true,"prova":"ws-racconto","scene":9}
+588.6568 E {"davanti":"Workshop","errore":"-","ferma-ms":869,"ms":3352,"ok":false,"presa":true,"prova":"ws-apre"}
+592.4641 I isola del Workshop: senza gettone
+592.8008 E {"frase":"crea un'app per i lotti in magazzino","ms":718,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
+625.0291 I isola del Workshop: senza gettone
+625.0656 E {"frase":"crea un sito col listino delle serigrafie","ms":290,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
