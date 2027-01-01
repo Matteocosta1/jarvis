@@ -48,3 +48,13 @@
 1555.2173 E {"davanti":"Trainer","microfono":true,"ok":true,"prova":"volo-prima","sez":"Trainer"}
 1564.3895 E {"davanti":"Scanner","microfono":true,"ok":true,"prova":"volo-prima","sez":"Scanner"}
 1578.3447 E {"davanti":"Interprete","microfono":true,"ok":true,"prova":"volo-prima","sez":"Interprete"}
+1586.8311 E {"davanti":"-","microfono":false,"ok":true,"prova":"volo-prima","sez":"Profiler"}
+1594.8754 E {"davanti":"-","microfono":false,"ok":true,"prova":"volo-prima","sez":"Sentinella"}
+1601.2590 E {"ascolta":true,"attesa":0.10000000000000001,"davanti":"Trainer","microfono":true,"modo":"dietro","ok":false,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
+1605.0364 E {"attesa":0.10000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer"}
+1611.2983 E {"ascolta":true,"attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
+1618.4193 E {"ascolta":true,"attesa":0.5,"davanti":"Trainer","microfono":true,"modo":"dietro","ok":false,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
+1622.4985 E {"attesa":0.5,"davanti":"Trainer","microfono":true,"modo":"chiusa","ok":false,"prova":"volo","sentinella":false,"sez":"Trainer"}
+1629.6231 E {"ascolta":true,"attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
+1637.4692 E {"ascolta":true,"attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer","tornata":"Trainer"}
+1642.2849 E {"attesa":1.1000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Trainer"}
