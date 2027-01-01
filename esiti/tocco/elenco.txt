@@ -1,7 +1,6 @@
-total 60920
-drwxr-xr-x  125 runner  wheel    4000 Jan  1 16:52 .
+total 60984
+drwxr-xr-x  124 runner  wheel    3968 Jan  1 16:54 .
 drwxrwxrwt   17 root    wheel     544 Jan  1 16:23 ..
--rw-r--r--    1 runner  wheel   25034 Jan  1 16:52 censimento-tocca-dopo.json
 -rw-r--r--    1 runner  wheel    7517 Jan  1 16:52 controllo-blocchi.txt
 -rw-r--r--    1 runner  wheel  189696 Jan  1 16:25 foto-inizio.jpg
 -rw-r--r--    1 runner  wheel  233493 Jan  1 16:28 foto-sordo-1.jpg
@@ -121,7 +120,6 @@ drwxrwxrwt   17 root    wheel     544 Jan  1 16:23 ..
 -rw-r--r--    1 runner  wheel  216068 Jan  1 16:36 foto-tocca-telefono-35.jpg
 -rw-r--r--    1 runner  wheel  217903 Jan  1 16:35 foto-tocca-telefono.jpg
 -rw-r--r--    1 runner  wheel  265332 Jan  1 16:52 foto-tocca-vitals.jpg
--rw-r--r--    1 runner  wheel      10 Jan  1 16:52 ok-1355.txt
 -rw-r--r--    1 runner  wheel      32 Jan  1 16:19 prove.txt
 -rw-r--r--    1 runner  wheel    1049 Jan  1 16:44 robot.log
--rw-r--r--    1 runner  wheel  899039 Jan  1 16:52 spia.log
+-rw-r--r--    1 runner  wheel  988539 Jan  1 16:54 spia.log
