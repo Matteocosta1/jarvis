@@ -1,40 +1,40 @@
-1211.3182 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs10 rg0.01 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1211.3765 F 58
-1211.3764 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs10 rg0.06 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1211.4226 F 46
-1211.4225 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs9 rg0.33 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1211.5420 F 120
-1211.5420 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs25 rg2.91 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1211.5437 T su 80.7 346.3 arrivato 1211.5930
-1211.5931 M 6
-1211.6006 F 59
-1211.6005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs25 rg2.91 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1211.6273 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs24 rg3.18 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1211.7006 F 73
-1211.7005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs22 rg3.59 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1211.7197 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs16 rg5.05 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1211.7683 F 49
-1211.7683 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs15 rg5.31 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1211.8032 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs12 rg5.94 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1211.8338 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs11 rg6.26 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1211.8631 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs10 rg6.37 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1211.8900 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs9 rg6.66 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1211.9040 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs9 rg6.75 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1211.9312 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs8 rg6.82 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1211.9529 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs8 rg6.88 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1211.9780 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs7 rg6.99 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1212.0064 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs7 rg7.02 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1212.0356 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs7 rg7.09 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1212.0518 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs7 rg7.13 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1212.0676 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs7 rg7.15 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1212.0841 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs7 rg7.16 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1212.1172 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs6 rg7.18 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1212.1339 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs6 rg7.19 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1212.1505 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs6 rg7.20 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1212.1671 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs6 rg7.21 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1212.2007 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs6 rg7.22 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1212.2245 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs6 rg7.23 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1212.2523 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs6 rg7.24 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1212.3100 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv1 rs6 rg7.25 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1212.4386 F 108
-1212.6714 F 233
+1270.1340 B 311 libsystem_kernel.dylib`__psynch_cvwait < libsystem_pthread.dylib`_pthread_cond_wait < Metal`-[_MTLCommandBuffer waitUntilScheduled] < RenderBox`_ZN2RB11RenderFrameD2Ev < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke.25 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`-[RBLayer displayWithBounds:callback:] < RenderBox`-[RBLayer display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRun < UIKitCore`schedulerStepScheduledMainSection < UIKitCore`runloopSourceCallback < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1022313d4 < 0x10236ab98
+1270.1339 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezImpostazioni n2 accImpostazioni navbordo bor-1.00 P2.00 riv0.00 ks0 si0 fa105,230
+1270.6384 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (3.0, 360.6666564941406) dentro false foglio false stato 0
+1270.6386 G fascia 1 riceve? accesa false spenta false rett (0.0, 385.0, 64.0, 230.0) dito (3.0, 360.6666564941406) dentro false foglio false stato 0
+1270.4111 T giu 3.0 360.7 arrivato 1270.6411
+1270.6111 T su 130.7 369.3 arrivato 1270.6488
+1270.6488 M 2
+1270.6509 F 480
+1270.6509 B 305 libswiftCore.dylib`_ZNK5swift16MetadataCacheKeyeqERKS0_ < libswiftCore.dylib`_ZN5swift25ConcurrentReadableHashMapINS_21HashMapElementWrapperIN12_GLOBAL__N_117GenericCacheEntryEEENS_5MutexEE4findINS_16MetadataCacheKeyEEENSt3__14pairIPS4_jEERKT_NS6_12IndexStorageEmSB_ < libswiftCore.dylib`_ZL25_swift_getGenericMetadataN5swift15MetadataRequestEPKPKvPKNS_27TargetTypeContextDescriptorINS_9InProcessEEE < libswiftCore.dylib`__swift_instantiateGenericMetadata < libswiftCore.dylib`$ss7KeyPathC16_projectReadOnly4fromq_x_tFq_s0aB6BufferVXEfU0_0C0L_yq_Sgqd__r0__lF8project2L_yAHqd0__mr0___lFTf0nnnnns_n < libswiftCore.dylib`$ss7KeyPathC16_projectReadOnly4fromq_x_tF < libswiftCore.dylib`swift_getAtKeyPath < Combine`$s7Combine9PublishedV18_enclosingInstance7wrapped7storagexqd___s24ReferenceWritableKeyPathCyqd__xGAHyqd__ACyxGGtcRld__CluigZ < Untitled Project.debug.dylib`$s16Untitled_Project10ProtocolliC6accesiSDyAA10ProtocolloOShySSGGvg < Untitled Project.debug.dylib`$s16Untitled_Project10ProtocolliC6accesoySbAA10ProtocolloO_SStF < Untitled Project.debug.dylib`$s16Untitled_Project17TendinaProtocolliV6scheda024_5CC8B5BA830F1C908F9B9D0L7BD3D9DELLyQrAA10ProtocolloOF7SwiftUI9TupleViewVyAH6HStackVyAJyAH0U0PAHE6shadow5color6radius1x1yQrAH5ColorV_12CoreGraphics7CGFloatVA2XtFQOyAH4TextV_Qo__AH6SpacerVAC5tastoAELL_6azioneQrSS_yyctFQOy_Qo_tGG_AH6VStackVyAH7ForEachVySaySi6offset_AG5PassoV7elementtGSiAH15ModifiedContentVyAnHE12onTapGes < Untitled Project.debug.dylib`$sSi16Untitled_Project10ProtocolloO5PassoV7SwiftUI15ModifiedContentVyAF4ViewPAFE12onTapGesture5count7performQrSi_yyctFQOyAjAE8areaDitoyQrAF10EdgeInsetsVFQOyAF6HStackVyAF05TupleI0VyAHyAHyAHyAF06_ShapeI0VyAF6CircleVAF5ColorVGAF16_OverlayModifierVyAF06StrokeuI0VyAxzF05EmptyI0VGGGAF12_FrameLayoutVGAF13_ShadowEffectVG_AF4TextVAF6SpacerVtGG_Qo__Qo_AF023AccessibilityAttachme < SwiftUICore`$s7SwiftUI12ForEachChild33_1A3DD35AB7F6976908CD7AF959F34D1FLLV11updateValueyyFq0_yXEfU_ < SwiftUICore`$s7SwiftUI12ForEachChild33_1A3DD35AB7F6976908CD7AF959F34D1FLLV11updateValueyyFq0_yXEfU_TA < SwiftUICore`$s7SwiftUI16_withObservation2dox5value_0D00D8TrackingV11_AccessListVSg06accessI0txyKXE_tKlFxSpyAJGKXEfU_ < SwiftUICore`$s7SwiftUI16_withObservation2dox5value_0D00D8TrackingV11_AccessListVSg06accessI0txyKXE_tKlFxSpyAJGKXEfU_TA < SwiftUICore`$s7SwiftUI16_withObservation2dox5value_0D00D8TrackingV11_AccessListVSg06accessI0txyKXE_tKlFxSpyAJGKXEfU_TA.2 < SwiftUICore`$ss17withUnsafePointer2to_q0_x_q0_SPyxGq_YKXEtq_YKs5ErrorR_Ri_zRi_0_r1_lF < SwiftUICore`$s7SwiftUI12ForEachChild33_1A3DD35AB7F6976908CD7AF959F34D1FLLV11updateValueyyF < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG8Subgraph6updateEj < SwiftUICore`$s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm < SwiftUICore`$s7SwiftUI9GraphHostC17flushTransactionsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14_renderForTest8intervalySd_tFyAA9GraphHostCXEfU_ < SwiftUICore`$s7SwiftUI17ViewGraphDelegatePAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlFqd__AA0cD0CXEfU_TA < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE06updateC5Graph4bodyqd__qd__AA0cG0CXE_tlF < SwiftUICore`$s7SwiftUI17ViewGraphDelegatePAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlF < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_yyXEfU_ < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_yyXEfU_TA < SwiftUICore`$s7SwiftUI6UpdateO6ensureyxxyKXEKlFZxyKXEfU_ < SwiftUICore`$s7SwiftUI6UpdateO6ensureyxxyKXEKlFZ < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_TA < SwiftUICore`$sIg_Ieg_TR < SwiftUICore`$sSo9NSRunLoopC7SwiftUIE11addObserveryyyycFZySo05CFRunbF3RefaSg_So0gB8ActivityVSvSgtcfU_Tf4ddd_n < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__ < CoreFoundation`__CFRunLoopDoObservers < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1022313d4 < 0x10236ab98
+1270.6509 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n2 accEmail navbordo bor-1.00 P2.00 riv0.00 ks0 si0 fa105,230
+1270.7477 F 97
+1270.7477 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n2 accEmail navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
+1270.7869 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n2 accEmail navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
+1270.8571 F 70
+1270.9060 F 49
+1271.2067 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (248.0, 828.0) dentro false foglio false stato 0
+1271.2068 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (248.0, 828.0) dentro false foglio false stato 0
+1271.1873 T giu 248.0 828.0 arrivato 1271.2119
+1271.4847 F 246
+1271.5351 F 50
+1271.6373 T su 155.7 324.3 arrivato 1271.6557
+1271.6558 M 12
+1271.7566 F 52
+1272.4897 F 76
+1273.5581 F 74
+1273.9888 F 52
+1274.2339 F 245
+1274.5091 F 242
+1274.6006 F 67
+1274.9028 F 216
+1274.9028 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
+1274.9839 F 81
+1275.3817 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Email","fermo":480,"giro":33,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"«apri la posta» · «apri le impostazioni» · bordo-dx · bordo-sx · dal-basso","tab":false,"voci":0}
+1275.3825 I finita scimmia-3 in 311.7 s, fotogrammi 26930
+1275.3829 I fine
+1275.6213 F 104
+1275.7305 F 109
+1275.8364 F 106
+1275.9421 F 106
+1276.0507 F 109
