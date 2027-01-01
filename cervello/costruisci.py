@@ -21,7 +21,7 @@ for vietato in (r'globalThis\.(fetch|Deno|Date|WebSocket)\b', r'\(globalThis as 
 # le chiavi che JARVIS nomina: se ne compare una nuova si decide prima se è una scelta (passa) o un segreto (si nasconde)
 NOTE = set("""ANTHROPIC_API_KEY ANTICIPO BRAVE_API_KEY CALIBRAZIONE_G CLICKSEND_API_KEY CLICKSEND_USERNAME DISCOGS_TOKEN ELEVENLABS_API_KEY ELEVENLABS_MODELLO
 ELEVENLABS_VOICE_ID EMERGENZA_WHATSAPP GEMINI_API_KEY GEMINI_STILE GEMINI_TTS GEMINI_TTS_MODELLO GEMINI_VOCE GESTIONALE_BEA_KEY GESTIONALE_BEA_URL GITHUB_TOKEN
-ICLOUD_APP_PASSWORD ICLOUD_EMAIL INSTAGRAM_TOKEN JARVIS_SUPABASE_TOKEN JARVIS_TOKEN LANGFUSE_HOST LANGFUSE_PUBLIC_KEY LANGFUSE_SECRET_KEY MODELLO MODELLO_RAPIDO
+ICLOUD_APP_PASSWORD ICLOUD_EMAIL INCLUSI_GITHUB INSTAGRAM_TOKEN JARVIS_SUPABASE_TOKEN JARVIS_TOKEN LANGFUSE_HOST LANGFUSE_PUBLIC_KEY LANGFUSE_SECRET_KEY MODELLO MODELLO_RAPIDO
 MODELLO_RISERVA MOTORE_SIGNIFICATO NOME_UTENTE OPUS_VOCE_SFORZO PREZZI_JSON REPO_SVILUPPO SEMPRE_OPUS SERPER_API_KEY SFORZO SOGLIA_MINUTI_GITHUB SOGLIA_SIGNIFICATO
 SUPABASE_SERVICE_ROLE_KEY SUPABASE_URL VOCE_TONI WEATHERKIT_P8""".split())
 nuove = sorted(set(re.findall(r'Deno\.env\.get\("([A-Z0-9_]+)"\)', s)) - NOTE)
@@ -156,6 +156,7 @@ uno(': "(niente di nuovo negli ultimi due giorni)";   // 280', ': _organi.banco 
 uno('            SUL_FUNZIONAMENTO.test(ultimaDomanda) ? "parla dell\'app', '            SUL_FUNZIONAMENTO.test(ultimaDomanda) && !(_organi.insula && insulaChiede(ultimaDomanda, String(bancoPrima(scelti)?.jarvis ?? ""))) && !(_organi.mente && !menteSintomo(ultimaDomanda)) ? "parla dell\'app', "come ti senti")   # «come ti senti col cervello nuovo» non è un sintomo
 uno('  const corregge = ilSignoreCorregge(senzaNoteApp(testoSuo));', '  const suaPrima = storia.filter((m) => m.role === "user").at(-2)?.content;   // CLONE: organo 16, la stessa lettura della riga accanto alla frase (29 dic: una parolaccia sul freddo qui era una correzione, là no)\n  const corregge = _organi.dopamina && ricordi ? dopaCorregge(senzaNoteApp(testoSuo), typeof suaPrima === "string" ? senzaNoteApp(suaPrima) : "") : ilSignoreCorregge(senzaNoteApp(testoSuo));', "correzione, già detto")
 uno('          correzione = ilSignoreCorregge(ultimaDomanda);   // v154\n', '          correzione = _organi.dopamina ? dopaCorregge(ultimaDomanda, String(bancoPrima(scelti)?.signore ?? "")) : ilSignoreCorregge(ultimaDomanda);   // v154 · CLONE: organo 16, una lettura sola\n', "correzione")
+uno('            correzione ? "ti sta correggendo o è deluso:', '            correzione && !(_organi.dopamina && _organi.modo && !dopaSecca(ultimaDomanda, String(bancoPrima(scelti)?.signore ?? ""))) ? "ti sta correggendo o è deluso:', "correzione, seccato davvero")   # 1° gennaio: con chi corregge con calma basta la riga del modo
 uno('          lavoro = Array.isArray(c.lavoro) ? c.lavoro : [];\n', '          lavoro = Array.isArray(c.lavoro) ? c.lavoro : [];\n          { const s = menteDaSacca(lavoro); menteLetta = s.letta; menteOra = s.ora; frenoPrima = s.freno; }   // CLONE: organo 15\n', "mente, ritorno")
 uno('invia({ t: "sospeso", lavoro, modello:', 'invia({ t: "sospeso", lavoro: menteInSacca(lavoro, menteLetta, menteOra, [...frenoPrima, ...(cing?.registro ?? [])]), modello:', "mente, sospeso")
 uno('invia({ t: "client", lavoro, richieste,', 'invia({ t: "client", lavoro: menteInSacca(lavoro, menteLetta, menteOra, [...frenoPrima, ...(cing?.registro ?? [])]), richieste,', "mente, telefono")
@@ -180,7 +181,7 @@ uno('await abituaConsigli() : null;', 'await abituaConsigli(tal ? tutteBattute :
 uno('  const parti = [\n    aperture.length ?', '  if (tal) ({ battute, consigli } = talGiaDetto(tutteBattute.length ? tutteBattute : battute, consigli, storia));\n  const parti = [\n    aperture.length ?', "talamo, già detto")
 uno('    conSir ? "«Sir»', '    conSir ? tal ? "«Sir» questa volta no, se non è una frase che conta davvero" : "«Sir»', "talamo, Sir")
 uno('    chiusure.length ? `e finivano', '    chiusure.length && !tal ? `e finivano', "talamo, chiusure")   # le chiusure e le domande già usate stanno nella conversazione che Claude ha davanti; se ne ripete una, la ferma il freno
-uno('    corregge ? "adesso ti sta', '    corregge && !tal ? "adesso ti sta', "talamo, correzione")   # la dice già la riga accanto alla frase: due volte è un doppione
+uno('    corregge ? "adesso ti sta', '    corregge && !tal && !(_organi.dopamina && _organi.modo && ricordi && !dopaSecca(senzaNoteApp(testoSuo), typeof suaPrima === "string" ? senzaNoteApp(suaPrima) : "")) ? "adesso ti sta', "talamo, correzione")   # la dice già la riga accanto alla frase: due volte è un doppione
 uno('    domande.length ? `domande che gli hai già fatto', '    domande.length && !tal ? `domande che gli hai già fatto', "talamo, domande")
 import re as _re
 _base = "\n".join(_re.sub(r"^B\d+ ", "- ", r) for r in open(f"{qui}/corte/base.md", encoding="utf-8").read().strip().split("\n"))

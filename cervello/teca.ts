@@ -45,7 +45,7 @@ const Date = _DataTeca as unknown as DateConstructor;
 const _token = `teca-${crypto.randomUUID()}`;   // la parola d'ordine di JARVIS vale solo qui dentro e cambia a ogni avvio
 const TECA_IMPOSTAZIONI = new Set(["MODELLO", "MODELLO_RAPIDO", "MODELLO_RISERVA", "SFORZO", "SEMPRE_OPUS", "SOGLIA_SIGNIFICATO", "CALIBRAZIONE_G",
   "MOTORE_SIGNIFICATO", "NOME_UTENTE", "PREZZI_JSON", "ANTICIPO", "OPUS_VOCE_SFORZO", "VOCE_TONI", "GEMINI_TTS", "GEMINI_VOCE", "GEMINI_TTS_MODELLO",
-  "GEMINI_STILE", "ELEVENLABS_MODELLO", "REPO_SVILUPPO", "SOGLIA_MINUTI_GITHUB"]);   // scelte, non segreti
+  "GEMINI_STILE", "ELEVENLABS_MODELLO", "REPO_SVILUPPO", "SOGLIA_MINUTI_GITHUB", "INCLUSI_GITHUB"]);   // scelte, non segreti
 const TECA_INDIRIZZI = new Set(["GESTIONALE_BEA_URL", "LANGFUSE_HOST"]);
 function _chiave(nome: string): string | undefined {
   if (nome === "SUPABASE_URL") return TECA_URL;

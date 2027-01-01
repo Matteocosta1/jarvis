@@ -551,3 +551,40 @@ Se la frase arriva mentre il ripasso è in corso aspetta il suo turno, e la rich
 | copia già calda | 0,27 s |
 
 **Il telefono** ha già pronta la sua parte in `telefono/voce.patch` («sveglia», 28 dicembre; dal 29 parte dopo 15 secondi di silenzio invece di 60). Non è in nessuna build. È una modifica dell'app, da approvare. In JARVIS la porta `sveglia` c'è già e dovrebbe fare le stesse due cose.
+
+## 1° gennaio 2027 · Il calore, i cinque difetti, il JARVIS 347 (v48)
+
+Dopo la prova vera (30 coppie: 16 a 11 per il clone, 2 pari, non basta) e le 15 frasi dal vivo del 29 dicembre. Tutto in laboratorio e a zero dollari: **come risponde Claude con queste correzioni non è ancora stato provato**.
+
+### Il calore
+- **Una premura non è un consiglio** (`DOPA_PREMURA`, organi 14 e 16). Nelle 90 risposte della prova il freno aveva tolto una frase sola per la regola «momento», ed era una premura. Caso peggiore, 303 frasi di coda vere trattate tutte come «ha solo bisogno di essere ascoltato»: prima ne toglieva 7, tutte premure; ora 0. I consigli veri non chiesti li toglie ancora.
+- **Tre gradi di correzione** (`dopaGioca`, `dopaSecca`): se corregge giocando si sta al gioco, se corregge con calma basta la riga del modo, e «calmo, poche parole» resta solo a quando è seccato. Su 1.248 frasi sue la riga secca passa da 33 a 8. Le etichette non si muovono: 720 frasi, complimenti 95 giusti su 96 e critiche 15 su 15.
+- **Una cosa appena messa in memoria è già in mente** (`zitta`, organo 18): accanto alla frase ne resta il numero, non il testo, se la frase non la tocca.
+- La regola dell'organo 15 dice «prima lui»: una reazione sentita, una premura sì, un consiglio no.
+
+### I cinque difetti
+1. **Due argomenti nella stessa frase** (`bancoAltri`): la frase lunga si divide dove cambia discorso e ogni argomento ha i suoi posti (due fatti e una conversazione). Le parole cercate sono le più rare di tutta la frase, non le prime otto, che a voce sono riempitivi. Google riceve sempre una richiesta sola.
+2. **Il complimento a un altro** (`DOPA_ALTRI`): «è molto bravo» di un film non è più una lode a JARVIS. Cambiano 4 frasi su 1.248, tutte giuste.
+3. **«Quante volte…»** (`bancoConto`, `tempoFinestra` da un mese a un altro): per i litigi conta i giorni su tutto il periodo, frase per frase, e dice da quando comincia l'archivio. Se non lo chiede lui tornano le ultime due volte, solo col permesso della parte riservata. Per tutto il resto niente numero, perché contare sulle parole direbbe il falso: tornano più appunti, ognuno col suo giorno.
+4. **Le righe che non c'entrano.** Sette cause, ognuna misurata:
+   - la *forma* di domanda allargava le maglie: su 320 frasi vere 108 sembrano domande e 25 cercano un ricordo (`bancoCercaRicordo`); 72 non aprono nemmeno la ricerca (`bancoSoloAdesso`);
+   - **il suo nome** (`bancoSenzaNome`, `laboratorio/calore/nome.py`): metà dei ricordi dicono «JARVIS», e chiamarlo per nome li faceva salire tutti di 0,11, il doppio della soglia per tornare in mente. Nelle altre frasi lo scarto è 0,01. Succedeva in 35 frasi su 303. Ora a Google va la frase senza il nome, se è detto solo per chiamarlo;
+   - una frase che rimanda al discorso («che ne pensi?») vale per il discorso, non per quelle tre parole;
+   - un mese intero non è un momento: con un argomento resta la soglia di sempre, e si cerca in tutto il mese;
+   - una cifra torna solo se si parla di soldi; «cosa è successo ieri» vuole i fatti di ieri; un impegno con la data vale per quel giorno;
+   - la parte privata di una conversazione torna solo se la frase tocca proprio quella.
+5. **Il ricordo buono rimasto fuori**: ora torna, da un appunto della notte.
+
+| | clone pubblicato (v47) | v48 |
+|---|---|---|
+| righe di memoria accanto a 320 frasi vere | 877 | **441** |
+| conversazioni vecchie, sulle stesse | 207 | **75** |
+| caratteri accanto alla frase, media | 2.511 | 2.052 |
+| 487 domande, risposta già davanti | 469 | 469 (+0, −0) |
+| 14 domande con una data, risposta precisa | 14 | 14 |
+| preparazione in laboratorio, media | 109 ms | 104 ms |
+
+**Lette alla cieca** 150 righe a caso, mescolate fra le due versioni: serviva il 28 % prima (40 su 144) e il 38 % adesso (31 su 82). Delle 40 utili ne sono uscite 10, quasi tutte una in più su un argomento che davanti c'è già. Sei righe su dieci restano inutili: si può fare meglio.
+
+### Il JARVIS 347
+`INCLUSI_GITHUB` fra le chiavi note (`costruisci.py`, `teca.ts`). Costruito dal sorgente pubblicato: a organi spenti 225 richieste su 225 identiche. Organi in 83 combinazioni, 996 turni: nessun errore. Sedici richieste insieme con organi diversi: 48 su 48 come da sole.

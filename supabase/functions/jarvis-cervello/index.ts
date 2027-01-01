@@ -71,7 +71,7 @@ const Date = _DataTeca as unknown as DateConstructor;
 const _token = `teca-${crypto.randomUUID()}`;   // la parola d'ordine di JARVIS vale solo qui dentro e cambia a ogni avvio
 const TECA_IMPOSTAZIONI = new Set(["MODELLO", "MODELLO_RAPIDO", "MODELLO_RISERVA", "SFORZO", "SEMPRE_OPUS", "SOGLIA_SIGNIFICATO", "CALIBRAZIONE_G",
   "MOTORE_SIGNIFICATO", "NOME_UTENTE", "PREZZI_JSON", "ANTICIPO", "OPUS_VOCE_SFORZO", "VOCE_TONI", "GEMINI_TTS", "GEMINI_VOCE", "GEMINI_TTS_MODELLO",
-  "GEMINI_STILE", "ELEVENLABS_MODELLO", "REPO_SVILUPPO", "SOGLIA_MINUTI_GITHUB"]);   // scelte, non segreti
+  "GEMINI_STILE", "ELEVENLABS_MODELLO", "REPO_SVILUPPO", "SOGLIA_MINUTI_GITHUB", "INCLUSI_GITHUB"]);   // scelte, non segreti
 const TECA_INDIRIZZI = new Set(["GESTIONALE_BEA_URL", "LANGFUSE_HOST"]);
 function _chiave(nome: string): string | undefined {
   if (nome === "SUPABASE_URL") return TECA_URL;
@@ -712,6 +712,12 @@ function tempoFinestra(frase: string, q: Date): TempoFinestra | null {
   if ((m = f.match(/\b(?:il|del) giorno (\d{1,2})\b|\bil (\d{1,2}) scorso\b/))) {   // senza mese: l'ultimo passato
     const g = Number(m[1] ?? m[2]); for (let k = 0; k < 3; k++) { const d = tempoGiorno(anno, mese - k, g); if (g >= 1 && g <= 31 && d.getTime() <= q.getTime() && Number(_ggRoma(new Date(d.getTime() + 12 * 3_600_000)).day) === g) { const x = tempoParte(f, d, tempoGiorno(anno, mese - k, g + 1)); return fatto(x.da, x.a, false, "giorno senza mese"); } }
   }
+  // 3b) da un mese a un altro: «tra marzo e aprile e inizio maggio», «da settembre a novembre»
+  const M = `(?:(inizio|met[aà]|fine) )?(${TEMPO_MESI.join("|")})`;
+  if ((m = f.match(new RegExp(`\\b(?:tra|fra|da) ${M} (?:e|a|ad|fino a) ${M}(?: e ${M})?\\b`)))) {
+    const [p2, m2] = m[6] ? [m[5], quale(m[6])] : [m[3], quale(m[4])], m1 = quale(m[2]), a2 = annoDi(m2, 1) ?? anno, a1 = m1 > m2 ? a2 - 1 : a2;
+    return fatto(tempoGiorno(a1, m1, m[1] === "fine" ? 20 : m[1]?.startsWith("met") ? 10 : 1), p2 === "inizio" ? tempoGiorno(a2, m2, 11) : p2?.startsWith("met") ? tempoGiorno(a2, m2, 21) : tempoGiorno(a2, m2 + 1, 1), true, "da un mese a un altro");
+  }
   // 4) un pezzo di mese: «a inizio dicembre», «a metà novembre», «a fine mese», «a novembre», «il mese scorso»
   const pezzo = (aa: number, mm: number, come: string, t: string) => { const fine = tempoGiorno(aa, mm + 1, 1);
     if (/inizio|primi|principio/.test(t)) return fatto(tempoGiorno(aa, mm, 1), tempoGiorno(aa, mm, 11), true, `inizio ${come}`);
@@ -849,11 +855,37 @@ function bancoEstratto(testo: string, parole: string[], peso: Map<string, number
   return prima < frasi.length - 1 ? `${fuori} …` : fuori;
 }
 
+/// I riempitivi del parlato. Nella memoria, che è scritta, sono rari: per questo sembravano indizi preziosi, e «comunque» pesava quanto un nome
+const BANCO_PARLATO = new Set(("boh beh mah comunque praticamente vabbè vabbe davvero veramente magari probabilmente spero guarda siamo stavo stavi stavamo volevo vorrei insomma tanto abbastanza proprio altro altra altri altre intanto " +
+  "ultimamente jay scusa scusami grazie ciao paio botto sacco almeno invece fondamentalmente esattamente esatto certo ovviamente semplicemente tranquillo tranquilla così capisci capito capiamo vediamo riesco riesci credo sembra " +
+  "pensando parlando facendo guardando dicevo figurati cazzo minchia").split(" "));
 /// Le parole che portano il significato (niente parole vuote; «Jarvis» solo se non è il richiamo all'inizio).
-function bancoParole(frase: string): string[] {
+function bancoParole(frase: string, quante = 8): string[] {
   const senzaRichiamo = frase.replace(/^\s*(jarvis|j|jay)\s*[,.!]?\s*/i, "");
   return [...new Set(senzaRichiamo.toLowerCase().normalize("NFC").replace(/[’']/g, " ").replace(/[^\p{L}\p{N} ]+/gu, " ")
-    .split(/\s+/).filter((w) => w.length >= 3 && !BANCO_VUOTE.has(w) && /^[\p{L}\p{N}]+$/u.test(w)))].slice(0, 8);
+    .split(/\s+/).filter((w) => w.length >= 3 && !BANCO_VUOTE.has(w) && !BANCO_PARLATO.has(w) && /^[\p{L}\p{N}]+$/u.test(w)))].slice(0, quante);
+}
+/// 1° gennaio · A voce una frase tocca spesso più argomenti («vado al bar, e poi devo sistemare una cosa con…»). Il significato di tutta la frase sta dalla parte di uno solo: nella prova dal vivo del
+/// 29 dicembre tornavano undici righe sul primo argomento e niente sul secondo. Qui la frase si divide dove cambia discorso (un punto, «e poi», «comunque», «vabbè»); i pezzi con meno di due parole piene restano attaccati al vicino.
+const BANCO_STACCO = /(?<=[.!?;…])\s+|,?\s+(?=(?:e |ma |però )?(?:poi|comunque|e niente|vabbè|vabbe|a proposito|tra l['’]altro|tornando a|cambiando (?:discorso|argomento)|che ti volevo dire|invece|anche perché)(?!\p{L}))/iu;
+function bancoArgomenti(frase: string): { testo: string; n: number }[] {
+  const o: { testo: string; n: number }[] = [];
+  for (const p of frase.replace(/\s+/g, " ").trim().split(BANCO_STACCO).map((x) => x.replace(/^[\s,;.]+/, "").trim()).filter(Boolean)) {
+    const n = bancoParole(p, 24).length, u = o.at(-1);
+    if (u && (n < 2 || u.n < 2)) { u.testo += ` ${p}`; u.n = bancoParole(u.testo, 24).length; } else o.push({ testo: p, n });
+  }
+  return o;
+}
+/// Gli argomenti che la frase intera lascia indietro, da cercare a parte: prima quello che pesa di più (un momento storto), poi quello su cui fa una domanda, poi il più ricco dopo il principale. Uno se ne tocca due, due se ne
+/// tocca di più. Prendono il posto del discorso di prima fra gli indizi: a Google si chiedono due vettori come sempre, tre solo nelle frasi con tre argomenti (due su cento)
+const bancoNudo = (t: string) => t.replace(/^(?:(?:e|ma|però|poi|vabbè|vabbe|boh|comunque|sì|cioè|anche perché)(?!\p{L})[\s,]*)+/iu, "").replace(/[\s,]+(?:e|ma|però|che|boh)\s*$/iu, "").trim();
+const BANCO_RETORICA = /(?<!\p{L})(?:che (?:ti |le )?(?:volevo|stavo) (?:dire|dirti|dirle|dicendo)(?!\p{L})\s*\??|(?:come (?:si dice|dire)|capisci|hai capito|no)\s*\?)/giu;
+function bancoAltri(frase: string): string[] {
+  if (frase.split(/\s+/).length < 18) return [];   // «…poi l'avevamo trovata?»: in una frase corta «poi» non cambia discorso
+  const a = bancoArgomenti(frase); if (a.length < 2 || a.reduce((t, x) => t + x.n, 0) < 7) return [];
+  const pesa = (x: string) => SENTE_GIU.test(amPulita(x)), primo = a.reduce((m, x) => x.n > m.n ? x : m), lite = (x: string) => BANCO_LITE.js.test(x) || SENTE_LITE.test(amPulita(x));   // un litigio lo trova bancoConto, parola per parola
+  const voto = (x: { testo: string; n: number }) => (pesa(x.testo) ? 200 : 0) + (x !== primo && bancoChiede(x.testo.replace(BANCO_RETORICA, " ")) ? 100 : 0) + x.n;
+  return a.filter((x) => !lite(x.testo) && (x !== primo || pesa(x.testo))).reverse().sort((x, y) => voto(y) - voto(x)).slice(0, a.length > 2 ? 2 : 1).map((x) => bancoNudo(x.testo)).filter((t) => t.length > 8);   // il più lungo lo rappresenta già la frase intera; a parità, l'ultima cosa detta
 }
 
 /// Mezzanotte di Roma del giorno di `q` (anche nel passato, per le prove).
@@ -921,6 +953,12 @@ function bancoCercaPassato(frase: string): boolean {
   return false;
 }
 
+/// Chiamarlo per nome non è parlare di lui. Metà dei ricordi dicono «JARVIS»: bastava un «Jarvis» detto per chiamarlo e tutti quei 215 salivano di 0,11, il doppio della soglia per tornare in mente
+/// (1° gennaio, misurato su 303 frasi vere: 35 lo chiamano). «Che ne pensi, Jarvis?» portava cinque sue opinioni a caso. Il nome resta quando è l'argomento: «la voce di Jarvis», «come Jarvis».
+const BANCO_NOME = /(?<!(?<!\p{L})(?:di|a|da|in|con|su|per|tra|fra|come|il|del|al|dal|sul|nel|un|quel|è|dice|essere|chiama|chiamo|chiamato|amico|fratello|deposito|repository|progetto|cartella|app|build)\s)(?<![-\p{L}])(?:jarvis|jay|j)(?![-'’\p{L}])[ ,]*/giu;
+const bancoSenzaNome = (t: string): string => {
+  const r = t.replace(BANCO_NOME, " "); if (r === t) return t;
+  const p = r.replace(/\s+([,.!?;:])/g, "$1").replace(/ {2,}/g, " ").replace(/^[\s,]+|[\s,]+$/g, "").replace(/,+(?=[.!?])/g, ""); return /\p{L}{2,}/u.test(p) ? p : t; };
 async function bancoVettore(testo: string): Promise<string | null> { return (await bancoVettori([testo]))[0]; }
 /// v9.3 · Tutti gli indizi in una chiamata (batchEmbedContents): metà delle richieste a Google e un'attesa sola.
 /// Se Google rifiuta (troppe richieste, errore suo) o la rete cade, riprova una volta dopo 300 ms.
@@ -961,13 +999,63 @@ function bancoRadiciDi(t: string): Set<string> {
   return r;
 }
 
-type BancoTurno = { righe: string[]; episodi: string; conti: Record<string, number>; candidati?: any[]; lista?: { testo: string; riga: string; quando: string; riservato: string | null }[]; davanti?: { testo: string; passa: boolean; vicine: string[] }[]; giudicate?: boolean };
+// ── quante volte ──
+// Chi chiede «quante volte ho litigato in quei mesi?» non cerca il ricordo più vicino: li vuole tutti, e contati. La classifica ne porta tre; qui si passano tutte le conversazioni del periodo, frase per
+// frase (1° gennaio: nella prova dal vivo davanti ce n'era una su cinque). Lo stesso sguardo serve quando racconta l'ennesima: tornano le ultime due volte, non un ricordo qualunque della stessa persona.
+type BancoVoce = { data: Date; giorno: string; frase: string; riservata: boolean };
+type BancoConto = { quante: boolean; voci: BancoVoce[]; da: Date; inizio: Date | null };
+const BANCO_LITE = { sql: "\\mlitig|\\mlit[ei]\\M|\\mscontr|\\mbisticci|bloccat[oa] (?:su|ovunque|dappertutto|di nuovo)|l'ha bloccat", js: /(?<!\p{L})(?:litig\p{L}*|lit[ei]|scontr[oi]|bisticci\p{L}*)(?!\p{L})|bloccat[oa] (?:su|ovunque|dappertutto|di nuovo)|l['’]ha bloccat/iu };
+/// «Quante volte te lo devo dire» non è una domanda
+const BANCO_QUANTE = /(?<!\p{L})(?:quant[ei] (?:volte(?! (?:te l|ti |lo |l['’]|glie|devo|dobbiamo|ve l))|lit[ie]|\p{L}+(?:at|it|ut)e|discussion[ei]|serat[ea]|fest[ea]|sbronz[ea])|in media|ogni quanto|quanto spesso|con che frequenza)(?!\p{L})/iu;
+/// Le frasi delle conversazioni che parlano di quella cosa (e di quella persona, se la nomina), una per giorno. Il giorno è quello scritto nella frase, se c'è: una cosa del 3 raccontata il 4 è del 3
+/// Solo i litigi: le parole con cui se ne parla sono poche e sicure. Per tutto il resto un conto fatto sulle parole direbbe numeri falsi («quante volte ho dormito poco» contava anche «ho dormito abbastanza»)
+async function bancoConto(quante: boolean, nomi: string[], da: Date | null, a: Date, q: string, T: (n: "episodi") => any): Promise<BancoConto | null> {
+  const re = BANCO_LITE.sql;
+  const righe: any[] = await bancoSql`select e.inizio, e.riassunto, e.riservato, min(e.inizio) over () as primo, (select min(x.inizio) from ${T("episodi")} x) as archivio from ${T("episodi")} e
+    where e.fine < ${q} ${da ? bancoSql`and e.fine >= ${da.toISOString()}` : bancoSql``} and e.inizio < ${a.toISOString()} and (e.riassunto ~* ${re} or coalesce(e.riservato, '') ~* ${re}) order by e.inizio limit 200`;
+  const nome = nomi.length ? new RegExp(`(?<!\\p{L})(?:${nomi.map((n) => n.slice(0, 3)).join("|")})\\p{L}*`, "iu") : null, voci: BancoVoce[] = [];
+  const tocca = (f: string) => BANCO_LITE.js.test(f);
+  for (const r of righe) for (const [testo, riservata] of [[String(r.riassunto ?? ""), false], [String(r.riservato ?? ""), true]] as [string, boolean][]) {
+    if (!testo || (!riservata && sonnoGrezza(testo) && !tocca(testo))) continue;
+    const F = testo.replace(/\s+/g, " ").split(sonnoGrezza(testo) ? /\s·\s/ : /(?<=[.!?;])\s+/);
+    F.forEach((f, i) => { if (!tocca(f) || (nome && !nome.test([F[i - 1] ?? "", f, F[i + 1] ?? ""].join(" ")))) return;
+      const inizio = new Date(r.inizio), m = f.match(/(?<!\d)(\d{1,2}) (gen|feb|mar|apr|mag|giu|lug|ago|set|ott|nov|dic)\p{L}*/iu); let data = inizio;
+      if (m) { const g = new Date(Date.UTC(inizio.getUTCFullYear(), TEMPO_MESI.findIndex((x) => x.startsWith(m[2].toLowerCase())), Number(m[1]), 11)); if (g.getTime() <= inizio.getTime() && inizio.getTime() - g.getTime() < 20 * 86_400_000) data = g; }
+      const giorno = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(data), gia = voci.find((v) => v.giorno === giorno);
+      if (!gia) voci.push({ data, giorno, frase: f.trim(), riservata }); else if (gia.riservata && !riservata) Object.assign(gia, { frase: f.trim(), riservata }); });
+  }
+  voci.sort((x, y) => x.giorno.localeCompare(y.giorno));
+  return voci.length ? { quante, voci, da: da ?? new Date(righe[0].archivio), inizio: righe[0].archivio ? new Date(righe[0].archivio) : null } : null;
+}
+/// Come si legge accanto alla frase. Se non lo chiede lui torna solo col permesso (da soli, sul telefono: mai in vetrina). Se lo chiede, senza permesso si conta solo quello che non è privato, e il conto è «almeno»
+function bancoContoRiga(c: BancoConto | null | undefined, permesso: boolean): string {
+  const V = (c?.voci ?? []).filter((v) => permesso || !v.riservata); if (!c || !V.length || (!c.quante && !permesso)) return "";
+  const dette = (L: BancoVoce[], n: number) => L.map((v) => `${bancoGiorno(v.data)}: ${bancoTaglia(v.frase.replace(/^(?:e|ma|poi|inoltre|ha raccontato di)\s+/iu, "").replace(/[;.,\s]+$/u, ""), n)}`).join(" · ");
+  if (!c.quante) return `\n[Di questo ti ha già parlato, le ultime volte: ${dette(V.slice(-2), 200)}]`;
+  const prima = c.inizio && c.da.getTime() < c.inizio.getTime() - 86_400_000 ? ` (le tue conversazioni cominciano il ${bancoGiorno(c.inizio)}: di prima non sai)` : "";
+  return `\n[Quante volte, contate su tutte le conversazioni del periodo${prima}: ${V.length < c.voci.length ? "almeno " : ""}${V.length} giorn${V.length === 1 ? "o" : "i"} in cui te l'ha raccontato. ${dette(V.slice(-12), 130)}. Di' il numero, e che è quello che ha raccontato a te]`;
+}
+/// Un ricordo fatto di una cifra torna solo se si parla di soldi. Tutte le volte che raccontava del nuovo cervello, davanti c'era quanto era costato quello di novembre (1° gennaio, prova dal vivo)
+const BANCO_CIFRA = /\d[\d.,]*\s*(?:€|\$|euro(?!\p{L})|dollari|crediti)|[€$]\s*\d|ricaricare il credito/iu;
+const BANCO_DI_SOLDI = /(?<!\p{L})(?:cost[aoie]|costos|costat|costar|costerà|spes[aoe]|spend|pag(?!in)|sold[oi]|euro|dollar|prezz|credit|budget|compr|vend|cassa|preventiv|guadagn|incass|cifr|quant[oi](?!\p{L})|fattur|ritenut|ricaric|abbonament|vale(?!\p{L})|valgono|offert|cachet|sconto|gratis|econom)|[€$]/iu;
+/// Chi chiede che cosa è successo ieri vuole i fatti di ieri, non tutto quello che si sa della persona nominata; e un impegno con la sua data vale per quel giorno
+const BANCO_SUCCESSO = /(?<!\p{L})(?:(?:cosa|che) (?:(?:mi|ci|ti|gli|le) )?(?:è|era) success[oa]|com(?:e |['’])(?:è|era) andat[ao]|(?:cosa|che) (?:abbiamo|avevamo|ho|avevo|hai|avevi) (?:fatto|combinato|visto)|ci (?:siamo|eravamo) dett[io])(?!\p{L})/iu;
+const BANCO_OGGI = /(?<!\p{L})(?:oggi|stasera|stamattina|stamani|stanotte|domani|adesso|questa (?:sera|notte|mattina)|questo pomeriggio)(?!\p{L})/iu;
+/// La data scritta in un ricordo, se ne ha una sola («Sabato 3 maggio c'è la festa»). Senza anno vale quella più vicina al giorno in cui è stato scritto
+function bancoDataScritta(testo: string, scritto: Date): Date | null {
+  const m = [...testo.matchAll(/(?<!\d)(\d{1,2})(?:º|°)? (gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)(?: (\d{4}))?/giu)]; if (m.length !== 1) return null;
+  const mese = TEMPO_MESI.indexOf(m[0][2].toLowerCase()), g = Number(m[0][1]), a = scritto.getUTCFullYear();
+  if (m[0][3]) return new Date(Date.UTC(Number(m[0][3]), mese, g, 11));
+  return [a - 1, a, a + 1].map((x) => new Date(Date.UTC(x, mese, g, 11))).sort((x, y) => Math.abs(x.getTime() - scritto.getTime()) - Math.abs(y.getTime() - scritto.getTime()))[0];
+}
+type BancoTurno = { righe: string[]; episodi: string; conti: Record<string, number>; candidati?: any[]; lista?: { testo: string; riga: string; quando: string; riservato: string | null }[]; davanti?: { testo: string; passa: boolean; vicine: string[] }[]; giudicate?: boolean; conto?: BancoConto | null };
 /// Continuità · Le conversazioni di JARVIS (le due delle ultime 48 ore, la parte privata col suo permesso, «prima della pausa», «ne abbiamo già parlato») restano
 /// tutte, come le ha volute il signore; dopo vengono quelle richiamate dalla frase, senza ripetizioni e con la stessa regola per la parte privata.
 function bancoUnisci(diJarvis: string, b: BancoTurno, permesso: boolean): string {
   const gia = diJarvis.replace(/\s+/g, " "), nuove = (b.lista ?? []).filter((e) => !gia.includes(e.testo.replace(/\s+/g, " ").trim().slice(0, 120)));
   const riservati = permesso ? nuove.filter((e) => e.riservato) : [];
   return diJarvis + (nuove.length ? `\n[Conversazioni precedenti: ${nuove.map((e) => e.riga).join(" · ")}]` : "")
+    + bancoContoRiga(b.conto, permesso)
     + (riservati.length ? `\n[Riservato, solo tra voi due (lo usi se ne parla lui o se serve a capirlo; non lo tiri fuori tu): ${riservati.map((e) => `(${e.quando}) ${String(e.riservato).replace(/\s+/g, " ")}`).join(" · ")}]` : "");
 }
 type BancoPrima = { signore: string; jarvis: string; distanza: number };
@@ -1023,9 +1111,9 @@ function bancoChiede(frase: string): boolean {
   let k = 0; while (k < w.length && BANCO_RIEMPITIVI.has(w[k])) k++;
   const r = w.slice(k);
   if (["ricordi", "hai", "avevi", "sei", "riesci", "puoi", "potresti", "vuoi", "conosci", "sapevi"].includes(r[0] ?? "") && !/^\p{L}{2,}(?:at|ut|it)[oaie]$/u.test(r[1] ?? "")) return true;   // «hai delle proposte»; «hai spaccato» no
-  if (r[0] === "che" && r[1] !== "bello" && r[1] !== "bella" && r[1] !== "figata") return true;      // «che giorno è»
+  if (r[0] === "che" && !/^(?:bello|bella|figata|il|lo|la|l|i|gli|le|se|anche|non|mi|ti|poi|ci)$/.test(r[1] ?? "")) return true;      // «che giorno è»; «che il bar di sempre è chiuso» no
   if (r.some((x, n) => x === "che" && n > 0 && n <= 4 && ["a", "ad", "di", "da", "in", "con", "per", "fino"].includes(r[n - 1]))) return true;   // «a che ora», «con che mezzo», «a che punto»
-  if (r.some((x) => x === "avevi" || x === "avevamo" || x === "avevo")) return true;   // «poi l'avevamo risolto», «me l'avevi riassunta», «avevo già deciso»: parla di una cosa passata
+  if ((w.length <= 18 && r.some((x) => x === "avevi" || x === "avevamo")) || (w.length <= 8 && r.includes("avevo"))) return true;   // «poi l'avevamo risolto», «me l'avevi riassunta», «avevo già deciso»: parla di una cosa passata. «Il più bello che avevo visto», in mezzo a un racconto, no
   // la parola che chiede: in testa, dopo una preposizione («fra quanti giorni», «con chi», «di cosa»), o dopo una pausa breve («il 23, cosa facciamo»). «Una cosa», «esatto, infatti quando si attacca» no
   for (let n = 0; n < Math.min(r.length, 6); n++) {
     if (!BANCO_INTERROGATIVE.has(r[n])) continue;
@@ -1035,6 +1123,32 @@ function bancoChiede(frase: string): boolean {
   }
   return false;
 }
+/// 1° gennaio · Una domanda può cercare un ricordo («come si chiama il cane di…») o chiedere una cosa di adesso («cosa vedi», «come stai», «che tempo fa», «secondo te è poco?»). Su 320 frasi vere 108 hanno la forma di una
+/// domanda e solo una quindicina cerca un ricordo; per tutte il banco allargava le maglie, e accanto a «cosa vedi?» tornava sempre la stessa conversazione di due mesi prima. Le maglie larghe restano a chi cerca un ricordo.
+const BANCO_APP = new Set(("tab taba briefing meteo tempo gradi temperatura umidità pioggia piove pioverà vento nebbia freddo fredda caldo vedi guarda guardi guardami vede davanti foto immagine immagini schermo schermata fissa fissala fissale riduci ridurre apri chiudi metti mettimi " +
+  "mettile rimetti rimettimi rimettile mostra mostrami leggi leggimi cerca cercami modalità vetrina aereo relax musica volume spotify notifica notifiche sveglia timer test prova prove funzionamento funziona funzionano sezione pagina web chat video bassa ascolto " +
+  "ascolti ascoltami ascoltando ascoltare parlo parli senti sente risponde rispondi pronto orario").split(" "));
+const BANCO_LEGGERE = new Set(("jarvis favore alta alcune alcuni qualche dovrebbe roba momento tornare rotto risposta attimo secondo minuto passare pensare dirti dimmi ore ora sono solo sola due tre quello quella questo questa così invece dentro fuori adesso vedere allegato bello bella").split(" "));
+const BANCO_ALLORA = /(?<!\p{L})(?:(?:ti|mi|te l[oaie]|me l[oaie]) ricordi|(?:si|se l[oaie]) ricorda|ricordami|ieri|l['’]altr[oa] (?:giorno|volta|sera|notte)|la scorsa|scors[oa]|(?:mes[ei]|giorn[io]|settiman[ae]|or[ae]) fa|avev(?:i|amo)|er(?:a|ano|avamo)|dicev(?:i|amo)|parlav(?:i|amo)|(?:com|cos)['’ ]è (?:andat|stat|finit|success)[oa]|è success[oa])(?!\p{L})/iu;
+const BANCO_ADESSO = new RegExp("(?<!\\p{L})(?:come (?:stai|va|ti senti|sto|la vedi|ti sembra|ti pare|si dice|si scrive|si pronuncia)|com['’ ]è(?! (?:andat|stat|finit|success))|(?:che|cosa|cos) ne (?:pensi|dici)|che (?:dici|facciamo|si fa|ora è|ore sono|orario|giorno è|tempo (?:fa|farà|c['’ ]è|ci sarà))|(?:che|cosa) (?:faccio|facciamo|fai|devo fare|dovrei fare|mi consigli)"
+  + "|secondo te|ti piac\\p{L}+|hai (?:fame|sonno|freddo|caldo|voglia|visto|capito|sentito|fatto bene)|(?:cosa|che) (?:cosa )?vedi|vedi qu[ai]|(?:mi )?guard[ai](?:lo|la|mi)?|quanti gradi|mi senti|ci sei|stai (?:sentendo|ascoltando|vedendo)|mi (?:fai|dai|puoi|potresti) \\p{L}+|indovina|sai (?:che|cosa)"
+  + "|(?:che|cosa) (?:vuol dire|significa)|traduci\\p{L}*|(?:come|quanto) (?:ho|abbiamo) dormito|perch[ée] (?:sto|stai|sta|stiamo) \\p{L}+(?:ando|endo)|(?:è )?(?:poco|tanto|troppo) o (?:poco|tanto|troppo))(?!\\p{L})|^(?:\\P{L}*(?:e|ma|allora|ok|sì|no|ora|jarvis|j|jay)[\\s,]+)*(?:sei|riesci|puoi|potresti|vuoi)(?!\\p{L})|\\[allegat", "iu");
+/// Quello che l'app scrive fra quadre («[4 foto diverse mandate insieme…]») e le domande per dire («che ti volevo dire?») non sono parole sue da cercare
+const bancoSue = (frase: string) => frase.replace(/\[[^\]]*(?:\]|$)/g, " ").replace(BANCO_RETORICA, " ");
+const bancoPiene = (frase: string) => bancoParole(bancoSue(frase), 24).filter((w) => !BANCO_APP.has(w) && !BANCO_LEGGERE.has(w) && !BANCO_SALUTI.has(w) && !TEMPO_GENERICHE.has(w));
+/// Il tempo che fa e quanto ha dormito si leggono adesso, dal meteo e da Salute: di un'altra volta non serve niente
+const BANCO_MISURE = /(?<!\p{L})(?:che tempo (?:fa|farà|c['’ ]è|ci sarà)|quanti gradi|il meteo)(?!\p{L})/iu;
+/// «Cosa vedi?», «che cos'è?», «che tempo fa domani», «riduci la tab», «il briefing per favore»: solo parole dell'app e di adesso. Nessun ricordo da richiamare, e nemmeno da cercare: la risposta parte prima.
+/// «Che ne pensi?» invece non è qui: da sola non dice niente, e vale il discorso di prima
+/// Un giorno o un mese detto per nome: «che foto ti ho fatto vedere il 3 maggio?» ha solo parole dell'app, ma chiede di allora
+const BANCO_DATA = /(?<!\p{L})(?:\d{1,2}|primo|inizio|fine|met[aà]|a|ad|di|del|in|tra|fra) (?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)(?!\p{L})|(?<!\p{L})settimana del(?:l['’])? ?\d/iu;
+/// La frase che l'app manda sotto un allegato: quello che serve è l'allegato
+const BANCO_RIASSUMI = /^\P{L}*(?:(?:me|ce) l[oaie] |mi )?riassum[aei]\p{L}*\s*(?::|(?:quest|l['’]allegat|la chat|il file|il documento))/iu;
+const BANCO_SIGLA = /(?<!\p{L})(?!TAB|OK|AI|API|AR|GPS|PDF|LED|USB)\p{Lu}{2,}(?!\p{L})/u;   // una sigla è un argomento, anche se è corta
+const bancoSoloAdesso = (frase: string): boolean => { const f = bancoSue(frase); if (BANCO_RIASSUMI.test(f)) return true; if (BANCO_MISURE.test(f) && !BANCO_ALLORA.test(f) && bancoArgomenti(f).length < 2) return true; return !bancoPiene(frase).length && !BANCO_ALLORA.test(f) && !BANCO_DATA.test(f) && !BANCO_FONTE.test(f) && !BANCO_SIGLA.test(f)
+  && (bancoParole(f, 24).some((w) => BANCO_APP.has(w)) || /^(?:\P{L}*(?:jarvis|j|jay|e|ma|ok)[\s,]+)*(?:che )?cos['’ ]?è(?: (?:quest|quell)[oa])?\P{L}*$/iu.test(f)); };
+/// Cerca un ricordo: è una domanda, dice di che cosa parla, e non è su adesso
+const bancoCercaRicordo = (frase: string): boolean => { const f = bancoSue(frase); return bancoChiede(f) && !bancoSoloAdesso(frase) && (BANCO_ALLORA.test(f) || (bancoParole(f).length > 0 && !BANCO_ADESSO.test(frase))); };
 /// La frase parla di lui, dei suoi o di quello che si sono detti? «Cos'è l'inflazione» no: lì «nessun ricordo forte, se non c'è dillo» era un avviso sbagliato (10 volte su 20), e poteva
 /// mandare Claude a cercare nella memoria una cosa che sa già.
 const bancoPersonale = (frase: string) => /(?<!\p{L})(?:mi[oae]|miei|nostr[oaie]|(?:mi|ti|me|te|ce|ci|io|noi|ti ricordi|ricordi|ricordami)|ho|abbiamo|avevo|avevamo|ero|eravamo|sono|siamo|so|sto|vado|porto|devo|dovevo|volevo|voglio|\p{L}{3,}(?:avo|evo|ivo|avamo|evamo|ivamo|iamo))(?!\p{L})/u.test(frase.toLowerCase().normalize("NFC").replace(/[’']/g, " "));
@@ -1042,7 +1156,7 @@ const bancoPersonale = (frase: string) => /(?<!\p{L})(?:mi[oae]|miei|nostr[oaie]
 const bancoRegola = (categoria: string | null, testo: string) => categoria === "preferenze" && /JARVIS|^Alessandro:/.test(testo);
 
 type BancoCand = { tipo: string; id: number; testo: string; categoria: string | null; data: Date; sem: number; lex: number; tempo: boolean;
-  usi: number; att: number; via: string; pesoParole?: number; sem0: number; sep?: number };
+  usi: number; att: number; via: string; pesoParole?: number; sem0: number; sep?: number; seps?: number[] };
 
 /// v11 (25 dic, prova di crescita: dieci volte i ricordi, circa un anno o due) · Il banco si allarga con la memoria. Con 14 posti le domande
 /// con la risposta in più ricordi crollavano: il secondo e il terzo pezzo finivano al posto 15–40. Ora, oltre ai 12 di JARVIS, entrano fino
@@ -1056,12 +1170,12 @@ type BancoCand = { tipo: string; id: number; testo: string; categoria: string | 
 type BancoManopole = { candFatti: number; candEpisodi: number; candRicordi: number; maxFatti: number; carFatti: number; perJarvis: number; larghi: number; scarto: number; dfQuota: number; esatto: boolean;
   appunti: number; carAppunti: number; semAppunti: number; semMostra: number; semPeriodo: number; scartoAppunti: number; legame: number;
   seguiti: number; carSeguiti: number; seguitoVale: number; seguitoSem: number; seguitoDa: number; semIndice: number;
-  sepDice: number; sepChiede: number; sepRegola: number; sepEpDice: number; sepEpChiede: number; sepAppDice: number; sepAppChiede: number; sepPrimi: number; sepOpinioni: number; sepPrimoEp: number; sepLegate: number; sepTempo: number; sepRegolaDice: number; legataDice: number; maxDice: number; maxChiede: number; primi: number; appuntiDice: number };
+  sepDice: number; sepChiede: number; sepRegola: number; sepEpDice: number; sepEpChiede: number; sepAppDice: number; sepAppChiede: number; sepPrimi: number; sepOpinioni: number; sepPrimoEp: number; sepLegate: number; sepTempo: number; sepRegolaDice: number; legataDice: number; maxDice: number; maxChiede: number; primi: number; appuntiDice: number; argomenti: boolean; senzaNome: boolean; sepForte: number; parole: number; sepAltro: number; sepEpAltro: number; sepEpMuta: number };
 /// (25 dic, dopo aver letto uno per uno i 114 appunti usciti sulle 45 frasi vere: solo 39 c'entravano) Per farsi VEDERE un appunto deve arrivare a 0,70, la stessa
 /// soglia dei fatti; per fare da chiave alla sua conversazione basta 0,66. Così i rumori scendono da 75 a 30 e le prove perdono una risposta sola su 487.
 const BANCO_APPUNTI = { appunti: 6, carAppunti: 800, semAppunti: 0.66, semMostra: BANCO_SOGLIA, semPeriodo: 0.60, scartoAppunti: 0.04, legame: 0.02,
   seguiti: 3, carSeguiti: 450, seguitoVale: 0.87, seguitoSem: BANCO_PAVIMENTO, seguitoDa: BANCO_FORTE, semIndice: 0.68,
-  sepDice: 0.055, sepChiede: 0.06, sepRegola: 0.085, sepEpDice: 0.05, sepEpChiede: 0.045, sepAppDice: 0.07, sepAppChiede: 0.06, sepPrimi: 0.045, sepOpinioni: 0.10, sepPrimoEp: -1, sepLegate: -1, sepTempo: 0.02, sepRegolaDice: 0.12, legataDice: 0.74, maxDice: 5, maxChiede: 30, primi: 6, appuntiDice: 3 };
+  sepDice: 0.055, sepChiede: 0.06, sepRegola: 0.085, sepEpDice: 0.06, sepEpChiede: 0.045, sepAppDice: 0.07, sepAppChiede: 0.06, sepPrimi: 0.045, sepOpinioni: 0.10, sepPrimoEp: -1, sepLegate: -1, sepTempo: 0.02, sepRegolaDice: 0.12, legataDice: 0.74, maxDice: 5, maxChiede: 30, primi: 6, appuntiDice: 3, argomenti: true, senzaNome: true, sepForte: 0.12, parole: 10, sepAltro: 0.095, sepEpAltro: 0.08, sepEpMuta: 0.08 };
 const BANCO_MANOPOLE: BancoManopole = { candFatti: 60, candEpisodi: 15, candRicordi: 15, maxFatti: 30, carFatti: 6000, perJarvis: BANCO_FATTI_JARVIS, larghi: 30, scarto: 0.06, dfQuota: 0.06, esatto: true, ...BANCO_APPUNTI };
 const BANCO_MANOPOLE_10: BancoManopole = { candFatti: 25, candEpisodi: 15, candRicordi: 15, maxFatti: BANCO_MAX_FATTI, carFatti: BANCO_CAR_FATTI, perJarvis: BANCO_FATTI_JARVIS, larghi: 0, scarto: 0, dfQuota: 0, esatto: false, ...BANCO_APPUNTI };
 
@@ -1086,7 +1200,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
     : nome === "ricordi" ? bancoSql`clone_ricordi_al(${_al}::timestamptz)` : bancoSql`clone_memoria_uso_al(${_al}::timestamptz)`;
   const nuove = regole !== "9.2";   // le prove gratis confrontano le regole vecchie e nuove sulle stesse frasi
   const undici = regole === "11", dieci = undici || regole === "10";
-  if (organi.cancello === true && undici && !diagnosi && bancoSaluto(frase)) return { righe: [], episodi: "", ...(conPrivate ? { lista: [] } : {}), conti: { banco_saluto: 1, banco_fatti: 0, banco_episodi: 0, banco_ms: 0 } } as BancoTurno;
+  if (organi.cancello === true && undici && !diagnosi && (bancoSaluto(frase) || bancoSoloAdesso(frase))) return { righe: [], episodi: "", ...(conPrivate ? { lista: [] } : {}), conti: { banco_saluto: 1, banco_fatti: 0, banco_episodi: 0, banco_ms: 0 } } as BancoTurno;
   const fonte = dieci && BANCO_FONTE.test(frase);
   const t0 = Date.now();
   const oggi = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(quando);   // AAAA-MM-GG
@@ -1097,19 +1211,22 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
     where categoria in ${bancoSql(BANCO_CATEGORIE_NUCLEO)} and scade is null and creata < ${mezzanotte.toISOString()}
     order by id limit ${undici ? BANCO_NUCLEO : 1000000}`;   // v11: in testa ce ne stanno BANCO_NUCLEO, i più vecchi: gli altri il banco li può richiamare
   const conPrima = !!prima && prima.distanza < BANCO_CONTESTO_MIN * 60_000 && !!(prima.signore || prima.jarvis);
-  const indizi = conPrima ? [frase, `${frase}\n(prima: ${bancoTaglia(prima!.signore, 200)} / ${bancoTaglia(prima!.jarvis, 200)})`] : [frase];
-  const proprie = bancoParole(frase);
-  const parole = proprie.length < 2 && conPrima ? bancoParole(`${frase} ${prima!.signore}`) : proprie;
+  const altri = organi.cancello === true && undici && P.argomenti ? bancoAltri(frase) : [], molte = undici && P.argomenti ? 24 : 8;   // gli altri argomenti di una frase lunga prendono il posto del discorso di prima
+  const indizi = altri.length ? [frase, ...altri] : conPrima ? [frase, `${frase}\n(prima: ${bancoTaglia(prima!.signore, 200)} / ${bancoTaglia(prima!.jarvis, 200)})`] : [frase];
+  const chiesti = organi.cancello === true && undici && P.senzaNome ? indizi.map(bancoSenzaNome) : indizi;   // quello che si manda a Google
+  const proprie = bancoParole(frase, molte);
+  const parole = proprie.length < 2 && conPrima ? bancoParole(`${frase} ${prima!.signore}`, molte) : proprie;
   // un lutto torna solo se se ne sta parlando: di chi non c'è più, della famiglia, di ricordi, o di qualcosa che pesa. Prima bastava una parola in comune con quel giorno (28 dic: 6 frasi su 1.069, una era un complimento allegro)
   const lecito = !(organi.cancello === true && undici) || [frase, conPrima ? prima!.signore : ""].some((t) => bancoDiLutto(t));
   const perDire = organi.cancello === true && undici && bancoPerDire(frase), senzaLutti = (l: any[]) => perDire ? l.filter((r: any) => !bancoLutto(String(r.testo ?? ""))) : l;
   const chiedeFrase = organi.cancello === true && undici ? bancoChiede(frase) : true;   // organo 6: «ti ho fatto un pezzo stanotte» racconta, non chiede cos'è successo stanotte
   const finestra: { da: Date; a: Date; larga?: boolean } | null = nuove ? (chiedeFrase && bancoCercaPassato(frase) ? (conTempo ? tempoFinestra(frase, quando) : bancoFinestra(frase, quando)) : null) : bancoFinestraV92(frase, quando);
+  const lunga = conTempo && organi.cancello === true && undici && !!finestra && finestra.a.getTime() - finestra.da.getTime() > 12 * 86_400_000;   // un mese intero non è un momento: con «quel lavoro di novembre» tornava mezzo novembre (1° gennaio, prova dal vivo)
   const nelTempo = conTempo && !!finestra, generica = nelTempo && !tempoArgomento(proprie).length;   // organo 2: «cosa abbiamo fatto il 3 dicembre?» non ha un argomento, solo un momento
   // fase 1, tutto insieme: il nucleo, i vettori degli indizi e quanto sono rare le parole nella memoria
   let msVettori = 0;
   const centriP = organi.cancello === true && undici ? bancoCentri() : Promise.resolve(null);
-  const [nucleo, vettoriTutti, df] = await Promise.all([nucleoP, bancoVettori(indizi).then((v) => { msVettori = Date.now() - t0; return v; }),
+  const [nucleo, vettoriTutti, df] = await Promise.all([nucleoP, bancoVettori(chiesti).then((v) => { msVettori = Date.now() - t0; return v; }),
     parole.length ? bancoSql`select w, (select count(*) from ${T("memoria")} m
       where to_tsvector('italian', m.fatto) @@ to_tsquery('italian', w))::int as df,
       (select count(*) from ${T("memoria")})::int as n, ${organi.cancello === true ? bancoSql`exists (select 1 from ${T("memoria")} m where m.fatto ~ ('[^.!?:«(] ' || initcap(w) || '\\M'))` : bancoSql`false`} as nome
@@ -1117,8 +1234,8 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   const t1 = Date.now();
   const idNucleo = new Set<number>(nucleo.map((r: any) => Number(r.id)));
   const vettori = vettoriTutti.filter((v): v is string => !!v);
-  const v0 = vettori[0] ?? null;
-  const centri = v0 ? await centriP : null, chiede = !centri || chiedeFrase, conModo = organi.modo === true;   // senza i centri il cancello resta aperto
+  const v0 = vettoriTutti[0] ?? null, vAltri = v0 ? vettoriTutti.slice(1).filter((v): v is string => !!v).slice(0, altri.length) : [];
+  const centri = v0 ? await centriP : null, chiede = !centri || (organi.cancello === true && undici ? bancoCercaRicordo(frase) : chiedeFrase), conModo = organi.modo === true;   // senza i centri il cancello resta aperto
   const simDi = (col: any) => v0 ? bancoSql`1 - (${col} <=> ${v0}::extensions.vector)` : bancoSql`0::float8`;
 
   // ATTIVAZIONE · 1) significato
@@ -1140,7 +1257,9 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
       order by (r.vettore_g <=> ${v}::extensions.vector) ${piu0} limit ${dieci ? P.candRicordi : 15})`;
   // 2) parole e nomi (ricerca per parole, italiano): solo le parole rare nella memoria, come fa l'IDF della ricerca classica
   const dfMax = undici ? Math.max(BANCO_DF_MAX, Math.ceil(P.dfQuota * (Number(df[0]?.n) || 0))) : BANCO_DF_MAX;   // v11: «comune» è una quota della memoria
-  const paroleBuone = df.filter((r: any) => Number(r.df) <= dfMax).map((r: any) => String(r.w));
+  // 1° gennaio · prima erano le prime otto parole della frase, e in una frase detta a voce le prime otto sono quasi sempre riempitivi: la parola che contava non veniva cercata. Ora le guarda tutte (fino a 24) e tiene le più rare
+  const rare = (r: any) => (r.nome === true ? 1 : 0) - Number(r.df) / Math.max(1, Number(r.n) || 1);
+  const paroleBuone = df.filter((r: any) => Number(r.df) <= dfMax).sort((a: any, b: any) => molte > 8 ? rare(b) - rare(a) : 0).slice(0, molte > 8 ? P.parole : 99).map((r: any) => String(r.w));
   const tsq = paroleBuone.join(" | ");
   // EFFETTO VENTAGLIO (fan effect, Anderson 1974; ACT-R: S = S_max − ln fan): una parola che sta in tanti ricordi spinge poco ciascuno.
   // Peso da 0 a 1: ln(N/df) / ln(N) («Dondi», in 1 fatto, pesa 1; «casa», in 20, circa la metà).
@@ -1183,7 +1302,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
        from ${T("episodi")} e
       where e.fine >= ${finestra.da.toISOString()} and e.inizio < ${finestra.a.toISOString()} and e.fine < ${q}
         and ${pubbliche} and coalesce(e.banale, false) = false
-      order by e.fine desc limit ${nelTempo ? 40 : 4})
+      order by ${lunga && v0 ? bancoSql`e.vettore_g <=> ${v0}::extensions.vector` : bancoSql`e.fine desc`} limit ${nelTempo ? 40 : 4})
     union all
     (select 'fatto', m.id, m.fatto, m.categoria, m.creata, ${simDi(bancoSql`m.vettore_g`)}
        from ${T("memoria")} m
@@ -1195,29 +1314,30 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
     select e.id, 1 - (e.vettore_g <=> ${v0}::extensions.vector) as sem from ${T("episodi")} e
      where e.vettore_g is not null and e.fine < ${q} order by (e.vettore_g <=> ${v0}::extensions.vector) ${piu0} limit ${BANCO_EPISODI_JARVIS}` : Promise.resolve([] as any[]);
   // v12 · gli appunti della notte: significato (il migliore fra gli indizi) e parole rare, in una lettura sola e col conto esatto
-  const v1 = vettori[1] ?? v0;
+  const v1 = (altri.length ? vAltri[0] : vettori[1]) ?? v0, v2 = vAltri[1] ?? v1;
   // (prima si guarda chi è vicino, poi solo per quei pochi si controlla che la conversazione d'origine ci sia ancora, uguale e non privata. 28 dic, col cronometro sulle frasi vere: ogni distanza e ogni impronta si calcola
   // una volta sola, 13 millesimi → 5 con le stesse righe)
   const perAppunti = notte && undici && v0 ? bancoSql`
     with c as materialized (
-      select d.* from (select n.id, n.episodio, n.testo, n.chi, n.quando, n.impronta, 1 - (v.vettore <=> ${v0}::extensions.vector) as sem, 1 - (v.vettore <=> ${v1}::extensions.vector) as sem2,
+      select d.* from (select n.id, n.episodio, n.testo, n.chi, n.quando, n.impronta, 1 - (v.vettore <=> ${v0}::extensions.vector) as sem, 1 - (v.vettore <=> ${v1}::extensions.vector) as sem2, ${v2 !== v1 ? bancoSql`1 - (v.vettore <=> ${v2}::extensions.vector)` : bancoSql`0::float8`} as sem3,
              ${centri ? bancoSql`(1 - (v.vettore <=> ${centri.testo}::extensions.vector)) * ${centri.norma}::float8` : bancoSql`0::float8`} as comune
         from clone_notte n join clone_vettori v on v.impronta = n.impronta_riga
        where n.giro = ${notte} and n.creata <= ${q} and n.quando < ${q} and n.stato <> 'scartato' and (n.ritirata is null or n.ritirata > ${q}) offset 0) d
-       order by greatest(d.sem, d.sem2) desc, d.id limit 60),
+       order by greatest(d.sem, d.sem2, d.sem3) desc, d.id limit 60),
     i as materialized (select e.id, clone_impronta_testo(e.riassunto) as impronta from clone_episodi e
-       where e.id in (select c.episodio from c where greatest(c.sem, c.sem2) >= ${BANCO_PAVIMENTO}) and e.riservato is null and not coalesce(e.banale, false))
-    select c.id, c.episodio, c.testo, c.chi, c.quando as data, c.sem, c.sem2, c.comune, ${tsq ? quali(bancoSql`c.testo`) : bancoSql`'{}'::text[]`} as quali,
+       where e.id in (select c.episodio from c where greatest(c.sem, c.sem2, c.sem3) >= ${BANCO_PAVIMENTO}) and e.riservato is null and not coalesce(e.banale, false))
+    select c.id, c.episodio, c.testo, c.chi, c.quando as data, c.sem, c.sem2, c.sem3, c.comune, ${tsq ? quali(bancoSql`c.testo`) : bancoSql`'{}'::text[]`} as quali,
            ${finestra ? bancoSql`(c.quando >= ${finestra.da.toISOString()} and c.quando < ${finestra.a.toISOString()})` : bancoSql`false`} as tempo
       from c join i on i.id = c.episodio and i.impronta = c.impronta
-     where greatest(c.sem, c.sem2) >= ${BANCO_PAVIMENTO} order by greatest(c.sem, c.sem2) desc, c.id` : Promise.resolve([] as any[]);
+     where greatest(c.sem, c.sem2, c.sem3) >= ${BANCO_PAVIMENTO} order by greatest(c.sem, c.sem2, c.sem3) desc, c.id` : Promise.resolve([] as any[]);
+  const vicinoA = (col: any) => vAltri.length ? (v2 !== v1 ? bancoSql`least(${col} <=> ${v0}::extensions.vector, ${col} <=> ${v1}::extensions.vector, ${col} <=> ${v2}::extensions.vector)` : bancoSql`least(${col} <=> ${v0}::extensions.vector, ${col} <=> ${v1}::extensions.vector)`) : bancoSql`(${col} <=> ${v0}::extensions.vector)`;
   // organo 4, la parte gratis · L'INDICE: ogni coppia di frasi del riassunto è una maniglia che richiama la conversazione intera. L'ippocampo fa così: non tiene il ricordo,
   // tiene l'indice, e un pezzo basta a riaverlo tutto (Teyler e DiScenna 1986). Qui le frasi fanno SOLO da chiave: come righe portavano rumore (77 righe inutili su 45
   // frasi vere, contro 31 degli appunti). Niente modello; vale finché quella frase è ancora nel riassunto. Il vettore si trova per testo e non per impronta: calcolare 342 impronte a ogni frase costava 23 millesimi, ora 4
   const perIndice = organi.indice === true && undici && v0 ? bancoSql`
     with p as materialized (
-      select p.id_episodio, p.testo, 1 - (v.vettore <=> ${v0}::extensions.vector) as sem from clone_pezzi p join clone_vettori v on v.testo = p.testo and v.tipo = 'RETRIEVAL_DOCUMENT'
-       order by v.vettore <=> ${v0}::extensions.vector, p.id_episodio, p.n limit 40)
+      select p.id_episodio, p.testo, 1 - ${vicinoA(bancoSql`v.vettore`)} as sem from clone_pezzi p join clone_vettori v on v.testo = p.testo and v.tipo = 'RETRIEVAL_DOCUMENT'
+       order by ${vicinoA(bancoSql`v.vettore`)}, p.id_episodio, p.n limit 40)
     select e.id as episodio, p.testo, p.sem from p join ${T("episodi")} e on e.id = p.id_episodio and ${pubbliche} and not coalesce(e.banale, false)
        and e.fine < ${q} and clone_notte_dopo(e.fine) <= ${q} and position(p.testo in btrim(regexp_replace(e.riassunto, '\\s+', ' ', 'g'))) > 0
      where p.sem >= ${BANCO_PAVIMENTO} order by p.sem desc, 1 limit 40` : Promise.resolve([] as any[]);
@@ -1234,8 +1354,12 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   // continuità: le due conversazioni delle ultime 48 ore le mette JARVIS (stessa regola di episodiPerContesto): non devono occupare i posti del banco, né prendersi il testo lungo
   const perGiaDavanti = conPrivate ? bancoSql`select e.id from (select e.id, e.banale from ${T("episodi")} e where e.fine >= ${new Date(quando.getTime() - 48 * 3_600_000).toISOString()} and e.fine < ${q}
      order by e.fine desc limit 4) e where not coalesce(e.banale, false) limit 2` : Promise.resolve([] as any[]);
-  const [semPerIndizio, lexRighe, recRighe, tempoRighe, jarvisRighe, appuntiRighe, periodoRighe, diarioRighe, indiceRighe, giaDavanti] = await Promise.all([
-    Promise.all(vettori.map((v) => perSignificato(v))), perParole, perRecenza, perTempo, perJarvis, perAppunti.then(senzaLutti), perPeriodo.then(senzaLutti), perDiario, perIndice.then(senzaLutti), perGiaDavanti]);
+  // quante volte, o l'ennesima: tutte le volte che ne ha parlato
+  const nomiP = df.filter((r: any) => r.nome === true).map((r: any) => String(r.w)).filter((w: string) => !TEMPO_GENERICHE.has(w)), quante = BANCO_QUANTE.test(frase) && chiedeFrase, lite = BANCO_LITE.js.test(frase) || SENTE_LITE.test(amPulita(frase));
+  const perConto = organi.cancello === true && undici && conTempo && lite && (nomiP.length || !/litig\p{L}* (?:\p{L}+ ){0,2}(?:con|col|coi|per)(?!\p{L})/iu.test(frase)) ? bancoConto(quante, nomiP, finestra?.da ?? (quante ? null : new Date(quando.getTime() - 60 * 86_400_000)), finestra?.a ?? quando, q, T)
+    .catch((e) => { console.log(`banco, conto: ${(e as Error).message}`); return null; }) : Promise.resolve(null);
+  const [semPerIndizio, lexRighe, recRighe, tempoRighe, jarvisRighe, appuntiRighe, periodoRighe, diarioRighe, indiceRighe, giaDavanti, conto] = await Promise.all([
+    Promise.all(vettori.map((v) => perSignificato(v))), perParole, perRecenza, perTempo, perJarvis, perAppunti.then(senzaLutti), perPeriodo.then(senzaLutti), perDiario, perIndice.then(senzaLutti), perGiaDavanti, perConto]);
 
   const t2 = Date.now();
   // le attivazioni si sommano per ricordo (vale il significato migliore fra gli indizi)
@@ -1266,15 +1390,17 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
         from ${T("episodi")} e where e.id = any(${fuori}::bigint[]) and ${pubbliche} and coalesce(e.banale, false) = false and e.fine < ${q}`) prendi(r, "appunto");
   }
   // organo 6 · quanto ogni ricordo c'entra con QUESTA frase, tolto quello che è comune a tutto. Se la frase non chiede niente vale solo la frase, non il discorso di prima
-  const q0 = centri ? JSON.parse(v0!) as number[] : [], q1 = centri && chiede && v1 && v1 !== v0 ? JSON.parse(v1) as number[] : null;
+  const segue = !bancoPiene(frase).length && !BANCO_SIGLA.test(bancoSue(frase));   // «che ne pensi?», «e quello?»: la frase da sola non dice di che cosa parla
+  const rimanda = segue && !chiede && !!centri && !vAltri.length && !!v1 && v1 !== v0;   // … e da sola somiglia soltanto alle opinioni di JARVIS («che ne pensi, Jarvis?»): conta quello che c'entra col discorso, non con quelle tre parole
+  const q0 = centri ? JSON.parse(v0!) as number[] : [], q1 = centri && (chiede || segue || vAltri.length > 0) && v1 && v1 !== v0 ? JSON.parse(v1) as number[] : null, q2 = q1 && v2 && v2 !== v1 ? JSON.parse(v2) as number[] : null;
   const fermo = (q: number[], m: number[]) => bancoScalare(centri!.frasi, m) - bancoScalare(q, m);
-  const separa = async (righe: { c: { sep?: number }; id: number }[], da: any, media: number[]) => {
+  const separa = async (righe: { c: { sep?: number; seps?: number[] }; id: number }[], da: any, media: number[]) => {
     if (!centri || !righe.length) return;
-    const col = bancoSql`x.vettore_g`, k0 = fermo(q0, media), k1 = q1 ? fermo(q1, media) : 0;
-    const r = await bancoSql`select x.id, 1 - (${col} <=> ${v0}::extensions.vector) as s0, ${q1 ? bancoSql`1 - (${col} <=> ${v1}::extensions.vector)` : bancoSql`0::float8`} as s1,
+    const col = bancoSql`x.vettore_g`, k0 = fermo(q0, media), k1 = q1 ? fermo(q1, media) : 0, k2 = q2 ? fermo(q2, media) : 0;
+    const r = await bancoSql`select x.id, 1 - (${col} <=> ${v0}::extensions.vector) as s0, ${q1 ? bancoSql`1 - (${col} <=> ${v1}::extensions.vector)` : bancoSql`0::float8`} as s1, ${q2 ? bancoSql`1 - (${col} <=> ${v2}::extensions.vector)` : bancoSql`0::float8`} as s2,
       (1 - (${col} <=> ${centri.testo}::extensions.vector)) * ${centri.norma}::float8 as comune from ${da} x where x.id = any(${righe.map((y) => y.id)}::bigint[]) and x.vettore_g is not null`;
-    const per = new Map<number, number>(r.map((y: any) => [Number(y.id), Math.max(Number(y.s0) - Number(y.comune) + k0, q1 ? Number(y.s1) - Number(y.comune) + k1 : -1)]));
-    for (const y of righe) y.c.sep = per.get(y.id) ?? 0;
+    const per = new Map<number, number[]>(r.map((y: any) => [Number(y.id), [Number(y.s0) - Number(y.comune) + k0, q1 ? Number(y.s1) - Number(y.comune) + k1 : -1, q2 ? Number(y.s2) - Number(y.comune) + k2 : -1]]));
+    for (const y of righe) { const p = per.get(y.id); y.c.sep = !p ? 0 : vAltri.length ? p[0] : rimanda ? p[1] : Math.max(...p); if (p && (vAltri.length || diagnosi)) y.c.seps = p; }
   };
   const diTipo = (t: string) => [...cand.values()].filter((c) => c.tipo === t).map((c) => ({ c, id: c.id }));
   const separatiP = Promise.all([separa(diTipo("fatto"), T("memoria"), centri?.fatti ?? []), separa(diTipo("ricordo"), T("ricordi"), centri?.fatti ?? []), separa(diTipo("episodio"), T("episodi"), centri?.episodi ?? [])]);
@@ -1313,20 +1439,27 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   // il cancello: chi non c'entra abbastanza resta fuori, anche se somiglia. Passano comunque il periodo chiesto e, se la frase chiede qualcosa, i primi della classifica
   const primi = new Set<string>(!centri || !chiede ? [] : tutti.filter((c) => c.tipo !== "episodio").slice(0, P.primi).map((c) => `${c.tipo}:${c.id}`));
   const primoEp = !centri || !chiede ? undefined : tutti.filter((c) => c.tipo === "episodio").slice(0, 3).sort((a, b) => (b.sep ?? 0) - (a.sep ?? 0))[0];   // fra le tre più richiamate, quella che c'entra di più
+  const senzaSoldi = organi.cancello === true && undici && !BANCO_DI_SOLDI.test(frase), successo = organi.cancello === true && undici && nelTempo && !lunga && BANCO_SUCCESSO.test(frase), perOggi = organi.cancello === true && undici && BANCO_OGGI.test(frase) && !BANCO_SUCCESSO.test(frase) && !BANCO_ALLORA.test(frase);
   const passa = (c: BancoCand): boolean => {
     if (organi.cancello === true && c.tipo === "episodio" && BANCO_GREZZA.test(c.testo)) return false;
     if (bancoLutto(c.testo) && (perDire || (!lecito && c.tipo !== "episodio" && !bancoNomina(frase, c.testo)))) return false;   // «stanco morto»: un modo di dire non riporta su un lutto; e un «bravo» detto ridendo nemmeno
     if (!centri || (nelTempo && c.tempo && generica)) return true;
     const sep = c.sep ?? 0;
-    if (nelTempo && c.tempo) return sep >= P.sepTempo;   // chiede una cosa precisa di quel momento
-    if (conModo && c.tipo === "fatto" && bancoRegola(c.categoria, c.testo)) return sep >= (chiede ? P.sepRegola : P.sepRegolaDice) || (chiede && sep >= P.sepPrimi && primi.has(`fatto:${c.id}`));   // una regola su come parlargli torna solo se si parla proprio di quella
-    if (c.tipo === "episodio") return sep >= (fonte ? P.sepTempo : chiede ? P.sepEpChiede : P.sepEpDice) || (c === primoEp && sep >= P.sepPrimoEp) || (chiave.has(c.id) && sep >= P.sepLegate && (chiede || chiave.get(c.id)! + P.legame >= P.legataDice));   // richiamata da un suo appunto o da una sua frase: c'entra per quella
+    if (rimanda && !(c.tipo === "fatto" && tempoMs - c.data.getTime() < BANCO_ORE_SEMPRE * 3_600_000)) return sep >= (c.tipo === "episodio" ? P.sepEpAltro : c.categoria === "jarvis" ? P.sepRegolaDice : P.sepAltro);   // quello che serve è già nella conversazione
+    if (successo && c.tipo !== "episodio" && !c.tempo && sep < P.sepForte) return false;
+    if (perOggi && c.tipo !== "episodio" && sep < P.sepForte) { const d = bancoDataScritta(c.testo, c.data); if (d && Math.abs(d.getTime() - tempoMs) > 2 * 86_400_000) return false; }
+    if (senzaSoldi && c.tipo !== "episodio" && !(nelTempo && c.tempo) && sep < P.sepAltro && BANCO_CIFRA.test(c.testo)) return false;
+    if (nelTempo && c.tempo && !lunga) return sep >= P.sepTempo;   // chiede una cosa precisa di quel momento
+    if (conModo && c.tipo === "fatto" && bancoRegola(c.categoria, c.testo)) return sep >= (chiede || (chiedeFrase && !rimanda) ? P.sepRegola : P.sepRegolaDice) || (chiede && sep >= P.sepPrimi && primi.has(`fatto:${c.id}`));   // una regola su come parlargli torna solo se si parla proprio di quella; un po' prima se gli sta chiedendo una cosa («come ho dormito?»: anche i riposini contano)
+    if (c.tipo === "episodio") return sep >= (fonte ? P.sepTempo : chiede ? P.sepEpChiede : c.lex > 0 ? P.sepEpDice : P.sepEpMuta) || (c === primoEp && sep >= P.sepPrimoEp) || (chiave.has(c.id) && (chiede ? sep >= (lunga ? P.sepTempo : P.sepLegate) : sep >= P.sepEpChiede && chiave.get(c.id)! + P.legame >= P.legataDice));   // richiamata da un suo appunto o da una sua frase: c'entra per quella
     if (c.categoria === "jarvis") return sep >= P.sepOpinioni || c.via === "contiguità";
     return sep >= (chiede ? P.sepChiede : P.sepDice) || (sep >= P.sepPrimi && primi.has(`${c.tipo}:${c.id}`));
   };
+  const contate = !!conto && conto.quante;   // le ha già contate tutte: le conversazioni intere non servono più, e dei fatti solo quelli che c'entrano davvero
+  const molti = quante && !conto;   // «quante volte ho…», senza un conto sicuro: più appunti, ognuno col suo giorno
   const entra = (c: BancoCand) => {
     const k = `${c.tipo}:${c.id}`;
-    if (dentro.has(k) || !passa(c)) return;
+    if (dentro.has(k) || !passa(c) || (contate && (c.tipo === "episodio" || (c.sep ?? 0) < P.sepAltro))) return;
     if (c.tipo === "episodio") {
       if (davanti.has(c.id)) return;   // c'è già, la mette JARVIS
       const n = Math.min(c.testo.length, dieci && !episodi.length ? BANCO_CAR_EPISODIO_PRIMO : BANCO_CAR_EPISODIO);
@@ -1334,7 +1467,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
       episodi.push(c); carEpisodi += n;
     } else {
       const n = Math.min(c.testo.length, BANCO_CAR_RICORDO);
-      if ((centri || pochi) && fatti.length >= (chiede && !pochi ? P.maxChiede : P.maxDice)) return;
+      if ((centri || pochi) && fatti.length >= (chiede && !pochi ? P.maxChiede : P.maxDice + vAltri.length)) return;
       if (fatti.length >= (dieci ? P.maxFatti : BANCO_MAX_FATTI) || carFatti + n > (dieci ? P.carFatti : BANCO_CAR_FATTI)) return;
       fatti.push(c); carFatti += n;
     }
@@ -1354,6 +1487,14 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
       .sort((a, b) => b.data.getTime() - a.data.getTime());
     // le regole su come parlargli non sono ricordi (organo 7): senza significato da misurare, una frase triste dopo una battuta sbagliata richiamava una regola sulle battute
     for (const c of [...conParole, ...recenti]) if (!pochi || ((c.lex > 0 || !pesa(c.testo)) && !(conModo && c.tipo === "fatto" && bancoRegola(c.categoria, c.testo)))) entra(c);
+  }
+  // ogni argomento ha il suo posto: prima i ricordi di quello che la frase intera lascerebbe indietro (due fatti e una conversazione), poi tutti gli altri come sempre
+  for (let k = 1; k <= (riserva ? 0 : vAltri.length); k++) {
+    let f = 0, e = 0;
+    for (const c of tutti.filter((c) => (c.seps?.[k] ?? -1) >= (c.tipo === "episodio" ? P.sepEpAltro : P.sepAltro) && c.seps![k] >= Math.max(...c.seps!)).sort((a, b) => b.seps![k] - a.seps![k])) {
+      if (c.categoria === "jarvis" || (c.tipo === "episodio" ? e >= 1 : f >= 2)) continue;
+      const n = dentro.size; entra(c); if (dentro.size > n) { if (c.tipo === "episodio") e++; else f++; }
+    }
   }
   // le cose dette nelle ultime 3 ore ci sono sempre (la memoria a breve)
   let sempre = 0;
@@ -1403,23 +1544,25 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
       const testo = bancoTaglia(r.testo, 240); if (appunti.length >= TEMPO_RIGHE || car + testo.length > TEMPO_CAR) break;
       appunti.push({ testo, data: c.data, episodio: c.e, sem: BANCO_FORTE, id: r.id }); car += testo.length; }
     appunti.sort((x, y) => x.data.getTime() - y.data.getTime() || x.id - y.id);
+  } else if (contate) { /* gli appunti del periodo sono le stesse conversazioni, in piccolo */
   } else if (periodoRighe.length) {   // con un argomento: gli appunti di quel periodo che c'entrano di più
     const voto = (a: any) => { const w = Math.max(0, ...((a.quali ?? []) as string[]).map((x) => pesoParola.get(String(x)) ?? 0)); return (Number(a.sem) || 0) + (w > 0 ? 0.02 + 0.06 * w * w : 0); };
     let car = 0;
-    for (const { a, v } of periodoRighe.map((a: any) => ({ a, v: voto(a) })).sort((x: any, y: any) => y.v - x.v || Number(x.a.id) - Number(y.a.id)).slice(0, 8)) { const testo = bancoTaglia(String(a.testo), 240); if (v < P.semPeriodo || car + testo.length > P.carAppunti) break;
+    for (const { a, v } of periodoRighe.map((a: any) => ({ a, v: voto(a) })).sort((x: any, y: any) => y.v - x.v || Number(x.a.id) - Number(y.a.id)).slice(0, 8)) { const testo = bancoTaglia(String(a.testo), 240); if (v < P.semPeriodo || (lunga && appunti.length && v < appunti[0].sem - 2 * P.scartoAppunti) || car + testo.length > P.carAppunti) break;
       appunti.push({ testo, data: new Date(a.data), episodio: Number(a.episodio), sem: v, id: Number(a.id) }); car += testo.length; }
   } else if (appuntiRighe.length && !riserva) {
-    const voto = (a: any) => { const w = Math.max(0, ...((a.quali ?? []) as string[]).map((x) => pesoParola.get(String(x)) ?? 0)), sem = Math.max(Number(a.sem), Number(a.sem2));
+    const voto = (a: any) => { const w = Math.max(0, ...((a.quali ?? []) as string[]).map((x) => pesoParola.get(String(x)) ?? 0)), sem = Math.max(Number(a.sem), Number(a.sem2), Number(a.sem3));
       return sem + (w > 0 && sem >= BANCO_SEM_AIUTO_RARA ? 0.02 + 0.06 * w * w : 0) + (a.tempo ? BANCO_PESO_TEMPO : 0); };
     const ord = appuntiRighe.map((a: any) => ({ a, v: voto(a) })).sort((x: any, y: any) => y.v - x.v || Number(x.a.id) - Number(y.a.id));
     const gia = [...fatti.map((c) => c.testo), ...nucleo.map((r: any) => String(r.fatto ?? ""))].map((t) => ({ r: bancoRadiciDi(t) }));
     let car = 0;
-    const k0 = centri?.appunti.length ? fermo(q0, centri.appunti) : 0, k1 = centri?.appunti.length && q1 ? fermo(q1, centri.appunti) : 0;
-    const sepApp = (a: any) => Math.max(Number(a.sem) - Number(a.comune) + k0, q1 ? Number(a.sem2) - Number(a.comune) + k1 : -1);
+    const k0 = centri?.appunti.length ? fermo(q0, centri.appunti) : 0, k1 = centri?.appunti.length && q1 ? fermo(q1, centri.appunti) : 0, k2 = centri?.appunti.length && q2 ? fermo(q2, centri.appunti) : 0;
+    const sepApp = (a: any) => Math.max(rimanda ? -1 : Number(a.sem) - Number(a.comune) + k0, q1 ? Number(a.sem2) - Number(a.comune) + k1 : -1, q2 ? Number(a.sem3) - Number(a.comune) + k2 : -1);
     for (const { a, v } of ord) {
-      if (appunti.length >= (chiede ? P.appunti : P.appuntiDice) || v < ord[0].v - P.scartoAppunti) break;
+      if (appunti.length >= (chiede ? molti ? 2 * P.appunti : P.appunti : P.appuntiDice) || v < ord[0].v - (molti ? 2 : 1) * P.scartoAppunti) break;
       const testo = bancoTaglia(String(a.testo), 240);
-      if ((centri?.appunti.length ? v < P.semAppunti || sepApp(a) < (chiede ? P.sepAppChiede : P.sepAppDice) : v < P.semMostra) || car + testo.length > P.carAppunti) continue;
+      if (senzaSoldi && BANCO_CIFRA.test(testo)) continue;
+      if ((centri?.appunti.length ? v < P.semAppunti || sepApp(a) < (rimanda ? P.sepAltro : chiede ? P.sepAppChiede : P.sepAppDice) : v < P.semMostra) || car + testo.length > (molti ? 2 : 1) * P.carAppunti) continue;
       if (gia.some((g) => { const c = sonnoContenuto(testo, g.r); return c.quota >= SONNO_DOPPIONE && !c.manca.some((x) => /\d/.test(x)); })) continue;
       appunti.push({ testo, data: new Date(a.data), episodio: Number(a.episodio), sem: v, id: Number(a.id) }); car += testo.length;
     }
@@ -1428,7 +1571,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   // Senza, chi chiede «quanto c'è nel fondo cassa?» ritrova il saldo del 7 dicembre e non quello del 9, detto con altre parole. Chi ricorda anche il cambiamento non
   // confonde le due versioni (Wahlheim e Jacoby 2013): il vecchio resta, col nuovo subito dopo, in ordine di tempo.
   const seguiti: { testo: string; data: Date; tipo: string; id: number; categoria: string | null; vale: number; sem: number }[] = [];
-  if (organi.seguito === true && notte && undici && v0 && !riserva && !finestra) {
+  if (organi.seguito === true && notte && undici && v0 && !riserva && !finestra && chiede) {
     const da = appunti.filter((a) => a.sem >= P.seguitoDa).sort((x, y) => y.sem - x.sem), idDa = da.map((a) => a.id);
     const vicino = (col: any) => bancoSql`greatest(1 - (${col} <=> ${v0}::extensions.vector), 1 - (${col} <=> ${v1}::extensions.vector))`;
     const trovati = da.length ? await bancoSql`
@@ -1500,19 +1643,20 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   const parti = new Map<number, string>(conPrivate && episodi.length ? (await bancoSql`select e.id, e.riservato from ${T("episodi")} e where e.id = any(${episodi.map((c) => c.id)}::bigint[]) and e.riservato is not null`).map((r: any) => [Number(r.id), String(r.riservato)]) : []);
   return {
     righe,
-    episodi: testoEpisodi,
+    episodi: testoEpisodi + (conPrivate ? "" : bancoContoRiga(conto, false)),
+    ...(conto ? { conto } : {}),
     // per il talamo (organo 18): le due conversazioni delle ultime 48 ore le mette JARVIS; qui si dice quali c'entrano con questa frase, con lo stesso cancello di tutte le altre
     ...(conPrivate ? { giudicate: !!centri, davanti: [...davanti].map((id) => cand.get(`episodio:${id}`)).filter((c): c is BancoCand => !!c).map((c) => ({ testo: c.testo, vicine: vicine(c.id), passa: !!centri && passa(c) })) } : {}),
     ...(conPrivate ? { lista: episodi.map((c, k) => ({ testo: c.testo, riga: rigaEpisodio(c, k), quando: bancoQuando(c.data), riservato: parti.get(c.id) ?? null })) } : {}),
     conti: { banco_fatti: fatti.length, banco_episodi: episodi.length, banco_legati: legati, ...(notte ? { banco_appunti: appunti.length, banco_richiamate: richiamate } : {}), ...(organi.seguito === true ? { banco_seguiti: seguiti.length } : {}), banco_parole: paroleBuone.length,
-      banco_tempo: finestra ? 1 : 0, banco_forte: forte ? 1 : 0, ...(conSapere ? { banco_vicino: +piuVicino.toFixed(3) } : {}), banco_indizi: vettori.length, banco_riserva: riserva ? 1 : 0, banco_ms: Date.now() - t0,
+      banco_tempo: finestra ? 1 : 0, banco_forte: forte ? 1 : 0, ...(conSapere ? { banco_vicino: +piuVicino.toFixed(3) } : {}), banco_indizi: vettori.length, ...(altri.length ? { banco_argomenti: 1 + altri.length } : {}), banco_riserva: riserva ? 1 : 0, banco_ms: Date.now() - t0,
       banco_ms_vettori: msVettori, banco_ms_fase1: t1 - t0, banco_ms_cerca: t2 - t1, banco_ms_uso: t3 - t2, banco_ms_legati: t4 - t3 },
     ...(diagnosi ? { regole, candidati: tutti.slice(0, 60).map((c) => ({ tipo: c.tipo, id: c.id, cat: c.categoria, via: c.via,
-      sem: +c.sem.toFixed(3), sem0: +c.sem0.toFixed(3), sep: c.sep === undefined ? null : +c.sep.toFixed(3), att: +c.att.toFixed(3), peso_parole: c.pesoParole === undefined ? null : +c.pesoParole.toFixed(2),
+      sem: +c.sem.toFixed(3), sem0: +c.sem0.toFixed(3), sep: c.sep === undefined ? null : +c.sep.toFixed(3), ...(c.seps ? { seps: c.seps.map((x) => +x.toFixed(3)) } : {}), att: +c.att.toFixed(3), peso_parole: c.pesoParole === undefined ? null : +c.pesoParole.toFixed(2),
       ore: +((tempoMs - c.data.getTime()) / 3_600_000).toFixed(1), dentro: dentro.has(`${c.tipo}:${c.id}`), testo: bancoTaglia(c.testo, 70) })),
       ...(notte ? { appunti: appunti.map((a) => ({ id: a.id, episodio: a.episodio, voto: +a.sem.toFixed(3), testo: bancoTaglia(a.testo, 70) })), legate: legate.map(([e, x]) => ({ episodio: e, voto: +x.toFixed(3), dentro: dentro.has(`episodio:${e}`) })) } : {}),
       ...(organi.seguito === true ? { seguiti: seguiti.map((x) => ({ tipo: x.tipo, id: x.id, vale: +x.vale.toFixed(3), sem: +x.sem.toFixed(3), testo: bancoTaglia(x.testo, 160) })) } : {}),
-      chiede, parole: paroleBuone, finestra: finestra ? [finestra.da.toISOString(), finestra.a.toISOString()] : null } : {}),
+      chiede, parole: paroleBuone, ...(altri.length ? { altri } : {}), finestra: finestra ? [finestra.da.toISOString(), finestra.a.toISOString()] : null } : {}),
   } as BancoTurno;
 }
 // ═══════════════ fine dell'organo 1 ═══════════════
@@ -1558,11 +1702,11 @@ const senteCorpo = (t: string): boolean => { const p = amPulita(t); return !!p &
 const MODO_SITUAZIONI: { nome: string; e: (f: string, prima: string, coda: boolean) => boolean }[] = [
   { nome: "congedo", e: (f, _p, coda) => coda && /^(?:va bene |ok |allora |dai |grazie )*(?:ciao(?: ciao)?|a dopo|a domani|a presto|ci sentiamo(?: dopo| domani)?|buona ?notte|notte)(?: jarvis| j| fratello| bro)?$/u.test(f) },
   { nome: "carica", e: (f) => modoRe("(?:dammi|dare|dai|darmi|mi serve|voglio|un po di|intendo) (?:la |un po di |una )?carica|caricami|mi carichi").test(f) },
-  { nome: "correzione", e: (f, p) => modoRe("(?:hai|stai) sbagliat[oa]|stai sbagliando|non è così|non (?:è|e) vero|ti ho (?:già |appena )?detto (?:di no|che no|di non)|te l ho già detto|l hai già detto|me l hai già (?:detto|chiesto)|smettila|non (?:dirlo|ripeterlo|farlo) più|ma che dici|che (?:cazzo|cavolo) dici|sbagli (?:sempre|spesso|i|le|il|la|gli|lo|di|a)|(?:spesso|sempre|di solito) (?:\\p{L}+ )?sbagli|non mi dire (?:di|che|più)|non mi dovevi|(?:mi|me lo|me la|me li) dovevi (?:\\p{L}+(?:are|ere|ire|armi|ermi))|non (?:ti )?ho detto (?:questo|così)").test(f) || dopaReazione(f, p) <= -2 },
-  { nome: "complimento", e: (f) => (modoRe("(?:hai|ci hai) spaccato|brav(?:o|issimo|a)|hai fatto bene|(?:il |tuo |tuoi )merit[oi]|sei (?:\\p{L}+mente |davvero |proprio |sempre |troppo )?(?:un |il |una )?(?:grande|genio|fortissimo|forte|migliore|mito|mitico|bomba|amico|fratello|furb\\p{L}+|intelligente)|(?:grande|mitico|fantastico) (?:jarvis|j|fratello)|ottimo lavoro|complimenti|funziona da dio|bellissima risposta").test(f) || dopaRe(DOPA_LODE).test(f)) && !modoRe("sono (?:stato )?brav[oa]|un brav[oa]").test(f) },
+  { nome: "correzione", e: (f) => modoRe("(?:hai|stai) sbagliat[oa]|stai sbagliando|non è così|non (?:è|e) vero|ti ho (?:già |appena )?detto (?:di no|che no|di non)|te l ho già detto|l hai già detto|me l hai già (?:detto|chiesto)|smettila|non (?:dirlo|ripeterlo|farlo) più|ma che dici|che (?:cazzo|cavolo) dici|sbagli (?:sempre|spesso|i|le|il|la|gli|lo|di|a)|(?:spesso|sempre|di solito) (?:\\p{L}+ )?sbagli|non mi dire (?:di|che|più)|non mi dovevi|(?:mi|me lo|me la|me li) dovevi (?:\\p{L}+(?:are|ere|ire|armi|ermi))|non (?:ti )?ho detto (?:questo|così)").test(f) || dopaReazione(f) < 0 },
+  { nome: "complimento", e: (f) => (modoRe("(?:hai|ci hai) spaccato|hai fatto bene|(?:il |tuo |tuoi )merit[oi]|sei (?:\\p{L}+mente |davvero |proprio |sempre |troppo )?(?:un |il |una )?(?:grande|genio|fortissimo|forte|migliore|mito|mitico|bomba|amico|fratello|furb\\p{L}+|intelligente)|(?:grande|mitico|fantastico) (?:jarvis|j|fratello)|ottimo lavoro|funziona da dio|bellissima risposta").test(f) || dopaRe(DOPA_LODE).test(f) || dopaRe(`${DOPA_BRAVO}|${DOPA_COMPLIMENTI}`).test(f)) && !modoRe("sono (?:stato )?brav[oa]|un brav[oa]").test(f) },
   { nome: "stanco", e: (f, p) => modoRe("(?:sono|sto|mi sento) (?:\\p{L}+ )?(?:stanc\\p{L}+|a pezzi|distrutt[oa]|cott[oa]|esaust[oa]|giù|morto|fuso)|ho dormito (?:poco|male|niente|pochissimo)|non ho dormito|non riesco a dormire|ho sonno|che sonno").test(f) || modoRe("ho dormito (?:poco|male|niente|pochissimo)|non ho dormito|sono (?:\\p{L}+ )?stanc\\p{L}+").test(p) },
   { nome: "racconta", e: (f) => modoRe("mi gira(?:no)? (?:il|le)|sono (?:incazzat|arrabbiat|deluso|triste|nervos)\\p{L}*|ho litigato|abbiamo litigato|ci siamo (?:lasciati|litigati)|mi (?:manca|mancano|dispiace|ha fatto male|sento solo|ricorda (?:i|le|la|il|quando|mia|mio|tanto)|mette tristezza|preoccupa)|più tristezza|sono (?:\\p{L}+ ){0,2}preoccupat\\p{L}+|(?:la )?mi[ao] (?:mamma|madre|nonna|nonno|padre|babbo)|le cose con (?!calma|ordine|metodo|attenzione)\\p{L}+|ti (?:devo|voglio) raccontare|sai cosa mi è successo").test(f) || SENTE_LITE.test(f) || SENTE_GIU.test(f) },
-  { nome: "scherzo", e: (f) => modoRe("barzelletta|battuta|fammi ridere|(?:ah ?){2,}|(?<!(?:non|che) sto )scherz(?!i a parte)\\p{L}+|sono (?:troppo )?(?:bellissimo|bello|figo|un figo|un genio|il più bello)").test(f) },
+  { nome: "scherzo", e: (f) => modoRe("barzelletta|battuta|fammi ridere|(?:ah ?){2,}|(?<!(?:non|che) sto )scherz(?!i a parte)\\p{L}+|sono (?:troppo )?(?:bellissimo|bello|figo|un figo|un genio|il più bello)").test(f) || dopaGioca(f) },
   { nome: "opere", e: (f) => modoRe("(?:mio|miei|sto|questo) (?:pezzo|pezzi|treni|treno|muro|graffito|lettering)|(?:pezzo|pezzi|treni|treno|muro|graffito) (?:mio|miei)|ho (?:dipinto|fatto un pezzo|fatto un treno|fatto un muro)|il mio stile|la mia lettera|come (?:ti sembra|è venuto)").test(f) && !modoRe("(?:cerca|trova|mostra|apri|metti|rimetti)(?:mi|meli|mela)?").test(f) },
   { nome: "lavoro", e: (f) => modoRe("fattur[ae]|bonific[oi]|pagament[oi]|preventiv[oi]|contratt[oi]|scadenz[ae]|client[ei]|incass[oi]|fondo cassa|biglietti a|vado in pari|ritenuta").test(f) },
   { nome: "parere", e: (f) => modoRe("secondo te(?! (?:quando|quant\\p{L}+|dove|che ore|a che ora|apre|chiude)(?!\\p{L}))|(?:cosa|che) ne (?:pensi|dici)|consigliami|consigliarmi|(?:qualche|un) consiglio (?:su|per|a)|mi conviene|cosa faresti|tu che faresti|ti piace(?! (?:che|\\p{L}+(?:are|ere|ire|arlo|erlo|irlo|arla|irla))(?!\\p{L}))|ti piacciono").test(f) },
@@ -1604,36 +1748,49 @@ const DOPA_NIENTE = dopaRe("non (?:dicevo|parlavo|era|è) (?:a|per|con) te|non s
 // rivolta a lui (seconda persona) e riguardare quello che ha detto o fatto.
 const DOPA_ELOGIO = "(?:grande|genio|fort(?:e|issim[oa])|miglior[ei]?|mito|mitico|bomba|amico|fratell(?:o|ino)|fi[cg](?:o|a|hissim[oa])|spettacol(?:o|are)|mostro|creativo|gentil(?:e|issim[oa])|bravissim[oa]|bellissim[oa]|simpatic(?:o|issim[oa])|intelligentissim[oa]|eccezionale|fantastic[oa]|incredibile|pazzesc[oa]|perfett[oa]|fluid[oa]|unic[oa]|preferito)";
 /// Complimenti e critiche a JARVIS come li dice lui a voce. Li usano insieme la dopamina (organo 16) e il modo (organo 7): prima la stessa frase per uno era un complimento e per l'altro niente
-const DOPA_LODE = "come sei (?:bell|brav|fort|svelt|intelligent)\\p{L}*|(?<!non )sei (?:molto |tanto |così |davvero |proprio |ancora )*più (?:intelligente|brav[oa]|bello|veloce|svelto|umano|sveglio|fresco)|(?<!(?:non|se|quando) )sei (?:\\p{L}+mente |davvero |proprio |sempre |troppo |così |stato |già |ormai |anche |un |uno |il |lo |una |mio )*" + DOPA_ELOGIO
+const DOPA_LODE = "come sei (?:bell|brav|fort|svelt|intelligent)\\p{L}*|(?<!non )sei (?:molto |tanto |così |davvero |proprio |ancora )*più (?:intelligente|brav[oa]|bello|veloce|svelto|umano|sveglio|fresco)|(?<!(?:non|se|quando) )(?:sei|sarai) (?:\\p{L}+mente |davvero |proprio |sempre |troppo |così |stato |già |ormai |anche |un |uno |il |lo |una |mio )*" + DOPA_ELOGIO
   + "|(?<!se )(?:stai|sei) (?:\\p{L}+ )?(?:migliorando|migliorat[oa])|(?<!se )(?:stai|sei) diventa(?:ndo|t[oa]) (?:\\p{L}+ ){0,3}(?:fort|brav|intelligent|veloc|uman|svegli|potent|fi[cg])\\p{L}*|(?:questo|questa|questo cervello|cervello|versione|voce)(?: \\p{L}+){0,4} è (?:\\p{L}+ )?(?:il|la) miglior\\p{L}*"
   + "|hai fatto (?:un |una |dei |delle |gran )*(?:lavor\\p{L}+|cos[ae]|roba) (?:\\p{L}+ ){0,2}(?:della madonna|pazzesc\\p{L}+|spettacolar\\p{L}+|incredibil\\p{L}+|eccezional\\p{L}+|bellissim\\p{L}+|da paura)|hai detto (?:una |la )?(?:\\p{L}+ )?bellissim[oa]|lavoro (?:della madonna|eccellente|pazzesco|incredibile|spettacolare|perfetto)|che (?:lavoro|figata|spettacolo|bomba) (?:\\p{L}+ ){0,2}hai (?:fatto|combinato)|mi hai (?:svoltato|salvato)|(?:cervello|voce|build|risposta)(?: \\p{L}+){0,2} è (?:una (?:figata|bomba)|(?:pazzesc|spettacolar|incredibil|bellissim)\\p{L}+)";
 const DOPA_CRITICA = "(?:voce|risposta|battuta|build|cervello)(?: \\p{L}+){0,2} (?:fa|fanno) (?:cagare|schifo|pena)|(?:merda|schifo|porcata) di (?:risposta|voce|battuta|cervello|build)|hai (?:fatto un casino|combinato un casino|incasinato|rovinato)|non hai fatto (?:niente|nulla|quello)|(?<!mi )fai (?:cagare|schifo|pena)";
+/// «Bravo» è per JARVIS, a meno che non lo dica di un altro: «è molto bravo» (un film), «anche se fosse più bravo». Lo stesso per i complimenti: «mi hanno fatto i complimenti» li ha presi lui (29 dic, parlando dal vivo:
+/// due volte su quindici il clone ringraziava per una lode che non era sua)
+const DOPA_ALTRI = "(?<!(?<!\\p{L})(?:è|era|fosse|sarebbe|sarà|sembra|sembrava|sono|erano|siamo) (?:(?:stat[oaie]|molto|davvero|veramente|proprio|più|anche|così|un|uno|troppo|abbastanza|tanto|sempre|il|la|quello|quella) )*)";
+const DOPA_BRAVO = DOPA_ALTRI + "brav(?:o|a|issim[oa])|brav(?:o|issimo) (?:jarvis|j|jay|fratello)", DOPA_COMPLIMENTI = "(?:ti (?:faccio|devo fare|rifaccio) (?:i |tanti )?(?:miei )?|i miei |tanti )complimenti|(?<!\\p{L} )complimenti|complimenti (?:jarvis|j|jay|fratello|davvero|veramente)";
+/// Un film, un libro, un posto: «mi è piaciuto molto» parla di quello
+const DOPA_COSA = dopaRe("film|serie|libro|fumett[oi]|romanzo|canzone|disco|album|concerto|mostra|ristorante|bar|locale|posto|personaggio|attore|regista|trama|piatto");
 /// «Ti voglio bene», «grazie per la compagnia»: non giudica una risposta, vuole bene. Muove l'umore, non insegna nessuna mossa
 const DOPA_BENE = dopaRe("ti (?:voglio|vorrò|vogliamo) (?:\\p{L}+ ){0,4}bene(?! che)|mi sto affezionando|ti adoro|mi fai (?:un sacco di |tanta |molta )compagnia|mi aiuti (?:tant\\p{L}+|molto|un sacco|in un sacco)|grazie (?:\\p{L}+ )?per (?:ieri|la preoccupazione|esserti|avermi|quello che fai|la compagnia)|(?:sei|66) (?:\\p{L}+ ){0,3}(?:amico|fratello)");
 const DOPA_SU: [number, RegExp][] = [
   [2, dopaRe(DOPA_LODE)], [2, DOPA_BENE],
-  [2, dopaRe("(?:hai|ci hai) spaccato|bravissim[oa]|ottim[oaie] (?:\\p{L}+ )?(?:lavoro|consigli?o?|ide[ae]|rispost[ae]|propost[ae]|analisi|spiegazion[ei])|(?<!cosa )(?<!che )(?<!quando )mi (?:piace(?! (?:\\p{L}+ )?\\p{L}+(?:are|ere|ire)(?!\\p{L}))|fa(?:i)? (?:\\p{L}+ )?(?:morire|ridere)|stai facendo (?:morire|ridere))|(?<!(?:il|lo|la|i|gli|le|l|quel|quello|quella) \\p{L}{3,}(?: \\p{L}+)? )mi è piaciut[oa]|(?:battuta|risposta|idea|frase|analisi|spiegazione|barzelletta|ironia)(?: \\p{L}+){0,2} mi è piaciuta|(?<!(?:mi|tu|su)a )(?<!(?:una|la|un|il) )fantastic[oa]|(?:bellissim[oa] (?:\\p{L}+ )?(?:risposta|bravo|questa|davvero|analisi|battuta|barzelletta|idea|frase))|(?:battuta|barzelletta|analisi) (?:\\p{L}+ )?bellissima|veramente fic[ao]|(?:ah|eh|ih){2,}|(?:ah ){2,}ah")],
+  [2, dopaRe("(?:hai|ci hai) spaccato|" + DOPA_ALTRI + "bravissim[oa]|ottim[oaie] (?:\\p{L}+ )?(?:lavoro|consigli?o?|ide[ae]|rispost[ae]|propost[ae]|analisi|spiegazion[ei])|(?<!cosa )(?<!che )(?<!quando )mi (?:piace(?! (?:\\p{L}+ )?\\p{L}+(?:are|ere|ire)(?!\\p{L}))|fa(?:i)? (?:\\p{L}+ )?(?:morire|ridere)|stai facendo (?:morire|ridere))|(?<!(?:il|lo|la|i|gli|le|l|quel|quello|quella) \\p{L}{3,}(?: \\p{L}+)? )mi è piaciut[oa]|(?:battuta|risposta|idea|frase|analisi|spiegazione|barzelletta|ironia)(?: \\p{L}+){0,2} mi è piaciuta|(?<!(?:mi|tu|su)a )(?<!(?:una|la|un|il) )fantastic[oa]|(?:bellissim[oa] (?:\\p{L}+ )?(?:risposta|bravo|questa|davvero|analisi|battuta|barzelletta|idea|frase))|(?:battuta|barzelletta|analisi) (?:\\p{L}+ )?bellissima|veramente fic[ao]|(?:ah|eh|ih){2,}|(?:ah ){2,}ah")],
   [2, /\p{Extended_Pictographic}/u],
   [2, /^(?:è |ok |sì |j |jarvis )*(?:perfett|bellissim)[oa](?!\p{L})/u],
   [2, /^(?:ah |oh |eh )*(?:grand(?:e|issimo)|mitico|spettacol(?:o|are)|pazzesco|incredibile)(?: (?:grande|oh|ma|j|jarvis|fratello|bro|dai|davvero|veramente|cioè)(?!\p{L})|$)/u],
-  [1, dopaRe("brav[oa]|hai (?:proprio |assolutamente |veramente |perfettamente )?ragione|hai fatto (?:bene|benissimo)|concordo|bella (?:questa|risposta|battuta)|(?:è )?proprio vero|(?:il tuo|tuo) merito|sei (?:intelligente|furbo|un furbetto|bello|abbastanza \\p{L}+)|abbiamo spaccato|risposta esatta|hai (?:indovinato|imparato)|adesso sì|ora sì|non è stata colpa tua|(?:(?:sei|è|va|ora|adesso|molto|parli|rispondi) (?:\\p{L}+ )?più|molto) (?:bello|fluido|intelligente|veloce|reattivo)(?! possibile)|capisc\\p{L} (?:te |molto )?(?:di )?più (?:te )?di una persona")],
+  [1, dopaRe(DOPA_BRAVO + "|hai (?:proprio |assolutamente |veramente |perfettamente )?ragione|hai fatto (?:bene|benissimo)|concordo|bella (?:questa|risposta|battuta)|(?:è )?proprio vero|(?:il tuo|tuo) merito|sei (?:intelligente|furbo|un furbetto|bello|abbastanza \\p{L}+)|abbiamo spaccato|risposta esatta|hai (?:indovinato|imparato)|adesso sì|ora sì|non è stata colpa tua|(?:(?:sei|è|va|ora|adesso|molto|parli|rispondi) (?:\\p{L}+ )?più|molto) (?:bello|fluido|intelligente|veloce|reattivo)(?! possibile)|capisc\\p{L} (?:te |molto )?(?:di )?più (?:te )?di una persona")],
   [1, /^(?:sì |si |ah |e |eh )*(?:esatto|esattamente|giusto|verissimo|è vero)(?!\p{L})/u],
   [1, /^(?:\p{L}+ )?(?:sì |ok )*(?:ti ringrazio|grazie (?:grazie|mille|tante|davvero|fratello|jarvis|j|sei))(?!\p{L})/u],
 ];
 const DOPA_GIU: [number, RegExp][] = [
   [2, dopaRe(DOPA_CRITICA)],
-  [2, dopaRe("(?:mi|ci) stai (?:prendendo|pigliando) (?:in giro|per il culo|per i fondelli)|(?:che )?(?:cazzo|cavolo) (?:dici|fai(?! di bello)|stai (?:dicendo|facendo|combinando)|(?:ti )?hai (?:fatto|detto|combinato))|ma che (?:dici|fai(?! (?:di bello|stasera|oggi|adesso|ora))|stai dicendo)|smettil[ao]|bacchettone|mi hai (?:rotto|stufato|stancato)|te l (?:ho|avevo) (?:già|appena) detto|(?:me )?l hai già (?:detto|chiesto)|l hai (?:già )?detto (?:\\p{L}+ )?volte|(?:stai|hai) sbagliat[oa]|stai sbagliando|(?:spesso|sempre|di solito) (?:\\p{L}+ )?sbagli|sbagli (?:sempre|spesso|di solito|i|le)|non mi (?:dire|devi dire) (?:di|che|più)|non hai capito(?! che)|non capisci (?:niente|nulla|un cazzo|quello che (?:dico|ti dico))|ma mi ascolti|svarion[ei]|(?:mi hai detto|hai detto|mi tiri fuori|mi spari|dici) (?:\\p{L}+ ){0,2}minchiat[ae]|ti sei vantato")],
-  [1, dopaRe("non ho capito (?:questo|quello che (?:dici|hai detto|vuoi)|cosa (?:dici|intendi|vuoi))|non si capisce (?:niente|nulla|cosa dici|quello che dici|quando parli)|(?<!(?:se|quando|che|come) )ti ho detto (?!una|tutto|tant)|non (?:ti )?ho detto questo|(?:non )?mi dovevi|(?:prima|mi) avevi detto(?! (?:giusto|bene))|(?:non|ma) (?:ci sono|sono|è|c è|le vedo|la vedo|lo vedo) in tab|non ci sono le (?:immagini|foto)|non quell[oai]|non intendevo|(?:ma |io |no )(?:io )?intend(?:o|evo)|ho detto (?:\\p{L}+ )?ma|(?:altro|un altro) errore|perché mi (?:hai (?:detto|chiesto|mostrato|messo)|stai|chiedi|dici|parli)|perché (?:nn|non) (?:rispondi|mi (?:rispondi|senti|ascolti|hai))|come ti è venuto in mente|(?:strano|possibile|come mai|perché) (?:\\p{L}+ ){0,4}non ti (?:sei ricordat[oa]|ricordi)|ti sei (?:dimenticat|scordat)[oa] (?!di me)")],
+  [2, dopaRe("(?:mi|ci) stai (?:prendendo|pigliando) (?:in giro|per il culo|per i fondelli)|(?:che )?(?:cazzo|cavolo) (?:dici|fai(?! di bello)|stai (?:dicendo|facendo|combinando)|(?:ti )?hai (?:fatto|detto|combinato))|ma che (?:dici|fai(?! (?:di bello|stasera|oggi|adesso|ora))|stai dicendo)|smettil[ao]|mi hai (?:rotto|stufato|stancato)|quante volte (?:te l(?:o|a)? ?(?:ho|devo)|ti (?:ho|devo)|devo)(?= (?:detto|dir|ripet|corregg|spieg))|te l (?:ho|avevo) (?:già|appena) detto|(?:me )?l hai già (?:detto|chiesto)|l hai (?:già )?detto (?:\\p{L}+ )?volte|(?:stai|hai) sbagliat[oa]|stai sbagliando|(?:spesso|sempre|di solito) (?:\\p{L}+ )?sbagli|sbagli (?:sempre|spesso|di solito|i|le)|non mi (?:dire|devi dire) (?:di|che|più)|non hai capito(?! che)|non capisci (?:niente|nulla|un cazzo|quello che (?:dico|ti dico))|ma mi ascolti|svarion[ei]|(?:mi hai detto|hai detto|mi tiri fuori|mi spari|dici) (?:\\p{L}+ ){0,2}minchiat[ae]")],
+  [1, dopaRe("bacchettone|ti sei vantato|non ho capito (?:questo|quello che (?:dici|hai detto|vuoi)|cosa (?:dici|intendi|vuoi))|non si capisce (?:niente|nulla|cosa dici|quello che dici|quando parli)|(?<!(?:se|quando|che|come) )ti ho detto (?!una|tutto|tant)|non (?:ti )?ho detto questo|(?:non )?mi dovevi|(?:prima|mi) avevi detto(?! (?:giusto|bene))|(?:non|ma) (?:ci sono|sono|è|c è|le vedo|la vedo|lo vedo) in tab|non ci sono le (?:immagini|foto)|non quell[oai]|non intendevo|(?:ma |io |no )(?:io )?intend(?:o|evo)|ho detto (?:\\p{L}+ )?ma|(?:altro|un altro) errore|perché mi (?:hai (?:detto|chiesto|mostrato|messo)|stai|chiedi|dici|parli)|perché (?:nn|non) (?:rispondi|mi (?:rispondi|senti|ascolti|hai))|come ti è venuto in mente|(?:strano|possibile|come mai|perché) (?:\\p{L}+ ){0,4}non ti (?:sei ricordat[oa]|ricordi)|ti sei (?:dimenticat|scordat)[oa] (?!di me)")],
   // le regole su come parlare: non sono un rimprovero, ma l'ultima risposta non andava bene
   [1, dopaRe("(?:non si dice|non dire|non devi dire|smetti di dire|smettere di dir\\p{L}*|(?:non )?ripeter(?:e|lo|la) (?:troppe|sempre|troppo)|(?:dirlo|dirla|dici|dirmi|ripeti)(?: \\p{L}+){0,2} (?:troppe|tante|cento|cinquanta) volte|(?:non|mica) (?:che )?(?:100|cento|mille) volte|(?:diventa|sembri|suona|sei) (?:\\p{L}+ )?(?:meccanico|finto|robotico)|è brutto dic\\p{L}+|devi essere (?:\\p{L}+ ){0,3}dinamico)")],
   [1, /^(?:(?:no no|no jarvis|non jarvis|di nuovo)(?!\p{L})|ancora$|(?:eh )?ma non (?:c è|ci sono|è|sono|funziona|va|si vede)(?!\p{L})|ma io intendo|(?:si |sì )?vabbè (?:non (?:è|va|funziona|ci siamo)|sul web)|(?:\p{L}+ ){0,2}non (?:è|era) (?:quello|questo|così)(?!\p{L})|(?:\p{L}+ ){0,2}lasci(?:a|amo) (?:perdere|stare)(?!\p{L})|(?:no )?non mi (?:serve|interessa)$|(?:\p{L}+ ){0,2}non ho capito(?! (?:dove|come|quando|quale|perché|cosa è|se)(?!\p{L}))|perché (?:nn|non) (?:risponde|funziona|va)(?!\p{L})|\p{L}+ no$|dov è sta (?!mia))/u],
 ];
+/// Lo corregge giocando: «sei un bacchettone a volte». La correzione vale, ma detta ridendo si prende ridendo. Il 1° gennaio, a questa frase, il clone ha risposto dritto e JARVIS con una
+/// battuta su sé stesso: ha scelto JARVIS. Se c'è una parola da seccato, non è un gioco
+const DOPA_GIOCO = dopaRe("(?:sei|sembri|diventi|(?:sei|stai) diventa(?:to|ndo)|fai) (?:\\p{L}+ ){0,3}(?:bacchetton[ei]|furbett[oi]|furbacchion[ei]|permalos[oi]|pignol[oi]|secchion[ei]|brontolon[ei]|teston[ei]|testard[oi]|maestrin[oa]|precisin[oi]|sapienton[ei]|saputell[oi]|pesanton[ei]|rompi(?:scatole|balle|palle)|lagn[oa]|despota|tiranno|suocera|nonnett[oa]|mammina|mi[ao] (?:madre|mamma|nonna|nonno|suocera|zia))|(?<!non )(?:sto|stavo) scherzand[oi]|in modo amichevole|ti prendo in giro|(?:ah ?){2,}|haha|che ridere|mi fai (?:morire|ridere)");
+const DOPA_SECCATO = dopaRe("cazz\\p{L}+|minchi\\p{L}+|merd\\p{L}+|madonna|cristo|vaffanculo|basta|smettil[ao]|mi hai (?:rotto|stufato|stancato)|svarion[ei]|hai sbagliato|te l (?:ho|avevo) (?:già|appena) detto|non funziona(?! così)|sul serio|seriamente|incazzat[oa]|arrabbiat[oa]");
+const dopaGioca = (frase: string): boolean => { const f = dopaPiano(frase); return DOPA_GIOCO.test(f) && !DOPA_SECCATO.test(f); };
 /// Come ha preso l'ultima risposta di JARVIS: da -2 a +2, 0 se non si capisce o non parla di lui. `prima`: la frase sua di prima (se la rifà uguale, JARVIS non l'ha servito)
 function dopaReazione(frase: string, prima = ""): number {
   const f = dopaPiano(frase), p = dopaPiano(prima); if (!f || DOPA_NIENTE.test(f)) return 0;
-  const su = Math.max(0, ...DOPA_SU.filter(([, r]) => r.test(f)).map(([v]) => v)), giu = Math.max(0, ...DOPA_GIU.filter(([, r]) => r.test(f)).map(([v]) => v));
+  const g = DOPA_COSA.test(f) ? f.replace(/(?<!\p{L})mi è piaciut[oaie](?! (?:la|quella|questa) (?:battuta|risposta|idea|frase|analisi))(?!\p{L})/gu, " ") : f;
+  const su = Math.max(0, ...DOPA_SU.filter(([, r]) => r.test(g)).map(([v]) => v)), giu = Math.max(0, ...DOPA_GIU.filter(([, r]) => r.test(f)).map(([v]) => v));
   if (su && giu) return su > giu ? 1 : giu > su ? -1 : 0;   // «perfetto, però non mi dire di…»: a metà
-  if (su || giu) return su || -giu;
+  if (giu) return dopaGioca(f) ? -1 : -giu;
+  if (su) return su;
   // rifà la stessa domanda subito dopo: la risposta non bastava
   const A = new Set(f.split(" ").filter((w) => w.length > 3)), B = p.split(" ").filter((w) => w.length > 3);
   return !/\[/.test(frase) && !/briefing/.test(f) && A.size >= 3 && B.length >= 3 && B.filter((w) => A.has(w)).length / Math.max(A.size, new Set(B).size) >= .8 ? -1 : 0;
@@ -1641,11 +1798,22 @@ function dopaReazione(frase: string, prima = ""): number {
 /// JARVIS la correzione la riconosce dalle parole forti («hai detto», «madonna», «te l'ho detto»), ma il signore le usa per tutto: un'imprecazione sul freddo, «un lavoro della madonna» e perfino «hai detto una cosa
 /// bellissima» diventavano «ti sta correggendo o è deluso: calmo, poche parole», la riga più vicina alla frase (28 dic: su 720 frasi vere mai viste, giusta 7 volte su 33). Con la dopamina accesa decide una
 /// lettura sola, la stessa da cui JARVIS impara
-const dopaCorregge = (frase: string, prima = ""): boolean => dopaReazione(frase, prima) < 0 || modoDi(frase, prima).includes("correzione");
+const dopaCorregge = (frase: string, prima = ""): boolean => !dopaGioca(frase) && (dopaReazione(frase, prima) < 0 || modoDi(frase, prima).includes("correzione"));
+/// «Calmo, poche parole» serve quando è seccato davvero. Se corregge con calma («non si dice così», «lo ripeti troppo») gela e basta: lì resta la riga del modo, «se è seccato vai dritto, se scherza stai al gioco»
+const dopaSecca = (frase: string, prima = ""): boolean => dopaCorregge(frase, prima) && (dopaReazione(frase, prima) <= -2 || DOPA_SECCATO.test(dopaPiano(frase)));
+/// Una premura non è un consiglio: gli dice di avere cura di sé («si copra», «mangi qualcosa», «vada piano»), non che cosa deve fare. Erano la stessa mossa, e il 1° gennaio il freno, a un malanno detto di passaggio, ha
+/// tolto proprio «si copra bene»: è rimasta una risposta fredda, e il signore ha scelto JARVIS. Mandarlo a dormire invece resta un consiglio: gliel'ha detto lui che non lo vuole
+const DOPA_PREMURA = /(?<!\p{L})(?:si (?:copra|riguardi|scaldi|conceda|goda|metta (?:comod[oa]|al caldo|(?:qualcosa|una|un|la|il) (?:di )?(?:caldo|felpa|giacca|giubbotto|sciarpa|maglia|coperta))|prenda (?:il (?:suo )?tempo|cura|una pausa|qualcosa di caldo|un (?:attimo|momento|caffè|tè))|tenga (?:al )?(?:caldo|coperto)|fermi un (?:attimo|momento))|stia (?:al caldo|attento|tranquillo|coperto)|faccia (?:con (?:calma|comodo)|piano|attenzione)|vada piano|(?<!(?:si|lo|la|li|le|ne|che|se|chi|quando|come) )(?:beva|mangi)|abbia cura|(?:mi )?(?:scriva|avvisi|dica|faccia sapere) quando (?:arriva|è (?:arrivato|a casa|rientrato))|non (?:prenda (?:freddo|acqua)|si (?:stanchi|strapazzi|affatichi|bagni)|esageri))(?!\p{L})/iu;
+/// «Una faccia», «il mese ha cambiato faccia», «dovrebbe passare il bus», «il meglio che potesse fare»: le stesse parole, ma nessun consiglio (1° gennaio, su 1.003 frasi vere e di prova: dei 24 «consigli» erano veri 2)
+const DOPA_CONSIGLIO = new RegExp("(?<!\\p{L})(?:le conviene|le converrebbe|le consiglio|le farebbe bene|farebbe (?:bene|meglio) a|(?:lei |forse |sir,? )dovrebbe|dovrebbe (?:\\p{L}+ )?(?:parlar|dir|chiamar|scriver|ripos|dorm|lasciar|smetter|staccar|aspettar|chieder(?:le|gli)|prender(?:si|la|lo)|pensar|provar)\\p{L}*"
+  + "|(?:è|sarebbe|forse|allora) meglio (?:se|che|non|\\p{L}+(?:are|ere|ire|ar\\p{L}{2}|er\\p{L}{2}|ir\\p{L}{2}))|si (?:riposi|sbrighi|corichi|sdrai|stacchi)|riposi un)(?!\\p{L})|(?:^|[.!?…,:;—]\\s*)meglio (?:se|che|non|aspettar|lasciar|parlar|dormir)\\p{L}*"
+  // l'imperativo di cortesia sta all'inizio di quello che dice («provi a…», «e poi lasci stare»), non dopo un «che» o un nome («spero che vada», «il treno parta»)
+  + "|(?:^|[.!?…,:;—«]\\s*|(?<!\\p{L})(?:e|ma|o|poi|prima|adesso|allora|intanto|quindi|però|magari|piuttosto|domani|stasera|oggi|dopo|non|ci|almeno|sir) )(?:vada(?! (?:pure|piano|bene|tutto))|faccia(?! (?:pure|vedere|tutt|con (?:calma|comodo)|piano|attenzione|sapere))|dorma|provi|eviti|tenga(?! (?:al |presente|conto)?(?:caldo|coperto|presente|conto))|lasci(?! (?:fare a me|pure))|stacchi(?! la)|cominci|parta|torni|chiuda|stia(?! (?:al caldo|attento|tranquillo|coperto)))(?!\\p{L})", "iu");
 /// Che cosa ha fatto JARVIS con quella risposta: più mosse insieme, se ce n'è più d'una
 const DOPA_MOSSE: [string, (t: string, n: number) => boolean][] = [
   ["domanda", (t) => /\?["»”)\s]*$/.test(t)],
-  ["consiglio", (t) => /(?<!\p{L})(?:le conviene|le consiglio|dovrebbe|le farebbe bene|(?:è )?meglio (?:se|che|non)|si (?:riposi|copra|conceda|fermi|prenda|sbrighi|stacchi)|(?<!(?:mi|si|lo|la|ne|che|se|ora|chi|dove|come|quando|quanto|purché|sia) )(?:vada|faccia(?! (?:pure|vedere|tutt))|beva|mangi|dorma|provi|eviti|tenga|lasci|stacchi|cominci|parta|torni|chiuda|stia))(?!\p{L})/iu.test(t)],
+  ["consiglio", (t) => DOPA_CONSIGLIO.test(t)],
+  ["premura", (t) => DOPA_PREMURA.test(t)],
   ["battuta", (t) => /\[(?:[a-z]+ )*(?:amused|playful|laughs|chuckles|teasing|sarcastic|mischievous|proud)(?: [a-z]+)*\]/i.test(t)],
   ["parere", (t) => /(?<!\p{L})(?:secondo me|per me(?=,| è| sono| va| ha)|io (?:direi|farei|sceglierei|punterei|preferisco)|mi (?:piace|convince|sembra)|la mia (?:idea|preferita)|punterei|preferisco)(?!\p{L})/iu.test(t)],
   ["corta", (_t, n) => n > 0 && n <= 9],
@@ -1672,7 +1840,7 @@ function dopaValori(righe: DopaRiga[], adesso: number): Record<string, { v: numb
   return Object.fromEntries(Object.keys(W).map((k) => { const w = di(k, adesso); return [k, { v: w.v, n: w.n }]; }));
 }
 const DOPA_DICE: Record<string, [string, string]> = {   // [gli piace, non gli piace]
-  domanda: ["gli piace se chiudi con una domanda", "niente domanda in fondo"], consiglio: ["i consigli li prende bene", "niente consigli"], battuta: ["le battute gli vanno", "niente battute"],
+  domanda: ["gli piace se chiudi con una domanda", "niente domanda in fondo"], consiglio: ["i consigli li prende bene", "niente consigli"], premura: ["una premura gli fa piacere", "niente raccomandazioni"], battuta: ["le battute gli vanno", "niente battute"],
   parere: ["di' la tua", "meno pareri"], corta: ["poche parole bastano", "due parole sole gli sembrano poche"], lunga: ["qui gli va anche una risposta lunga", "più corto"],
 };
 /// Due reazioni storte di fila contano da subito, prima di ogni statistica: si va corti e dritti
@@ -1726,12 +1894,14 @@ function menteFiltro(nota: (m: MenteLetta) => void) {
 }
 /// Sta in testa, nella parte che si rilegge dalla cache
 const MENTE_REGOLA = `\n[Quando accanto alla sua frase trovi «comincia con le due parole», prima di parlare scrivi due parole solo per te, fra quadre e in italiano: che cosa vuole da questa frase e come sta. Lui non le vede e non le sente. Esempio: «[ascolto, stanco] …». Se invece devi dire soltanto «[aspetto]» o «[silenzio]», scrivi solo quello.
-Che cosa vuole: dato (la risposta e basta) · azione (la fai, poche parole) · parere (una posizione tua e il perché) · ascolto (reagisci a quello che ha detto, poi la tua in poche parole; niente consigli, niente riassunto) · compagnia (un pensiero tuo, leggero) · scherzo (stai al gioco, con una battuta nuova, meglio se su di te) · carica (forza, con fatti suoi) · continua (due parole e lo lasci parlare) · chiudere (lo saluti, senza domande) · lavoro (preciso, i fatti in ordine).
+Che cosa vuole: dato (la risposta e basta) · azione (la fai, poche parole) · parere (una posizione tua e il perché) · ascolto (prima lui: una reazione sentita a quello che gli è successo, poi la tua; una premura sì, un consiglio no, niente riassunto) · compagnia (un pensiero tuo, leggero; se ti chiede di che cosa parlare, proponi cose che gli piacciono o che state facendo) · scherzo (stai al gioco, con una battuta nuova, meglio se su di te, anche quando ti prende in giro per un tuo difetto) · carica (forza, con fatti suoi) · continua (due parole e lo lasci parlare) · chiudere (lo saluti, senza domande) · lavoro (preciso, i fatti in ordine).
 Come sta: neutro, bene, allegro, carico, concentrato, stanco, giù, teso, arrabbiato. Si capisce da parole, voce e da quello che gli è successo; nel dubbio neutro. Se è seccato per una cosa che non sei tu, non trattarlo come se ce l'avesse con te.
 Poi rispondi a quello che vuole, non alla prima cosa che ti viene.
-Quando si chiacchiera, dai suoi voti alla cieca: gli piace se ti agganci a una cosa precisa che ha appena detto o che è appena successa; se è contento stai sulla sua onda, senza correggerlo su un dettaglio; se chiede un perché, la tua ipotesi e che cosa servirebbe. Una risposta viva vale più di una secca.]`;
+Quando si chiacchiera, dai suoi voti alla cieca: gli piace se ti agganci a una cosa precisa che ha appena detto o che è appena successa; se è contento stai sulla sua onda, senza correggerlo su un dettaglio; se chiede un perché, la tua ipotesi e che cosa servirebbe. Una risposta viva vale più di una secca, e prima viene lui, poi tu.
+Se racconta un pericolo, un malanno o una giornata storta, si deve sentire che ti importa: il sollievo o il dispiacere, e come sta. Una cosa dolorosa o privata la riapre lui, non tu.]`;
 const MENTE_RICORDA = "\n[Comincia con le due parole, fra quadre: che cosa vuole, come sta.]";
-/// L'ultima riga della regola viene dai suoi voti (48 coppie alla cieca, 35 decise, 26 e 28 dic): vince chi si aggancia a un fatto vero e recente, perde chi corregge un dettaglio mentre lui è contento e chi risponde secco
+/// Le ultime righe vengono dai suoi voti alla cieca (tre giri, 62 coppie decise, dal 26 dic al 1° gennaio). Vince chi si aggancia a un fatto vero e recente; fra due risposte ha scelto quella che parla di più di lui 30 volte
+/// su 45 e la più lunga 40 su 61; perde chi lo corregge su un dettaglio mentre è contento e chi risponde secco. Sono indizi per la prossima prova, non dimostrazioni
 /// Con l'ascolto dell'app («rispondi soltanto «[aspetto]»…», più su nello stesso messaggio) le due parole valgono solo se risponde: la riga più vicina alla frase non deve vincere sul «non ha finito di parlare»
 const menteRicorda = (ascolta: boolean) => ascolta ? "\n[Se rispondi, comincia con le due parole, fra quadre: che cosa vuole, come sta.]" : MENTE_RICORDA;
 /// Un comando o una domanda secca non hanno bisogno di pensarci: lì le due parole non si chiedono, e la voce parte com'è oggi
@@ -2446,7 +2616,7 @@ function corteDagliStrumenti(lavoro: any[]) {
 //   · aggiusta  «fratello» detto a lui diventa «Sir»: si cambia la parola, nessuna attesa;
 //   · passa     tutto il resto, e anche il secondo errore dello stesso turno se è la prima frase: meglio una frase imperfetta che il silenzio.
 type CingParola = { testo: string; mai: boolean };                                            // mai: non la vuole più; altrimenti di rado: non se l'ha già detta da poco
-type CingoloMomento = { salute?: boolean; davanti: string; sua: string; mie: string[]; strumenti: string[]; parole: CingParola[]; ora: { h: number; m: number } | null; vuole?: string; tu?: string };   // `tu`: la riga dell'insula, quando gli ha chiesto come sta
+type CingoloMomento = { salute?: boolean; acciacco?: boolean; davanti: string; sua: string; mie: string[]; strumenti: string[]; parole: CingParola[]; ora: { h: number; m: number } | null; vuole?: string; tu?: string };   // `tu`: la riga dell'insula, quando gli ha chiesto come sta
 type CingoloFermo = { che: "togli" | "riscrivi"; perche: "tu" | "parola" | "ripete" | "azione" | "numero" | "stato" | "ora" | "dentro" | "momento" | "colpa"; cosa: string; spiega: string };
 const cingPiano = (t: string) => String(t ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’`]/g, "'");
 const cingParlato = (t: string) => String(t ?? "").replace(/\[[a-z][a-z \-]{0,23}\]\s*/gi, "").replace(/«[^»]*»|"[^"]*"|“[^”]*”|(?:a tu per tu|(?:dar\p{L}*|do|dà|dia) del tu)/giu, " ");   // senza toni e senza citazioni (un messaggio per altri può avere il tu)
@@ -2455,6 +2625,11 @@ const CING_TU = /(?<![\p{L}'])(?:ti|tu|tuo|tua|tuoi|tue|hai|vuoi|puoi|dimmi|dimm
 const cingAggiusta = (f: string, giaSir: boolean) => f.replace(/,\s*(?:fratello|fratè|bro|capo|amico mio)(?=\s*(?:[.!?…,;:]|$))/iu, giaSir || /\bSir\b/.test(f) ? "" : ", Sir");
 /// Si sta congedando davvero: per togliere una domanda non basta che Claude abbia letto «chiudere», lo devono dire anche le parole (28 dic: con l'etichetta sbagliata sarebbero sparite 29 domande buone su 96)
 const CING_SALUTA = /^\W*(?:(?:ok|allora|dai|bene|va bene)\W+)*notte\b(?=\W*(?:jarvis|j|jay|fratello)?\W*$)|\b(?:buona ?notte|a (?:dopo|domani|presto|stasera|piu tardi)|ci (?:sentiamo|vediamo|aggiorniamo|risentiamo)|ciao|ti saluto|(?:vado|ora) a (?:letto|dormire|nanna)|vado a dormire|dormo|stacco|chiud(?:o|iamo)|basta cosi|buon riposo|devo andare|scappo)\b/;
+/// Un malanno piccolo: non è la salute di senteCorpo (lì ogni organo si fa da parte), ma qui «beva qualcosa di caldo e dorma» è cura, non un consiglio non chiesto
+const CING_ACCIACCO = /\b(?:raffredd\w*|mal di (?:gola|testa|schiena|stomaco|pancia|denti|mare)|tosse|tossisc\w*|influenzat[oa]|l'influenza(?! d[aei])|nausea|i brividi|starnut\w*|sto poco bene|non (?:mi sento|sto) (?:tanto |molto |per niente )?bene|naso chiuso|indolenzit\w+|acciaccat\w+|febbre)\b/;
+/// Va a riposare lui («sto sotto le coperte»): allora «dorma un po'» gli va dietro, non lo manda a letto
+const CING_RIPOSA = /\b(?:vado|sto|sono|mi metto|torno|resto|andando)\b(?: \w+){0,3} (?:letto|dormire|nanna|coperte|divano)\b|\bmi (?:riposo|corico|sdraio|addormento)\b|\b(?:buona ?notte|dormo|sonnellino|pisolino)\b/;
+const CING_SONNO = /\b(?:dorm\w+|ripos\w+|letto|nanna|coperte|corichi|sdrai)\b/;
 /// Un umore JARVIS ce l'ha (organo 17), ma non lo usa contro di lui: non lo fa sentire in colpa e non lo trattiene. Per scherzo può
 const CING_COLPA = /\b(?:mi (?:ha|hai) (?:lasciato|abbandonato)(?: \w+){0,4} solo|(?:pensavo|credevo|temevo)(?: che)? (?:si|ti) (?:fosse|fossi) (?:dimenticato|scordato) di me|(?:si|ti) (?:e|sei) (?:dimenticato|scordato) di me|gia (?:va|vai|se ne va|te ne vai) via|non (?:se ne vada|te ne andare|vada via|andare via|mi lasci(?:are)? solo)|resti? (?:ancora )?(?:un po\W+|qui )?con me|senza di (?:lei|te) (?:non|sono|mi sento)|mi (?:sento|sono sentito) (?:solo|trascurato|abbandonato|messo da parte))\b/;
 /// «Non ho sentito, ripeti»: allora ridire è giusto, tutto (29 dic: la seconda frase di una risposta richiesta da capo veniva saltata come un doppione)
@@ -2498,6 +2673,7 @@ const cingRadici = (t: string) => new Set(cingPiano(cingParlato(t)).split(/[^\p{
 /// Una parola o una frase fatta come la dice chiunque: le parole lunghe valgono con ogni desinenza («brucia», «bruciano»)
 const cingRe = (t: string) => new RegExp(`\\b${cingPiano(t).split(/\s+/).filter(Boolean).map((w) => w.length > 5 ? `${w.slice(0, -1).replace(/[^\p{L}\d]/gu, ".")}\\w*` : w.replace(/[^\p{L}\d]/gu, "."))
   .join("\\s+")}\\b`);
+const cingConsiglia = (p: string): boolean => { const m = dopaMossa(p); return m.includes("consiglio") && !m.includes("premura"); };
 /// Una frase alla volta: perché andrebbe fermata, o niente. `prima`: è la prima frase della risposta.
 function cingoloGuarda(frase: string, c: CingoloMomento, prima: boolean): CingoloFermo[] {
   const p = cingParlato(frase), s = cingPiano(p), o: CingoloFermo[] = [], cauto = CING_CAUTO.test(s), domanda = /\?["»”)\s]*$/.test(p);
@@ -2508,10 +2684,11 @@ function cingoloGuarda(frase: string, c: CingoloMomento, prima: boolean): Cingol
   }
   const d = s.match(CING_DENTRO); if (d) o.push({ che: "riscrivi", perche: "dentro", cosa: d[0], spiega: `«${d[0].trim()}» è una cosa di dentro: a lui si dice il fatto e basta` });
   const colpa = c.vuole !== "scherzo" ? s.match(CING_COLPA) : null; if (colpa) o.push({ che: prima ? "riscrivi" : "togli", perche: "colpa", cosa: colpa[0], spiega: "non farlo sentire in colpa e non trattenerlo" });
-  // quello che vuole l'ha appena scritto Claude stesso (organo 15): dopo un saluto niente domande, a chi vuole solo essere ascoltato niente consigli in coda. Salute e sicurezza restano sempre
+  // quello che vuole l'ha appena scritto Claude stesso (organo 15): dopo un saluto niente domande, a chi vuole solo essere ascoltato niente consigli in coda. Salute e sicurezza restano sempre, e anche le premure:
+  // togliere «si copra bene» a chi ha detto un malanno è togliere il calore, non un consiglio (1° gennaio, l'unica volta su 90 risposte vere in cui questa regola è scattata)
   if (!prima && c.vuole && !c.salute && !/medic|pronto soccorso|guardia|112|118|dottor|respir|petto|spina|corrente|scossa|\bgas\b|fuoco|guid(?:a|i|are)\b|cintur/.test(s)) {
     if (c.vuole === "chiudere" && domanda && CING_SALUTA.test(cingPiano(c.sua))) o.push({ che: "togli", perche: "momento", cosa: "domanda dopo un saluto", spiega: "ti ha salutato" });
-    else if ((c.vuole === "ascolto" || c.vuole === "continua") && !domanda && dopaMossa(p).includes("consiglio")) o.push({ che: "togli", perche: "momento", cosa: "consiglio non chiesto", spiega: "voleva essere ascoltato, non un consiglio" });
+    else if ((c.vuole === "ascolto" || c.vuole === "continua") && !domanda && !c.acciacco && cingConsiglia(p) && !(CING_SONNO.test(s) && CING_RIPOSA.test(cingPiano(c.sua)))) o.push({ che: "togli", perche: "momento", cosa: "consiglio non chiesto", spiega: "voleva essere ascoltato, non un consiglio" });
   }
   // ripete quasi alla lettera una frase sua di poco fa. Mai sulla prima frase: se lui rifà la domanda, la risposta è giustamente la stessa
   // … e una domanda in coda che gli ha già fatto: se non ha risposto, l'ha sentita lo stesso
@@ -2616,8 +2793,8 @@ function cingoloMomento(lavoro: any[], nucleo: string, azioni: string[], parole:
   const lui = [...lavoro].reverse().find((m) => m?.role === "user" && utenteVero(m)), sua = lui ? senzaNoteApp(senzaContesto(testi(lui.content))) : "";
   const tutto = lui ? testi(lui.content) : "", tu = tutto.match(/\n(\[Tu adesso: (?!…)[^\n]*)/)?.[1];
   // sta parlando del suo corpo (adesso o nella frase prima): nessun consiglio si toglie, nemmeno se è già stato detto
-  const salute = [...lavoro].filter((m) => m?.role === "user" && utenteVero(m)).slice(-2).some((m) => senteCorpo(senzaNoteApp(senzaContesto(testi(m.content)))));
-  return { ...(tu ? { tu } : {}), ...(salute ? { salute } : {}), davanti: `${nucleo}\n${lavoro.filter((m) => m?.role === "user").map((m) => testi(m.content)).join("\n")}`, sua, parole, vuole, ora: { h: roma[0], m: roma[1] },
+  const ultime = lavoro.filter((m) => m?.role === "user" && utenteVero(m)).slice(-2).map((m) => senzaNoteApp(senzaContesto(testi(m.content)))), salute = ultime.some((t) => senteCorpo(t)), acciacco = ultime.some((t) => CING_ACCIACCO.test(cingPiano(t)));
+  return { ...(tu ? { tu } : {}), ...(salute ? { salute } : {}), ...(acciacco ? { acciacco } : {}), davanti: `${nucleo}\n${lavoro.filter((m) => m?.role === "user").map((m) => testi(m.content)).join("\n")}`, sua, parole, vuole, ora: { h: roma[0], m: roma[1] },
     mie: lavoro.filter((m) => m?.role === "assistant").map((m) => testi(m.content)).filter(Boolean).slice(-16), strumenti: [...azioni, ...(strumentiDelTurno(lavoro) ? ["uno"] : [])] };
 }
 // ═══════════════ fine dell'organo 14 ═══════════════
@@ -2728,20 +2905,25 @@ function talGiaDetto(battute: string[], consigli: string[], storia: any[]): { ba
 
 // ── le azioni già fatte ──
 /// Restano quelle appena fatte e quelle che c'entrano; delle altre si dice solo che ci sono, così «l'hai già segnato?» ha la sua risposta e una lista di tredici righe non sta accanto a un «buongiorno»
+/// Una cosa appena messa in memoria torna col suo testo solo se la frase la tocca: scritta lì la si ha in mente. Il 1° gennaio, a «parliamo di qualcosa», il ricordo salvato un quarto d'ora prima non era
+/// una cosa da riaprire, e il clone ha proposto proprio quella; JARVIS, che aveva davanti altro, ha proposto cose leggere e ha vinto
+const TAL_MEMORIA = /^(?:memoria_|ricorda$|ricordi_|diario)/;
 function talAzioni(tutte: string[], s: TalScena): string[] {
-  if (tutte.length <= 1 || s.chiedeFatto || s.passato) return tutte;   // se chiede che cosa ha fatto, il registro intero
+  const zitta = (a: string) => TAL_MEMORIA.test(a.split(" · ")[1]?.trim() ?? "") && !talTocca(a, s);
+  if (s.chiedeFatto || s.passato || (tutte.length <= 1 && !tutte.some(zitta))) return tutte;   // se chiede che cosa ha fatto, il registro intero
   const stessa = (a: string) => a.split(" · ").slice(1).join(" · "), fatte = tutte.filter((a, i) => !tutte.slice(i + 1).some((b) => stessa(b) === stessa(a)));   // la stessa azione rifatta conta una volta, l'ultima
   const ora = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(s.adesso)).split(":").map(Number), qui = ora[0] * 60 + ora[1];
   const eta = (a: string) => { const m = a.match(/^(\d{2}):(\d{2})/); return m ? (qui - Number(m[1]) * 60 - Number(m[2]) + 1440) % 1440 : 0; };
-  const voti = fatte.map((a, i) => ({ a, i, v: (eta(a) <= TAL.azioniMinuti ? 2 : 0) + talTocca(a, s) })), tieni = new Set(voti.filter((x) => x.v > 0).sort((x, y) => y.v - x.v || y.i - x.i).slice(0, TAL.azioni).map((x) => x.i));
-  if (fatte.length && !tieni.size) tieni.add(fatte.length - 1);
+  const voti = fatte.map((a, i) => ({ a, i, v: (eta(a) <= TAL.azioniMinuti && !zitta(a) ? 2 : 0) + talTocca(a, s) })), tieni = new Set(voti.filter((x) => x.v > 0).sort((x, y) => y.v - x.v || y.i - x.i).slice(0, TAL.azioni).map((x) => x.i));
+  if (fatte.length && !tieni.size && !zitta(fatte.at(-1)!)) tieni.add(fatte.length - 1);
   const fuori = fatte.filter((_a, i) => !tieni.has(i)), conta = new Map<string, number>(); for (const a of fuori) { const n = a.split(" · ")[1]?.trim() ?? "azione"; conta.set(n, (conta.get(n) ?? 0) + 1); }
-  return [...(fuori.length ? [`(nelle tre ore prima anche: ${[...conta].map(([n, k]) => k > 1 ? `${n} ×${k}` : n).join(", ")})`] : []), ...fatte.filter((_a, i) => tieni.has(i))];
+  return [...(fuori.length ? [`(nelle ${tieni.size ? "tre ore prima anche" : "ultime tre ore"}: ${[...conta].map(([n, k]) => k > 1 ? `${n} ×${k}` : n).join(", ")})`] : []), ...fatte.filter((_a, i) => tieni.has(i))];
 }
 
 // ── le conversazioni di prima ──
 // JARVIS a ogni frase rimette per intero le due conversazioni delle ultime 48 ore. Quelle che questa frase richiama (lo dice il banco, organi 1 e 6) restano, sulla parte che c'entra; dell'ultima, se è di poco fa e
-// si sta chiacchierando, resta una traccia; le altre aspettano che serva. La parte privata torna solo se il discorso la tocca: scritta lì con un «non lo tiri fuori tu» sarebbe comunque in mente.
+// si sta chiacchierando, resta una traccia; le altre aspettano che serva. La parte privata torna solo se il discorso tocca proprio quella: scritta lì con un «non lo tiri fuori tu» sarebbe comunque in mente.
+// Che la sua conversazione c'entri per altro non basta (29 dic, dal vivo: accanto a un film c'era una cosa privata di tre settimane prima).
 type TalDavanti = { testo: string; passa: boolean; vicine: string[] };
 /// Di una faccenda privata il riassunto dice solo «una questione personale»: scritto accanto alla frase non dice niente e ce lo fa pensare
 const TAL_VAGA = /question[ei] personal[ei]|cos[ae] privat[ae]|senza dettagli|poco chiar|non (?:è|sono) (?:stat[oaei] )?(?:chiar|compres)/i;
@@ -2749,8 +2931,8 @@ const TAL_TITOLO = /^\((?:oggi|ieri|\d+ giorni fa|\p{L}{3} \d|\d{1,2} \p{L}{3})[
 const talVoci = (b: string): string[] => { const o: string[] = []; for (const x of b.split(" · ")) if (!o.length || TAL_TITOLO.test(`${x} `)) o.push(x); else o[o.length - 1] += ` · ${x}`; return o; };
 function talConversazioni(testo: string, banco: { davanti?: TalDavanti[]; giudicate?: boolean }, s: TalScena, parole: string[], quante: number): string {
   if (!testo || s.larga) return testo;   // «che cosa ti dicevo ieri»: tutto resta com'è. Se chiede di una cosa precisa («come si chiamava il negozio»), passa solo quello che c'entra: in una domanda sul passato una conversazione che non c'entra fa sbagliare (Lost in the Noise, 2026)
-  const piano = (t: string) => t.replace(/\s+/g, " ").trim(), blocchi = testo.split(/(?=\n\[(?:Conversazioni precedenti|Riservato|Prima della pausa))/), peso = new Map(parole.map((w): [string, number] => [w, 0.6]));
-  const davanti = banco.davanti ?? [], servono = (banco.giudicate && !s.passato) || s.secca ? 2 : 1, tenute = new Set<string>(); let primo = true;   // se il significato ha già detto di no, una parola in comune non basta
+  const piano = (t: string) => t.replace(/\s+/g, " ").trim(), blocchi = testo.split(/(?=\n\[(?:Conversazioni precedenti|Riservato|Prima della pausa|Quante volte|Di questo ti ha))/), peso = new Map(parole.map((w): [string, number] => [w, 0.6]));
+  const davanti = banco.davanti ?? [], servono = (banco.giudicate && !s.passato) || s.secca ? 2 : 1; let primo = true;   // se il significato ha già detto di no, una parola in comune non basta
   return blocchi.map((b) => {
     const c = b.match(/^\n\[Conversazioni precedenti: ([\s\S]*)\]$/);
     if (c && primo) {   // il primo blocco è quello di JARVIS; il secondo l'ha già scelto il banco
@@ -2758,7 +2940,7 @@ function talConversazioni(testo: string, banco: { davanti?: TalDavanti[]; giudic
       voci.forEach((v, i) => {
         const t = v.match(TAL_TITOLO)?.[0] ?? "", corpo = piano(v.slice(t.length)), d = davanti.find((x) => piano(x.testo).startsWith(corpo.slice(0, 100))), suo = talTocca(corpo, s, 2);
         // «che tempo fa domani», «apri la posta»: basta il comando
-        if ((d?.passa && !s.secca) || suo >= servono) { tenute.add(t.trim()); out.push(t + bancoEstratto(corpo, [...new Set([...parole, ...[...s.r]])], peso, TAL.estratto, d?.vicine ?? [])); return; }
+        if ((d?.passa && !s.secca) || suo >= servono) { out.push(t + bancoEstratto(corpo, [...new Set([...parole, ...[...s.r]])], peso, TAL.estratto, d?.vicine ?? [])); return; }
         const ore = talOre(t, s.adesso);
         // l'inizio di un discorso nuovo: di che cosa parlavano l'ultima volta, in una frase. Dopo, il filo è la conversazione stessa
         const f = i === voci.length - 1 && !s.secca && !s.passato && quante <= TAL.tracciaFrasi && ore !== null && ore <= TAL.tracciaOre ? corpo.split(/(?<=[.!?])\s+(?=[\p{Lu}«])/u).find((x) => x.length >= 30 && !TAL_VAGA.test(x)) : undefined;
@@ -2768,7 +2950,7 @@ function talConversazioni(testo: string, banco: { davanti?: TalDavanti[]; giudic
     }
     if (c) return b;
     const r = b.match(/^(\n\[Riservato[^:]*: )([\s\S]*)\]$/);
-    if (r) { const voci = talVoci(r[2]).filter((v) => tenute.has(v.match(TAL_TITOLO)?.[0].trim() ?? "") || amNominata(v, s.parole) || (s.temi.includes("lite") && talTemi(v).includes("lite")) || talTocca(v.replace(TAL_TITOLO, ""), s) >= 2); return voci.length ? `${r[1]}${voci.join(" · ")}]` : ""; }
+    if (r) { const voci = talVoci(r[2]).filter((v) => amNominata(v, s.parole) || (s.temi.includes("lite") && talTemi(v).includes("lite")) || talTocca(v.replace(TAL_TITOLO, ""), s) >= 2); return voci.length ? `${r[1]}${voci.join(" · ")}]` : ""; }
     return b;
   }).join("");
 }
@@ -3149,7 +3331,7 @@ const STRUMENTI_SERVER: any[] = [
     input_schema: { type: "object", properties: { giorni: { type: "number", description: "7-180, default 30" } } } },
   { name: "prodotto_scansiona", description: "Scheda di un prodotto alimentare dal codice a barre (EAN), con i dati aperti di Open Food Facts: nome, marca, voto 0-100 calcolato da JARVIS (eccellente/buono/mediocre/scarso), Nutri-Score, NOVA, additivi con il loro rischio, nutrienti per 100 g, ingredienti, allergeni.",
     input_schema: { type: "object", properties: { codice: { type: "string", description: "il numero del codice a barre" } }, required: ["codice"] } },
-  { name: "costi", description: "Quanto è costato JARVIS in un periodo: il cervello (Claude, per modello, in dollari stimati dai token) e la voce (caratteri letti con ElevenLabs). Per «stamattina», «ieri», «da lunedì», «questo mese»… calcola tu «da» e «a» in ISO 8601 con fuso di Roma partendo dall'ora attuale. Fissi: Supabase Pro 25 $/mese, Apple Developer 99 €/anno. Dà sempre anche lo SVILUPPO del mese (la scheda Costi › SVILUPPO): minuti GitHub che GitHub mette in conto sui 2.000 inclusi (repository pubblico = gratis; privato: Mac ×10; rinnovo il 1° del mese), quanti controlli, verdi, rossi, annullati, e le ultime spese di sviluppo (controlli Compila, pubblicazioni del cervello come «Cervello v191» col loro costo). Usalo per «quanti minuti ho usato/sprecato», «quanti controlli», «quando si rinnova», «parlami di GitHub» nei costi, «quanto è costato il cervello v…» (con «da» = inizio del mese).",
+  { name: "costi", description: "Quanto è costato JARVIS in un periodo: il cervello (Claude, per modello, in dollari stimati dai token) e la voce (caratteri letti con ElevenLabs). Per «stamattina», «ieri», «da lunedì», «questo mese»… calcola tu «da» e «a» in ISO 8601 con fuso di Roma partendo dall'ora attuale. Fissi: Supabase Pro 25 $/mese, Apple Developer 99 €/anno. Dà sempre anche lo SVILUPPO del mese (la scheda Costi › SVILUPPO): minuti di Mac usati su GitHub e quanti ne restano dei 193 inclusi (12 $ al mese; repository pubblico = gratis; rinnovo il 1° del mese), quanti controlli, verdi, rossi, annullati, e le ultime spese di sviluppo (controlli Compila, pubblicazioni del cervello come «Cervello v191» col loro costo). Usalo per «quanti minuti ho usato/sprecato», «quanti controlli», «quando si rinnova», «parlami di GitHub» nei costi, «quanto è costato il cervello v…» (con «da» = inizio del mese).",
     input_schema: { type: "object", properties: { da: { type: "string", description: "inizio del periodo, ISO 8601 (es. 2026-10-19T06:00:00+02:00)" }, a: { type: "string", description: "fine del periodo, ISO 8601; se manca, adesso" } }, required: ["da"] } },
   { name: "credito", description: "Il credito delle API di Anthropic che fa funzionare JARVIS (stima dai token consumati, in dollari). azione stato: quanto resta. azione ricarica: il signore ha appena ricaricato «importo» dollari (si somma al residuo). azione saldo: il signore legge dalla Console il saldo esatto «importo» (riparte da lì). azione mensile: il credito incluso nel piano, «importo» dollari al mese che si rinnovano il «giorno» del mese (ogni mese il conto riparte da lì).",
     input_schema: { type: "object", properties: { azione: { type: "string", enum: ["stato", "ricarica", "saldo", "mensile"] }, importo: { type: "number" }, giorno: { type: "integer", description: "solo per mensile: il giorno del mese in cui si rinnova (1-31)" } }, required: ["azione"] } },
@@ -5761,7 +5943,7 @@ async function immaginiLibere(query: string, quante: number) {
 }
 
 // ───────────────────────── SISTEMI: GitHub, Supabase, Archivio ─────────────────────────
-// Segreti: GITHUB_TOKEN (fine-grained: Contents rw, Issues rw, Pull requests r, Metadata r), JARVIS_SUPABASE_TOKEN (token personale, per log e funzioni).
+// Segreti: GITHUB_TOKEN (fine-grained: Contents rw, Issues rw, Pull requests r, Metadata r; dal 28 dic Actions r e Plan r), JARVIS_SUPABASE_TOKEN (token personale, per log e funzioni).
 // L'Archivio usa Supabase Storage (bucket «archivio») più la tabella jarvis_archivio come indice ricercabile.
 
 const GITHUB = Deno.env.get("GITHUB_TOKEN") || "";
@@ -6051,6 +6233,7 @@ async function ultimoControllo(fullName: string, filtro: string) {
 const statoControllo = (c: any) => c.status !== "completed" ? "in corso" : c.conclusion === "success" ? "verde" : c.conclusion === "failure" ? "rosso"
   : c.conclusion === "cancelled" ? "annullato" : String(c.conclusion ?? "sconosciuto");
 /// 2B: com'è andato il controllo; se è rosso, gli errori e i warning che il controllo scrive come annotazioni (al massimo 10 + 10).
+/// 28 dic: un giro mai partito (GitHub senza Mac, o minuti finiti) non è un rosso (maiPartito, nella parte SVILUPPO).
 async function githubControllo(i: Record<string, any>) {
   const r = await ghRepo(i.repo);
   let commit = String(i.commit ?? "").trim();
@@ -6070,8 +6253,8 @@ async function githubControllo(i: Record<string, any>) {
   if (stato === "in corso") out.nota = "in tutto dura circa 12-15 minuti";
   if (stato === "rosso") {
     try {
-      const j: any = await ghLeggi(`/repos/${r.full_name}/actions/runs/${c.id}/jobs`);
-      const lavoro = (j?.jobs ?? [])[0];
+      const lavori = await lavoriDi(r.full_name, c.id), fermo = maiPartito(lavori), lavoro = lavori[0];
+      if (fermo) return { ...out, stato: "non partito", minuti: 0, nota: `${fermo}: il codice non c'entra` };
       out.passi_rossi = ((lavoro?.steps ?? []) as any[]).filter((p) => p.conclusion === "failure").map((p) => p.name);
       const a: any[] = lavoro ? ((await ghLeggi(`/repos/${r.full_name}/check-runs/${lavoro.id}/annotations?per_page=50`)) ?? []) : [];
       const veri = a.filter((x) => x.path && x.path !== ".github" && (x.annotation_level === "failure" || x.annotation_level === "warning"));
@@ -6122,7 +6305,8 @@ async function githubPorta(i: Record<string, any>, turno: Turno) {
   if (!sha) return { errore: `non leggo l'ultimo commit di ${ramo}` };
   const ctl = await ultimoControllo(r.full_name, `head_sha=${sha}`);
   if (!ctl) return { errore: `l'ultimo commit di ${ramo} non ha il controllo di compilazione: rifai l'ultima scrittura del codice con controlla=true` };
-  const st = statoControllo(ctl);
+  const st = statoControllo(ctl), fermo = st === "rosso" ? maiPartito(await lavoriDi(r.full_name, ctl.id).catch(() => [])) : "";
+  if (fermo) return { errore: `il controllo dell'ultimo commit di ${ramo} non è partito, ${fermo}: va rilanciato, lo porto solo verde` };
   if (st !== "verde") return { errore: st === "in corso" ? `il controllo di ${ramo} è ancora in corso: lo porto quando è verde` : `il controllo dell'ultimo commit di ${ramo} è ${st}: lo porto solo verde` };
   const suBase = await ultimoControllo(r.full_name, `branch=${encodeURIComponent(base)}`);
   if (suBase && suBase.status !== "completed") return { errore: `su ${base} c'è un controllo in corso: portarlo adesso lo annullerebbe. Riprova quando finisce` };
@@ -6622,14 +6806,18 @@ async function consumi() {
 }
 
 // ───────── SVILUPPO (30 nov, il signore: «creiamola con massima competenza»): la scheda Costi › SVILUPPO e le domande a voce ─────────
-// Minuti GitHub del mese come li conta GitHub (30 nov, il signore: «aggiornamento in reale», «controlla bene»): repository pubblico =
-// i controlli non consumano minuti (verificato: billable {}); privato = minuti fatturati di ogni controllo (endpoint timing: Mac ×10,
-// Windows ×2, Linux ×1, ogni job arrotondato al minuto intero) sui 2.000 inclusi del piano GitHub, che si rinnovano il 1° del mese.
+// Minuti GitHub del mese (30 nov, il signore: «aggiornamento in reale», «controlla bene»; 28 dic: «i costi che si aggiornano in minuti»).
+// Da pubblico i controlli sono gratis; da privato si pagano, e il piano gratuito ne regala 12 $ al mese a TUTTI i repository privati
+// dell'account insieme: qui sono minuti di Mac (0,062 $ l'uno), cioè 193. Il repository di JARVIS si conta controllo per controllo, solo
+// quando era privato (i cambi li segna jarvis-briefing, chiave github_visibilita); gli altri privati dal conto di GitHub (permesso
+// «Plan»). Provato su dicembre 2026: 3.285 minuti così, 3.287 nel conto. Si rinnovano il 1° del mese.
 // + le spese di sviluppo che Claude registra a ogni report (tabella jarvis_sviluppo). Nessun modello chiamato: costo zero.
 const REPO_SVILUPPO = Deno.env.get("REPO_SVILUPPO") || "Matteocosta1/jarvis";
-const SOGLIA_MINUTI = Number(Deno.env.get("SOGLIA_MINUTI_GITHUB")) || 2000;   // minuti inclusi nel piano GitHub
+const INCLUSI_GITHUB = Number(Deno.env.get("INCLUSI_GITHUB")) || 12;   // $ al mese del piano gratuito
+const MINUTO_MAC = 0.062;                                               // $ (listino di GitHub, dicembre 2026)
+const SOGLIA_MINUTI = Math.floor(INCLUSI_GITHUB / MINUTO_MAC);
 let svilMemo: { t: number; v: any } | null = null;
-/// Una pagina dell'API di GitHub: col token se può, altrimenti come lettura pubblica (il token non ha il permesso Actions).
+/// Una pagina dell'API di GitHub: col token se può, altrimenti come lettura pubblica.
 async function ghLeggi(q: string) {
   if (GITHUB) { try { const d = await gh(q); if (d) return d; } catch { /* si riprova come lettura pubblica */ } }
   const r = await fetch(`${GH}${q}`, { headers: { accept: "application/vnd.github+json", "x-github-api-version": "2022-11-28", "user-agent": "JARVIS" },
@@ -6646,18 +6834,37 @@ async function corseDi(esito: string, giorno: string) {
   return [prima, ...altre].flatMap((d: any) => d?.workflow_runs ?? []);
 }
 const virgola = (n: number, cifre: number) => n.toFixed(cifre).replace(".", ",");
-const MOLTIPLICA: Record<string, number> = { UBUNTU: 1, LINUX: 1, WINDOWS: 2, MACOS: 10 };
-/// I minuti che GitHub mette in conto per una corsa (repository privato): ogni job arrotondato al minuto intero, per il moltiplicatore
-/// del sistema. null se la lettura non riesce (il token non ha il permesso Actions in lettura).
-async function minutiFatturati(id: number): Promise<number | null> {
+/// Un minuto di macchina in dollari, dalle etichette del lavoro («xcode-27», «macos-15», «ubuntu-latest»…).
+const prezzoMinuto = (etichette: unknown) => { const e = String(etichette ?? "").toLowerCase();
+  return /macos|xcode/.test(e) ? MINUTO_MAC : /windows/.test(e) ? 0.01 : /slim/.test(e) ? 0.002 : 0.006; };
+/// I dollari di una corsa: ogni lavoro che ha avuto una macchina, arrotondato al minuto intero come fa GitHub.
+const costoLavori = (lavori: any[]) => lavori.filter((l) => l.runner_name).reduce((t: number, l) =>
+  t + Math.ceil(Math.max(0, Date.parse(l.completed_at) - Date.parse(l.started_at)) / 60000 || 0) * prezzoMinuto(l.labels), 0);
+/// Un giro può finire «failure» senza essere mai partito (nessuna macchina, nessun passo): non è un rosso. «cancelled» = GitHub non aveva
+/// un Mac libero; «failure» = l'ha fermato lui, di solito per i minuti inclusi finiti. "" = è partito davvero. (Come in jarvis-briefing.)
+const maiPartito = (lavori: any[]) => !lavori.length || !lavori.every((l) => !l.runner_name && !(l.steps ?? []).length) ? ""
+  : lavori.some((l) => l.conclusion === "cancelled") ? "GitHub non aveva un Mac libero" : "GitHub l'ha fermato, di solito perché i minuti inclusi del mese sono finiti";
+const lavoriDi = async (repo: string, id: unknown, tutti = false): Promise<any[]> =>
+  ((await ghLeggi(`/repos/${repo}/actions/runs/${id}/jobs?per_page=100${tutti ? "&filter=all" : ""}`)) as any)?.jobs ?? [];
+/// Il repository era privato in quel momento? Dai cambi segnati; prima del primo cambio era il contrario; senza segni vale com'è adesso.
+function privatoAl(cambi: { dal: string; privato: boolean }[], t: number, adesso: boolean): boolean {
+  const c = cambi.filter((x) => Date.parse(x.dal) <= t).at(-1);
+  return c ? c.privato : cambi.length ? !cambi[0].privato : adesso;
+}
+/// I dollari del mese degli altri repository privati dell'account, dal conto di GitHub. null se la chiave non lo legge. Un repository
+/// reso privato a metà mese conta da quando lo si vede privato (chiave github_privati): i suoi minuti di prima erano gratis.
+async function altriPrivati(anno: number, mese: number): Promise<number | null> {
   try {
-    const d: any = await gh(`/repos/${REPO_SVILUPPO}/actions/runs/${id}/timing`);
-    if (!d) return null;
-    return Object.entries(d.billable ?? {}).reduce((t: number, [so, b]: [string, any]) => {
-      const molt = MOLTIPLICA[so] ?? 1, lavori: any[] = Array.isArray(b?.job_runs) ? b.job_runs : [];
-      const minuti = lavori.length ? lavori.reduce((m: number, j: any) => m + Math.ceil(num(j.duration_ms) / 60000), 0) : Math.ceil(num(b?.total_ms) / 60000);
-      return t + minuti * molt;
-    }, 0);
+    const [repo, conto, segnati]: any[] = await Promise.all([ghLeggi("/user/repos?per_page=100&affiliation=owner"),
+      ghLeggi(`/users/${REPO_SVILUPPO.split("/")[0]}/settings/billing/usage?year=${anno}&month=${mese}`),
+      db.from("jarvis_cache").select("valore").eq("chiave", "github_privati").maybeSingle()]);
+    const prima: Record<string, string> = segnati.data?.valore ?? {}, ora = new Date().toISOString();
+    const dal: Record<string, string> = Object.fromEntries((repo as any[]).filter((r) => r.private && r.full_name !== REPO_SVILUPPO)
+      .map((r) => [String(r.name), prima[r.name] ?? (segnati.data ? ora : "")]));
+    if (!segnati.error && Object.keys(dal).sort().join() !== Object.keys(prima).sort().join())
+      await db.from("jarvis_cache").upsert({ chiave: "github_privati", valore: dal, aggiornato: ora });
+    return ((conto?.usageItems ?? []) as any[]).filter((v) => /minutes/i.test(String(v.unitType)) && String(v.date) >= (dal[v.repositoryName] ?? "~"))
+      .reduce((t, v) => t + num(v.grossAmount), 0);
   } catch { return null; }
 }
 const quandoBreve = (iso: unknown) => quando(iso).replace(",", "");
@@ -6667,43 +6874,45 @@ async function sviluppo() {
   const g = oggiRoma(), anno = Number(g.slice(0, 4)), mese = Number(g.slice(5, 7));
   const rinnovo = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "short" })
     .format(new Date(Date.UTC(mese === 12 ? anno + 1 : anno, mese % 12, 1, 12)));
-  const [corse, righe, repo] = await Promise.all([
+  const [corse, righe, repo, segni, altri] = await Promise.all([
     Promise.all(["success", "failure", "cancelled", "timed_out"].map((e) => corseDi(e, giorno))).then((l) => l.flat())
       .catch((e) => ({ errore: (e as Error).message })),
     db.from("jarvis_sviluppo").select("creato, tipo, cosa, minuti, dollari").gte("creato", inizio.toISOString()).order("creato", { ascending: false }).limit(20),
     ghLeggi(`/repos/${REPO_SVILUPPO}`).catch(() => null),
+    db.from("jarvis_cache").select("valore").eq("chiave", "github_visibilita").maybeSingle(),
+    altriPrivati(anno, mese),
   ]);
   const errore = Array.isArray(corse) ? "" : (corse as any).errore;
   const vere = (Array.isArray(corse) ? corse : []).filter((c: any) => c.run_started_at && new Date(c.run_started_at) >= inizio);
   const durata = (c: any) => Math.max(0, (new Date(c.updated_at).getTime() - new Date(c.run_started_at).getTime()) / 60000);
-  const conta = (...esiti: string[]) => vere.filter((c: any) => esiti.includes(c.conclusion)).length;
   const nome = (c: any) => { const v = String(c.display_title ?? "").match(/^\d+\.\d+ \(\d+\)/)?.[0]; return v ? `${c.name} ${v}` : String(c.name); };
-  // pubblico: gratis; privato: i minuti fatturati (le 100 corse più recenti lette da GitHub, le altre e quelle illeggibili stimate)
+  // i lavori si leggono solo dove servono: i controlli fatti da privato (quanto sono costati) e i rossi (sono partiti davvero?)
   const privato = repo ? !!(repo as any).private : true;
-  const recenti = [...vere].sort((a: any, b: any) => +new Date(b.run_started_at) - +new Date(a.run_started_at));
-  const letti = privato ? await Promise.all(recenti.slice(0, 100).map((c: any) => minutiFatturati(c.id))) : [];
+  const cambi: { dal: string; privato: boolean }[] = Array.isArray((segni as any).data?.valore?.cambi) ? (segni as any).data.valore.cambi : [];
   let stimati = 0;
-  const fatt = new Map<number, number>(recenti.map((c: any, k: number): [number, number] => {
-    if (!privato) return [c.id, 0];
-    const m = k < letti.length ? letti[k] : null;
-    if (m != null) return [c.id, m];
-    stimati++; return [c.id, Math.ceil(durata(c)) * 10];
+  const letti = await Promise.all(vere.map(async (c: any) => {
+    const pagato = privatoAl(cambi, Date.parse(c.run_started_at), privato), rosso = c.conclusion === "failure" || c.conclusion === "timed_out";
+    const lavori = pagato || rosso ? await lavoriDi(REPO_SVILUPPO, c.id, true).catch(() => null) : [];
+    if (pagato && !lavori) stimati++;
+    const dollari = !pagato ? 0 : lavori ? costoLavori(lavori) : Math.ceil(durata(c)) * MINUTO_MAC;
+    return { c, pagato, dollari, rosso, fermo: rosso && lavori ? maiPartito(lavori) : "" };
   }));
-  const daGitHub = vere.map((c: any) => { const m = fatt.get(c.id) ?? 0;
-    return { t: new Date(c.run_started_at).getTime(), quando: quandoBreve(c.run_started_at), cosa: nome(c),
-      costo: m > 0 ? `${m} min` : "gratis", ko: c.conclusion === "failure" || c.conclusion === "timed_out", esito: c.conclusion }; });
+  const daGitHub = letti.map(({ c, pagato, dollari, rosso, fermo }) => ({ t: new Date(c.run_started_at).getTime(), quando: quandoBreve(c.run_started_at), cosa: nome(c),
+    costo: fermo ? "non partito" : !pagato ? "gratis" : `${Math.ceil(dollari / MINUTO_MAC - 1e-6)} min`, ko: rosso && !fermo, esito: fermo ? "non partito" : c.conclusion }));
+  const conta = (f: (x: any) => boolean) => letti.filter(f).length;
   const mie = ((righe as any).data ?? []) as any[];
   const daReport = mie.map((r) => ({ t: new Date(r.creato).getTime(), quando: quandoBreve(r.creato), cosa: String(r.cosa),
     costo: r.dollari != null ? `${virgola(Number(r.dollari), 2)} $` : r.minuti != null ? `${virgola(Number(r.minuti), 1)} min` : "", ko: false, esito: String(r.tipo) }));
-  const minuti = [...fatt.values()].reduce((t, m) => t + m, 0);
+  const dollari = letti.reduce((t, x) => t + x.dollari, 0) + (altri ?? 0), minuti = Math.round(dollari / MINUTO_MAC);
   const v = { mese: g.slice(0, 7), repo: REPO_SVILUPPO, repository: privato ? "privato" : "pubblico", minuti, soglia: SOGLIA_MINUTI,
-    oltre: minuti > SOGLIA_MINUTI, restano: Math.max(0, SOGLIA_MINUTI - minuti), durata_controlli_minuti: Math.round(vere.reduce((t: number, c: any) => t + durata(c), 0)),
-    controlli: vere.length,
-    verdi: conta("success"), rossi: conta("failure", "timed_out"), annullati: conta("cancelled"), rinnovo,
+    oltre: minuti > SOGLIA_MINUTI, restano: Math.max(0, SOGLIA_MINUTI - minuti), dollari: r2(dollari), dollari_inclusi: INCLUSI_GITHUB,
+    durata_controlli_minuti: Math.round(vere.reduce((t: number, c: any) => t + durata(c), 0)), controlli: vere.length,
+    verdi: conta((x) => x.c.conclusion === "success"), rossi: conta((x) => x.rosso && !x.fermo), annullati: conta((x) => x.c.conclusion === "cancelled" || !!x.fermo), rinnovo,
     ultimi: [...daGitHub, ...daReport].sort((a, b) => b.t - a.t).slice(0, 6).map(({ t: _t, ...x }) => x),
     api_dollari_mese: r2(mie.reduce((t, r) => t + (Number(r.dollari) || 0), 0)),
-    nota: (privato ? "minuti = quelli che GitHub mette in conto (Mac ×10) sui 2.000 inclusi del piano" : "repository pubblico: i controlli non consumano minuti")
-      + (stimati ? `; ${stimati} controlli stimati (durata ×10) perché GitHub non li ha dati` : "") + "; i minuti si rinnovano il 1° del mese, i crediti API il 30",
+    nota: `minuti di Mac usati sui ${SOGLIA_MINUTI} inclusi del mese (${INCLUSI_GITHUB} $, 0,062 $ al minuto), per tutti i repository privati insieme; da pubblico i controlli sono gratis`
+      + (altri === null ? "; gli altri repository privati non si sono letti" : "") + (stimati ? `; ${stimati} controlli stimati dalla durata` : "")
+      + "; i minuti si rinnovano il 1° del mese, i crediti API il 30",
     ...(errore ? { errore_github: errore } : {}) };
   if (!errore) svilMemo = { t: Date.now(), v };
   return v;
@@ -7645,7 +7854,7 @@ async function giaDetto(storia: any[], letteGia: Promise<UltimeRisposte>, ricord
     ripetute.length ? `espressioni che hai già ripetuto in questa conversazione, da non usare più: «${ripetute.join("», «")}»` : "",
     battute.length ? `battute già fatte di recente, da non rifare in nessuna forma (nemmeno variate o in chiusura): ${battute.join(" · ")}` : "",
     consigli.length ? `consigli già dati ${abituati ? "oggi e nei giorni scorsi" : "oggi"}, da non ridare in nessuna forma (nemmeno in chiusura) se non te lo chiede lui: ${consigli.join(" · ")}` : "",
-    corregge && !tal ? "adesso ti sta correggendo o è seccato con te: rispondi calmo e naturale, con poche parole, come una persona che ha capito; niente battute né risate, niente «ha ragione» né «me lo segno», niente regole nuove promesse su di te, niente spiegazioni del perché hai sbagliato, e non chiedergli di dirti l'errore o da dove ripartire" : "",
+    corregge && !tal && !(_organi.dopamina && _organi.modo && ricordi && !dopaSecca(senzaNoteApp(testoSuo), typeof suaPrima === "string" ? senzaNoteApp(suaPrima) : "")) ? "adesso ti sta correggendo o è seccato con te: rispondi calmo e naturale, con poche parole, come una persona che ha capito; niente battute né risate, niente «ha ragione» né «me lo segno», niente regole nuove promesse su di te, niente spiegazioni del perché hai sbagliato, e non chiedergli di dirti l'errore o da dove ripartire" : "",
     ...paroleVizio.map(([v, n]) => v.nota(n)),
     haRagione ? `«ha ragione» l'hai già detto ${haRagione === 1 ? "una volta" : `${haRagione} volte`} di recente: non dirlo più` : "",
     toniUsati.length ? `registro delle ultime risposte: ${toniUsati.join(" → ")} (vale solo se il suo umore è ancora quello: se è cambiato, se ti corregge o è seccato, segui il suo tono di adesso, senza strascichi)` : "",
@@ -10952,7 +11161,7 @@ Deno.serve(async (req) => {
             // la grammatica sta nella nota che c'è già (una entra, una esce), con la coppia sbagliato → giusto come per il lei
             affetto ? `ti sta dimostrando affetto: tu resti col «Sir» (fratello è una parola sua, non gliela restituisci) e rispondi con parole tue, sentite e nuove; per ricambiare si dice «anch'io» («Anche a me» → «Anch'io»)${giaAffetto.length ? `, diverse da quelle che gli hai già detto prima: «${giaAffetto.slice(-3).join("», «")}»` : ""}` : "",
             notaLei ? "rispondi col lei in ogni parola (la, le, Lei; vuole, sa, me lo dica): il tu è suo, il lei è tuo; se nelle tue risposte di prima c'è del tu, era un errore: non continuarlo" : "",
-            correzione ? "ti sta correggendo o è deluso: calmo, poche parole; niente «ha ragione», niente «me lo segno», niente promesse su di te né domande su cosa sistemare" : "",
+            correzione && !(_organi.dopamina && _organi.modo && !dopaSecca(ultimaDomanda, String(bancoPrima(scelti)?.signore ?? ""))) ? "ti sta correggendo o è deluso: calmo, poche parole; niente «ha ragione», niente «me lo segno», niente promesse su di te né domande su cosa sistemare" : "",
             SUL_FUNZIONAMENTO.test(ultimaDomanda) && !(_organi.insula && insulaChiede(ultimaDomanda, String(bancoPrima(scelti)?.jarvis ?? ""))) && !(_organi.mente && !menteSintomo(ultimaDomanda)) ? "parla dell'app o di come funzioni: il sintomo che racconta è vero, una frase sul fatto, niente cause né diagnosi; note e issue solo se le chiede lui" : "",
           ].filter(Boolean).join("; ");
           // 13 nov (il signore: «A»): il briefing già pronto. La richiesta arriva segnata dal telefono (con calendario e salute) o si

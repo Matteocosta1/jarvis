@@ -62,6 +62,12 @@ function tempoFinestra(frase: string, q: Date): TempoFinestra | null {
   if ((m = f.match(/\b(?:il|del) giorno (\d{1,2})\b|\bil (\d{1,2}) scorso\b/))) {   // senza mese: l'ultimo passato
     const g = Number(m[1] ?? m[2]); for (let k = 0; k < 3; k++) { const d = tempoGiorno(anno, mese - k, g); if (g >= 1 && g <= 31 && d.getTime() <= q.getTime() && Number(_ggRoma(new Date(d.getTime() + 12 * 3_600_000)).day) === g) { const x = tempoParte(f, d, tempoGiorno(anno, mese - k, g + 1)); return fatto(x.da, x.a, false, "giorno senza mese"); } }
   }
+  // 3b) da un mese a un altro: «tra marzo e aprile e inizio maggio», «da settembre a novembre»
+  const M = `(?:(inizio|met[aà]|fine) )?(${TEMPO_MESI.join("|")})`;
+  if ((m = f.match(new RegExp(`\\b(?:tra|fra|da) ${M} (?:e|a|ad|fino a) ${M}(?: e ${M})?\\b`)))) {
+    const [p2, m2] = m[6] ? [m[5], quale(m[6])] : [m[3], quale(m[4])], m1 = quale(m[2]), a2 = annoDi(m2, 1) ?? anno, a1 = m1 > m2 ? a2 - 1 : a2;
+    return fatto(tempoGiorno(a1, m1, m[1] === "fine" ? 20 : m[1]?.startsWith("met") ? 10 : 1), p2 === "inizio" ? tempoGiorno(a2, m2, 11) : p2?.startsWith("met") ? tempoGiorno(a2, m2, 21) : tempoGiorno(a2, m2 + 1, 1), true, "da un mese a un altro");
+  }
   // 4) un pezzo di mese: «a inizio dicembre», «a metà novembre», «a fine mese», «a novembre», «il mese scorso»
   const pezzo = (aa: number, mm: number, come: string, t: string) => { const fine = tempoGiorno(aa, mm + 1, 1);
     if (/inizio|primi|principio/.test(t)) return fatto(tempoGiorno(aa, mm, 1), tempoGiorno(aa, mm, 11), true, `inizio ${come}`);

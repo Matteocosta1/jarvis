@@ -8,7 +8,7 @@
 //   · aggiusta  «fratello» detto a lui diventa «Sir»: si cambia la parola, nessuna attesa;
 //   · passa     tutto il resto, e anche il secondo errore dello stesso turno se è la prima frase: meglio una frase imperfetta che il silenzio.
 type CingParola = { testo: string; mai: boolean };                                            // mai: non la vuole più; altrimenti di rado: non se l'ha già detta da poco
-type CingoloMomento = { salute?: boolean; davanti: string; sua: string; mie: string[]; strumenti: string[]; parole: CingParola[]; ora: { h: number; m: number } | null; vuole?: string; tu?: string };   // `tu`: la riga dell'insula, quando gli ha chiesto come sta
+type CingoloMomento = { salute?: boolean; acciacco?: boolean; davanti: string; sua: string; mie: string[]; strumenti: string[]; parole: CingParola[]; ora: { h: number; m: number } | null; vuole?: string; tu?: string };   // `tu`: la riga dell'insula, quando gli ha chiesto come sta
 type CingoloFermo = { che: "togli" | "riscrivi"; perche: "tu" | "parola" | "ripete" | "azione" | "numero" | "stato" | "ora" | "dentro" | "momento" | "colpa"; cosa: string; spiega: string };
 const cingPiano = (t: string) => String(t ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’`]/g, "'");
 const cingParlato = (t: string) => String(t ?? "").replace(/\[[a-z][a-z \-]{0,23}\]\s*/gi, "").replace(/«[^»]*»|"[^"]*"|“[^”]*”|(?:a tu per tu|(?:dar\p{L}*|do|dà|dia) del tu)/giu, " ");   // senza toni e senza citazioni (un messaggio per altri può avere il tu)
@@ -17,6 +17,11 @@ const CING_TU = /(?<![\p{L}'])(?:ti|tu|tuo|tua|tuoi|tue|hai|vuoi|puoi|dimmi|dimm
 const cingAggiusta = (f: string, giaSir: boolean) => f.replace(/,\s*(?:fratello|fratè|bro|capo|amico mio)(?=\s*(?:[.!?…,;:]|$))/iu, giaSir || /\bSir\b/.test(f) ? "" : ", Sir");
 /// Si sta congedando davvero: per togliere una domanda non basta che Claude abbia letto «chiudere», lo devono dire anche le parole (28 dic: con l'etichetta sbagliata sarebbero sparite 29 domande buone su 96)
 const CING_SALUTA = /^\W*(?:(?:ok|allora|dai|bene|va bene)\W+)*notte\b(?=\W*(?:jarvis|j|jay|fratello)?\W*$)|\b(?:buona ?notte|a (?:dopo|domani|presto|stasera|piu tardi)|ci (?:sentiamo|vediamo|aggiorniamo|risentiamo)|ciao|ti saluto|(?:vado|ora) a (?:letto|dormire|nanna)|vado a dormire|dormo|stacco|chiud(?:o|iamo)|basta cosi|buon riposo|devo andare|scappo)\b/;
+/// Un malanno piccolo: non è la salute di senteCorpo (lì ogni organo si fa da parte), ma qui «beva qualcosa di caldo e dorma» è cura, non un consiglio non chiesto
+const CING_ACCIACCO = /\b(?:raffredd\w*|mal di (?:gola|testa|schiena|stomaco|pancia|denti|mare)|tosse|tossisc\w*|influenzat[oa]|l'influenza(?! d[aei])|nausea|i brividi|starnut\w*|sto poco bene|non (?:mi sento|sto) (?:tanto |molto |per niente )?bene|naso chiuso|indolenzit\w+|acciaccat\w+|febbre)\b/;
+/// Va a riposare lui («sto sotto le coperte»): allora «dorma un po'» gli va dietro, non lo manda a letto
+const CING_RIPOSA = /\b(?:vado|sto|sono|mi metto|torno|resto|andando)\b(?: \w+){0,3} (?:letto|dormire|nanna|coperte|divano)\b|\bmi (?:riposo|corico|sdraio|addormento)\b|\b(?:buona ?notte|dormo|sonnellino|pisolino)\b/;
+const CING_SONNO = /\b(?:dorm\w+|ripos\w+|letto|nanna|coperte|corichi|sdrai)\b/;
 /// Un umore JARVIS ce l'ha (organo 17), ma non lo usa contro di lui: non lo fa sentire in colpa e non lo trattiene. Per scherzo può
 const CING_COLPA = /\b(?:mi (?:ha|hai) (?:lasciato|abbandonato)(?: \w+){0,4} solo|(?:pensavo|credevo|temevo)(?: che)? (?:si|ti) (?:fosse|fossi) (?:dimenticato|scordato) di me|(?:si|ti) (?:e|sei) (?:dimenticato|scordato) di me|gia (?:va|vai|se ne va|te ne vai) via|non (?:se ne vada|te ne andare|vada via|andare via|mi lasci(?:are)? solo)|resti? (?:ancora )?(?:un po\W+|qui )?con me|senza di (?:lei|te) (?:non|sono|mi sento)|mi (?:sento|sono sentito) (?:solo|trascurato|abbandonato|messo da parte))\b/;
 /// «Non ho sentito, ripeti»: allora ridire è giusto, tutto (29 dic: la seconda frase di una risposta richiesta da capo veniva saltata come un doppione)
@@ -60,6 +65,7 @@ const cingRadici = (t: string) => new Set(cingPiano(cingParlato(t)).split(/[^\p{
 /// Una parola o una frase fatta come la dice chiunque: le parole lunghe valgono con ogni desinenza («brucia», «bruciano»)
 const cingRe = (t: string) => new RegExp(`\\b${cingPiano(t).split(/\s+/).filter(Boolean).map((w) => w.length > 5 ? `${w.slice(0, -1).replace(/[^\p{L}\d]/gu, ".")}\\w*` : w.replace(/[^\p{L}\d]/gu, "."))
   .join("\\s+")}\\b`);
+const cingConsiglia = (p: string): boolean => { const m = dopaMossa(p); return m.includes("consiglio") && !m.includes("premura"); };
 /// Una frase alla volta: perché andrebbe fermata, o niente. `prima`: è la prima frase della risposta.
 function cingoloGuarda(frase: string, c: CingoloMomento, prima: boolean): CingoloFermo[] {
   const p = cingParlato(frase), s = cingPiano(p), o: CingoloFermo[] = [], cauto = CING_CAUTO.test(s), domanda = /\?["»”)\s]*$/.test(p);
@@ -70,10 +76,11 @@ function cingoloGuarda(frase: string, c: CingoloMomento, prima: boolean): Cingol
   }
   const d = s.match(CING_DENTRO); if (d) o.push({ che: "riscrivi", perche: "dentro", cosa: d[0], spiega: `«${d[0].trim()}» è una cosa di dentro: a lui si dice il fatto e basta` });
   const colpa = c.vuole !== "scherzo" ? s.match(CING_COLPA) : null; if (colpa) o.push({ che: prima ? "riscrivi" : "togli", perche: "colpa", cosa: colpa[0], spiega: "non farlo sentire in colpa e non trattenerlo" });
-  // quello che vuole l'ha appena scritto Claude stesso (organo 15): dopo un saluto niente domande, a chi vuole solo essere ascoltato niente consigli in coda. Salute e sicurezza restano sempre
+  // quello che vuole l'ha appena scritto Claude stesso (organo 15): dopo un saluto niente domande, a chi vuole solo essere ascoltato niente consigli in coda. Salute e sicurezza restano sempre, e anche le premure:
+  // togliere «si copra bene» a chi ha detto un malanno è togliere il calore, non un consiglio (1° gennaio, l'unica volta su 90 risposte vere in cui questa regola è scattata)
   if (!prima && c.vuole && !c.salute && !/medic|pronto soccorso|guardia|112|118|dottor|respir|petto|spina|corrente|scossa|\bgas\b|fuoco|guid(?:a|i|are)\b|cintur/.test(s)) {
     if (c.vuole === "chiudere" && domanda && CING_SALUTA.test(cingPiano(c.sua))) o.push({ che: "togli", perche: "momento", cosa: "domanda dopo un saluto", spiega: "ti ha salutato" });
-    else if ((c.vuole === "ascolto" || c.vuole === "continua") && !domanda && dopaMossa(p).includes("consiglio")) o.push({ che: "togli", perche: "momento", cosa: "consiglio non chiesto", spiega: "voleva essere ascoltato, non un consiglio" });
+    else if ((c.vuole === "ascolto" || c.vuole === "continua") && !domanda && !c.acciacco && cingConsiglia(p) && !(CING_SONNO.test(s) && CING_RIPOSA.test(cingPiano(c.sua)))) o.push({ che: "togli", perche: "momento", cosa: "consiglio non chiesto", spiega: "voleva essere ascoltato, non un consiglio" });
   }
   // ripete quasi alla lettera una frase sua di poco fa. Mai sulla prima frase: se lui rifà la domanda, la risposta è giustamente la stessa
   // … e una domanda in coda che gli ha già fatto: se non ha risposto, l'ha sentita lo stesso
@@ -178,8 +185,8 @@ function cingoloMomento(lavoro: any[], nucleo: string, azioni: string[], parole:
   const lui = [...lavoro].reverse().find((m) => m?.role === "user" && utenteVero(m)), sua = lui ? senzaNoteApp(senzaContesto(testi(lui.content))) : "";
   const tutto = lui ? testi(lui.content) : "", tu = tutto.match(/\n(\[Tu adesso: (?!…)[^\n]*)/)?.[1];
   // sta parlando del suo corpo (adesso o nella frase prima): nessun consiglio si toglie, nemmeno se è già stato detto
-  const salute = [...lavoro].filter((m) => m?.role === "user" && utenteVero(m)).slice(-2).some((m) => senteCorpo(senzaNoteApp(senzaContesto(testi(m.content)))));
-  return { ...(tu ? { tu } : {}), ...(salute ? { salute } : {}), davanti: `${nucleo}\n${lavoro.filter((m) => m?.role === "user").map((m) => testi(m.content)).join("\n")}`, sua, parole, vuole, ora: { h: roma[0], m: roma[1] },
+  const ultime = lavoro.filter((m) => m?.role === "user" && utenteVero(m)).slice(-2).map((m) => senzaNoteApp(senzaContesto(testi(m.content)))), salute = ultime.some((t) => senteCorpo(t)), acciacco = ultime.some((t) => CING_ACCIACCO.test(cingPiano(t)));
+  return { ...(tu ? { tu } : {}), ...(salute ? { salute } : {}), ...(acciacco ? { acciacco } : {}), davanti: `${nucleo}\n${lavoro.filter((m) => m?.role === "user").map((m) => testi(m.content)).join("\n")}`, sua, parole, vuole, ora: { h: roma[0], m: roma[1] },
     mie: lavoro.filter((m) => m?.role === "assistant").map((m) => testi(m.content)).filter(Boolean).slice(-16), strumenti: [...azioni, ...(strumentiDelTurno(lavoro) ? ["uno"] : [])] };
 }
 // ═══════════════ fine dell'organo 14 ═══════════════

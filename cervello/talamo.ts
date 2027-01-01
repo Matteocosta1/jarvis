@@ -104,20 +104,25 @@ function talGiaDetto(battute: string[], consigli: string[], storia: any[]): { ba
 
 // ── le azioni già fatte ──
 /// Restano quelle appena fatte e quelle che c'entrano; delle altre si dice solo che ci sono, così «l'hai già segnato?» ha la sua risposta e una lista di tredici righe non sta accanto a un «buongiorno»
+/// Una cosa appena messa in memoria torna col suo testo solo se la frase la tocca: scritta lì la si ha in mente. Il 1° gennaio, a «parliamo di qualcosa», il ricordo salvato un quarto d'ora prima non era
+/// una cosa da riaprire, e il clone ha proposto proprio quella; JARVIS, che aveva davanti altro, ha proposto cose leggere e ha vinto
+const TAL_MEMORIA = /^(?:memoria_|ricorda$|ricordi_|diario)/;
 function talAzioni(tutte: string[], s: TalScena): string[] {
-  if (tutte.length <= 1 || s.chiedeFatto || s.passato) return tutte;   // se chiede che cosa ha fatto, il registro intero
+  const zitta = (a: string) => TAL_MEMORIA.test(a.split(" · ")[1]?.trim() ?? "") && !talTocca(a, s);
+  if (s.chiedeFatto || s.passato || (tutte.length <= 1 && !tutte.some(zitta))) return tutte;   // se chiede che cosa ha fatto, il registro intero
   const stessa = (a: string) => a.split(" · ").slice(1).join(" · "), fatte = tutte.filter((a, i) => !tutte.slice(i + 1).some((b) => stessa(b) === stessa(a)));   // la stessa azione rifatta conta una volta, l'ultima
   const ora = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(s.adesso)).split(":").map(Number), qui = ora[0] * 60 + ora[1];
   const eta = (a: string) => { const m = a.match(/^(\d{2}):(\d{2})/); return m ? (qui - Number(m[1]) * 60 - Number(m[2]) + 1440) % 1440 : 0; };
-  const voti = fatte.map((a, i) => ({ a, i, v: (eta(a) <= TAL.azioniMinuti ? 2 : 0) + talTocca(a, s) })), tieni = new Set(voti.filter((x) => x.v > 0).sort((x, y) => y.v - x.v || y.i - x.i).slice(0, TAL.azioni).map((x) => x.i));
-  if (fatte.length && !tieni.size) tieni.add(fatte.length - 1);
+  const voti = fatte.map((a, i) => ({ a, i, v: (eta(a) <= TAL.azioniMinuti && !zitta(a) ? 2 : 0) + talTocca(a, s) })), tieni = new Set(voti.filter((x) => x.v > 0).sort((x, y) => y.v - x.v || y.i - x.i).slice(0, TAL.azioni).map((x) => x.i));
+  if (fatte.length && !tieni.size && !zitta(fatte.at(-1)!)) tieni.add(fatte.length - 1);
   const fuori = fatte.filter((_a, i) => !tieni.has(i)), conta = new Map<string, number>(); for (const a of fuori) { const n = a.split(" · ")[1]?.trim() ?? "azione"; conta.set(n, (conta.get(n) ?? 0) + 1); }
-  return [...(fuori.length ? [`(nelle tre ore prima anche: ${[...conta].map(([n, k]) => k > 1 ? `${n} ×${k}` : n).join(", ")})`] : []), ...fatte.filter((_a, i) => tieni.has(i))];
+  return [...(fuori.length ? [`(nelle ${tieni.size ? "tre ore prima anche" : "ultime tre ore"}: ${[...conta].map(([n, k]) => k > 1 ? `${n} ×${k}` : n).join(", ")})`] : []), ...fatte.filter((_a, i) => tieni.has(i))];
 }
 
 // ── le conversazioni di prima ──
 // JARVIS a ogni frase rimette per intero le due conversazioni delle ultime 48 ore. Quelle che questa frase richiama (lo dice il banco, organi 1 e 6) restano, sulla parte che c'entra; dell'ultima, se è di poco fa e
-// si sta chiacchierando, resta una traccia; le altre aspettano che serva. La parte privata torna solo se il discorso la tocca: scritta lì con un «non lo tiri fuori tu» sarebbe comunque in mente.
+// si sta chiacchierando, resta una traccia; le altre aspettano che serva. La parte privata torna solo se il discorso tocca proprio quella: scritta lì con un «non lo tiri fuori tu» sarebbe comunque in mente.
+// Che la sua conversazione c'entri per altro non basta (29 dic, dal vivo: accanto a un film c'era una cosa privata di tre settimane prima).
 type TalDavanti = { testo: string; passa: boolean; vicine: string[] };
 /// Di una faccenda privata il riassunto dice solo «una questione personale»: scritto accanto alla frase non dice niente e ce lo fa pensare
 const TAL_VAGA = /question[ei] personal[ei]|cos[ae] privat[ae]|senza dettagli|poco chiar|non (?:è|sono) (?:stat[oaei] )?(?:chiar|compres)/i;
@@ -125,8 +130,8 @@ const TAL_TITOLO = /^\((?:oggi|ieri|\d+ giorni fa|\p{L}{3} \d|\d{1,2} \p{L}{3})[
 const talVoci = (b: string): string[] => { const o: string[] = []; for (const x of b.split(" · ")) if (!o.length || TAL_TITOLO.test(`${x} `)) o.push(x); else o[o.length - 1] += ` · ${x}`; return o; };
 function talConversazioni(testo: string, banco: { davanti?: TalDavanti[]; giudicate?: boolean }, s: TalScena, parole: string[], quante: number): string {
   if (!testo || s.larga) return testo;   // «che cosa ti dicevo ieri»: tutto resta com'è. Se chiede di una cosa precisa («come si chiamava il negozio»), passa solo quello che c'entra: in una domanda sul passato una conversazione che non c'entra fa sbagliare (Lost in the Noise, 2026)
-  const piano = (t: string) => t.replace(/\s+/g, " ").trim(), blocchi = testo.split(/(?=\n\[(?:Conversazioni precedenti|Riservato|Prima della pausa))/), peso = new Map(parole.map((w): [string, number] => [w, 0.6]));
-  const davanti = banco.davanti ?? [], servono = (banco.giudicate && !s.passato) || s.secca ? 2 : 1, tenute = new Set<string>(); let primo = true;   // se il significato ha già detto di no, una parola in comune non basta
+  const piano = (t: string) => t.replace(/\s+/g, " ").trim(), blocchi = testo.split(/(?=\n\[(?:Conversazioni precedenti|Riservato|Prima della pausa|Quante volte|Di questo ti ha))/), peso = new Map(parole.map((w): [string, number] => [w, 0.6]));
+  const davanti = banco.davanti ?? [], servono = (banco.giudicate && !s.passato) || s.secca ? 2 : 1; let primo = true;   // se il significato ha già detto di no, una parola in comune non basta
   return blocchi.map((b) => {
     const c = b.match(/^\n\[Conversazioni precedenti: ([\s\S]*)\]$/);
     if (c && primo) {   // il primo blocco è quello di JARVIS; il secondo l'ha già scelto il banco
@@ -134,7 +139,7 @@ function talConversazioni(testo: string, banco: { davanti?: TalDavanti[]; giudic
       voci.forEach((v, i) => {
         const t = v.match(TAL_TITOLO)?.[0] ?? "", corpo = piano(v.slice(t.length)), d = davanti.find((x) => piano(x.testo).startsWith(corpo.slice(0, 100))), suo = talTocca(corpo, s, 2);
         // «che tempo fa domani», «apri la posta»: basta il comando
-        if ((d?.passa && !s.secca) || suo >= servono) { tenute.add(t.trim()); out.push(t + bancoEstratto(corpo, [...new Set([...parole, ...[...s.r]])], peso, TAL.estratto, d?.vicine ?? [])); return; }
+        if ((d?.passa && !s.secca) || suo >= servono) { out.push(t + bancoEstratto(corpo, [...new Set([...parole, ...[...s.r]])], peso, TAL.estratto, d?.vicine ?? [])); return; }
         const ore = talOre(t, s.adesso);
         // l'inizio di un discorso nuovo: di che cosa parlavano l'ultima volta, in una frase. Dopo, il filo è la conversazione stessa
         const f = i === voci.length - 1 && !s.secca && !s.passato && quante <= TAL.tracciaFrasi && ore !== null && ore <= TAL.tracciaOre ? corpo.split(/(?<=[.!?])\s+(?=[\p{Lu}«])/u).find((x) => x.length >= 30 && !TAL_VAGA.test(x)) : undefined;
@@ -144,7 +149,7 @@ function talConversazioni(testo: string, banco: { davanti?: TalDavanti[]; giudic
     }
     if (c) return b;
     const r = b.match(/^(\n\[Riservato[^:]*: )([\s\S]*)\]$/);
-    if (r) { const voci = talVoci(r[2]).filter((v) => tenute.has(v.match(TAL_TITOLO)?.[0].trim() ?? "") || amNominata(v, s.parole) || (s.temi.includes("lite") && talTemi(v).includes("lite")) || talTocca(v.replace(TAL_TITOLO, ""), s) >= 2); return voci.length ? `${r[1]}${voci.join(" · ")}]` : ""; }
+    if (r) { const voci = talVoci(r[2]).filter((v) => amNominata(v, s.parole) || (s.temi.includes("lite") && talTemi(v).includes("lite")) || talTocca(v.replace(TAL_TITOLO, ""), s) >= 2); return voci.length ? `${r[1]}${voci.join(" · ")}]` : ""; }
     return b;
   }).join("");
 }
