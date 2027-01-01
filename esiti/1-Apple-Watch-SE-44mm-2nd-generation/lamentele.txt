@@ -1,0 +1,630 @@
+Timestamp               Ty Process[PID:TID]
+2027-01-01 17:26:07.105 E  JarvisOrologio Watch App[4511:4319] [com.apple.UIKit:SceneConfiguration] Info.plist contained no UIScene configuration dictionary (looking for configuration named "Default Configuration")
+2027-01-01 17:26:07.183 E  JarvisOrologio Watch App[4511:4331] [com.apple.Carousel:sessions] could not connect to service for it.discosizer.jarvis.watchkitapp Error Domain=com.apple.CarouselServices.SessionErrorDomain Code=14 "client is not entitled and _clientBundleID JarvisOrologio Watch App does not match requested bundleID it.discosizer.jarvis.watchkitap
+2027-01-01 17:26:07.185 E  JarvisOrologio Watch App[4511:432c] [com.apple.Carousel:sessions] existingSessionsForBundleID encountered server error Error Domain=com.apple.CarouselServices.SessionErrorDomain Code=14 "client is not entitled and _clientBundleID JarvisOrologio Watch App does not match requested bundleID it.discosizer.jarvis.watchkitapp. rejecting"
+2027-01-01 17:26:07.186 E  JarvisOrologio Watch App[4511:4331] [com.apple.Carousel:sessions] existingScheduledSessionsForBundleID encountered server error Error Domain=com.apple.CarouselServices.SessionErrorDomain Code=14 "client is not entitled and _clientBundleID JarvisOrologio Watch App does not match requested bundleID it.discosizer.jarvis.watchkitapp. r
+2027-01-01 17:26:07.595 E  JarvisOrologio Watch App[4511:432a] [com.apple.ttsasset:asset] Failed to get sandbox extensions
+2027-01-01 17:26:07.639 E  JarvisOrologio Watch App[4511:432a] [com.apple.ttsasset:catalog] Query for com.apple.MobileAsset.VoiceServicesVocalizerVoice failed: 2
+2027-01-01 17:26:07.641 E  JarvisOrologio Watch App[4511:432a] [com.apple.ttsasset:asset] #FactoryInstall Unable to query results, error: 5
+2027-01-01 17:26:07.659 E  JarvisOrologio Watch App[4511:432a] [com.apple.ttsasset:catalog] Query for com.apple.MobileAsset.VoiceServices.GryphonVoice failed: 2
+2027-01-01 17:26:07.668 E  JarvisOrologio Watch App[4511:432a] [com.apple.ttsasset:catalog] Query for com.apple.MobileAsset.VoiceServices.CustomVoice failed: 2
+2027-01-01 17:26:07.977 E  JarvisOrologio Watch App[4511:4319] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x10faa3700> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2027-01-01 17:26:08.055 E  JarvisOrologio Watch App[4511:4319] [com.apple.coreaudio:aqme]        LoudnessManager.mm:721   unable to open stream for LoudnessManager plist
+2027-01-01 17:26:08.196 E  JarvisOrologio Watch App[4511:4319] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2027-01-01 17:26:08.196 E  JarvisOrologio Watch App[4511:4319] (libCoreFSCache.dylib) Errors found! Invalidating cache...
+2027-01-01 17:26:08.385 E  JarvisOrologio Watch App[4511:4319] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2027-01-01 17:26:08.385 E  JarvisOrologio Watch App[4511:4319] (libCoreFSCache.dylib) Errors found! Invalidating cache...
+2027-01-01 17:26:26.780 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-0: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:26:26.788 E  JarvisOrologio Watch App[4511:4378] (CoreAudio)             HALPlugIn.cpp:540    HALPlugIn::StopIOProc: got an error from the plug-in routine, Error: 560227702 (!dev)
+2027-01-01 17:26:26.795 E  JarvisOrologio Watch App[4511:4378] (CoreAudio)             HALSystem.cpp:2170   AudioObjectPropertiesChanged: no such object
+2027-01-01 17:26:26.887 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-1: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:26:26.897 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-1: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:26:33.095 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-1: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:26:33.105 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-1: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:26:33.116 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-1: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:26:39.175 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-1: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:26:39.185 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-1: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:26:39.196 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-1: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:26:39.207 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-1: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:26:45.415 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-1: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:26:45.447 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-1: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:26:45.458 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-1: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:26:45.468 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-1: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:26:45.479 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-1: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:26:47.187 E  JarvisOrologio Watch App[4511:432c] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKQuantityTypeIdentifierStepCount,
+    HKQuantityTypeIdentifierDistanceCycling,
+    HKWorkoutTypeIdentifier,
+    HKCategoryTypeIdentifierSleepAnalysis,
+    HKQuantityTypeIdentifierActiveEnergyBurned,
+    HKQuantityTypeIdentifierRestingHeartRate,
+    HKQuantityTypeIdentifierDistanceWalkingRunning
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:26:49.211 E  JarvisOrologio Watch App[4511:4342] [com.apple.weather:AuthService] Failed to get remote object proxy for: com.apple.weatherkit.authservice with error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.weatherkit.authservice" UserInfo={NSDebugDescription=connection to service named com.apple.weatherki
+2027-01-01 17:26:49.230 E  JarvisOrologio Watch App[4511:432a] [com.apple.weather:WeatherService] Encountered an error when fetching weather data subset; location=<+45.46420000,+9.19000000> +/- 5.00m (speed -1.00 mps / course -1.00) @ 1/1/27, 5:26:47 PM Ora del meridiano di Greenwich, error=WeatherDaemon.WDSJWTAuthenticatorServiceProxy.Errors 0 WeatherDaemon
+2027-01-01 17:26:49.255 E  JarvisOrologio Watch App[4511:432a] [com.apple.weather:AuthService] Failed to get remote object proxy for: com.apple.weatherkit.authservice with error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.weatherkit.authservice" UserInfo={NSDebugDescription=connection to service named com.apple.weatherki
+2027-01-01 17:26:49.261 E  JarvisOrologio Watch App[4511:432a] [com.apple.weather:WeatherService] Encountered an error when fetching weather data subset; location=<+45.46420000,+9.19000000> +/- 0.00m (speed -1.00 mps / course -1.00) @ 1/1/27, 5:26:49 PM Ora del meridiano di Greenwich, error=WeatherDaemon.WDSJWTAuthenticatorServiceProxy.Errors 0 WeatherDaemon
+2027-01-01 17:26:49.287 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-1: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:26:49.292 E  JarvisOrologio Watch App[4511:4557] (CoreAudio)             HALPlugIn.cpp:540    HALPlugIn::StopIOProc: got an error from the plug-in routine, Error: 560227702 (!dev)
+2027-01-01 17:26:49.296 E  JarvisOrologio Watch App[4511:4557] (CoreAudio)             HALSystem.cpp:2170   AudioObjectPropertiesChanged: no such object
+2027-01-01 17:27:03.143 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-2: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:27:03.149 E  JarvisOrologio Watch App[4511:4928] (CoreAudio)             HALPlugIn.cpp:540    HALPlugIn::StopIOProc: got an error from the plug-in routine, Error: 560227702 (!dev)
+2027-01-01 17:27:03.152 E  JarvisOrologio Watch App[4511:4928] (CoreAudio)             HALSystem.cpp:2170   AudioObjectPropertiesChanged: no such object
+2027-01-01 17:27:03.228 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:27:03.239 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:27:04.173 E  JarvisOrologio Watch App[4511:4341] [com.apple.weather:AuthService] Failed to get remote object proxy for: com.apple.weatherkit.authservice with error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.weatherkit.authservice" UserInfo={NSDebugDescription=connection to service named com.apple.weatherki
+2027-01-01 17:27:04.175 E  JarvisOrologio Watch App[4511:432a] [com.apple.weather:WeatherService] Encountered an error when fetching weather data subset; location=<+45.46420000,+9.19000000> +/- 0.00m (speed -1.00 mps / course -1.00) @ 1/1/27, 5:27:04 PM Ora del meridiano di Greenwich, error=WeatherDaemon.WDSJWTAuthenticatorServiceProxy.Errors 0 WeatherDaemon
+2027-01-01 17:27:08.042 E  JarvisOrologio Watch App[4511:44af] [com.apple.wcd:WC] -[WCSession onqueue_handleUpdateSessionState:]_block_invoke dropping as pairingIDs no longer match. pairingID (null), client pairingID: (null)
+2027-01-01 17:27:10.887 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:27:10.897 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:27:10.909 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:27:10.919 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:27:19.089 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:27:19.100 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:27:19.111 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:27:26.844 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:27:26.855 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:27:26.865 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:27:34.471 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:27:34.482 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:27:34.492 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:27:34.503 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:27:35.483 E  JarvisOrologio Watch App[4511:432c] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKCategoryTypeIdentifierSleepAnalysis,
+    HKQuantityTypeIdentifierStepCount,
+    HKQuantityTypeIdentifierRestingHeartRate,
+    HKQuantityTypeIdentifierActiveEnergyBurned
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:27:35.483 E  JarvisOrologio Watch App[4511:432c] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKCategoryTypeIdentifierSleepAnalysis
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:27:35.491 E  JarvisOrologio Watch App[4511:432a] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKQuantityTypeIdentifierDistanceWalkingRunning,
+    HKQuantityTypeIdentifierActiveEnergyBurned,
+    HKQuantityTypeIdentifierDistanceCycling,
+    HKQuantityTypeIdentifierStepCount,
+    HKWorkoutTypeIdentifier,
+    HKQuantityTypeIdentifierRestingHeartRate,
+    HKCategoryTypeIdentifierSleepAnalysis
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:27:38.778 E  JarvisOrologio Watch App[4511:4371] [com.apple.coreaudio:AMCP]  98319          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 17:27:38.899 E  JarvisOrologio Watch App[4511:4371] [com.apple.coreaudio:AMCP]  98319          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 17:27:44.594 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:27:44.602 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:27:44.612 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:27:53.850 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:27:53.861 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:27:53.871 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:27:53.882 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:27:54.946 E  JarvisOrologio Watch App[4511:432a] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKQuantityTypeIdentifierRestingHeartRate,
+    HKQuantityTypeIdentifierStepCount,
+    HKQuantityTypeIdentifierActiveEnergyBurned,
+    HKCategoryTypeIdentifierSleepAnalysis
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:27:54.946 E  JarvisOrologio Watch App[4511:44af] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKQuantityTypeIdentifierRestingHeartRate,
+    HKCategoryTypeIdentifierSleepAnalysis,
+    HKQuantityTypeIdentifierStepCount,
+    HKQuantityTypeIdentifierActiveEnergyBurned
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:27:54.971 E  JarvisOrologio Watch App[4511:608f] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKQuantityTypeIdentifierActiveEnergyBurned,
+    HKQuantityTypeIdentifierStepCount,
+    HKQuantityTypeIdentifierRestingHeartRate,
+    HKCategoryTypeIdentifierSleepAnalysis,
+    HKWorkoutTypeIdentifier,
+    HKQuantityTypeIdentifierDistanceCycling,
+    HKQuantityTypeIdentifierDistanceWalkingRunning
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:28:02.330 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:28:02.340 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:28:02.351 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:28:03.255 E  JarvisOrologio Watch App[4511:44af] [com.apple.Carousel:sessions] -[CSLSSessionService startSession:completionWithExpirationDate:]_block_invoke session 29C4B75D-E0A4-4CB7-8766-FA5126C8285D encountered error Error Domain=com.apple.CarouselServices.SessionErrorDomain Code=14 "client is not entitled and _clientBundleID JarvisOrologio 
+2027-01-01 17:28:03.256 E  JarvisOrologio Watch App[4511:4319] [com.apple.watchkit:default] -[WKExtendedRuntimeSession _invalidationReasonAndDelegateCallbackErrorForError:outCallbackError:]:729: WKExtendedRuntimeSession hit internal error. Error Domain=com.apple.CarouselServices.SessionErrorDomain Code=14 "client is not entitled and _clientBundleID JarvisOro
+2027-01-01 17:28:03.315 E  JarvisOrologio Watch App[4511:4319] [com.apple.watchkit:default] -[WKExtendedRuntimeSession dealloc]:285: WKExtendedRuntimeObject was dealloced after start requested. Invalidating the session 29C4B75D-E0A4-4CB7-8766-FA5126C8285D
+2027-01-01 17:28:03.334 E  JarvisOrologio Watch App[4511:44af] [com.apple.Carousel:sessions] -[CSLSSessionService endSession:options:completion:]_block_invoke_3 session 29C4B75D-E0A4-4CB7-8766-FA5126C8285D encountered error Error Domain=com.apple.CarouselServices.SessionErrorDomain Code=3 "Session not running <CSLSession: 0x10557f520; pid: 4511; dismissed: N
+|    sessionID: 29C4B75D-E0A4-4CB7-8766-FA5126C8285D; bundleID: it.discosizer.jarvis.watchkitapp; type: mindfulness; running: NO; paused: NO; hidden: NO; expirationDate: 0x0; supportsAOT: NO; lastStartWasScheduled: NO; remote: NO;
+|}" UserInfo={NSLocalizedDescription=Session not running <CSLSession: 0x10557f520; pid: 4511; dismissed: NO; ended: YES; duration: 3600.0; autoEnd: YES; launchable: NO; mutuallyExclusive: YES; managed: YES; persisted: NO; requiresFGActiveInitiation: YES; lastForeground: 2027-01-01 17:28:03 +0000> |CSLSSession = {
+|    se
+2027-01-01 17:28:03.376 E  JarvisOrologio Watch App[4511:4319] [com.apple.watchkit:default] -[WKExtendedRuntimeSession dealloc]_block_invoke_2:292: Got error Error Domain=com.apple.CarouselServices.SessionErrorDomain Code=3 "Session not running <CSLSession: 0x10557f520; pid: 4511; dismissed: NO; ended: YES; duration: 3600.0; autoEnd: YES; launchable: NO; mut
+|    sessionID: 29C4B75D-E0A4-4CB7-8766-FA5126C8285D; bundleID: it.discosizer.jarvis.watchkitapp; type: mindfulness; running: NO; paused: NO; hidden: NO; expirationDate: 0x0; supportsAOT: NO; lastStartWasScheduled: NO; remote: NO;
+|}" UserInfo={NSLocalizedDescription=Session not running <CSLSession: 0x10557f520; pid: 4511; dismissed: NO; ended: YES; duration: 3600.0; autoEnd: YES; launchable: NO; mutuallyExclusive: YES; managed: YES; persisted: NO; requiresFGActiveInitiation: YES; lastForeground: 2027-01-01 17:28:03 +0000> |CSLSSession = {
+|    sessionID: 29C4B75D-E0A4-4CB7-8766-FA5126C8285D; bundleI
+2027-01-01 17:28:10.245 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:28:10.255 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:28:10.266 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:28:17.871 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:28:17.882 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:28:25.797 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:28:25.807 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:28:25.818 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:28:25.828 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:28:32.655 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:28:32.666 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:28:40.708 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:28:40.719 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:28:48.250 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:28:48.260 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:28:48.335 E  JarvisOrologio Watch App[4511:4371] [com.apple.coreaudio:AMCP]  98319          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 17:28:56.399 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:28:56.410 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:28:56.421 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:29:04.218 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:29:04.229 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:29:04.239 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:29:04.250 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:29:11.654 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:29:11.663 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:29:11.674 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:29:19.194 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:29:19.205 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:29:19.215 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:29:26.863 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:29:26.874 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:29:26.885 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:29:26.895 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:29:34.415 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:29:34.426 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:29:34.437 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:29:42.415 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:29:42.426 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:29:49.562 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:29:49.573 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:29:49.583 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:29:49.594 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:29:49.605 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:29:49.615 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:29:57.701 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:29:57.711 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:29:57.722 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:05.349 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:05.359 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:05.370 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:13.519 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:13.530 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:13.541 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:13.551 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:14.488 E  JarvisOrologio Watch App[4511:44af] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKQuantityTypeIdentifierRestingHeartRate,
+    HKQuantityTypeIdentifierStepCount,
+    HKCategoryTypeIdentifierSleepAnalysis,
+    HKWorkoutTypeIdentifier,
+    HKQuantityTypeIdentifierDistanceWalkingRunning,
+    HKQuantityTypeIdentifierDistanceCycling,
+    HKQuantityTypeIdentifierActiveEnergyBurned
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:30:14.489 E  JarvisOrologio Watch App[4511:608f] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKCategoryTypeIdentifierSleepAnalysis,
+    HKQuantityTypeIdentifierStepCount,
+    HKQuantityTypeIdentifierRestingHeartRate,
+    HKQuantityTypeIdentifierActiveEnergyBurned
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:30:21.317 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:21.327 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:21.338 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:21.349 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:21.359 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:29.711 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:29.722 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:29.733 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:29.743 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:38.159 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:38.170 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:38.181 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:38.191 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:38.202 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:42.008 E  JarvisOrologio Watch App[4511:6668] [com.apple.ttsasset:catalog] Query for com.apple.MobileAsset.VoiceServicesVocalizerVoice failed: 2
+2027-01-01 17:30:42.028 E  JarvisOrologio Watch App[4511:6668] [com.apple.ttsasset:catalog] Query for com.apple.MobileAsset.VoiceServices.GryphonVoice failed: 2
+2027-01-01 17:30:42.030 E  JarvisOrologio Watch App[4511:6668] [com.apple.ttsasset:catalog] Query for com.apple.MobileAsset.VoiceServices.CustomVoice failed: 2
+2027-01-01 17:30:42.820 E  JarvisOrologio Watch App[4511:432a] [com.apple.ttsasset:catalog] Query for com.apple.MobileAsset.VoiceServicesVocalizerVoice failed: 2
+2027-01-01 17:30:42.827 E  JarvisOrologio Watch App[4511:432a] [com.apple.ttsasset:catalog] Query for com.apple.MobileAsset.VoiceServices.GryphonVoice failed: 2
+2027-01-01 17:30:42.831 E  JarvisOrologio Watch App[4511:432a] [com.apple.ttsasset:catalog] Query for com.apple.MobileAsset.VoiceServices.CustomVoice failed: 2
+2027-01-01 17:30:43.995 E  JarvisOrologio Watch App[4511:432a] [com.apple.ttsasset:catalog] Query for com.apple.MobileAsset.VoiceServicesVocalizerVoice failed: 2
+2027-01-01 17:30:44.009 E  JarvisOrologio Watch App[4511:432a] [com.apple.ttsasset:catalog] Query for com.apple.MobileAsset.VoiceServices.GryphonVoice failed: 2
+2027-01-01 17:30:44.070 E  JarvisOrologio Watch App[4511:432a] [com.apple.ttsasset:catalog] Query for com.apple.MobileAsset.VoiceServices.CustomVoice failed: 2
+2027-01-01 17:30:47.578 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:47.589 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:47.599 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:54.725 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-3: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:54.738 E  JarvisOrologio Watch App[4511:4e89] (CoreAudio)             HALPlugIn.cpp:540    HALPlugIn::StopIOProc: got an error from the plug-in routine, Error: 560227702 (!dev)
+2027-01-01 17:30:54.743 E  JarvisOrologio Watch App[4511:4e89] (CoreAudio)             HALSystem.cpp:2170   AudioObjectPropertiesChanged: no such object
+2027-01-01 17:30:54.862 E  JarvisOrologio Watch App[4511:4319] (CoreAudio)       HALC_ShellObject.mm:268    HALC_ShellObject::HasProperty: call to the proxy failed, Error: 268435459 (\134^P)
+2027-01-01 17:30:54.862 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-4: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:54.874 E  JarvisOrologio Watch App[4511:4319] (CoreAudio)      HALC_ProxySystem.cpp:175    HALC_ProxySystem::GetObjectInfo: got an error from the server, Error: 560947818 (!obj)
+2027-01-01 17:30:54.875 E  JarvisOrologio Watch App[4511:4319] (CoreAudio)       HALC_ShellObject.mm:264    HALC_ShellObject::HasProperty: there is no proxy object
+2027-01-01 17:30:54.875 E  JarvisOrologio Watch App[4511:4319] (CoreAudio) AudioHardware-mac-imp.cpp:1224   AudioObjectRemovePropertyListener: no object with given ID 127
+2027-01-01 17:30:54.875 E  JarvisOrologio Watch App[4511:4319] (CoreAudio) AudioHardware-mac-imp.cpp:1224   AudioObjectRemovePropertyListener: no object with given ID 127
+2027-01-01 17:30:54.876 E  JarvisOrologio Watch App[4511:4319] (CoreAudio) AudioHardware-mac-imp.cpp:1224   AudioObjectRemovePropertyListener: no object with given ID 127
+2027-01-01 17:30:54.876 E  JarvisOrologio Watch App[4511:4319] (CoreAudio) AudioHardware-mac-imp.cpp:1224   AudioObjectRemovePropertyListener: no object with given ID 127
+2027-01-01 17:30:54.940 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:57.319 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:57.329 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:57.340 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:30:58.533 E  JarvisOrologio Watch App[4511:432a] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKCategoryTypeIdentifierSleepAnalysis,
+    HKQuantityTypeIdentifierDistanceCycling,
+    HKWorkoutTypeIdentifier,
+    HKQuantityTypeIdentifierDistanceWalkingRunning,
+    HKQuantityTypeIdentifierStepCount,
+    HKQuantityTypeIdentifierActiveEnergyBurned,
+    HKQuantityTypeIdentifierRestingHeartRate
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:30:58.563 E  JarvisOrologio Watch App[4511:44af] [com.apple.weather:AuthService] Failed to get remote object proxy for: com.apple.weatherkit.authservice with error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.weatherkit.authservice" UserInfo={NSDebugDescription=connection to service named com.apple.weatherki
+2027-01-01 17:30:58.570 E  JarvisOrologio Watch App[4511:44af] [com.apple.weather:WeatherService] Encountered an error when fetching weather data subset; location=<+45.46420000,+9.19000000> +/- 5.00m (speed -1.00 mps / course -1.00) @ 1/1/27, 5:30:58 PM Ora del meridiano di Greenwich, error=WeatherDaemon.WDSJWTAuthenticatorServiceProxy.Errors 0 WeatherDaemon
+2027-01-01 17:30:58.772 E  JarvisOrologio Watch App[4511:432a] [com.apple.weather:AuthService] Failed to get remote object proxy for: com.apple.weatherkit.authservice with error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.weatherkit.authservice" UserInfo={NSDebugDescription=connection to service named com.apple.weatherki
+2027-01-01 17:30:58.775 E  JarvisOrologio Watch App[4511:432a] [com.apple.weather:WeatherService] Encountered an error when fetching weather data subset; location=<+45.46420000,+9.19000000> +/- 0.00m (speed -1.00 mps / course -1.00) @ 1/1/27, 5:30:58 PM Ora del meridiano di Greenwich, error=WeatherDaemon.WDSJWTAuthenticatorServiceProxy.Errors 0 WeatherDaemon
+2027-01-01 17:30:59.847 E  JarvisOrologio Watch App[4511:44af] [com.apple.weather:AuthService] Failed to get remote object proxy for: com.apple.weatherkit.authservice with error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.weatherkit.authservice" UserInfo={NSDebugDescription=connection to service named com.apple.weatherki
+2027-01-01 17:30:59.851 E  JarvisOrologio Watch App[4511:6668] [com.apple.weather:WeatherService] Encountered an error when fetching weather data subset; location=<+45.46420000,+9.19000000> +/- 0.00m (speed -1.00 mps / course -1.00) @ 1/1/27, 5:30:59 PM Ora del meridiano di Greenwich, error=WeatherDaemon.WDSJWTAuthenticatorServiceProxy.Errors 0 WeatherDaemon
+2027-01-01 17:31:03.505 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:03.516 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:03.527 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:03.537 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:03.548 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:05.057 E  JarvisOrologio Watch App[4511:608f] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKQuantityTypeIdentifierDistanceWalkingRunning,
+    HKQuantityTypeIdentifierRestingHeartRate,
+    HKCategoryTypeIdentifierSleepAnalysis,
+    HKQuantityTypeIdentifierDistanceCycling,
+    HKQuantityTypeIdentifierActiveEnergyBurned,
+    HKQuantityTypeIdentifierStepCount,
+    HKWorkoutTypeIdentifier
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:31:05.057 E  JarvisOrologio Watch App[4511:432a] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKCategoryTypeIdentifierSleepAnalysis
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:31:05.057 E  JarvisOrologio Watch App[4511:432a] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKCategoryTypeIdentifierSleepAnalysis,
+    HKQuantityTypeIdentifierActiveEnergyBurned,
+    HKQuantityTypeIdentifierRestingHeartRate,
+    HKQuantityTypeIdentifierStepCount
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:31:07.721 E  JarvisOrologio Watch App[4511:6668] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKCategoryTypeIdentifierSleepAnalysis,
+    HKQuantityTypeIdentifierStepCount,
+    HKQuantityTypeIdentifierRestingHeartRate,
+    HKQuantityTypeIdentifierActiveEnergyBurned,
+    HKQuantityTypeIdentifierDistanceWalkingRunning,
+    HKQuantityTypeIdentifierDistanceCycling,
+    HKWorkoutTypeIdentifier
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:31:07.722 E  JarvisOrologio Watch App[4511:432a] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKCategoryTypeIdentifierSleepAnalysis,
+    HKQuantityTypeIdentifierRestingHeartRate,
+    HKQuantityTypeIdentifierStepCount,
+    HKQuantityTypeIdentifierActiveEnergyBurned
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:31:07.729 E  JarvisOrologio Watch App[4511:c10c] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKCategoryTypeIdentifierSleepAnalysis,
+    HKQuantityTypeIdentifierRestingHeartRate,
+    HKQuantityTypeIdentifierActiveEnergyBurned,
+    HKQuantityTypeIdentifierStepCount
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:31:08.933 E  JarvisOrologio Watch App[4511:c10c] [com.apple.Carousel:sessions] -[CSLSSessionService startSession:completionWithExpirationDate:]_block_invoke session BE104B8C-D6D5-40D7-8933-AE36F2A9BCD1 encountered error Error Domain=com.apple.CarouselServices.SessionErrorDomain Code=14 "client is not entitled and _clientBundleID JarvisOrologio 
+2027-01-01 17:31:08.965 E  JarvisOrologio Watch App[4511:4319] [com.apple.watchkit:default] -[WKExtendedRuntimeSession _invalidationReasonAndDelegateCallbackErrorForError:outCallbackError:]:729: WKExtendedRuntimeSession hit internal error. Error Domain=com.apple.CarouselServices.SessionErrorDomain Code=14 "client is not entitled and _clientBundleID JarvisOro
+2027-01-01 17:31:08.966 E  JarvisOrologio Watch App[4511:4319] [com.apple.watchkit:default] -[WKExtendedRuntimeSession dealloc]:285: WKExtendedRuntimeObject was dealloced after start requested. Invalidating the session BE104B8C-D6D5-40D7-8933-AE36F2A9BCD1
+2027-01-01 17:31:08.971 E  JarvisOrologio Watch App[4511:432a] [com.apple.Carousel:sessions] -[CSLSSessionService endSession:options:completion:]_block_invoke_3 session BE104B8C-D6D5-40D7-8933-AE36F2A9BCD1 encountered error Error Domain=com.apple.CarouselServices.SessionErrorDomain Code=3 "Session not running <CSLSession: 0x10554ea70; pid: 4511; dismissed: N
+|    sessionID: BE104B8C-D6D5-40D7-8933-AE36F2A9BCD1; bundleID: it.discosizer.jarvis.watchkitapp; type: mindfulness; running: NO; paused: NO; hidden: NO; expirationDate: 0x0; supportsAOT: NO; lastStartWasScheduled: NO; remote: NO;
+|}" UserInfo={NSLocalizedDescription=Session not running <CSLSession: 0x10554ea70; pid: 4511; dismissed: NO; ended: YES; duration: 3600.0; autoEnd: YES; launchable: NO; mutuallyExclusive: YES; managed: YES; persisted: NO; requiresFGActiveInitiation: YES; lastForeground: 2027-01-01 17:31:08 +0000> |CSLSSession = {
+|    se
+2027-01-01 17:31:08.972 E  JarvisOrologio Watch App[4511:4319] [com.apple.watchkit:default] -[WKExtendedRuntimeSession dealloc]_block_invoke_2:292: Got error Error Domain=com.apple.CarouselServices.SessionErrorDomain Code=3 "Session not running <CSLSession: 0x10554ea70; pid: 4511; dismissed: NO; ended: YES; duration: 3600.0; autoEnd: YES; launchable: NO; mut
+|    sessionID: BE104B8C-D6D5-40D7-8933-AE36F2A9BCD1; bundleID: it.discosizer.jarvis.watchkitapp; type: mindfulness; running: NO; paused: NO; hidden: NO; expirationDate: 0x0; supportsAOT: NO; lastStartWasScheduled: NO; remote: NO;
+|}" UserInfo={NSLocalizedDescription=Session not running <CSLSession: 0x10554ea70; pid: 4511; dismissed: NO; ended: YES; duration: 3600.0; autoEnd: YES; launchable: NO; mutuallyExclusive: YES; managed: YES; persisted: NO; requiresFGActiveInitiation: YES; lastForeground: 2027-01-01 17:31:08 +0000> |CSLSSession = {
+|    sessionID: BE104B8C-D6D5-40D7-8933-AE36F2A9BCD1; bundleI
+2027-01-01 17:31:09.703 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:09.713 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:09.724 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:09.735 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:15.858 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:15.868 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:15.879 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:15.889 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:22.001 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:22.012 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:28.231 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:28.241 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:30.905 E  JarvisOrologio Watch App[4511:608f] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKQuantityTypeIdentifierDistanceCycling,
+    HKCategoryTypeIdentifierSleepAnalysis,
+    HKQuantityTypeIdentifierActiveEnergyBurned,
+    HKQuantityTypeIdentifierDistanceWalkingRunning,
+    HKQuantityTypeIdentifierRestingHeartRate,
+    HKWorkoutTypeIdentifier,
+    HKQuantityTypeIdentifierStepCount
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:31:30.975 E  JarvisOrologio Watch App[4511:6668] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKQuantityTypeIdentifierActiveEnergyBurned,
+    HKCategoryTypeIdentifierSleepAnalysis,
+    HKQuantityTypeIdentifierStepCount,
+    HKQuantityTypeIdentifierRestingHeartRate
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:31:34.503 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:34.513 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:34.524 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:34.535 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:36.270 E  JarvisOrologio Watch App[4511:44af] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKCategoryTypeIdentifierSleepAnalysis,
+    HKQuantityTypeIdentifierActiveEnergyBurned,
+    HKQuantityTypeIdentifierDistanceWalkingRunning,
+    HKWorkoutTypeIdentifier,
+    HKQuantityTypeIdentifierRestingHeartRate,
+    HKQuantityTypeIdentifierDistanceCycling,
+    HKQuantityTypeIdentifierStepCount
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:31:36.281 E  JarvisOrologio Watch App[4511:608f] [com.apple.weather:AuthService] Failed to get remote object proxy for: com.apple.weatherkit.authservice with error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.weatherkit.authservice" UserInfo={NSDebugDescription=connection to service named com.apple.weatherki
+2027-01-01 17:31:36.283 E  JarvisOrologio Watch App[4511:608f] [com.apple.weather:WeatherService] Encountered an error when fetching weather data subset; location=<+45.46420000,+9.19000000> +/- 5.00m (speed -1.00 mps / course -1.00) @ 1/1/27, 5:31:36 PM Ora del meridiano di Greenwich, error=WeatherDaemon.WDSJWTAuthenticatorServiceProxy.Errors 0 WeatherDaemon
+2027-01-01 17:31:36.305 E  JarvisOrologio Watch App[4511:c10d] [com.apple.weather:AuthService] Failed to get remote object proxy for: com.apple.weatherkit.authservice with error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.weatherkit.authservice" UserInfo={NSDebugDescription=connection to service named com.apple.weatherki
+2027-01-01 17:31:36.306 E  JarvisOrologio Watch App[4511:432a] [com.apple.weather:WeatherService] Encountered an error when fetching weather data subset; location=<+45.46420000,+9.19000000> +/- 0.00m (speed -1.00 mps / course -1.00) @ 1/1/27, 5:31:36 PM Ora del meridiano di Greenwich, error=WeatherDaemon.WDSJWTAuthenticatorServiceProxy.Errors 0 WeatherDaemon
+2027-01-01 17:31:37.645 E  JarvisOrologio Watch App[4511:608f] [com.apple.weather:AuthService] Failed to get remote object proxy for: com.apple.weatherkit.authservice with error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.weatherkit.authservice" UserInfo={NSDebugDescription=connection to service named com.apple.weatherki
+2027-01-01 17:31:37.648 E  JarvisOrologio Watch App[4511:c10d] [com.apple.weather:WeatherService] Encountered an error when fetching weather data subset; location=<+45.46420000,+9.19000000> +/- 0.00m (speed -1.00 mps / course -1.00) @ 1/1/27, 5:31:37 PM Ora del meridiano di Greenwich, error=WeatherDaemon.WDSJWTAuthenticatorServiceProxy.Errors 0 WeatherDaemon
+2027-01-01 17:31:40.583 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:40.593 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:42.831 E  JarvisOrologio Watch App[4511:c10d] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKCategoryTypeIdentifierSleepAnalysis
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:31:42.832 E  JarvisOrologio Watch App[4511:608f] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKQuantityTypeIdentifierRestingHeartRate,
+    HKQuantityTypeIdentifierDistanceWalkingRunning,
+    HKQuantityTypeIdentifierDistanceCycling,
+    HKQuantityTypeIdentifierActiveEnergyBurned,
+    HKQuantityTypeIdentifierStepCount,
+    HKWorkoutTypeIdentifier,
+    HKCategoryTypeIdentifierSleepAnalysis
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:31:42.832 E  JarvisOrologio Watch App[4511:c10d] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKCategoryTypeIdentifierSleepAnalysis,
+    HKQuantityTypeIdentifierStepCount,
+    HKQuantityTypeIdentifierRestingHeartRate,
+    HKQuantityTypeIdentifierActiveEnergyBurned
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:31:45.512 E  JarvisOrologio Watch App[4511:44af] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKQuantityTypeIdentifierRestingHeartRate,
+    HKQuantityTypeIdentifierActiveEnergyBurned,
+    HKCategoryTypeIdentifierSleepAnalysis,
+    HKQuantityTypeIdentifierStepCount
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:31:45.514 E  JarvisOrologio Watch App[4511:608f] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKQuantityTypeIdentifierRestingHeartRate,
+    HKQuantityTypeIdentifierStepCount,
+    HKQuantityTypeIdentifierActiveEnergyBurned,
+    HKCategoryTypeIdentifierSleepAnalysis
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:31:45.516 E  JarvisOrologio Watch App[4511:432a] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKCategoryTypeIdentifierSleepAnalysis,
+    HKQuantityTypeIdentifierStepCount,
+    HKQuantityTypeIdentifierDistanceWalkingRunning,
+    HKQuantityTypeIdentifierRestingHeartRate,
+    HKWorkoutTypeIdentifier,
+    HKQuantityTypeIdentifierDistanceCycling,
+    HKQuantityTypeIdentifierActiveEnergyBurned
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:31:46.716 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:46.716 E  JarvisOrologio Watch App[4511:c10d] [com.apple.Carousel:sessions] -[CSLSSessionService startSession:completionWithExpirationDate:]_block_invoke session 2BA316D1-8ECE-4B7A-9B3B-1EA97C2282AE encountered error Error Domain=com.apple.CarouselServices.SessionErrorDomain Code=14 "client is not entitled and _clientBundleID JarvisOrologio 
+2027-01-01 17:31:46.737 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:46.748 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:46.759 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:46.770 E  JarvisOrologio Watch App[4511:4319] [com.apple.watchkit:default] -[WKExtendedRuntimeSession _invalidationReasonAndDelegateCallbackErrorForError:outCallbackError:]:729: WKExtendedRuntimeSession hit internal error. Error Domain=com.apple.CarouselServices.SessionErrorDomain Code=14 "client is not entitled and _clientBundleID JarvisOro
+2027-01-01 17:31:46.812 E  JarvisOrologio Watch App[4511:4319] [com.apple.watchkit:default] -[WKExtendedRuntimeSession dealloc]:285: WKExtendedRuntimeObject was dealloced after start requested. Invalidating the session 2BA316D1-8ECE-4B7A-9B3B-1EA97C2282AE
+2027-01-01 17:31:46.816 E  JarvisOrologio Watch App[4511:44af] [com.apple.Carousel:sessions] -[CSLSSessionService endSession:options:completion:]_block_invoke_3 session 2BA316D1-8ECE-4B7A-9B3B-1EA97C2282AE encountered error Error Domain=com.apple.CarouselServices.SessionErrorDomain Code=3 "Session not running <CSLSession: 0x10554ea70; pid: 4511; dismissed: N
+|    sessionID: 2BA316D1-8ECE-4B7A-9B3B-1EA97C2282AE; bundleID: it.discosizer.jarvis.watchkitapp; type: mindfulness; running: NO; paused: NO; hidden: NO; expirationDate: 0x0; supportsAOT: NO; lastStartWasScheduled: NO; remote: NO;
+|}" UserInfo={NSLocalizedDescription=Session not running <CSLSession: 0x10554ea70; pid: 4511; dismissed: NO; ended: YES; duration: 3600.0; autoEnd: YES; launchable: NO; mutuallyExclusive: YES; managed: YES; persisted: NO; requiresFGActiveInitiation: YES; lastForeground: 2027-01-01 17:31:46 +0000> |CSLSSession = {
+|    se
+2027-01-01 17:31:46.816 E  JarvisOrologio Watch App[4511:4319] [com.apple.watchkit:default] -[WKExtendedRuntimeSession dealloc]_block_invoke_2:292: Got error Error Domain=com.apple.CarouselServices.SessionErrorDomain Code=3 "Session not running <CSLSession: 0x10554ea70; pid: 4511; dismissed: NO; ended: YES; duration: 3600.0; autoEnd: YES; launchable: NO; mut
+|    sessionID: 2BA316D1-8ECE-4B7A-9B3B-1EA97C2282AE; bundleID: it.discosizer.jarvis.watchkitapp; type: mindfulness; running: NO; paused: NO; hidden: NO; expirationDate: 0x0; supportsAOT: NO; lastStartWasScheduled: NO; remote: NO;
+|}" UserInfo={NSLocalizedDescription=Session not running <CSLSession: 0x10554ea70; pid: 4511; dismissed: NO; ended: YES; duration: 3600.0; autoEnd: YES; launchable: NO; mutuallyExclusive: YES; managed: YES; persisted: NO; requiresFGActiveInitiation: YES; lastForeground: 2027-01-01 17:31:46 +0000> |CSLSSession = {
+|    sessionID: 2BA316D1-8ECE-4B7A-9B3B-1EA97C2282AE; bundleI
+2027-01-01 17:31:51.396 E  JarvisOrologio Watch App[4511:4371] [com.apple.coreaudio:AMCP]  88423          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 17:31:52.643 E  JarvisOrologio Watch App[4511:4371] [com.apple.coreaudio:AMCP]  88423          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 17:31:52.700 E  JarvisOrologio Watch App[4511:4371] [com.apple.coreaudio:AMCP]  88423          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 17:31:53.057 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:53.067 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:59.201 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:59.211 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:59.222 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:31:59.233 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:05.591 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:05.645 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:05.654 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:05.665 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:05.676 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:05.686 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:09.801 E  JarvisOrologio Watch App[4511:608f] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKQuantityTypeIdentifierRestingHeartRate,
+    HKQuantityTypeIdentifierDistanceWalkingRunning,
+    HKQuantityTypeIdentifierDistanceCycling,
+    HKQuantityTypeIdentifierActiveEnergyBurned,
+    HKQuantityTypeIdentifierStepCount,
+    HKWorkoutTypeIdentifier,
+    HKCategoryTypeIdentifierSleepAnalysis
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:32:09.863 E  JarvisOrologio Watch App[4511:608f] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKQuantityTypeIdentifierStepCount,
+    HKCategoryTypeIdentifierSleepAnalysis,
+    HKQuantityTypeIdentifierActiveEnergyBurned,
+    HKQuantityTypeIdentifierRestingHeartRate
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:32:11.905 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:11.915 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:11.926 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:11.937 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:15.253 E  JarvisOrologio Watch App[4511:608f] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKQuantityTypeIdentifierStepCount,
+    HKQuantityTypeIdentifierDistanceCycling,
+    HKCategoryTypeIdentifierSleepAnalysis,
+    HKQuantityTypeIdentifierRestingHeartRate,
+    HKWorkoutTypeIdentifier,
+    HKQuantityTypeIdentifierDistanceWalkingRunning,
+    HKQuantityTypeIdentifierActiveEnergyBurned
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:32:15.277 E  JarvisOrologio Watch App[4511:432a] [com.apple.weather:AuthService] Failed to get remote object proxy for: com.apple.weatherkit.authservice with error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.weatherkit.authservice" UserInfo={NSDebugDescription=connection to service named com.apple.weatherki
+2027-01-01 17:32:15.280 E  JarvisOrologio Watch App[4511:608f] [com.apple.weather:WeatherService] Encountered an error when fetching weather data subset; location=<+45.46420000,+9.19000000> +/- 5.00m (speed -1.00 mps / course -1.00) @ 1/1/27, 5:32:15 PM Ora del meridiano di Greenwich, error=WeatherDaemon.WDSJWTAuthenticatorServiceProxy.Errors 0 WeatherDaemon
+2027-01-01 17:32:15.301 E  JarvisOrologio Watch App[4511:608f] [com.apple.weather:AuthService] Failed to get remote object proxy for: com.apple.weatherkit.authservice with error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.weatherkit.authservice" UserInfo={NSDebugDescription=connection to service named com.apple.weatherki
+2027-01-01 17:32:15.304 E  JarvisOrologio Watch App[4511:432a] [com.apple.weather:WeatherService] Encountered an error when fetching weather data subset; location=<+45.46420000,+9.19000000> +/- 0.00m (speed -1.00 mps / course -1.00) @ 1/1/27, 5:32:15 PM Ora del meridiano di Greenwich, error=WeatherDaemon.WDSJWTAuthenticatorServiceProxy.Errors 0 WeatherDaemon
+2027-01-01 17:32:16.490 E  JarvisOrologio Watch App[4511:608f] [com.apple.weather:AuthService] Failed to get remote object proxy for: com.apple.weatherkit.authservice with error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.weatherkit.authservice" UserInfo={NSDebugDescription=connection to service named com.apple.weatherki
+2027-01-01 17:32:16.494 E  JarvisOrologio Watch App[4511:432a] [com.apple.weather:WeatherService] Encountered an error when fetching weather data subset; location=<+45.46420000,+9.19000000> +/- 0.00m (speed -1.00 mps / course -1.00) @ 1/1/27, 5:32:16 PM Ora del meridiano di Greenwich, error=WeatherDaemon.WDSJWTAuthenticatorServiceProxy.Errors 0 WeatherDaemon
+2027-01-01 17:32:18.188 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:18.198 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:18.209 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:18.220 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:21.686 E  JarvisOrologio Watch App[4511:608f] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKQuantityTypeIdentifierStepCount,
+    HKCategoryTypeIdentifierSleepAnalysis,
+    HKQuantityTypeIdentifierRestingHeartRate,
+    HKQuantityTypeIdentifierActiveEnergyBurned
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:32:21.688 E  JarvisOrologio Watch App[4511:608f] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKCategoryTypeIdentifierSleepAnalysis
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:32:21.704 E  JarvisOrologio Watch App[4511:c10d] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKQuantityTypeIdentifierDistanceWalkingRunning,
+    HKCategoryTypeIdentifierSleepAnalysis,
+    HKQuantityTypeIdentifierStepCount,
+    HKWorkoutTypeIdentifier,
+    HKQuantityTypeIdentifierRestingHeartRate,
+    HKQuantityTypeIdentifierDistanceCycling,
+    HKQuantityTypeIdentifierActiveEnergyBurned
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:32:24.448 E  JarvisOrologio Watch App[4511:608f] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKQuantityTypeIdentifierStepCount,
+    HKQuantityTypeIdentifierRestingHeartRate,
+    HKCategoryTypeIdentifierSleepAnalysis,
+    HKQuantityTypeIdentifierActiveEnergyBurned
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:32:24.486 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:24.492 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:24.502 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:24.513 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:24.524 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:24.534 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:24.545 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:24.555 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:24.566 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:24.577 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:24.741 E  JarvisOrologio Watch App[4511:c10d] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKQuantityTypeIdentifierRestingHeartRate,
+    HKCategoryTypeIdentifierSleepAnalysis,
+    HKWorkoutTypeIdentifier,
+    HKQuantityTypeIdentifierDistanceWalkingRunning,
+    HKQuantityTypeIdentifierStepCount,
+    HKQuantityTypeIdentifierActiveEnergyBurned,
+    HKQuantityTypeIdentifierDistanceCycling
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:32:24.742 E  JarvisOrologio Watch App[4511:608f] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKQuantityTypeIdentifierRestingHeartRate,
+    HKCategoryTypeIdentifierSleepAnalysis,
+    HKQuantityTypeIdentifierStepCount,
+    HKQuantityTypeIdentifierActiveEnergyBurned
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:32:25.961 E  JarvisOrologio Watch App[4511:432a] [com.apple.Carousel:sessions] -[CSLSSessionService startSession:completionWithExpirationDate:]_block_invoke session 0F202969-7E98-43E0-B684-F7B769B334DC encountered error Error Domain=com.apple.CarouselServices.SessionErrorDomain Code=14 "client is not entitled and _clientBundleID JarvisOrologio 
+2027-01-01 17:32:25.993 E  JarvisOrologio Watch App[4511:4319] [com.apple.watchkit:default] -[WKExtendedRuntimeSession _invalidationReasonAndDelegateCallbackErrorForError:outCallbackError:]:729: WKExtendedRuntimeSession hit internal error. Error Domain=com.apple.CarouselServices.SessionErrorDomain Code=14 "client is not entitled and _clientBundleID JarvisOro
+2027-01-01 17:32:26.133 E  JarvisOrologio Watch App[4511:4319] [com.apple.watchkit:default] -[WKExtendedRuntimeSession dealloc]:285: WKExtendedRuntimeObject was dealloced after start requested. Invalidating the session 0F202969-7E98-43E0-B684-F7B769B334DC
+2027-01-01 17:32:26.149 E  JarvisOrologio Watch App[4511:432a] [com.apple.Carousel:sessions] -[CSLSSessionService endSession:options:completion:]_block_invoke_3 session 0F202969-7E98-43E0-B684-F7B769B334DC encountered error Error Domain=com.apple.CarouselServices.SessionErrorDomain Code=3 "Session not running <CSLSession: 0x10dd708c0; pid: 4511; dismissed: N
+|    sessionID: 0F202969-7E98-43E0-B684-F7B769B334DC; bundleID: it.discosizer.jarvis.watchkitapp; type: mindfulness; running: NO; paused: NO; hidden: NO; expirationDate: 0x0; supportsAOT: NO; lastStartWasScheduled: NO; remote: NO;
+|}" UserInfo={NSLocalizedDescription=Session not running <CSLSession: 0x10dd708c0; pid: 4511; dismissed: NO; ended: YES; duration: 3600.0; autoEnd: YES; launchable: NO; mutuallyExclusive: YES; managed: YES; persisted: NO; requiresFGActiveInitiation: YES; lastForeground: 2027-01-01 17:32:25 +0000> |CSLSSession = {
+|    se
+2027-01-01 17:32:26.309 E  JarvisOrologio Watch App[4511:4319] [com.apple.watchkit:default] -[WKExtendedRuntimeSession dealloc]_block_invoke_2:292: Got error Error Domain=com.apple.CarouselServices.SessionErrorDomain Code=3 "Session not running <CSLSession: 0x10dd708c0; pid: 4511; dismissed: NO; ended: YES; duration: 3600.0; autoEnd: YES; launchable: NO; mut
+|    sessionID: 0F202969-7E98-43E0-B684-F7B769B334DC; bundleID: it.discosizer.jarvis.watchkitapp; type: mindfulness; running: NO; paused: NO; hidden: NO; expirationDate: 0x0; supportsAOT: NO; lastStartWasScheduled: NO; remote: NO;
+|}" UserInfo={NSLocalizedDescription=Session not running <CSLSession: 0x10dd708c0; pid: 4511; dismissed: NO; ended: YES; duration: 3600.0; autoEnd: YES; launchable: NO; mutuallyExclusive: YES; managed: YES; persisted: NO; requiresFGActiveInitiation: YES; lastForeground: 2027-01-01 17:32:25 +0000> |CSLSSession = {
+|    sessionID: 0F202969-7E98-43E0-B684-F7B769B334DC; bundleI
+2027-01-01 17:32:30.689 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:30.700 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:30.710 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:30.721 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:30.732 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:30.742 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:30.753 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:30.764 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:32.902 E  JarvisOrologio Watch App[4511:4371] [com.apple.coreaudio:AMCP]  88423          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 17:32:33.019 E  JarvisOrologio Watch App[4511:4371] [com.apple.coreaudio:AMCP]  88423          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 17:32:33.102 E  JarvisOrologio Watch App[4511:4371] [com.apple.coreaudio:AMCP]  88423          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 17:32:33.129 E  JarvisOrologio Watch App[4511:4371] [com.apple.coreaudio:AMCP]  88423          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 17:32:33.208 E  JarvisOrologio Watch App[4511:4371] [com.apple.coreaudio:AMCP]  88423          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 17:32:33.279 E  JarvisOrologio Watch App[4511:4371] [com.apple.coreaudio:AMCP]  88423          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 17:32:33.308 E  JarvisOrologio Watch App[4511:4371] [com.apple.coreaudio:AMCP]  88423          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 17:32:33.332 E  JarvisOrologio Watch App[4511:4371] [com.apple.coreaudio:AMCP]  88423          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 17:32:33.405 E  JarvisOrologio Watch App[4511:4371] [com.apple.coreaudio:AMCP]  88423          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 17:32:33.449 E  JarvisOrologio Watch App[4511:4371] [com.apple.coreaudio:AMCP]  88423          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 17:32:33.482 E  JarvisOrologio Watch App[4511:4371] [com.apple.coreaudio:AMCP]  88423          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 17:32:33.506 E  JarvisOrologio Watch App[4511:4371] [com.apple.coreaudio:AMCP]  88423          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 17:32:33.568 E  JarvisOrologio Watch App[4511:4371] [com.apple.coreaudio:AMCP]  88423          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 17:32:34.945 E  JarvisOrologio Watch App[4511:4371] [com.apple.coreaudio:AMCP]  88423          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 17:32:35.003 E  JarvisOrologio Watch App[4511:4371] [com.apple.coreaudio:AMCP]  88423          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 17:32:35.296 E  JarvisOrologio Watch App[4511:4371] [com.apple.coreaudio:AMCP]  88423          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 17:32:35.769 E  JarvisOrologio Watch App[4511:4371] [com.apple.coreaudio:AMCP]  88423          HALC_ProxyIOContext.cpp:1622  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2027-01-01 17:32:37.000 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:37.010 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:37.020 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:37.031 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:37.041 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:37.052 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:37.063 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:43.293 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:43.305 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:43.313 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:43.324 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:43.335 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:43.345 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:48.898 E  JarvisOrologio Watch App[4511:432a] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKCategoryTypeIdentifierSleepAnalysis,
+    HKQuantityTypeIdentifierStepCount,
+    HKQuantityTypeIdentifierDistanceCycling,
+    HKWorkoutTypeIdentifier,
+    HKQuantityTypeIdentifierRestingHeartRate,
+    HKQuantityTypeIdentifierActiveEnergyBurned,
+    HKQuantityTypeIdentifierDistanceWalkingRunning
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:32:48.899 E  JarvisOrologio Watch App[4511:c10d] [com.apple.HealthKit:auth] FAILED prompting authorization request to share (
+), read (
+    HKQuantityTypeIdentifierRestingHeartRate,
+    HKCategoryTypeIdentifierSleepAnalysis,
+    HKQuantityTypeIdentifierStepCount,
+    HKQuantityTypeIdentifierActiveEnergyBurned
+), error Missing com.apple.developer.healthkit entitlement.
+2027-01-01 17:32:49.393 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:49.404 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:49.415 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:49.426 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:55.633 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:55.644 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:55.655 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:55.665 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:32:55.676 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:33:01.863 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:33:01.873 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:33:08.039 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
+2027-01-01 17:33:08.049 E  JarvisOrologio Watch App[4511:4377] [com.apple.coreaudio:aqme] iOSSimulatorAudioDevice-4511-5: Abandoning I/O cycle because reconfig pending
