@@ -1,14 +1,34 @@
-total 4320
-drwxr-xr-x  13 runner  wheel     416 Jan  1 16:25 .
+total 15864
+drwxr-xr-x  33 runner  wheel    1056 Jan  1 16:26 .
 drwxrwxrwt  17 root    wheel     544 Jan  1 16:23 ..
 -rw-r--r--   1 runner  wheel  189696 Jan  1 16:25 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  277085 Jan  1 16:25 foto-tocca-impostazioni-1.jpg
+-rw-r--r--   1 runner  wheel  271771 Jan  1 16:25 foto-tocca-impostazioni-10.jpg
+-rw-r--r--   1 runner  wheel  271786 Jan  1 16:26 foto-tocca-impostazioni-12.jpg
+-rw-r--r--   1 runner  wheel  271733 Jan  1 16:26 foto-tocca-impostazioni-13.jpg
+-rw-r--r--   1 runner  wheel  271125 Jan  1 16:26 foto-tocca-impostazioni-14.jpg
+-rw-r--r--   1 runner  wheel  272045 Jan  1 16:26 foto-tocca-impostazioni-16.jpg
+-rw-r--r--   1 runner  wheel  271165 Jan  1 16:26 foto-tocca-impostazioni-17.jpg
+-rw-r--r--   1 runner  wheel  271122 Jan  1 16:26 foto-tocca-impostazioni-18.jpg
 -rw-r--r--   1 runner  wheel  277341 Jan  1 16:25 foto-tocca-impostazioni-2.jpg
+-rw-r--r--   1 runner  wheel  271777 Jan  1 16:26 foto-tocca-impostazioni-20.jpg
+-rw-r--r--   1 runner  wheel  271718 Jan  1 16:26 foto-tocca-impostazioni-22.jpg
+-rw-r--r--   1 runner  wheel  272717 Jan  1 16:26 foto-tocca-impostazioni-23.jpg
+-rw-r--r--   1 runner  wheel  272676 Jan  1 16:26 foto-tocca-impostazioni-24.jpg
+-rw-r--r--   1 runner  wheel  274009 Jan  1 16:26 foto-tocca-impostazioni-26.jpg
+-rw-r--r--   1 runner  wheel  273992 Jan  1 16:26 foto-tocca-impostazioni-27.jpg
+-rw-r--r--   1 runner  wheel  330785 Jan  1 16:26 foto-tocca-impostazioni-29.jpg
 -rw-r--r--   1 runner  wheel  277030 Jan  1 16:25 foto-tocca-impostazioni-3.jpg
+-rw-r--r--   1 runner  wheel  330782 Jan  1 16:26 foto-tocca-impostazioni-30.jpg
+-rw-r--r--   1 runner  wheel  329895 Jan  1 16:26 foto-tocca-impostazioni-31.jpg
+-rw-r--r--   1 runner  wheel  329925 Jan  1 16:26 foto-tocca-impostazioni-32.jpg
+-rw-r--r--   1 runner  wheel  329919 Jan  1 16:26 foto-tocca-impostazioni-33.jpg
+-rw-r--r--   1 runner  wheel  329060 Jan  1 16:26 foto-tocca-impostazioni-34.jpg
 -rw-r--r--   1 runner  wheel  277050 Jan  1 16:25 foto-tocca-impostazioni-4.jpg
 -rw-r--r--   1 runner  wheel  277368 Jan  1 16:25 foto-tocca-impostazioni-5.jpg
 -rw-r--r--   1 runner  wheel  277373 Jan  1 16:25 foto-tocca-impostazioni-6.jpg
+-rw-r--r--   1 runner  wheel  271753 Jan  1 16:25 foto-tocca-impostazioni-9.jpg
 -rw-r--r--   1 runner  wheel  277070 Jan  1 16:25 foto-tocca-impostazioni.jpg
 -rw-r--r--   1 runner  wheel      32 Jan  1 16:19 prove.txt
 -rw-r--r--   1 runner  wheel     610 Jan  1 16:25 robot.log
--rw-r--r--   1 runner  wheel   58588 Jan  1 16:25 spia.log
+-rw-r--r--   1 runner  wheel  107626 Jan  1 16:26 spia.log
