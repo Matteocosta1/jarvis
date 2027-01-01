@@ -1,40 +1,40 @@
-1779.9505 F 132
-1780.0839 F 133
-1780.1475 E {"arrivato":true,"chieste":0,"davanti":"Costi","detti":0,"dove":"64,295 38×38","fermo":66,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"costi","tasto":"Meteo","tipo":9,"tolte":0}
-1780.2672 F 98
-1780.3339 F 48
-1780.5339 F 66
-1780.6673 F 106
-1780.8005 F 133
-1780.8675 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (106.66666666666666, 309.3333333333333) dentro false foglio false stato 0
-1780.8676 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (106.66666666666666, 309.3333333333333) dentro false foglio false stato 0
-1780.8521 T giu 106.7 309.3 arrivato 1780.8688
-1780.8841 F 50
-1780.9187 T su 106.7 309.3 arrivato 1780.9445
-1780.9445 M 0
-1780.9674 F 50
-1781.1173 F 48
-1781.3007 F 50
-1781.4008 F 46
-1781.5672 F 66
-1782.1016 F 201
-1782.1636 E {"arrivato":true,"chieste":0,"davanti":"Costi","detti":0,"dove":"87,290 38×38","fermo":66,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"costi","tasto":"Email","tipo":9,"tolte":0}
-1782.2506 F 66
-1782.7692 F 219
-1782.8675 F 66
-1782.9165 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (133.0, 309.0) dentro false foglio false stato 0
-1782.9166 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (133.0, 309.0) dentro false foglio false stato 0
-1782.8950 T giu 133.0 309.0 arrivato 1782.9178
-1782.9616 T su 133.0 309.0 arrivato 1782.9681
-1782.9681 M 0
-1783.1006 F 66
-1783.1673 F 50
-1783.2840 F 56
-1783.4840 F 67
-1783.6839 F 66
-1783.9340 F 49
-1784.1172 F 161
-1784.2339 F 98
-1784.3042 E {"arrivato":true,"chieste":0,"davanti":"Costi","detti":0,"dove":"114,290 38×38","fermo":66,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"costi","tasto":"Messaggi","tipo":9,"tolte":0}
-1784.3172 F 49
-1784.4506 F 100
+1858.5206 T su 220.7 100.0 arrivato 1858.5346
+1858.5346 M 0
+1858.5390 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx220.67 dt1 ds0 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBriefing n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1858.6506 F 55
+1858.7006 F 50
+1858.8172 F 50
+1859.6336 F 66
+1859.7076 F 74
+1859.7550 E {"arrivato":true,"chieste":0,"davanti":"Briefing","detti":0,"dove":"209,83 22×34","fermo":54,"foglio":"","fuori":false,"nuove":6,"ok":true,"prova":"tocca","rumori":1,"sez":"briefing","tasto":"Workshop","tipo":9,"tolte":4}
+1860.0173 F 115
+1860.0172 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1860.1507 F 62
+1860.2839 F 46
+1860.5095 F 109
+1860.5095 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBriefing n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1860.5840 F 74
+1860.7677 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBriefing n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1860.8839 F 49
+1861.0672 F 49
+1861.1839 F 67
+1861.8339 F 50
+1861.9340 F 82
+1862.7840 F 48
+1863.2339 F 110
+1863.3839 F 115
+1863.4784 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (242.66666666666666, 100.0) dentro false foglio false stato 0
+1863.4785 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (242.66666666666666, 100.0) dentro false foglio false stato 0
+1863.4592 T giu 242.7 100.0 arrivato 1863.4811
+1863.5258 T su 242.7 100.0 arrivato 1863.5346
+1863.5347 M 0
+1863.5364 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx242.67 dt1 ds1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBriefing n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1863.6344 F 50
+1863.7006 F 46
+1863.7507 F 50
+1863.8006 F 50
+1863.9007 F 100
+1863.9506 F 50
+1864.7863 F 102
+1864.8523 F 66
+1864.8852 E {"arrivato":true,"chieste":0,"davanti":"Briefing","detti":0,"dove":"231,83 22×34","fermo":100,"foglio":"","fuori":false,"nuove":8,"ok":true,"prova":"tocca","rumori":1,"sez":"briefing","tasto":"Obiettivi","tipo":9,"tolte":8}
