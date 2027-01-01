@@ -1,40 +1,40 @@
-1394.5275 F 110
-1394.6010 F 73
-1394.6728 F 72
-1394.7370 F 64
-1394.7892 F 52
-1394.8548 F 66
-1394.9005 F 46
-1394.9575 F 57
-1395.0150 E {"chieste":"ricordi","davanti":"Satellite","ok":true,"prova":"tocca-sezione","reparto":"satellite"}
-1395.0173 F 60
-1395.1505 F 133
-1395.3339 F 139
-1395.3814 F 47
-1395.4760 F 58
-1395.5839 F 108
-1395.6388 F 55
-1395.6907 F 52
-1395.8339 F 143
-1395.8789 F 45
-1396.0478 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (220.66665649414062, 100.0) dentro false foglio false stato 0
-1396.0494 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (220.66665649414062, 100.0) dentro false foglio false stato 0
-1395.9065 T giu 220.7 100.0 arrivato 1396.0539
-1395.9732 T su 220.7 100.0 arrivato 1396.0577
-1396.0577 M 0
-1396.0627 F 184
-1396.0626 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx220.67 dt1 ds0 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSatellite n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1396.1172 F 55
-1396.2694 F 152
-1396.4006 F 131
-1396.6005 F 200
-1396.7172 F 117
-1396.7952 F 78
-1396.8714 F 76
-1396.9340 F 63
-1397.0053 F 71
-1397.1017 F 96
-1397.1476 F 46
-1397.2005 F 53
-1397.3172 F 117
-1397.4139 E {"arrivato":true,"chieste":0,"davanti":"Satellite","detti":0,"dove":"209,83 22×34","fermo":199,"foglio":"","fuori":false,"nuove":5,"ok":true,"prova":"tocca","rumori":1,"sez":"satellite","tasto":"Workshop","tipo":9,"tolte":4}
+1469.8005 F 54
+1469.8497 E {"arrivato":true,"chieste":0,"davanti":"Satellite","detti":0,"dove":"324,641 38×38","fermo":102,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"satellite","tasto":"Serata","tipo":9,"tolte":1}
+1469.8513 F 51
+1469.9339 F 83
+1470.1339 F 128
+1470.1839 F 50
+1470.2494 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (328.6666564941406, 700.6666564941406) dentro false foglio false stato 0
+1470.2496 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (328.6666564941406, 700.6666564941406) dentro false foglio false stato 0
+1470.1970 T giu 328.7 700.7 arrivato 1470.2510
+1470.2637 T su 328.7 700.7 arrivato 1470.2680
+1470.2681 M 0
+1470.2687 F 85
+1470.4340 F 48
+1470.5237 F 49
+1470.5717 F 48
+1470.6173 F 46
+1470.6746 F 57
+1470.7341 F 59
+1470.7839 F 50
+1470.8419 F 58
+1470.8938 F 52
+1470.9506 F 57
+1471.0033 F 53
+1471.0506 F 47
+1471.0970 F 46
+1471.1507 F 54
+1471.2007 F 50
+1471.3339 F 92
+1471.4437 F 110
+1471.5005 F 57
+1471.5496 E {"arrivato":true,"chieste":0,"davanti":"Satellite","detti":0,"dove":"309,681 38×38","fermo":84,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"satellite","tasto":"Telefono","tipo":9,"tolte":0}
+1471.5506 F 50
+1471.6173 F 67
+1471.6676 F 50
+1471.7313 F 64
+1471.7838 F 52
+1471.8416 F 58
+1471.9339 F 92
+1471.9938 F 60
+1472.1016 F 108

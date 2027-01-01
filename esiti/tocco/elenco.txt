@@ -1,6 +1,7 @@
-total 108744
-drwxr-xr-x  235 runner  wheel    7520 Jan  1 12:26 .
+total 120296
+drwxr-xr-x  250 runner  wheel    8000 Jan  1 12:27 .
 drwxrwxrwt   17 root    wheel     544 Jan  1 12:06 ..
+-rw-r--r--    1 runner  wheel      28 Jan  1 12:27 cmd-1499.json
 -rw-r--r--    1 runner  wheel    7417 Jan  1 12:22 controllo-blocchi.txt
 -rw-r--r--    1 runner  wheel  189699 Jan  1 12:07 foto-inizio.jpg
 -rw-r--r--    1 runner  wheel  186821 Jan  1 12:14 foto-sordo-1.jpg
@@ -203,6 +204,20 @@ drwxrwxrwt   17 root    wheel     544 Jan  1 12:06 ..
 -rw-r--r--    1 runner  wheel  206924 Jan  1 12:26 foto-tocca-obiettivi-42.jpg
 -rw-r--r--    1 runner  wheel  226185 Jan  1 12:24 foto-tocca-obiettivi-9.jpg
 -rw-r--r--    1 runner  wheel  229439 Jan  1 12:24 foto-tocca-obiettivi.jpg
+-rw-r--r--    1 runner  wheel  419243 Jan  1 12:27 foto-tocca-satellite-10.jpg
+-rw-r--r--    1 runner  wheel  423516 Jan  1 12:27 foto-tocca-satellite-12.jpg
+-rw-r--r--    1 runner  wheel  422748 Jan  1 12:27 foto-tocca-satellite-13.jpg
+-rw-r--r--    1 runner  wheel  422171 Jan  1 12:27 foto-tocca-satellite-14.jpg
+-rw-r--r--    1 runner  wheel  421745 Jan  1 12:27 foto-tocca-satellite-15.jpg
+-rw-r--r--    1 runner  wheel  415791 Jan  1 12:27 foto-tocca-satellite-17.jpg
+-rw-r--r--    1 runner  wheel  409967 Jan  1 12:27 foto-tocca-satellite-18.jpg
+-rw-r--r--    1 runner  wheel  405595 Jan  1 12:27 foto-tocca-satellite-19.jpg
+-rw-r--r--    1 runner  wheel  407112 Jan  1 12:27 foto-tocca-satellite-20.jpg
+-rw-r--r--    1 runner  wheel  409980 Jan  1 12:27 foto-tocca-satellite-21.jpg
+-rw-r--r--    1 runner  wheel  410134 Jan  1 12:27 foto-tocca-satellite-22.jpg
+-rw-r--r--    1 runner  wheel  409049 Jan  1 12:27 foto-tocca-satellite-23.jpg
+-rw-r--r--    1 runner  wheel  414599 Jan  1 12:27 foto-tocca-satellite-29.jpg
+-rw-r--r--    1 runner  wheel  416701 Jan  1 12:27 foto-tocca-satellite-9.jpg
 -rw-r--r--    1 runner  wheel  263996 Jan  1 12:26 foto-tocca-satellite.jpg
 -rw-r--r--    1 runner  wheel  205407 Jan  1 12:11 foto-tocca-spesa-10.jpg
 -rw-r--r--    1 runner  wheel  203329 Jan  1 12:11 foto-tocca-spesa-11.jpg
@@ -233,4 +248,4 @@ drwxrwxrwt   17 root    wheel     544 Jan  1 12:06 ..
 -rw-r--r--    1 runner  wheel  204427 Jan  1 12:10 foto-tocca-spesa.jpg
 -rw-r--r--    1 runner  wheel      16 Jan  1 12:04 prove.txt
 -rw-r--r--    1 runner  wheel     610 Jan  1 12:07 robot.log
--rw-r--r--    1 runner  wheel  716129 Jan  1 12:26 spia.log
+-rw-r--r--    1 runner  wheel  782481 Jan  1 12:27 spia.log
