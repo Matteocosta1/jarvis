@@ -1,40 +1,40 @@
-2225.3840 F 50
-2225.3839 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSerata n2 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-2225.4616 F 78
-2225.5505 F 89
-2225.6673 F 67
-2225.7505 F 83
-2225.7862 E {"attesa":"app","attiva":true,"chi":"app","con":"email","davanti":"Serata","fermo":166,"frase":"apri la serata di sabato","ok":true,"prova":"incrocio","resta":"Serata","si":"","stato":""}
-2225.8913 F 123
-2225.8913 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2225.9672 F 76
-2226.0505 F 46
-2226.4839 F 49
-2227.0745 F 89
-2227.0745 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSerata n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2227.1839 F 48
-2227.3172 F 99
-2227.3688 F 52
-2227.5005 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSerata n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-2227.6680 F 67
-2227.7505 F 83
-2227.8674 F 49
-2229.6990 P tick
-2229.8130 F 145
-2230.0339 F 47
-2230.1506 F 54
-2230.2673 F 47
-2230.4197 F 86
-2230.6173 F 49
-2230.6304 E {"attesa":"app","attiva":true,"chi":"app","con":"serata","davanti":"Serata","fermo":145,"frase":"mostrami le torri","ok":true,"prova":"incrocio","resta":"Serata","si":"","stato":""}
-2230.6818 F 65
-2230.6818 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2230.8006 F 64
-2230.8673 F 50
-2231.3339 F 50
-2231.8642 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezRicordi n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2231.9172 F 53
-2232.1213 F 186
-2232.1701 F 49
-2232.3007 F 131
-2232.3839 F 83
+2291.2173 F 50
+2291.2385 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+2291.4875 F 170
+2291.5340 F 47
+2294.4327 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"Meteo","fermo":44,"frase":"spegni la sentinella","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+2294.5006 F 83
+2294.5005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2294.6507 F 50
+2294.7174 F 48
+2295.2505 F 50
+2295.8245 F 156
+2295.8244 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2295.9006 F 48
+2296.2019 F 65
+2296.2341 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+2296.4675 F 99
+2299.2987 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"Meteo","fermo":42,"frase":"chiudi la sentinella","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+2299.4200 F 127
+2299.4200 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2299.9928 F 51
+2300.1005 F 55
+2300.1674 F 67
+2300.2506 F 65
+2300.3174 F 48
+2300.4007 F 58
+2300.6248 F 201
+2300.6247 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezGitHub n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2300.7007 F 76
+2300.7676 F 49
+2301.1507 F 100
+2301.1506 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezGitHub n1 navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+2301.2720 F 91
+2301.4008 F 129
+2301.5006 F 67
+2301.5840 F 61
+2301.6506 F 48
+2301.7173 F 48
+2301.7839 F 48
+2301.8505 F 46
+2301.9172 F 48
