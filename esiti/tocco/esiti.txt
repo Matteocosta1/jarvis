@@ -135,3 +135,18 @@
 1054.5913 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"Meteo","fermo":32,"frase":"chiudi la sentinella","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
 1059.5569 E {"attesa":"app","attiva":true,"chi":"app","con":"github","davanti":"-","fermo":106,"frase":"indietro","ok":true,"prova":"incrocio","resta":"-","si":"","stato":""}
 1063.9944 E {"attesa":"app","attiva":true,"chi":"app","con":"github","davanti":"GitHub","fermo":250,"frase":"apri la prima","ok":true,"prova":"incrocio","resta":"GitHub","si":"","stato":"Sezione GitHub. repository aperto: prova-uno · dettaglio a schermo: {\"attivita\":[{\"commit\":0,\"giorno\":\"2027-01-01\"},{\"commit\":2,\"giorno\":\"2026-12-31\"},{\"commit\""}
+1068.8617 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"supabase","davanti":"Supabase","fermo":183,"frase":"ultimi commit","ok":true,"prova":"incrocio","resta":"Supabase","si":"","stato":""}
+1073.8296 E {"attesa":"app","attiva":true,"chi":"app","con":"supabase","davanti":"Supabase","fermo":195,"frase":"ultimi 3 giorni","ok":true,"prova":"incrocio","resta":"Supabase","si":"","stato":""}
+1078.7525 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"vitals","davanti":"Vitals","fermo":338,"frase":"ultimi commit di JARVIS","ok":true,"prova":"incrocio","resta":"Vitals","si":"","stato":""}
+1085.6224 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"allenatore","davanti":"Trainer","fermo":50,"frase":"metti in pausa la musica","ok":true,"prova":"incrocio","resta":"Trainer","si":"","stato":""}
+1090.7919 E {"attesa":"app","attiva":true,"chi":"app","con":"profiler","davanti":"Meteo","fermo":249,"frase":"vai al meteo","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1096.2271 E {"attesa":"app","attiva":true,"chi":"app","con":"profiler","davanti":"Foto","fermo":189,"frase":"apri le foto","ok":true,"prova":"incrocio","resta":"Foto","si":"","stato":""}
+1101.1097 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":43,"frase":"apri la playlist allenamento","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1105.9530 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":58,"frase":"guidami passo passo","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1108.1961 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"-","davanti":"-","fermo":71,"frase":"come vado vestito stasera","ok":true,"prova":"incrocio","resta":"-","si":"","stato":""}
+1110.3091 E {"attesa":"app","attiva":true,"chi":"app","con":"-","davanti":"Satellite","fermo":278,"frase":"come arrivo allo studio","ok":true,"prova":"incrocio","resta":"Satellite","si":"","stato":""}
+1115.2273 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":58,"frase":"rispondi alla mail di Marco","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1120.1062 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":144,"frase":"scrivile un messaggio d'auguri","ok":true,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1125.8075 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"Studio","fermo":577,"frase":"apri il laboratorio","ok":true,"prova":"incrocio","resta":"Studio","si":"","stato":""}
+1131.3855 E {"attesa":"app","attiva":true,"chi":"app","con":"spesa","davanti":"Ricordi","fermo":770,"frase":"vai in traccia","ok":true,"prova":"incrocio","resta":"Ricordi","si":"","stato":""}
+1133.6341 E {"attesa":"app","attiva":true,"chi":"app","con":"-","davanti":"-","fermo":102,"frase":"non ora","ok":true,"prova":"incrocio","resta":"-","si":"","stato":""}
