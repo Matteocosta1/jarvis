@@ -38,3 +38,16 @@
 566.3712 E {"ok":true,"prova":"ws-modifica-parte"}
 569.2942 E {"ok":true,"prova":"ws-foglio-chiuso","sotto":"-"}
 582.6811 E {"ok":false,"prova":"ws-modificata","versione":2}
+588.6858 E {"dove":"69,756 59×52","ferma-ms":874,"ok":false,"prova":"ws-tocco","tasto":"Modifica"}
+591.5170 I isola del Workshop: senza gettone
+591.9943 E {"dove":"199,457 180×39","ferma-ms":297,"ok":true,"prova":"ws-tocco","tasto":"Applica"}
+620.4808 E {"ok":true,"prova":"ws-resta","versione":2}
+627.4848 E {"dove":"199,756 59×52","ferma-ms":212,"ok":true,"prova":"ws-tocco","tasto":"Versioni"}
+630.2847 E {"ok":true,"prova":"ws-versioni"}
+634.4346 E {"dove":"263,756 59×52","ferma-ms":132,"ok":true,"prova":"ws-tocco","tasto":"Pubblica"}
+635.9154 E {"ok":true,"prova":"ws-pubblica-dati"}
+638.9121 E {"dove":"305,59 76×44","ferma-ms":152,"ok":true,"prova":"ws-tocco","tasto":"Torna al Workshop"}
+638.9133 E {"ok":true,"prova":"ws-indietro"}
+641.1706 R pagina ferma dopo in cima: 679 ms, da -117 a 0 di 607
+641.3280 I isola del Workshop: senza gettone
+641.4009 E {"frase":"crea un sito col listino delle serigrafie","ms":229,"ok":true,"prova":"ws-voce","risposta":"Ci lavoro, Sir: di solito un paio di minuti. Può fare altro, Le dico io quando è pronta."}
