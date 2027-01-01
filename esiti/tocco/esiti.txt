@@ -13,3 +13,11 @@
 1705.8557 E {"davanti":"Obiettivi","gesti":"app","gira":"90:117 -120:-200 70:65","male":3,"ok":false,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:0! 700:0! 2600:5!","sezione":"obiettivi","tocchi":""}
 1721.6580 E {"davanti":"Cuore","gesti":"app","gira":"90:101 -120:-116 70:70","male":3,"ok":false,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:4! 700:2! 2600:4!","sezione":"cuore","tocchi":""}
 1735.6165 E {"davanti":"Sonno","gesti":"app","gira":"90:118 -120:-118 70:73","male":3,"ok":false,"pagina":true,"prova":"olo","quadro":[16,119,361,280],"resta":true,"scorre":"1900:0! 700:1! 2600:3!","sezione":"sonno","tocchi":""}
+1754.2774 E {"davanti":"Vitals","gesti":"app","gira":"90:101 -120:-1190 70:-56!","male":1,"ok":false,"pagina":true,"prova":"olo","quadro":[11,119,370.66666666666663,260],"resta":true,"scorre":"1900:484 700:279 2600:478","sezione":"vitals","tocchi":"0→0 0→0 0→0"}
+1771.4576 E {"davanti":"GitHub","gesti":"app","gira":"90:0! -120:0! 70:0!","male":9,"ok":false,"pagina":true,"prova":"olo","quadro":[11,973,370.66666666666663,260],"resta":true,"scorre":"1900:0! 700:0! 2600:0!","sezione":"github","tocchi":"0→niente 0→niente 0→niente"}
+1775.5359 E {"davanti":"Supabase","ok":true,"ologramma":false,"prova":"olo","sezione":"supabase"}
+1779.6162 E {"davanti":"Archivio","ok":true,"ologramma":false,"prova":"olo","sezione":"archivio"}
+1794.6173 E {"davanti":"EDITH","gesti":"app","gira":"90:114 -120:-282 70:62","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:612 700:334 2600:635","sezione":"edith","tocchi":"1→1 1→1 1→1"}
+1810.2525 E {"davanti":"Diario","gesti":"app","gira":"90:0! -120:0! 70:0!","male":9,"ok":false,"pagina":true,"prova":"olo","quadro":[16,973,361,260],"resta":true,"scorre":"1900:0! 700:0! 2600:0!","sezione":"diario","tocchi":"0→niente 0→niente 0→niente"}
+1814.2858 E {"davanti":"Serata","ok":true,"ologramma":false,"prova":"olo","sezione":"serata"}
+1821.1534 R dita mai arrivate (2)
