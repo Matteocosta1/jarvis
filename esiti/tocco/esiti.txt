@@ -149,3 +149,29 @@
 814.3675 E {"accese":"","attesa":1.6000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
 814.4698 I volo Profiler sua 1.6: davanti Profiler
 819.0857 E {"accese":"Meteo","attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+821.3512 I volo Sentinella dietro 0.1: davanti Sentinella
+824.4856 E {"accese":"Meteo","attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+825.2310 I volo Sentinella chiusa 0.1: davanti Sentinella
+828.3675 E {"accese":"","attesa":0.10000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+828.4540 I volo Sentinella sua 0.1: davanti Sentinella
+831.5684 E {"accese":"Meteo","attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+832.1617 I volo Sentinella dietro 0.5: davanti Sentinella
+835.6858 E {"accese":"Meteo","attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+836.2810 I volo Sentinella chiusa 0.5: davanti Sentinella
+839.8077 E {"accese":"","attesa":0.5,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+839.9141 I volo Sentinella sua 0.5: davanti Sentinella
+843.4775 E {"accese":"Meteo","attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+844.1151 I volo Sentinella dietro 1.1: davanti Sentinella
+848.2402 E {"accese":"Meteo","attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+848.8867 I volo Sentinella chiusa 1.1: davanti Sentinella
+853.0062 E {"accese":"","attesa":1.1000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+853.1480 I volo Sentinella sua 1.1: davanti Sentinella
+857.2943 E {"accese":"Meteo","attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+857.9055 I volo Sentinella dietro 1.6: davanti Sentinella
+862.5259 E {"accese":"Meteo","attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+863.1401 I volo Sentinella chiusa 1.6: davanti Sentinella
+867.7676 E {"accese":"","attesa":1.6000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+867.8846 I volo Sentinella sua 1.6: davanti Sentinella
+872.4857 E {"accese":"Meteo","attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+874.1947 I finita volo in 438.2 s, fotogrammi 20962
+874.1949 I prova detta
