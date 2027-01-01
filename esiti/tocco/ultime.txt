@@ -1,40 +1,40 @@
-1706.9705 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 accProfiler navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1707.0720 I volo Profiler dietro 1.1: davanti Profiler
-1707.1173 F 147
-1707.1677 F 50
-1707.2839 F 116
-1707.3119 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 accProfiler navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1707.4505 F 139
-1707.5174 F 67
-1707.6594 F 142
-1707.7506 F 91
-1707.8173 F 67
-1707.9172 F 67
-1708.0006 F 60
-1708.1006 F 70
-1708.3726 F 244
-1708.3725 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1708.4826 F 81
-1708.5507 F 68
-1708.6821 F 112
-1708.7344 F 52
-1708.8007 F 67
-1708.8506 F 50
-1708.8505 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1709.0580 F 207
-1711.1927 E {"accese":"Meteo","attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
-1711.2636 G orecchio ? 441 congedato: voluto false
-1711.3028 G orecchio via 441
-1711.3188 F 133
-1711.3188 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1711.8124 F 94
-1711.8124 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 accProfiler navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1711.9041 I volo Profiler chiusa 1.1: davanti Profiler
-1711.9415 F 129
-1712.0340 F 92
-1712.1356 F 102
-1712.2006 F 65
-1712.2005 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 accProfiler navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1712.3174 F 117
-1712.4172 F 100
-1712.6006 F 183
+1776.9510 F 100
+1776.9839 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 accSentinella navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1777.0339 F 50
+1777.1346 F 101
+1777.2174 F 83
+1777.3219 F 105
+1777.4265 F 105
+1777.5006 F 50
+1777.6007 F 50
+1777.6675 F 50
+1778.0840 F 48
+1778.1340 F 50
+1778.4663 F 99
+1778.4663 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1778.5513 F 85
+1778.5513 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1778.6666 F 115
+1778.8006 F 50
+1778.9672 F 50
+1779.0107 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1781.3923 E {"accese":"Meteo","attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+1781.4618 G orecchio sentinella 2917 congedato: voluto false
+1781.4787 F 95
+1781.4787 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1781.4885 G orecchio via 2917
+1782.0422 I volo Sentinella chiusa 1.6: davanti Sentinella
+1782.0525 F 113
+1782.0524 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 accSentinella navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1782.1006 F 48
+1782.2173 F 81
+1782.2672 F 50
+1782.3838 F 117
+1782.4339 F 50
+1782.4339 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 accSentinella navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1782.5506 F 117
+1782.6129 F 62
+1782.7339 F 121
+1782.8037 F 70
+1782.8839 F 50
+1782.9806 F 63

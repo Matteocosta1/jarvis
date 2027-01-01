@@ -95,3 +95,33 @@
 1707.0720 I volo Profiler dietro 1.1: davanti Profiler
 1711.1927 E {"accese":"Meteo","attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
 1711.9041 I volo Profiler chiusa 1.1: davanti Profiler
+1716.0719 E {"accese":"","attesa":1.1000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+1716.2388 I volo Profiler sua 1.1: davanti Profiler
+1720.3933 E {"accese":"Meteo","attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+1721.1377 I volo Profiler dietro 1.6: davanti Profiler
+1725.7910 E {"accese":"Meteo","attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+1726.5981 I volo Profiler chiusa 1.6: davanti Profiler
+1731.2117 E {"accese":"","attesa":1.6000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+1731.3932 I volo Profiler sua 1.6: davanti Profiler
+1736.1150 E {"accese":"Meteo","attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Profiler"}
+1738.8671 I volo Sentinella dietro 0.1: davanti Sentinella
+1742.0850 E {"accese":"Meteo","attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+1742.7419 I volo Sentinella chiusa 0.1: davanti Sentinella
+1746.0327 E {"accese":"","attesa":0.10000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+1746.1657 I volo Sentinella sua 0.1: davanti Sentinella
+1749.3126 E {"accese":"Meteo","attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+1750.0336 I volo Sentinella dietro 0.5: davanti Sentinella
+1753.7931 E {"accese":"Meteo","attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+1754.5425 I volo Sentinella chiusa 0.5: davanti Sentinella
+1758.1125 E {"accese":"","attesa":0.5,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+1758.2725 I volo Sentinella sua 0.5: davanti Sentinella
+1761.8693 E {"accese":"Meteo","attesa":0.5,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+1762.6287 I volo Sentinella dietro 1.1: davanti Sentinella
+1766.7943 E {"accese":"Meteo","attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+1767.5239 I volo Sentinella chiusa 1.1: davanti Sentinella
+1771.7114 E {"accese":"","attesa":1.1000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+1771.8843 I volo Sentinella sua 1.1: davanti Sentinella
+1776.0331 E {"accese":"Meteo","attesa":1.1000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+1776.7507 I volo Sentinella dietro 1.6: davanti Sentinella
+1781.3923 E {"accese":"Meteo","attesa":1.6000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
+1782.0422 I volo Sentinella chiusa 1.6: davanti Sentinella
