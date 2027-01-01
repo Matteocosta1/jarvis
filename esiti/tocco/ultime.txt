@@ -1,40 +1,40 @@
-778.5568 F 71
-779.0381 F 82
-779.2672 F 198
-779.3978 E {"chi":"Gestionale","dove":"139","ok":true,"pagina":448,"prova":"ws-riga-vista"}
-779.4009 F 58
-779.4889 F 53
-779.5384 F 50
-779.6248 F 51
-781.0864 F 73
-781.2839 F 183
-781.4343 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (341.6666564941406, 558.0) dentro false foglio false stato 0
-781.4344 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (341.6666564941406, 558.0) dentro false foglio false stato 0
-781.4277 T giu 341.7 558.0 arrivato 781.4395
-781.4943 T su 341.7 558.0 arrivato 781.5013
-781.5013 M 0
-781.5043 P tick
-781.5552 F 49
-781.7874 F 98
-781.8697 F 46
-782.1006 F 67
-782.1506 F 50
-782.2006 F 50
-782.2507 E {"dove":"318,547 47×22","ferma-ms":98,"ok":true,"prova":"ws-tocco","tasto":"Costruisci ora Gestionale"}
-782.2517 F 51
-782.3006 F 49
-782.4006 F 67
-782.5011 F 75
-782.5976 F 62
-782.8046 F 58
-783.0222 F 48
-783.1638 F 46
-783.2956 F 54
-783.4011 F 48
-783.5556 F 70
-783.7956 F 59
-783.9507 F 55
-784.1104 F 118
-784.2012 F 91
-784.4343 F 181
-784.5889 E {"chi":"Costruisci ora Gestionale","dove":"139","ok":true,"pagina":448,"prova":"ws-riga-vista"}
+837.4507 F 50
+837.6475 F 112
+837.7528 F 105
+837.8588 F 106
+837.9672 F 108
+838.0710 F 104
+838.1799 F 109
+838.2838 F 104
+839.4089 F 208
+840.9430 E {"dove":"(7.0, 637.6666666666666, 379.0, 110.33333333333337)","lunga":1017,"ok":true,"prova":"ws-chat-c'è"}
+841.1447 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 671.6666564941406) dentro false foglio false stato 0
+841.1448 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (200.0, 671.6666564941406) dentro false foglio false stato 0
+841.1299 T giu 200.0 671.7 arrivato 841.1467
+841.5633 T su 200.0 821.7 arrivato 841.5845
+841.5845 M 16
+843.5087 E {"come":"chat in giù","da":"200,671","fatti":-307,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+843.7071 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 724.0) dentro false foglio false stato 0
+843.7072 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (200.0, 724.0) dentro false foglio false stato 0
+843.6867 T giu 200.0 724.0 arrivato 843.7093
+844.1200 T su 200.0 574.0 arrivato 844.1343
+844.1344 M 24
+846.1843 E {"come":"chat in su","da":"200,724","fatti":373,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+846.3726 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 671.6666564941406) dentro false foglio false stato 0
+846.3728 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (200.0, 671.6666564941406) dentro false foglio false stato 0
+846.3575 T giu 200.0 671.7 arrivato 846.3746
+846.7900 T su 200.0 821.7 arrivato 846.8009
+846.8009 M 24
+848.8566 E {"come":"chat in giù","da":"200,671","fatti":-374,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+849.0532 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 724.0) dentro false foglio false stato 0
+849.0533 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (200.0, 724.0) dentro false foglio false stato 0
+849.0430 T giu 200.0 724.0 arrivato 849.0541
+849.4763 T su 200.0 574.0 arrivato 849.5010
+849.5010 M 24
+851.5698 E {"come":"chat in su","da":"200,724","fatti":372,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":500}
+851.7724 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (200.0, 671.6666564941406) dentro false foglio false stato 0
+851.7725 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (200.0, 671.6666564941406) dentro false foglio false stato 0
+851.7508 T giu 200.0 671.7 arrivato 851.7742
+852.0341 T su 200.0 821.7 arrivato 852.0513
+852.0514 M 15
+853.4901 E {"come":"chat in giù","da":"200,671","fatti":-453,"ok":true,"pan":"0 1 2","prima":453,"prova":"ws-colpo","velocità":800}
