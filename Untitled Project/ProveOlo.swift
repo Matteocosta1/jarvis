@@ -460,6 +460,9 @@ final class ManoOlo {
         return punto
     }
 
+    /// Il dito se n'è andato a metà (la pagina che scorre): il prossimo riparte da capo.
+    func perde() { dito = false; mosso = false; verticale = false }
+
     enum Esito { case niente, chiuso, scelto, fatto }
 
     /// toccoOlo: sceglie l'elemento più vicino; toccato di nuovo o fuori, si chiude.
@@ -590,6 +593,29 @@ struct ChipOlo: View {
     }
 }
 
+/// Le dita su un ologramma della sezione: di lato lo girano, un tocco (`toccato`, nelle sue coordinate) sceglie, in su e in giù scorre la pagina.
+/// 1 gen: dopo iOS 18 le sente `DitoOlo` (GestoFasce); fino a iOS 18 il trascinamento di sempre.
+struct DitaOlo: ViewModifier {
+    let mano: ManoOlo
+    let toccato: (CGPoint) -> Void
+
+    func body(content: Content) -> some View {
+        if #available(iOS 26.0, *) {
+            content.gesture(ToccaOlo(segue: { da, a in mano.muove(inizio: da, punto: a) }, perso: { mano.perde() }, alzato: { da, a, qui in
+                if mano.lascia(inizio: da, punto: a) != nil { toccato(qui) }
+            }))
+        } else {
+            content.simultaneousGesture(
+                DragGesture(minimumDistance: 0, coordinateSpace: .local)
+                    .onChanged { v in mano.muove(inizio: v.startLocation, punto: v.location) }
+                    .onEnded { v in
+                        if let p = mano.lascia(inizio: v.startLocation, punto: v.location) { toccato(p) }
+                    }
+            )
+        }
+    }
+}
+
 /// v267 · un ologramma solo nella sezione (Messaggi, Email, Confidente), come le prove ma senza chip: la tela, il dito di lato che
 /// lo gira (con lo slancio), il tocco su un elemento che apre il suo riquadro, la scansione che lo porta all'apertura e il suggerimento
 /// finché non si tocca. Si ferma con «Riduci movimento» (resta il disegno finito) e quando la sezione è dietro.
@@ -616,18 +642,13 @@ struct OloSingolaVista: View {
         }
         .frame(height: altezza)
         .contentShape(Rectangle())
-        .simultaneousGesture(
-            DragGesture(minimumDistance: 0, coordinateSpace: .local)
-                .onChanged { v in mano.muove(inizio: v.startLocation, punto: v.location) }
-                .onEnded { v in
-                    guard let p = mano.lascia(inizio: v.startLocation, punto: v.location) else { return }
-                    switch mano.tocca(p) {
-                    case .scelto, .chiuso: Suoni.tocco()
-                    case .fatto, .niente: break
-                    }
-                    ritocco += 1
-                }
-        )
+        .modifier(DitaOlo(mano: mano) { p in
+            switch mano.tocca(p) {
+            case .scelto, .chiuso: Suoni.tocco()
+            case .fatto, .niente: break
+            }
+            ritocco += 1
+        })
         .accessibilityElement()
         .accessibilityLabel(etichetta)
     }
@@ -705,18 +726,13 @@ struct ProveOloVista<Simboli: View>: View {
         }
         .frame(height: altezza)
         .contentShape(Rectangle())
-        .simultaneousGesture(
-            DragGesture(minimumDistance: 0, coordinateSpace: .local)
-                .onChanged { v in mano.muove(inizio: v.startLocation, punto: v.location) }
-                .onEnded { v in
-                    guard let p = mano.lascia(inizio: v.startLocation, punto: v.location) else { return }
-                    switch mano.tocca(p) {
-                    case .scelto, .chiuso: Suoni.tocco()
-                    case .fatto, .niente: break
-                    }
-                    ritocco += 1
-                }
-        )
+        .modifier(DitaOlo(mano: mano) { p in
+            switch mano.tocca(p) {
+            case .scelto, .chiuso: Suoni.tocco()
+            case .fatto, .niente: break
+            }
+            ritocco += 1
+        })
         .accessibilityElement()
         .accessibilityLabel("Ologramma, prova \(sezione.nomi[k].lowercased())")
     }

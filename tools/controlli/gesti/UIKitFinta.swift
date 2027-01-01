@@ -18,9 +18,9 @@ func CGColorSpaceCreateDeviceRGB() -> Int { 0 }
 enum CGImageAlphaInfo: UInt32 { case premultipliedLast }
 enum CGInterpolationQuality { case high }
 class CGContext { init?(data: UnsafeMutableRawPointer?, width: Int, height: Int, bitsPerComponent: Int, bytesPerRow: Int, space: Int, bitmapInfo: UInt32) {}; var interpolationQuality = CGInterpolationQuality.high; func draw(_ c: CGImage, in: CGRect) {} }
-@MainActor class UIView { var bounds = CGRect(x: 0, y: 0, width: 393, height: 852); var superview: UIView? }
+@MainActor class UIView { var bounds = CGRect(x: 0, y: 0, width: 393, height: 852); var superview: UIView?; func convert(_ p: CGPoint, from: UIView?) -> CGPoint { p } }
 @MainActor class UIScrollView: UIView { var contentSize = CGSize.zero }
-struct ContestoGesto {}
+struct ContestoGesto { struct Convertitore { var localLocation = CGPoint.zero }; var converter = Convertitore() }
 @MainActor protocol UIGestureRecognizerRepresentable { associatedtype Tipo; typealias Context = ContestoGesto; func makeUIGestureRecognizer(context: Context) -> Tipo }
 protocol Gesture {}                                                            // 1 gen: `TrascinaDiLato` li aggancia, qui basta che si legga
 extension View { func gesture<R: UIGestureRecognizerRepresentable>(_ r: R) -> some View { EmptyView() }; func simultaneousGesture<G: Gesture>(_ g: G) -> some View { EmptyView() } }
