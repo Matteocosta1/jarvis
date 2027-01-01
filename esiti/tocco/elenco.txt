@@ -1,9 +1,10 @@
-total 1480
-drwxr-xr-x   8 runner  wheel     256 Jan  1 13:17 .
-drwxrwxrwt  19 root    wheel     608 Jan  1 13:14 ..
+total 1616
+drwxr-xr-x   9 runner  wheel     288 Jan  1 13:19 .
+drwxrwxrwt  20 root    wheel     640 Jan  1 13:19 ..
 -rw-r--r--   1 runner  wheel   17289 Jan  1 13:14 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel       4 Jan  1 13:19 fine.txt
 -rw-r--r--   1 runner  wheel  204349 Jan  1 13:17 foto-incrocio-aggiungi_il_burro.jpg
 -rw-r--r--   1 runner  wheel  189696 Jan  1 13:09 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel      17 Jan  1 13:03 prove.txt
--rw-r--r--   1 runner  wheel    1227 Jan  1 13:17 robot.log
--rw-r--r--   1 runner  wheel  325767 Jan  1 13:18 spia.log
+-rw-r--r--   1 runner  wheel    1325 Jan  1 13:19 robot.log
+-rw-r--r--   1 runner  wheel  358062 Jan  1 13:19 spia.log
