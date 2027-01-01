@@ -603,6 +603,7 @@ struct VistaApp: View {
         }
         .onDisappear {
             daTab = false
+            prove.congeda()
             dettatura.ferma()
             if alLavoro { officina.esco() }
         }
