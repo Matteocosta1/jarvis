@@ -1,40 +1,40 @@
-2139.2832 F 414
-2139.2832 B 334 libsystem_kernel.dylib`__psynch_rw_wrlock < libsystem_pthread.dylib`_pthread_rwlock_lock_wait < libsystem_pthread.dylib`_pthread_rwlock_lock_slow < SceneKit`C3DTransactionFlush < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__ < CoreFoundation`__CFRunLoopDoObservers < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1028c93d4 < 0x10299eb98
-2139.2832 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezVitals n1 accVitals navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-2139.7283 F 445
-2139.7284 B 320 libsystem_kernel.dylib`__psynch_rw_wrlock < libsystem_pthread.dylib`_pthread_rwlock_lock_wait < libsystem_pthread.dylib`_pthread_rwlock_lock_slow < SceneKit`C3DTransactionFlush < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__ < CoreFoundation`__CFRunLoopDoObservers < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1028c93d4 < 0x10299eb98
-2139.7283 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezVitals n1 accVitals navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-2139.9149 F 187
-2139.9601 F 45
-2140.0105 F 50
-2140.0932 F 53
-2140.3676 F 83
-2140.5235 F 117
-2140.5786 F 55
-2140.6900 F 111
-2140.7672 F 77
-2140.8340 F 50
-2141.0042 F 50
-2141.2700 F 64
-2141.4550 F 49
-2141.5341 F 47
-2141.6032 F 52
-2141.7245 F 121
-2141.8914 F 56
-2142.0232 F 132
-2142.4172 F 365
-2142.4172 B 313 libsystem_kernel.dylib`__psynch_mutexwait < libsystem_pthread.dylib`_pthread_mutex_firstfit_lock_wait < libsystem_pthread.dylib`_pthread_mutex_firstfit_lock_slow < SceneKit`C3DSceneLock < SceneKit`-[SCNRenderer _projectPoint:viewport:] < SceneKit`-[SCNView projectPoint:] < SceneKit`__61-[SCNViewAccessibility accessibilityProjectSCNVector3Points:]_block_invoke < AXCoreUtilities`AXPerformSafeBlockWithErrorHandler < SceneKit`-[SCNViewAccessibility accessibilityProjectSCNVector3Points:] < SceneKit`-[SCNNodeAccessibility accessibilityFrame] < UIAccessibility`-[NSObject(AXPrivCategory) _iosAccessibilityAttributeValue:] < UIAccessibility`_accessibilityAttributesForObject < UIAccessibility`-[NSObject(UIAccessibilityAutomation) _accessibilityUserTestingSnapshotDescendantsWithAttributes:maxDepth:maxChildren:maxArrayCount:honorsModalViews:] < UIAccessibility`-[NSObject(UIAccessibilityAutomation) _accessibilityUserTestingSnapshotWithOptions:] < UIAccessibility`-[NSObject(AXPrivCategory) _iosAccessibilityAttributeValue:forParameter:] < UIKit`-[UIApplicationAccessibility _iosAccessibilityAttributeValue:forParameter:] < UIAccessibility`_copyParameterizedAttributeValueCallback < AXRuntime`___AXXMIGCopyParameterizedAttributeValue_block_invoke < AXRuntime`_handleNonMainThreadCallback < AXRuntime`_AXXMIGCopyParameterizedAttributeValue < AXRuntime`_XCopyParameterizedAttributeValue < AXRuntime`mshMIGPerform < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource1 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1028c93d4 < 0x10299eb98
-2142.6389 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (365.0, 546.0) dentro false foglio false stato 0
-2142.6390 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (365.0, 546.0) dentro false foglio false stato 0
-2142.6026 T giu 365.0 546.0 arrivato 2142.6429
-2142.6457 F 45
-2142.6692 T su 365.0 546.0 arrivato 2142.6924
-2142.6925 M 0
-2142.7800 P tick
-2143.0005 F 81
-2143.3006 F 46
-2143.3839 F 46
-2143.7478 F 97
-2144.2172 F 415
-2144.2172 B 323 libsystem_kernel.dylib`__psynch_mutexwait < libsystem_pthread.dylib`_pthread_mutex_firstfit_lock_wait < libsystem_pthread.dylib`_pthread_mutex_firstfit_lock_slow < SceneKit`C3DSceneLock < SceneKit`-[SCNGeometry getBoundingBoxMin:max:] < SceneKit`-[SCNNode getBoundingBoxMin:max:] < SceneKit`-[SCNNode getBoundingBoxMin:max:] < SceneKit`-[SCNNode getBoundingBoxMin:max:] < SceneKit`__65-[SCNNodeAccessibility _accessibilitySCNVector3BoundingBoxPoints]_block_invoke < AXCoreUtilities`AXPerformSafeBlockWithErrorHandler < SceneKit`-[SCNNodeAccessibility _accessibilitySCNVector3BoundingBoxPoints] < SceneKit`-[SCNNodeAccessibility accessibilityFrame] < UIAccessibility`-[NSObject(AXPrivCategory) _iosAccessibilityAttributeValue:] < UIAccessibility`_accessibilityAttributesForObject < UIAccessibility`-[NSObject(UIAccessibilityAutomation) _accessibilityUserTestingSnapshotDescendantsWithAttributes:maxDepth:maxChildren:maxArrayCount:honorsModalViews:] < UIAccessibility`-[NSObject(UIAccessibilityAutomation) _accessibilityUserTestingSnapshotWithOptions:] < UIAccessibility`-[NSObject(AXPrivCategory) _iosAccessibilityAttributeValue:forParameter:] < UIKit`-[UIApplicationAccessibility _iosAccessibilityAttributeValue:forParameter:] < UIAccessibility`_copyParameterizedAttributeValueCallback < AXRuntime`___AXXMIGCopyParameterizedAttributeValue_block_invoke < AXRuntime`_handleNonMainThreadCallback < AXRuntime`_AXXMIGCopyParameterizedAttributeValue < AXRuntime`_XCopyParameterizedAttributeValue < AXRuntime`mshMIGPerform < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource1 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project.debug.dylib`$s16Untitled_Project9JarvisAppV5$mainyyFZ < Untitled Project.debug.dylib`__debug_main_executable_dylib_entry_point < 0x1028c93d4 < 0x10299eb98
-2144.2998 E {"arrivato":true,"chieste":2,"davanti":"Vitals","detti":0,"dove":"357,537 14×16","fermo":80,"foglio":"","fuori":false,"nuove":15,"ok":true,"prova":"tocca","rumori":1,"sez":"vitals","tasto":"Cancella questa pagina","tipo":9,"tolte":13}
+2233.3069 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+2233.4047 F 98
+2233.8009 F 116
+2233.9672 F 166
+2233.9672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezInterprete n1 accInterprete navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+2234.0877 F 121
+2234.1437 F 56
+2234.2022 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezInterprete n1 accInterprete navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+2234.3122 F 78
+2234.3672 F 55
+2234.4843 F 83
+2234.6632 F 179
+2234.7672 F 104
+2236.5074 F 71
+2236.5839 F 76
+2236.9220 F 66
+2237.3860 F 150
+2237.5104 F 93
+2237.6140 R dita mai arrivate (5)
+2238.9042 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (196.66665649414062, 542.0) dentro false foglio false stato 0
+2238.9044 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 542.0) dentro false foglio false stato 0
+2238.8747 T giu 196.7 542.0 arrivato 2238.9091
+2238.9414 T su 196.7 542.0 arrivato 2238.9516
+2238.9517 M 0
+2238.9525 P tick
+2238.9572 F 45
+2239.1450 F 188
+2239.2513 F 67
+2239.9451 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (282.0, 480.0) dentro false foglio false stato 0
+2239.9452 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (282.0, 480.0) dentro false foglio false stato 0
+2239.9025 T giu 282.0 480.0 arrivato 2239.9476
+2239.9512 F 49
+2239.9691 T su 282.0 480.0 arrivato 2239.9853
+2239.9854 M 0
+2240.2296 F 61
+2240.5549 F 54
+2240.8699 F 51
+2241.0581 F 73
+2241.1673 F 82
+2241.2684 E {"arrivato":true,"chieste":0,"davanti":"Interprete","detti":0,"dove":"200,460 163×39","fermo":187,"foglio":"","fuori":false,"nuove":15,"ok":true,"prova":"tocca","rumori":1,"sez":"interprete","tasto":"🇪🇸 Spagnolo","tipo":9,"tolte":22}
