@@ -1,40 +1,40 @@
-1425.8864 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1425.9508 G fascia 1 comincia? t (10.333333333333332, 0.0) translation (0.33333333333333215, 0.0) v (232.00000000021097, 0.0) lavoro false
-1425.9512 G fascia 1 stato 1 t (10.333333333333332, 0.0) v (232.00000000021097, 0.0) fatto false
-1425.9674 G fascia 1 stato 2 t (11.333333333333332, 0.0) v (172.0000000001564, 0.0) fatto false
-1425.9844 G fascia 1 stato 2 t (16.333333333333332, 0.0) v (108.00000000009821, 0.0) fatto false
-1426.0008 G fascia 1 stato 2 t (22.666666666666664, 0.0) v (278.65550065245793, 0.0) fatto false
-1426.0009 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1426.0258 G fascia 1 stato 2 t (27.666666666666664, 0.0) v (215.05835305940073, 0.0) fatto true
-1426.0338 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1426.0598 G fascia 1 stato 2 t (33.666666666666664, 0.0) v (277.0198936897123, 0.0) fatto true
-1426.1095 G fascia 1 stato 2 t (45.0, 0.0) v (186.43130088514812, 0.0) fatto true
-1426.1173 F 50
-1426.1685 G fascia 1 stato 2 t (61.33333333333333, 0.0) v (230.33333333354284, 0.0) fatto true
-1426.1838 F 67
-1426.2269 G fascia 1 stato 2 t (72.66666666666666, 0.0) v (241.33333333355276, 0.0) fatto true
-1426.2339 F 50
-1426.2794 G fascia 1 stato 2 t (84.0, 0.0) v (226.66666666687277, 0.0) fatto true
-1426.2850 G fascia 1 stato 2 t (89.0, 0.0) v (241.3333333327344, 0.0) fatto true
-1426.2850 F 51
-1426.3200 G fascia 1 stato 2 t (90.0, 0.0) v (251.999999996955, 0.0) fatto true
-1426.3341 F 49
-1426.3330 T su 92.0 500.0 arrivato 1426.3875
-1426.3875 M 14
-1426.3876 G fascia 1 stato 3 t (90.0, 0.0) v (251.999999996955, 0.0) fatto true
-1426.4006 F 67
-1426.4005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1426.5005 F 71
-1426.7127 E {"alta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"aperta":false,"bassa":[0,385,64,230],"chi":"bassa","dopo":0.59999999999999998,"giro":1,"prova":"fasce","spenta":false,"su":false,"swipe":true}
-1426.7339 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1010 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1426.7839 F 50
-1426.8506 F 67
-1426.9092 F 59
-1426.9091 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1426.9673 F 58
-1427.0173 F 50
-1427.0673 F 50
-1427.5839 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1427.7173 F 50
-1427.7672 F 50
-1427.9188 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
+1482.4731 F 67
+1482.4730 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1482.6005 F 65
+1482.7005 F 48
+1483.4983 F 57
+1483.4983 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1483.7004 F 48
+1483.7870 F 52
+1483.8506 F 64
+1483.8506 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1484.5722 F 188
+1484.9010 F 66
+1485.0845 F 67
+1485.6153 E {"alta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"aperta":false,"bassa":[0,385,64,230],"chi":"sezione","davanti":"-","dopo":0.34999999999999998,"prova":"fasce","spenta":false,"su":false,"swipe-alta":false,"swipe-bassa":false}
+1486.2673 F 107
+1486.2672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1486.3506 F 83
+1486.6340 F 57
+1486.6838 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1486.7505 F 50
+1486.8064 F 56
+1486.8064 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1487.5852 F 51
+1488.1927 F 75
+1488.3005 F 50
+1488.3839 F 48
+1488.4510 F 48
+1488.6198 E {"alta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"aperta":false,"bassa":[0,385,64,230],"chi":"sezione","davanti":"-","dopo":0.59999999999999998,"prova":"fasce","spenta":false,"su":false,"swipe-alta":false,"swipe-bassa":false}
+1488.6339 F 48
+1488.9686 F 49
+1489.2694 F 104
+1489.2693 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1489.3839 F 87
+1489.5419 F 91
+1489.6672 F 47
+1489.6850 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1489.9173 F 73
+1490.4172 F 82
+1490.4171 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1490.7339 F 64
