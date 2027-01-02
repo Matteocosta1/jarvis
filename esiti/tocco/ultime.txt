@@ -1,40 +1,40 @@
-1227.7839 F 100
-1227.8338 F 50
-1228.5401 F 706
-1228.5401 B 312 libsystem_kernel.dylib`__psynch_cvwait < libsystem_pthread.dylib`_pthread_cond_wait < Metal`-[_MTLCommandBuffer waitUntilScheduled] < RenderBox`_ZN2RB11RenderFrameD2Ev < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke.27 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`-[RBLayer displayWithBounds:callback:] < RenderBox`-[RBLayer display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < dyld`dyld-internal < 0x1044a9e80
-1228.5401 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo1.00 al01 as1.00 sez- n4 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1228.7672 F 227
-1228.8506 F 50
-1228.9340 F 50
-1229.0006 F 67
-1229.0006 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1010 bo1.00 al01 as1.00 sez- n4 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1229.0676 F 67
-1229.2018 F 51
-1229.2018 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo1.00 al01 as1.00 sez- n4 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1229.3006 F 54
-1229.5338 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo1.00 al01 as1.00 sez- n4 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1229.5840 F 50
-1229.6371 F 53
-1229.7173 F 80
-1229.7839 F 67
-1229.8508 F 67
-1229.9339 F 83
-1230.0173 F 83
-1230.0840 F 67
-1230.2008 F 117
-1230.2839 F 83
-1230.3505 F 49
-1230.4368 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (86.66666666666666, 510.0) dentro false foglio false stato 0
-1230.4369 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (86.66666666666666, 510.0) dentro false foglio false stato 0
-1230.4370 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (58.666666666666664, 510.0) dentro false foglio false stato 0
-1230.4371 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (58.666666666666664, 510.0) dentro false foglio false stato 0
-1230.4135 T giu 58.7 510.0 arrivato 1230.4378
-1230.4135 T giu 86.7 510.0 arrivato 1230.4378
-1230.4414 F 73
-1230.4864 F 45
-1230.5352 F 49
-1230.6172 F 50
-1230.7102 F 93
-1231.3635 T su 32.7 506.0 arrivato 1231.5180
-1231.3635 T su 132.7 514.0 arrivato 1231.5180
-1231.5180 M 31
+1359.7870 T giu 2.0 500.0 arrivato 1359.8056
+1359.8080 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1359.8517 G fascia 1 comincia? t (10.333333333333332, 0.0) translation (0.33333333333333215, 0.0) v (239.58691822811411, 0.0) lavoro false
+1359.8521 G fascia 1 stato 1 t (10.333333333333332, 0.0) v (239.58691822811411, 0.0) fatto false
+1359.8679 G fascia 1 stato 2 t (11.333333333333332, 0.0) v (164.88985719126097, 0.0) fatto false
+1359.8842 G fascia 1 stato 2 t (16.333333333333332, 0.0) v (107.99999999944338, 0.0) fatto false
+1359.9012 G fascia 1 stato 2 t (21.666666666666664, 0.0) v (304.0000000002765, 0.0) fatto false
+1359.9180 G fascia 1 stato 2 t (22.666666666666664, 0.0) v (268.0000000002437, 0.0) fatto false
+1359.9184 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1359.9522 G fascia 1 stato 2 t (33.0, 0.0) v (110.00000000010004, 0.0) fatto true
+1359.9679 G fascia 1 stato 2 t (33.666666666666664, 0.0) v (256.00000000023283, 0.0) fatto true
+1359.9680 F 50
+1359.9680 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1359.9842 G fascia 1 stato 2 t (39.0, 0.0) v (100.11699093183712, 0.0) fatto true
+1360.0008 G fascia 1 stato 2 t (44.0, 0.0) v (329.04825115527626, 0.0) fatto true
+1360.0402 G fascia 1 stato 2 t (50.0, 0.0) v (262.3211497122073, 0.0) fatto true
+1360.0510 G fascia 1 stato 2 t (55.33333333333333, 0.0) v (208.00000000018912, 0.0) fatto true
+1360.0510 F 50
+1360.1051 G fascia 1 stato 2 t (66.66666666666666, 0.0) v (301.33333333360713, 0.0) fatto true
+1360.1180 G fascia 1 stato 2 t (67.66666666666666, 0.0) v (193.33336333343055, 0.0) fatto true
+1360.1181 F 67
+1360.1681 G fascia 1 stato 2 t (78.66666666666666, 0.0) v (92.00008333312093, 0.0) fatto true
+1360.1682 F 50
+1360.2175 G fascia 1 stato 2 t (90.0, 0.0) v (221.33318666694055, 0.0) fatto true
+1360.2175 F 49
+1360.2370 T su 92.0 500.0 arrivato 1360.2515
+1360.2516 M 17
+1360.2520 G fascia 1 stato 3 t (90.0, 0.0) v (221.33318666694055, 0.0) fatto true
+1360.2526 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1360.3005 F 48
+1360.3506 F 50
+1360.4005 F 50
+1360.6280 E {"alta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"aperta":false,"bassa":[0,385,64,230],"chi":"bassa","dopo":0.29999999999999999,"giro":0,"prova":"fasce","spenta":false,"su":false,"swipe":true}
+1360.6505 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1010 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1360.7006 F 50
+1360.7508 F 50
+1360.8344 F 84
+1360.8344 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1360.8839 F 49
+1361.4838 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
