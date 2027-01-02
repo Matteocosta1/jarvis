@@ -1,5 +1,28 @@
-total 16
-drwxr-xr-x   4 runner  wheel  128 Jan  2 14:32 .
-drwxrwxrwt  21 root    wheel  672 Jan  2 14:22 ..
--rw-r--r--   1 runner  wheel   13 Jan  2 14:31 prove.txt
--rw-r--r--   1 runner  wheel  528 Jan  2 14:32 robot.log
+total 20296
+drwxr-xr-x  27 runner  wheel     864 Jan  2 14:33 .
+drwxrwxrwt  21 root    wheel     672 Jan  2 14:22 ..
+-rw-r--r--   1 runner  wheel    5641 Jan  2 14:33 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel  371441 Jan  2 14:33 foto-avvio-1.jpg
+-rw-r--r--   1 runner  wheel  471860 Jan  2 14:33 foto-avvio-10.jpg
+-rw-r--r--   1 runner  wheel  474746 Jan  2 14:33 foto-avvio-10b.jpg
+-rw-r--r--   1 runner  wheel  482656 Jan  2 14:33 foto-avvio-11.jpg
+-rw-r--r--   1 runner  wheel  488539 Jan  2 14:33 foto-avvio-12.jpg
+-rw-r--r--   1 runner  wheel  485162 Jan  2 14:33 foto-avvio-13.jpg
+-rw-r--r--   1 runner  wheel  485615 Jan  2 14:33 foto-avvio-14.jpg
+-rw-r--r--   1 runner  wheel  484460 Jan  2 14:33 foto-avvio-15.jpg
+-rw-r--r--   1 runner  wheel  484579 Jan  2 14:33 foto-avvio-16.jpg
+-rw-r--r--   1 runner  wheel  486294 Jan  2 14:33 foto-avvio-16b.jpg
+-rw-r--r--   1 runner  wheel  484867 Jan  2 14:33 foto-avvio-18.jpg
+-rw-r--r--   1 runner  wheel  468856 Jan  2 14:33 foto-avvio-2.jpg
+-rw-r--r--   1 runner  wheel  467065 Jan  2 14:33 foto-avvio-3.jpg
+-rw-r--r--   1 runner  wheel  469209 Jan  2 14:33 foto-avvio-3b.jpg
+-rw-r--r--   1 runner  wheel  470490 Jan  2 14:33 foto-avvio-3c.jpg
+-rw-r--r--   1 runner  wheel  469974 Jan  2 14:33 foto-avvio-4.jpg
+-rw-r--r--   1 runner  wheel  473095 Jan  2 14:33 foto-avvio-4b.jpg
+-rw-r--r--   1 runner  wheel  465962 Jan  2 14:33 foto-avvio-4c.jpg
+-rw-r--r--   1 runner  wheel  469340 Jan  2 14:33 foto-avvio-5.jpg
+-rw-r--r--   1 runner  wheel  477664 Jan  2 14:33 foto-casa-attesa.jpg
+-rw-r--r--   1 runner  wheel       1 Jan  2 14:32 lancio.txt
+-rw-r--r--   1 runner  wheel      13 Jan  2 14:31 prove.txt
+-rw-r--r--   1 runner  wheel     576 Jan  2 14:33 robot.log
+-rw-r--r--   1 runner  wheel  868461 Jan  2 14:33 spia.log
