@@ -201,3 +201,39 @@
 700.3899 E {"aperte":4,"d":6,"k":13,"prova":"icone-scivolo","ruota":0,"su":4}
 701.9878 E {"aperte":4,"d":7,"k":13,"prova":"icone-scivolo","ruota":0,"su":4}
 703.5926 E {"aperte":4,"d":8,"k":13,"prova":"icone-scivolo","ruota":0,"su":4}
+705.1877 E {"aperte":4,"d":9,"k":13,"prova":"icone-scivolo","ruota":0,"su":4}
+707.6288 E {"aperte":1,"d":10,"k":13,"prova":"icone-scivolo","ruota":3,"su":4}
+709.8829 E {"aperte":0,"d":12,"k":13,"prova":"icone-scivolo","ruota":4,"su":4}
+711.4908 E {"aperte":4,"d":3,"k":19,"prova":"icone-scivolo","ruota":0,"su":4}
+713.0771 E {"aperte":4,"d":5,"k":19,"prova":"icone-scivolo","ruota":0,"su":4}
+714.6312 E {"aperte":4,"d":6,"k":19,"prova":"icone-scivolo","ruota":0,"su":4}
+716.2010 E {"aperte":4,"d":7,"k":19,"prova":"icone-scivolo","ruota":0,"su":4}
+717.7627 E {"aperte":4,"d":8,"k":19,"prova":"icone-scivolo","ruota":0,"su":4}
+719.3436 E {"aperte":4,"d":9,"k":19,"prova":"icone-scivolo","ruota":0,"su":4}
+720.9423 E {"aperte":4,"d":10,"k":19,"prova":"icone-scivolo","ruota":0,"su":4}
+723.0155 E {"aperte":0,"d":12,"k":19,"prova":"icone-scivolo","ruota":2,"su":4}
+724.6419 E {"aperte":4,"d":3,"k":24,"prova":"icone-scivolo","ruota":0,"su":4}
+726.2425 E {"aperte":4,"d":5,"k":24,"prova":"icone-scivolo","ruota":0,"su":4}
+727.7939 E {"aperte":4,"d":6,"k":24,"prova":"icone-scivolo","ruota":0,"su":4}
+729.3797 E {"aperte":4,"d":7,"k":24,"prova":"icone-scivolo","ruota":0,"su":4}
+730.9311 E {"aperte":4,"d":8,"k":24,"prova":"icone-scivolo","ruota":0,"su":4}
+732.5199 E {"aperte":4,"d":9,"k":24,"prova":"icone-scivolo","ruota":0,"su":4}
+734.6239 E {"aperte":1,"d":10,"k":24,"prova":"icone-scivolo","ruota":3,"su":4}
+736.9879 E {"aperte":0,"d":12,"k":24,"prova":"icone-scivolo","ruota":4,"su":4}
+736.9887 I finita icone in 114.8 s, fotogrammi 20552
+736.9889 I prova cerchi
+738.5725 E {"aperto":true,"nome":"BIOMETRICS","prova":"cerchio-apre","q":0}
+739.9904 E {"aperto":true,"nome":"BIOMETRICS","prova":"cerchio-apre","q":0.59999999999999998}
+741.0998 E {"aperto":true,"nome":"BIOMETRICS","prova":"cerchio-apre","q":0.94999999999999996}
+742.5158 E {"aperto":false,"nome":"BIOMETRICS","prova":"cerchio-apre","q":1.1000000000000001}
+755.8736 E {"nome":"BIOMETRICS","prova":"cerchio-icone","r":84,"sbagli":["Diario 0,0: niente"]}
+757.7874 E {"aperte":4,"d":4,"nome":"BIOMETRICS","prova":"cerchio-scivolo","su":4}
+759.5188 E {"aperte":4,"d":5,"nome":"BIOMETRICS","prova":"cerchio-scivolo","su":4}
+761.3789 E {"aperte":4,"d":6,"nome":"BIOMETRICS","prova":"cerchio-scivolo","su":4}
+763.2114 E {"aperte":4,"d":7,"nome":"BIOMETRICS","prova":"cerchio-scivolo","su":4}
+764.9516 E {"aperte":4,"d":8,"nome":"BIOMETRICS","prova":"cerchio-scivolo","su":4}
+766.6421 E {"aperte":1,"d":10,"nome":"BIOMETRICS","prova":"cerchio-scivolo","su":4}
+768.6131 E {"aperte":0,"d":12,"nome":"BIOMETRICS","prova":"cerchio-scivolo","su":4}
+769.0782 E {"aperto":true,"nome":"OPERATIONS","prova":"cerchio-apre","q":0}
+770.2471 E {"aperto":true,"nome":"OPERATIONS","prova":"cerchio-apre","q":0.59999999999999998}
+771.4031 E {"aperto":true,"nome":"OPERATIONS","prova":"cerchio-apre","q":0.94999999999999996}
