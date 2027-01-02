@@ -335,3 +335,19 @@
 915.3885 I finita pizzico in 32.4 s, fotogrammi 26510
 915.3885 I prova reattore
 916.7762 E {"icone":0,"preso":4,"prova":"reattore","raggio":0,"su":4}
+918.1750 E {"icone":0,"preso":4,"prova":"reattore","raggio":60,"su":4}
+919.5671 E {"icone":0,"preso":4,"prova":"reattore","raggio":100,"su":4}
+920.9309 E {"icone":0,"preso":4,"prova":"reattore","raggio":112,"su":4}
+922.3753 E {"icone":0,"preso":4,"prova":"reattore","raggio":118,"su":4}
+923.7437 E {"icone":0,"preso":0,"prova":"reattore","raggio":124,"su":4}
+925.1105 E {"icone":0,"preso":0,"prova":"reattore","raggio":130,"su":4}
+926.4767 E {"icone":0,"preso":0,"prova":"reattore","raggio":136,"su":4}
+927.8873 E {"d":6,"di":2,"giu":1,"prova":"reattore-scivolo","su-e-lato":2}
+929.2971 E {"d":10,"di":2,"giu":1,"prova":"reattore-scivolo","su-e-lato":2}
+930.7083 E {"d":11,"di":2,"giu":1,"prova":"reattore-scivolo","su-e-lato":2}
+932.2656 E {"d":12,"di":2,"giu":0,"prova":"reattore-scivolo","su-e-lato":1}
+933.7058 E {"d":14,"di":2,"giu":0,"prova":"reattore-scivolo","su-e-lato":0}
+935.1126 E {"d":20,"di":2,"giu":0,"prova":"reattore-scivolo","su-e-lato":0}
+936.5312 E {"d":30,"di":2,"giu":0,"prova":"reattore-scivolo","su-e-lato":0}
+936.5317 I finita reattore in 21.1 s, fotogrammi 27727
+936.5318 I fine
