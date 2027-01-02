@@ -216,7 +216,8 @@ struct RulloNomi: View {
         .onAppear {
             motore.dock = dock
             motore.apri = apri
-            dock.seguito = { [weak motore, weak dock] x in motore?.segui(x, centri: dock?.fila ?? []) }
+            let m = motore, d = dock
+            d.seguito = { [weak m, weak d] x in m?.segui(x, centri: d?.fila ?? []) }
         }
         .onDisappear { motore.ferma() }
     }

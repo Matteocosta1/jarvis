@@ -141,26 +141,22 @@ final class PalcoIcone: NSObject {
         disegna()
     }
 
-    /// Le figure ferme: i vetri subito, i 27 disegni uno alla volta (un fotogramma non aspetta mai).
+    /// Le figure ferme, tutte subito: prima che all'avvio si muova qualcosa. 2 gen 2027 (fluidità): i 27 disegni si facevano uno alla volta proprio mentre le icone si
+    /// accendevano, e ognuno costava un fotogramma.
     private func disegna() {
         LettereRullo.prepara(RulloNomi.nomi)
-        if figure.disegni.count != simboli.count { figure.disegni = Array(repeating: nil, count: simboli.count) }
         figure.disco = PalcoIcone.figura(34, 34, scala: 4.5) { g in DisegnoPalco.vetro(g, 17, 17, 15.2, 1) }
         figure.cerchio = PalcoIcone.figura(264, 264, scala: 1.5) { g in DisegnoPalco.vetroCerchio(g, 132, denso: false) }
         figure.denso = PalcoIcone.figura(264, 264, scala: 1.5) { g in DisegnoPalco.vetroCerchio(g, 132, denso: true) }
         let a = angoli
         figure.numeri = PalcoIcone.figura(240, 240, scala: 3) { g in DisegnoPalco.numeriGhiera(g, angoli: a) }
-        let tutti = simboli
-        Task { @MainActor [weak self] in
-            for (k, s) in tutti.enumerated() {
-                guard let self else { return }
-                if self.figure.disegni[k] == nil { self.figure.disegni[k] = PalcoIcone.simbolo(s) }
-                self.anello.batti()
-                try? await Task.sleep(for: .milliseconds(12))
-            }
-            // l'app è uscita proprio adesso e qualcuna manca: si rifanno al ritorno
-            if let self, self.figure.disegni.contains(where: { $0 == nil }) { self.disegnate = false }
-            // le icone vive si leggono qui, a riposo: la prima scelta non aspetta
+        if figure.disegni.count != simboli.count || figure.disegni.contains(where: { $0 == nil }) { figure.disegni = PalcoIcone.disegni(simboli) }
+        // l'app è uscita proprio adesso e qualcuna manca: si rifanno al ritorno
+        if figure.disegni.contains(where: { $0 == nil }) { disegnate = false }
+        anello.batti()
+        Task { @MainActor in
+            // le icone vive si leggono a riposo, a corona e chat finite: la prima scelta non aspetta
+            try? await Task.sleep(for: .seconds(7))
             for n in Vive.nomi {
                 _ = Vive.parti(n)
                 try? await Task.sleep(for: .milliseconds(12))
@@ -175,19 +171,28 @@ final class PalcoIcone: NSObject {
         return Image(decorative: cg, scale: scala)
     }
 
-    /// Il simbolo di un'icona nel riquadro di 30 × 30, lo stesso disegno di sempre.
-    private static func simbolo(_ s: String) -> Image? {
-        let vista = Group {
-            if s == "profiler" { IconaProfiler() } else if s == "satellite" { IconaSatellite(lato: 18) } else { Image(systemName: s) }
+    /// I simboli delle icone, ognuno nel riquadro di 30 × 30, lo stesso disegno di sempre: una striscia sola, poi ritagliata (come le lettere del rullo).
+    private static func disegni(_ simboli: [String]) -> [Image?] {
+        let lato: CGFloat = 30, scala: CGFloat = 4.5                   // nitida anche con la lente (×1,5 su uno schermo ×3)
+        let striscia = HStack(spacing: 0) {
+            ForEach(Array(simboli.enumerated()), id: \.offset) { _, s in
+                Group {
+                    if s == "profiler" { IconaProfiler() } else if s == "satellite" { IconaSatellite(lato: 18) } else { Image(systemName: s) }
+                }
+                .frame(width: lato, height: lato)
+                .clipped()
+            }
         }
         .font(.system(size: 15))
         .symbolRenderingMode(.monochrome)
         .foregroundStyle(Tinta.c)
-        .frame(width: 30, height: 30)
-        let r = ImageRenderer(content: vista)
-        r.scale = 4.5                                                  // nitida anche con la lente (×1,5 su uno schermo ×3)
-        guard let cg = r.cgImage, !vuota(cg) else { return nil }
-        return Image(decorative: cg, scale: 4.5)
+        let r = ImageRenderer(content: striscia), largo = lato * scala
+        r.scale = scala
+        guard let cg = r.cgImage, cg.width == Int(largo.rounded()) * simboli.count else { return simboli.map { _ in nil } }
+        return simboli.indices.map { (k: Int) -> Image? in
+            guard let q = cg.cropping(to: CGRect(x: CGFloat(k) * largo, y: 0, width: largo, height: CGFloat(cg.height))), !vuota(q) else { return nil }
+            return Image(decorative: q, scale: scala)
+        }
     }
 
     /// Una figura uscita trasparente non si usa: si disegna dal vivo.
@@ -767,51 +772,9 @@ struct TastoVista: View {
         let coperto = f.attiva && f.cerchi.contains { hypot($0.x - 160, $0.y - Double(y)) < $0.r + 16 }
         let via = nascosto || coperto || !f.avviata
         Button { palco.vista() } label: {
-            Canvas { gc, size in
-                let c = CGPoint(x: size.width / 2, y: size.height / 2)
-                gc.fill(Path(ellipseIn: CGRect(x: c.x - 15, y: c.y - 15, width: 30, height: 30)),
-                        with: .radialGradient(Gradient(stops: [
-                            Gradient.Stop(color: Tinta.buio.opacity(0.55), location: 0), Gradient.Stop(color: Tinta.buio.opacity(0.5), location: 0.62),
-                            Gradient.Stop(color: Tinta.buio.opacity(0), location: 1),
-                        ]), center: c, startRadius: 0, endRadius: 15))
-                gc.fill(Path(ellipseIn: CGRect(x: c.x - 15, y: c.y - 15, width: 30, height: 30)),
-                        with: .radialGradient(Gradient(stops: [
-                            Gradient.Stop(color: Tinta.c.opacity(0.05), location: 0.42), Gradient.Stop(color: Tinta.c.opacity(0.22), location: 0.74),
-                            Gradient.Stop(color: Tinta.c.opacity(0), location: 1),
-                        ]), center: c, startRadius: 0, endRadius: 15))
-                var alone = gc
-                alone.addFilter(.shadow(color: Tinta.c.opacity(0.7), radius: 1.5))
-                alone.drawLayer { g in                                  // un alone solo per tutto il disegno, non uno per tratto
-                    // i cinque cerchi
-                    let a5 = max(0, min(1, 1 - v * 1.6)), a27 = max(0, min(1, v * 1.6 - 0.6))
-                    if a5 > 0.01 {
-                        var q = g
-                        q.opacity = a5
-                        q.translateBy(x: c.x, y: c.y)
-                        q.scaleBy(x: 0.55 * (1 + v * 0.7), y: 0.55 * (1 + v * 0.7))
-                        q.rotate(by: .degrees(v * 50))
-                        for i in 0..<5 {
-                            let a = -Double.pi / 2 + Double(i) * 2 * .pi / 5
-                            q.stroke(Path(ellipseIn: CGRect(x: 7.6 * cos(a) - 3.1, y: 7.6 * sin(a) - 3.1, width: 6.2, height: 6.2)), with: .color(Tinta.l), lineWidth: 1.5)
-                        }
-                    }
-                    // l'anello delle icone
-                    if a27 > 0.01 {
-                        var q = g
-                        q.opacity = a27
-                        q.translateBy(x: c.x, y: c.y)
-                        q.scaleBy(x: 0.55 * (0.5 + v * 0.5), y: 0.55 * (0.5 + v * 0.5))
-                        q.rotate(by: .degrees((1 - v) * -50))
-                        for i in 0..<12 {
-                            let a = -Double.pi / 2 + Double(i) * 2 * .pi / 12
-                            q.fill(Path(ellipseIn: CGRect(x: 8.6 * cos(a) - 1.05, y: 8.6 * sin(a) - 1.05, width: 2.1, height: 2.1)), with: .color(Tinta.l))
-                        }
-                        q.stroke(Path(ellipseIn: CGRect(x: -3, y: -3, width: 6, height: 6)), with: .color(Tinta.l), lineWidth: 1.4)
-                    }
-                }
-            }
-            .frame(width: 44, height: 44)
-            .contentShape(Circle())
+            SegnoVista(v: v)
+                .frame(width: 44, height: 44)
+                .contentShape(Circle())
         }
         .buttonStyle(StileStark())
         .opacity(via ? 0 : 1)
@@ -820,6 +783,57 @@ struct TastoVista: View {
         .accessibilityHidden(via)
         .accessibilityLabel(v > 0.5 ? "Vista a icone" : "Vista a cerchi")
         .offset(x: 160, y: y)
+    }
+}
+
+/// Il suo disegno (0: i cinque cerchi, 1: l'anello delle icone). 2 gen 2027: si rifà solo quando cambia, non a ogni passo delle icone.
+private struct SegnoVista: View {
+    let v: Double
+
+    var body: some View {
+        Canvas { gc, size in
+            let c = CGPoint(x: size.width / 2, y: size.height / 2)
+            gc.fill(Path(ellipseIn: CGRect(x: c.x - 15, y: c.y - 15, width: 30, height: 30)),
+                    with: .radialGradient(Gradient(stops: [
+                        Gradient.Stop(color: Tinta.buio.opacity(0.55), location: 0), Gradient.Stop(color: Tinta.buio.opacity(0.5), location: 0.62),
+                        Gradient.Stop(color: Tinta.buio.opacity(0), location: 1),
+                    ]), center: c, startRadius: 0, endRadius: 15))
+            gc.fill(Path(ellipseIn: CGRect(x: c.x - 15, y: c.y - 15, width: 30, height: 30)),
+                    with: .radialGradient(Gradient(stops: [
+                        Gradient.Stop(color: Tinta.c.opacity(0.05), location: 0.42), Gradient.Stop(color: Tinta.c.opacity(0.22), location: 0.74),
+                        Gradient.Stop(color: Tinta.c.opacity(0), location: 1),
+                    ]), center: c, startRadius: 0, endRadius: 15))
+            var alone = gc
+            alone.addFilter(.shadow(color: Tinta.c.opacity(0.7), radius: 1.5))
+            alone.drawLayer { g in                                  // un alone solo per tutto il disegno, non uno per tratto
+                // i cinque cerchi
+                let a5 = max(0, min(1, 1 - v * 1.6)), a27 = max(0, min(1, v * 1.6 - 0.6))
+                if a5 > 0.01 {
+                    var q = g
+                    q.opacity = a5
+                    q.translateBy(x: c.x, y: c.y)
+                    q.scaleBy(x: 0.55 * (1 + v * 0.7), y: 0.55 * (1 + v * 0.7))
+                    q.rotate(by: .degrees(v * 50))
+                    for i in 0..<5 {
+                        let a = -Double.pi / 2 + Double(i) * 2 * .pi / 5
+                        q.stroke(Path(ellipseIn: CGRect(x: 7.6 * cos(a) - 3.1, y: 7.6 * sin(a) - 3.1, width: 6.2, height: 6.2)), with: .color(Tinta.l), lineWidth: 1.5)
+                    }
+                }
+                // l'anello delle icone
+                if a27 > 0.01 {
+                    var q = g
+                    q.opacity = a27
+                    q.translateBy(x: c.x, y: c.y)
+                    q.scaleBy(x: 0.55 * (0.5 + v * 0.5), y: 0.55 * (0.5 + v * 0.5))
+                    q.rotate(by: .degrees((1 - v) * -50))
+                    for i in 0..<12 {
+                        let a = -Double.pi / 2 + Double(i) * 2 * .pi / 12
+                        q.fill(Path(ellipseIn: CGRect(x: 8.6 * cos(a) - 1.05, y: 8.6 * sin(a) - 1.05, width: 2.1, height: 2.1)), with: .color(Tinta.l))
+                    }
+                    q.stroke(Path(ellipseIn: CGRect(x: -3, y: -3, width: 6, height: 6)), with: .color(Tinta.l), lineWidth: 1.4)
+                }
+            }
+        }
     }
 }
 

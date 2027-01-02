@@ -116,7 +116,7 @@ struct AvvioOlografico: View {
 
     // 20 nov, 06:06 (il signore: «deve essere quel ciano chiaro che non è bianco»): tutto nel ciano chiaro degli ologrammi di JARVIS
     // (#8FF0FF, lo stesso dell'ologramma della ruota), con gli aloni nel ciano pieno; prima era quasi bianco (#B4F7FF)
-    private static let chiaro = Color(red: 138 / 255, green: 242 / 255, blue: 242 / 255)     // #8ff0ff
+    fileprivate static let chiaro = Color(red: 138 / 255, green: 242 / 255, blue: 242 / 255)     // #8ff0ff
     private static let buio = Color(red: 2 / 255, green: 9 / 255, blue: 12 / 255)
     /// Il riquadro dell'anello (raggio 58 + le tacche), come `S` del mockup.
     private static let latoAnello: CGFloat = AvvioOlo.raggio * 2 + 8
@@ -173,7 +173,7 @@ struct AvvioOlografico: View {
                     .frame(width: Self.latoAnello, height: Self.latoAnello)
                     .shadow(color: Color.ciano.opacity(0.8), radius: 2 + 5 * lampo)
                     .brightness(0.3 * (acceso.luce - 1) + 0.18 * lampo)
-                    .mask { Rectangle().scaleEffect(x: 1, y: CGFloat(acceso.rivela), anchor: .top) }   // si rivela dall'alto
+                    .clipShape(DallAlto(quanto: acceso.rivela))                    // si rivela dall'alto
                     .opacity(acceso.opacita)
                     .scaleEffect(CGFloat(0.6 + 0.4 * entra))
                     .rotationEffect(.degrees(-40 * (1 - entra)))
@@ -191,55 +191,20 @@ struct AvvioOlografico: View {
                 .shadow(color: Color.ciano.opacity(0.95), radius: 3)
                 .shadow(color: Color.ciano.opacity(0.5), radius: 8)
                 .brightness(0.3 * (acceso.luce - 1))
-                .mask { Rectangle().scaleEffect(x: 1, y: CGFloat(acceso.rivela), anchor: .top) }
+                .clipShape(DallAlto(quanto: acceso.rivela))
                 .opacity(acceso.opacita)
                 .fixedSize()
                 .frame(width: 160, alignment: .top)
                 .position(x: cx, y: cy + AvvioOlo.raggio + 12 + 19)
                 // l'ologramma di turno (al cambio due per un attimo: uno vola via, l'altro si accende)
                 ForEach(0..<posti.count, id: \.self) { j in
-                    ologramma(j, t: t, cx: cx, cy: cy)
+                    // finché la sua icona vera non è al suo posto (sul suo suono) l'ologramma c'è: fermo in fondo al volo, mai un fotogramma vuoto. Prima e dopo è
+                    // già (ancora) costruito, trasparente e fermo: non costa niente
+                    let si = t >= AvvioOlo.nascita(j) && passi.arrivate <= j
+                    OlogrammaTesta(j: j, t: si ? t : AvvioOlo.nascita(j), si: si, cx: cx, cy: cy, posto: CGPoint(x: posti[j].midX, y: posti[j].midY))
                 }
             }
             .opacity(visibile)
-        }
-    }
-
-    private func ologramma(_ j: Int, t ora: Double, cx: CGFloat, cy: CGFloat) -> some View {
-        let posa = Avvio.testaVoce[min(j, Avvio.testaVoce.count - 1)]
-        let nasce = AvvioOlo.nascita(j)
-        let parte = posa - AvvioOlo.volo
-        // finché la sua icona vera non è al suo posto (sul suo suono) l'ologramma c'è: fermo in fondo al volo, mai un fotogramma vuoto. Prima e dopo è già
-        // (ancora) costruito, trasparente e fermo: non costa niente
-        let si = ora >= nasce && passi.arrivate <= j, t = si ? ora : nasce
-        return Group {
-            let m: CGFloat = AvvioOlo.lato / 18                               // l'icona vera è in un riquadro da 18 punti
-            let acceso = AvvioOlo.accendi((t - nasce) / AvvioOlo.accensione)
-            // il volo: si stringe fino alla misura dell'icona vera e arriva al suo posto esattamente sul suo suono (come il mockup:
-            // a metà strada un terzo in orizzontale e metà in verticale, un filo più luminoso)
-            let e = CGFloat(AvvioOlo.bezier(0.6, 0, 0.25, 1, (t - parte) / AvvioOlo.volo))
-            let f: CGFloat = 1 / m, dx: CGFloat = posti[j].midX - cx, dy: CGFloat = posti[j].midY - cy
-            let meta: CGFloat = (1 + f) / 2
-            let a: CGFloat = min(1, e / 0.5), b: CGFloat = max(0, (e - 0.5) / 0.5)
-            let sx: CGFloat = e < 0.5 ? 1 + (meta - 1) * a : meta + (f - meta) * b
-            let ox: CGFloat = dx * 0.3 * a + dx * 0.7 * b
-            let oy: CGFloat = dy * 0.55 * a + dy * 0.45 * b
-            // come nel mockup la luce del volo prende il posto di quella dell'accensione (non si sommano)
-            let luce: Double = t >= parte ? (e < 0.5 ? 1 + 0.25 * Double(a) : 1.25 - 0.15 * Double(b)) : acceso.luce
-            AvvioOlografico.glifo(j, m: m)
-                .frame(width: AvvioOlo.lato, height: AvvioOlo.lato)
-                .foregroundStyle(Self.chiaro)
-                .mask { RigheScansione() }                                     // le righe di scansione dell'ologramma
-                .shadow(color: Color.ciano.opacity(0.9), radius: 1)
-                .shadow(color: Color.ciano.opacity(0.6), radius: 5)
-                .shadow(color: Color.ciano.opacity(0.3), radius: 11)
-                .brightness(0.3 * (luce - 1))
-                .mask { Rectangle().scaleEffect(x: 1, y: CGFloat(acceso.rivela), anchor: .top) }   // si rivela dall'alto
-                .opacity(si ? acceso.opacita : 0)
-                .blendMode(.screen)                                            // luce: si somma a quello che c'è sotto
-                .scaleEffect(sx)
-                .offset(x: ox, y: oy)
-                .position(x: cx, y: cy)
         }
     }
 
@@ -268,10 +233,86 @@ struct AvvioOlografico: View {
     }
 }
 
-/// L'anello sottile con 60 tacche (una più lunga ogni cinque) e l'arco pieno della percentuale, da ore 12 in senso orario.
+/// Un ologramma delle icone in alto. Riceve solo numeri: finché non cambiano (non è ancora nato, è già volato) SwiftUI non lo rifà.
+private struct OlogrammaTesta: View {
+    let j: Int
+    let t: Double
+    let si: Bool
+    let cx: CGFloat, cy: CGFloat
+    /// Dove vola: il centro dell'icona vera.
+    let posto: CGPoint
+
+    var body: some View {
+        let posa = Avvio.testaVoce[min(j, Avvio.testaVoce.count - 1)]
+        let nasce = AvvioOlo.nascita(j)
+        let parte = posa - AvvioOlo.volo
+        let m: CGFloat = AvvioOlo.lato / 18                               // l'icona vera è in un riquadro da 18 punti
+        let acceso = AvvioOlo.accendi((t - nasce) / AvvioOlo.accensione)
+        // il volo: si stringe fino alla misura dell'icona vera e arriva al suo posto esattamente sul suo suono (come il mockup:
+        // a metà strada un terzo in orizzontale e metà in verticale, un filo più luminoso)
+        let e = CGFloat(AvvioOlo.bezier(0.6, 0, 0.25, 1, (t - parte) / AvvioOlo.volo))
+        let f: CGFloat = 1 / m, dx: CGFloat = posto.x - cx, dy: CGFloat = posto.y - cy
+        let meta: CGFloat = (1 + f) / 2
+        let a: CGFloat = min(1, e / 0.5), b: CGFloat = max(0, (e - 0.5) / 0.5)
+        let sx: CGFloat = e < 0.5 ? 1 + (meta - 1) * a : meta + (f - meta) * b
+        let ox: CGFloat = dx * 0.3 * a + dx * 0.7 * b
+        let oy: CGFloat = dy * 0.55 * a + dy * 0.45 * b
+        // come nel mockup la luce del volo prende il posto di quella dell'accensione (non si sommano)
+        let luce: Double = t >= parte ? (e < 0.5 ? 1 + 0.25 * Double(a) : 1.25 - 0.15 * Double(b)) : acceso.luce
+        DisegnoTesta(j: j)
+            .brightness(0.3 * (luce - 1))
+            .clipShape(DallAlto(quanto: acceso.rivela))                    // si rivela dall'alto
+            .opacity(si ? acceso.opacita : 0)
+            .blendMode(.screen)                                            // luce: si somma a quello che c'è sotto
+            .scaleEffect(sx)
+            .offset(x: ox, y: oy)
+            .position(x: cx, y: cy)
+    }
+}
+
+/// Il disegno fermo di un ologramma: l'icona grande nel ciano chiaro, le righe di scansione, i tre aloni.
+private struct DisegnoTesta: View {
+    let j: Int
+    var body: some View {
+        AvvioOlografico.glifo(j, m: AvvioOlo.lato / 18)
+            .frame(width: AvvioOlo.lato, height: AvvioOlo.lato)
+            .foregroundStyle(AvvioOlografico.chiaro)
+            .mask { RigheScansione() }                                     // le righe di scansione dell'ologramma
+            .shadow(color: Color.ciano.opacity(0.9), radius: 1)
+            .shadow(color: Color.ciano.opacity(0.6), radius: 5)
+            .shadow(color: Color.ciano.opacity(0.3), radius: 11)
+    }
+}
+
+/// La parte in alto, fino a `quanto`: così si rivelano anello, scritte e ologrammi.
+private struct DallAlto: Shape {
+    let quanto: Double
+    func path(in r: CGRect) -> Path { Path(CGRect(x: r.minX, y: r.minY, width: r.width, height: r.height * CGFloat(quanto))) }
+}
+
+/// L'anello sottile con 60 tacche (una più lunga ogni cinque) e l'arco pieno della percentuale, da ore 12 in senso orario. 2 gen 2027: il cerchio e le tacche
+/// stanno fermi e si disegnano una volta; a ogni fotogramma cresce solo l'arco.
 private struct Anello: View {
     let percento: Double
-    var body: some View { let _ = RegistaTocco.conta("Anello");
+    var body: some View {
+        ZStack {
+            TaccheAnello()
+            if percento > 0 { ArcoAnello(quanto: min(100, percento) / 100).stroke(AvvioOlografico.chiaro, lineWidth: 2.2) }
+        }
+    }
+}
+
+private struct ArcoAnello: Shape {
+    let quanto: Double
+    func path(in r: CGRect) -> Path {
+        var arco = Path()
+        arco.addArc(center: CGPoint(x: r.midX, y: r.midY), radius: AvvioOlo.raggio, startAngle: .degrees(-90), endAngle: .degrees(-90 + 360 * quanto), clockwise: false)
+        return arco
+    }
+}
+
+private struct TaccheAnello: View {
+    var body: some View {
         Canvas { c, size in
             let centro = CGPoint(x: size.width / 2, y: size.height / 2), r = AvvioOlo.raggio
             let cerchio = Path(ellipseIn: CGRect(x: centro.x - r, y: centro.y - r, width: 2 * r, height: 2 * r))
@@ -283,11 +324,6 @@ private struct Anello: View {
                 tacche.addLine(to: CGPoint(x: centro.x + cos(a) * r2, y: centro.y + sin(a) * r2))
             }
             c.stroke(tacche, with: .color(Color.ciano.opacity(0.45)), lineWidth: 1)
-            if percento > 0 {
-                var arco = Path()
-                arco.addArc(center: centro, radius: r, startAngle: .degrees(-90), endAngle: .degrees(-90 + 360 * min(100, percento) / 100), clockwise: false)
-                c.stroke(arco, with: .color(Color(red: 138 / 255, green: 242 / 255, blue: 242 / 255)), lineWidth: 2.2)
-            }
         }
     }
 }
