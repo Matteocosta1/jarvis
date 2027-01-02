@@ -1,0 +1,16 @@
+1690.929 neutro XCUIApplicationProcess waitForQuiescenceIncludingAnimationsIdle:isPreEvent: v24@0:8B16B20
+1690.995 neutro XCUIApplicationProcess waitForQuiescenceIncludingAnimationsIdle:usingActivity:isPreEvent: v28@0:8B16B20B24
+1691.010 neutro XCUIApplication _waitForQuiescence v16@0:8
+1691.021 neutro XCUIApplication _waitForQuiescenceAsPreEvent: v20@0:8B16
+1691.130 neutro XCAXClient_iOS waitForQuiescenceOnAllForegroundApplicationsAsPreEvent: v20@0:8B16
+1691.139 neutralizzati 5
+1691.287 lancio l'app
+1697.127 app lanciata
+1705.064 avviso «“Jarvis” Would Like to Send You Notifications» → Allow in 271,506
+1729.050 rilancio l'app
+1736.577 app rilanciata
+1831.754 avviso «Allow “Jarvis” to access your music, video activity, and media library in Apple Music?» → Allow in 271,541
+1929.371 rilancio l'app
+1939.444 app rilanciata
+1991.758 fine
+1991.759 eseguiti 28 comandi in 295 s

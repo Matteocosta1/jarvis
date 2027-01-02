@@ -1,0 +1,5 @@
+Untitled Project/RegistaTocco.swift:40:56: warning: main actor-isolated static property 'vero' can not be referenced from a nonisolated context
+Untitled Project/RegistaTocco.swift:80:53: warning: main actor-isolated static property 'vero' can not be referenced from a nonisolated context
+Untitled Project/RegistaTocco.swift:80:94: warning: main actor-isolated static property 'vero' can not be referenced from a nonisolated context
+Untitled Project/RulloNomi.swift:219:36: warning: 'weak' ownership of capture 'motore' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+Untitled Project/RulloNomi.swift:219:49: warning: 'weak' ownership of capture 'dock' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
