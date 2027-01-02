@@ -18,7 +18,13 @@ func CGColorSpaceCreateDeviceRGB() -> Int { 0 }
 enum CGImageAlphaInfo: UInt32 { case premultipliedLast }
 enum CGInterpolationQuality { case high }
 class CGContext { init?(data: UnsafeMutableRawPointer?, width: Int, height: Int, bitsPerComponent: Int, bytesPerRow: Int, space: Int, bitmapInfo: UInt32) {}; var interpolationQuality = CGInterpolationQuality.high; func draw(_ c: CGImage, in: CGRect) {} }
-@MainActor class UIView { var bounds = CGRect(x: 0, y: 0, width: 393, height: 852); var superview: UIView?; func convert(_ p: CGPoint, from: UIView?) -> CGPoint { p } }
+struct UIColor { static let clear = UIColor() }
+@MainActor class UIView { var bounds = CGRect(x: 0, y: 0, width: 393, height: 852); var superview: UIView?; func convert(_ p: CGPoint, from: UIView?) -> CGPoint { CGPoint(x: p.x - origine.x, y: p.y - origine.y) }
+  var origine = CGPoint.zero, isMultipleTouchEnabled = true, isAccessibilityElement = false, backgroundColor: UIColor?; init() {}; init(frame: CGRect) {}; required init?(coder: NSCoder) {}     // 2 gen 2027: una vista vera che riceve il dito (il rullo)
+  func addGestureRecognizer(_ g: UIGestureRecognizer) { g.view = self }; func point(inside p: CGPoint, with event: UIEvent?) -> Bool { bounds.contains(p) }
+  func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {}; func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {}; func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {}; func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {} }
+struct ContestoVista {}
+@MainActor protocol UIViewRepresentable { associatedtype Vista; typealias Context = ContestoVista; func makeUIView(context: Context) -> Vista; func updateUIView(_ v: Vista, context: Context) }
 @MainActor class UIScrollView: UIView { var contentSize = CGSize.zero }
 struct ContestoGesto { struct Convertitore { var localLocation = CGPoint.zero }; var converter = Convertitore() }
 @MainActor protocol UIGestureRecognizerRepresentable { associatedtype Tipo; typealias Context = ContestoGesto; func makeUIGestureRecognizer(context: Context) -> Tipo }
@@ -26,8 +32,8 @@ protocol Gesture {}                                                            /
 extension View { func gesture<R: UIGestureRecognizerRepresentable>(_ r: R) -> some View { EmptyView() }; func simultaneousGesture<G: Gesture>(_ g: G) -> some View { EmptyView() } }
 @MainActor class UIViewController { var presentedViewController: UIViewController? }
 @MainActor final class UIWindow: UIView { var rootViewController: UIViewController? = UIViewController(); var gesti: [UIGestureRecognizer] = []
-  func addGestureRecognizer(_ g: UIGestureRecognizer) { g.view = self; gesti.append(g) } }
-@MainActor final class UITouch { var p: CGPoint; var view: UIView?; init(_ p: CGPoint) { self.p = p }; func location(in: UIView?) -> CGPoint { p } }
+  override func addGestureRecognizer(_ g: UIGestureRecognizer) { g.view = self; gesti.append(g) } }
+@MainActor final class UITouch { var p: CGPoint; var view: UIView?; init(_ p: CGPoint) { self.p = p }; func location(in v: UIView?) -> CGPoint { v?.convert(p, from: nil) ?? p }; var timestamp: Double { OROLOGIO } }
 extension UITouch: @preconcurrency Hashable { static func == (a: UITouch, b: UITouch) -> Bool { a === b }; func hash(into h: inout Hasher) { h.combine(ObjectIdentifier(self)) } }
 class UIEvent {}
 @MainActor protocol UIGestureRecognizerDelegate: AnyObject {
@@ -46,7 +52,7 @@ extension UIGestureRecognizerDelegate { func gestureRecognizer(_ g: UIGestureRec
   func touchesBegan(_ t: Set<UITouch>, with e: UIEvent) {}; func touchesMoved(_ t: Set<UITouch>, with e: UIEvent) {}; func touchesEnded(_ t: Set<UITouch>, with e: UIEvent) {}; func touchesCancelled(_ t: Set<UITouch>, with e: UIEvent) {}; func reset() {}
   func manda() {} }
 struct UIScrollTypeMask { static let continuous = UIScrollTypeMask() }
-class UITapGestureRecognizer: UIGestureRecognizer {}; class UILongPressGestureRecognizer: UIGestureRecognizer {}
+class UIHoverGestureRecognizer: UIGestureRecognizer {}; class UITapGestureRecognizer: UIGestureRecognizer {}; class UILongPressGestureRecognizer: UIGestureRecognizer {}
 @MainActor class UIPanGestureRecognizer: UIGestureRecognizer { var maximumNumberOfTouches = 99, minimumNumberOfTouches = 1; var allowedScrollTypesMask = UIScrollTypeMask(); var da = CGPoint.zero, tr = CGPoint.zero, vel = CGPoint.zero
   func translation(in: UIView?) -> CGPoint { tr }; func velocity(in: UIView?) -> CGPoint { vel }
   override func manda() { (bersaglio as? GestoFascia)?.scorre(self); (bersaglio as? GestoLatiSezioni)?.scorre(self) } }

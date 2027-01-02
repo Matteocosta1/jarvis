@@ -482,6 +482,8 @@ final class RegistaTocco: NSObject, ObservableObject {
             case "icone": await provaIcone()
             case "dock": await provaDock()
             case "vista": await provaVista()
+            case "rullo": await provaRullo()
+            case "sistemi": await provaSistemi()
             case "reattore": await provaReattore()
             case "pizzico": await provaPizzico()
             case "cerchi": await provaCerchi()

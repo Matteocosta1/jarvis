@@ -27,6 +27,10 @@ Controlla:
      e dice cosa non va; CORREGGI, METTI, PUBBLICA che chiede; la modifica che rompe lascia la versione di prima; GitHub fermo; le
      automazioni col giro di prova e gli orari nuovi; le leve degli avvisi; l'isola e la telefonata fuori da JARVIS; la voce; il polso;
      niente esce dai bordi su telefono, iPad e computer.
+  11. lo sfondo quasi fermo, il RULLO che è un menù, SISTEMI in vetro e l'avvio svelto (2 gen 2027): il rullo si prende, gira sotto il
+     dito, prosegue con lo slancio, ai capi tira e torna; preso al volo si ferma e basta; il dito che scende non apre niente; un nome
+     toccato apre la sua sezione; non chiama mai fuori la tab del bordo; col mouse resta aperto finché c'è sopra. L'avvio 5 S: ogni
+     pezzo al suo posto in meno di 6 secondi, ologrammi e tab si spengono insieme.
   python3 tools/prova_mockup.py <index.html> laboratorio   → solo quelle (o il nome di un'altra funzione)
 Esce con 1 se una prova non passa. Gli errori delle risorse da internet (font di Google) e dei file audio aperti da disco non
 contano: nell'artifact vero ci sono."""
@@ -823,6 +827,97 @@ async def laboratorio(pw):
         await b.close()
 
 
+STATO_RULLO = """(() => { const t = document.querySelector('#cornice .telefono').getBoundingClientRect(), k = t.width / 393, r = document.querySelector('#rulloPresa').getBoundingClientRect();
+  return { aperto: NOMI_DOCK.aperto, u: NOMI_DOCK.u, x: r.left + r.width / 2, y: r.top + r.height * .6, k, tab: TABVERE.S.v3Su, sez: document.querySelector('#sezione.su')?.textContent.slice(0, 60) || '',
+    sist: !document.querySelector('#menuSist').hidden, grande: [...document.querySelectorAll('.icona.testa')].map((b) => parseFloat(getComputedStyle(b).scale) || 1),
+    icone: [...document.querySelectorAll('.icona.testa')].map((b) => { const q = b.getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; }) }; })()"""
+
+
+async def gennaio(pw):
+    import functools, http.server, os, threading, time
+    class Zitto(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Zitto, directory=os.path.dirname(PAGINA[7:])))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    casa = f"http://127.0.0.1:{srv.server_port}/{os.path.basename(PAGINA[7:])}"
+    for nome, w, h in [("telefono", 375, 667), ("computer", 1200, 1000)]:
+        b = await pw.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
+        col_dito = w < 900
+        ctx = await b.new_context(viewport={"width": w, "height": h}, device_scale_factor=1, has_touch=col_dito, is_mobile=col_dito)
+        pg = await ctx.new_page(); errori = []
+        pg.on("pageerror", lambda e: errori.append(str(e)[:200]))
+        await pg.goto(casa); await pg.wait_for_timeout(1500)
+        # l'avvio è quello di sempre (il signore, 2 gen: «deve essere uguale ad oggi»): stessa traccia, stessi istanti, nessuna versione corta
+        await pg.evaluate("""() => { const V = window.__V = { t0: 0 }, tel = document.querySelector('#cornice .telefono'); let scena = false;
+          const o = () => (performance.now() - V.t0) / 1000, giro = () => { if (V.t0) {
+            if (!V.corona && tel.querySelectorAll('.sez.accesa').length >= 27) V.corona = o();
+            if (!V.icone && tel.querySelectorAll('header .icona.testa.arriva').length === 8) V.icone = o();
+            const an = [...tel.querySelectorAll('.olo4-anello')]; if (an.length) { scena = true; if (!V.nasce && an.some((e) => +getComputedStyle(e).opacity > .05)) V.nasce = o(); } else if (scena && !V.scena) V.scena = o();
+            if (!V.chat && !document.querySelector('.hud') && !/stampa|nascosta/.test(document.getElementById('scorri').className) && o() > 1.5) V.chat = o(); } requestAnimationFrame(giro); }; giro(); }""")
+        await pg.evaluate("__V.t0 = performance.now(); document.querySelector('#cornice .pulito-avvio').click()")
+        await pg.wait_for_timeout(19000)
+        v = await pg.evaluate("__V"); corto = await pg.evaluate("!!document.querySelector('[data-r=\"avvio\"]') || typeof AVVIO_TOLTI !== 'undefined'")
+        prova(not corto and all(v.get(x) for x in ("corona", "icone", "chat", "scena", "nasce")) and v["icone"] - v["nasce"] > 4.5 and 15 < v["icone"] < 17.5 and v["chat"] < v["nasce"],
+              f"avvio di sempre su {nome}: corona {v.get('corona', 0):.1f} · chat {v.get('chat', 0):.1f} · ologrammi da {v.get('nasce', 0):.1f} · icone in alto {v.get('icone', 0):.1f} s")
+        # lo sfondo quasi fermo
+        dur = await pg.evaluate("[...document.querySelectorAll('#cornice .telefono .sfv .corre canvas')].map((c) => parseFloat(getComputedStyle(c).animationDuration))")
+        prova(dur and all(38 / d < 1 for d in dur if d), f"sfondo su {nome}: un quadretto ogni {min(d for d in dur if d):.0f} secondi (meno di un punto al secondo)")
+        # il rullo
+        cdp = await ctx.new_cdp_session(pg)
+        async def giu(x, y, ora=None):
+            if col_dito: await cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}], **({"timestamp": ora} if ora else {})})
+            else: await pg.mouse.move(x, y); await pg.mouse.down()
+        async def va(x, y, ora=None):
+            if col_dito: await cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x, "y": y}], **({"timestamp": ora} if ora else {})})
+            else: await pg.mouse.move(x, y)
+        async def su(ora=None):
+            if col_dito: await cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": [], **({"timestamp": ora} if ora else {})})
+            else: await pg.mouse.up()
+        stato = lambda: pg.evaluate(STATO_RULLO)
+        async def apri(i):                              # dal telefono un tocco su un'icona, dal computer il puntatore sopra
+            s = await stato()
+            if col_dito: await giu(*s["icone"][i]); await pg.wait_for_timeout(50); await su()
+            else: await pg.mouse.move(*s["icone"][i]); await pg.mouse.move(s["icone"][i][0] + 1, s["icone"][i][1])
+            await pg.wait_for_timeout(500); return await stato()
+        async def scorri(dx, passi=12, fermo=False, ms=12, da=0):
+            s = await stato(); t = time.time(); await giu(s["x"] + da * s["k"], s["y"], t)
+            for i in range(1, passi + 1): await va(s["x"] + (da + dx * i / passi) * s["k"], s["y"], t + .008 * i); await pg.wait_for_timeout(ms if fermo else 0)
+            return t + .008 * (passi + 1)
+        s = await apri(3); prova(s["aperto"] and round(s["u"]) == 3, f"rullo su {nome}: si apre da MUSICA")
+        t = await scorri(-60, 20, True, da=30); await pg.wait_for_timeout(120); m = await stato()
+        prova(3.4 < m["u"] < 4.2 and max(m["grande"]) > 1.2, f"rullo su {nome}: gira sotto il dito e le icone lo seguono ({m['u']:.2f})")
+        await su(t + .5); await pg.wait_for_timeout(700); f = await stato(); prova(f["aperto"] and abs(f["u"] - 4) < .01 and not f["sez"], f"rullo su {nome}: lasciato si ferma su un nome e non apre niente")
+        if col_dito:
+            t = await scorri(-80, 5, da=50); await su(t); await pg.wait_for_timeout(900); f = await stato(); prova(f["u"] >= 5.99, f"rullo su {nome}: un colpo svelto lo fa correre ({f['u']:.1f})")
+        for _ in range(2):
+            t = await scorri(-140, 14, True, 8, 70); e = await stato(); await su(t + .5); await pg.wait_for_timeout(600)
+        f = await stato(); prova(7 < e["u"] < 7.5 and abs(f["u"] - 7) < .01, f"rullo su {nome}: all'ultimo nome tira e torna ({e['u']:.2f} → {f['u']:.2f})")
+        prova(not f["tab"], f"rullo su {nome}: la tab del bordo non esce")
+        if col_dito:
+            t = await scorri(60, 4, da=-40); await su(t); await pg.wait_for_timeout(40); s = await stato(); await giu(s["x"], s["y"]); a = await stato(); await pg.wait_for_timeout(150); z = await stato(); await su(); await pg.wait_for_timeout(600); f = await stato()
+            prova(abs(a["u"] - z["u"]) < .02 and f["aperto"] and not f["sez"], f"rullo su {nome}: preso al volo si ferma e non apre")
+            s = await stato(); await giu(s["x"], s["y"])
+            for i in range(1, 9): await va(s["x"], s["y"] + 6 * i)
+            await su(); await pg.wait_for_timeout(400); f = await stato(); prova(f["aperto"] and not f["sez"], f"rullo su {nome}: il dito che scende non è un tocco")
+            await pg.wait_for_timeout(2800); f = await stato(); prova(not f["aperto"], f"rullo su {nome}: lasciato, dopo 2,5 secondi si richiude")
+        else:
+            s = await stato(); await pg.mouse.move(s["x"], s["y"]); await pg.wait_for_timeout(3200); f = await stato(); prova(f["aperto"], "rullo su computer: col puntatore sopra resta aperto")
+            await pg.mouse.move(s["x"], s["y"] + 300); await pg.wait_for_timeout(700); f = await stato(); prova(not f["aperto"], "rullo su computer: tolto il puntatore si richiude")
+        # un nome davanti e uno di lato: ognuno apre la sua sezione
+        s = await apri(3); await giu(s["x"], s["y"]); await pg.wait_for_timeout(60); await su(); await pg.wait_for_timeout(1400); f = await stato()
+        prova("MUSICA" in f["sez"] and not f["aperto"], f"rullo su {nome}: toccato MUSICA si apre MUSICA")
+        await pg.evaluate("document.querySelector('#sezione.su .chiudi, #sezione.su [data-chiudi]')?.click()"); await pg.wait_for_timeout(1200)
+        if (await stato())["sez"]: await pg.evaluate("chiudiSezione?.()"); await pg.wait_for_timeout(1200)
+        s = await apri(4); await giu(s["x"] + 62 * s["k"], s["y"]); await pg.wait_for_timeout(60); await su(); await pg.wait_for_timeout(700); f = await stato()
+        prova(f["sist"], f"rullo su {nome}: toccato SISTEMI di lato si apre il menù")
+        g = await pg.evaluate("""(() => { const m = document.querySelector('#menuSist'), t = document.querySelector('#cornice .telefono').getBoundingClientRect(), r = m.getBoundingClientRect(), i = document.querySelector('header .icona.testa').getBoundingClientRect(), c = getComputedStyle(m);
+          return { dentro: r.left >= t.left && r.right <= t.right, sotto: r.top >= i.bottom, tondo: parseFloat(c.borderTopLeftRadius), ang: !!m.querySelector('.ang'), voci: [...m.querySelectorAll('button span')].map((x) => x.firstChild.textContent.trim()), tagli: [...m.querySelectorAll('em')].filter((e) => e.scrollWidth > e.clientWidth + 1).length }; })()""")
+        prova(g["dentro"] and g["sotto"] and g["tondo"] == 0 and g["ang"] and len(g["voci"]) == 5 and not g["tagli"], f"SISTEMI su {nome}: vetro delle tab, sotto le icone, cinque voci intere {g['voci']}")
+        await pg.evaluate("document.querySelector('#menuSist button').click()"); await pg.wait_for_timeout(1200); f = await stato(); prova("GITHUB" in f["sez"].upper() and not f["sist"], f"SISTEMI su {nome}: GitHub si apre e il menù si chiude")
+        prova(not errori, f"2 gennaio su {nome}: nessun errore della pagina {errori[:2]}")
+        await b.close()
+
+
 async def main():
     async with async_playwright() as pw:
         if len(sys.argv) > 2:                                # solo le prove chieste per nome
@@ -835,6 +930,7 @@ async def main():
         await laboratorio(pw)               # 30 dic
         await xray(pw)                      # da sola: WebGL e il modello 3D pesano
         await avvio_olo(pw)                 # da sola: misura tempi veri, con gli altri browser insieme sballano (2 processori)
+        await gennaio(pw)                   # 2 gen 2027: sfondo, rullo, SISTEMI e avvio svelto (tempi veri anche qui)
     sbagliate = esiti.count(False)
     print(f"\n{len(esiti) - sbagliate} prove su {len(esiti)} superate." if sbagliate else f"\nTutte le {len(esiti)} prove del mockup superate.")
     sys.exit(1 if sbagliate else 0)

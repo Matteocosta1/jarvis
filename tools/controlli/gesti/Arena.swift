@@ -66,6 +66,11 @@ extension GestoFascia { var trackpadProva: UIPanGestureRecognizer? { nil } }
   func ck(_ n: String, _ v: Bool, _ extra: String = "") { tot += 1; if !v { ko += 1; print("KO", n, extra, DIARIO, b.aperte) } }
   for inverso in [false, true] { b.ordineInverso = inverso; b.casa(); let s = inverso ? " (ordine inverso)" : ""
     for k in 0..<27 { b.tocca(b.icona(k)); ck("tocco icona \(k)" + s, b.aperte == [k], ""); ck("pulita \(k)", b.pulita()); b.casa() }
+    // il tasto della vista, sulla riga di «IN ATTESA» (2 gen 2027): a destra, 215 punti sotto il centro con le icone, 257 coi cerchi: lì il dito non è di nessun altro
+    for cerchi in [false, true] { for (dx, dy) in [(0.0, 0.0), (-20, 0), (20, 0), (0, -20), (0, 20), (-15, -15), (15, 15)] {
+      if cerchi { _ = b.palco.comando(.cerchi); b.passa(2.2) }; b.aperte = []
+      b.giu(1, CGPoint(x: 196.5 + 160 + dx, y: 328 + (cerchi ? 257.17 : 215.17) + dy)); let suo = b.palco.tiene; b.passa(0.06); b.su(1); b.passa(0.3)
+      ck("il tasto della vista\(cerchi ? " coi cerchi" : "") a \(Int(dx)),\(Int(dy)): il palco non lo prende" + s, !suo && b.aperte.isEmpty && !b.palco.ruota.vivo && b.palco.fisica.cerchi.allSatisfy { $0.meta == 0 }); ck("pulita vista", b.pulita()); b.casa() } }
     // ogni icona: il dito che gira la ruota lungo il cerchio non apre niente e non chiama tab
     for k in stride(from: 0, to: 27, by: 1) { let a = b.palco.angoli[k]; b.giu(1, b.icona(k)); for i in 1...30 { let t = a + Double(i) * 0.03; b.muove(1, CGPoint(x: 196.5 + 160 * cos(t), y: 328 + 160 * sin(t))); b.passa(1.0/120) }; b.su(1); b.passa(0.1)
       ck("giro da \(k)" + s, b.aperte.isEmpty && !DIARIO.contains("TAB BASSA") && !DIARIO.contains("TAB ALTA") && DIARIO.contains("scatto")); ck("pulita giro", b.pulita()); b.casa() }
@@ -254,6 +259,8 @@ extension GestoFascia { var trackpadProva: UIPanGestureRecognizer? { nil } }
     M.scelta = nil; do { let d = UITouch(CGPoint(x: 200, y: 300)), e = UITouch(CGPoint(x: 90, y: 330)); g.touchesBegan([d], with: UIEvent()); g.touchesBegan([e], with: UIEvent()); e.p = CGPoint(x: 90, y: 500); g.touchesMoved([e], with: UIEvent()); ck("ologramma: il secondo dito non conta", g.state == .possible); g.touchesEnded([d], with: UIEvent()); consegna(); finisce(); ck("ologramma: vale il primo", M.scelta == 7) }
     M.vel = 3; do { let d = UITouch(CGPoint(x: 200, y: 300)); g.touchesBegan([d], with: UIEvent()); ck("ologramma: appoggiato, lo slancio si ferma", M.vel == 0 && M.dito); g.touchesCancelled([d], with: UIEvent()); finisce(); ck("ologramma: libero", !M.dito) } }
 
+  // 2 gen 2027: il rullo dei nomi è un menu
+  let esito = rullo(b); tot += esito.tot; ko += esito.ko
   b.ordineInverso = false
   b.casa(); b.passa(4); ck("a riposo il tempo si ferma", CADisplayLink.vivi.isEmpty, "\(CADisplayLink.vivi.count)")
   print(ko == 0 ? "TUTTE VERDI" : "KO \(ko)", tot)

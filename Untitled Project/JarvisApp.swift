@@ -25,6 +25,7 @@ struct JarvisApp: App {
         TocchiSchermo.prepara()                // 26 ott sera: i tocchi sul vetro non sono battiti di mani
         IsolaJarvis.prepara()                  // 26 ott sera: i tasti della Dynamic Island e l'isola della PIOGGIA ad app chiusa
         CodaArchivio.condivisa.avvia()         // 13 nov: le copie per l'Archivio rimaste in coda ripartono all'avvio
+        Task { _ = await RisorseReattore.carica() }   // 2 gen 2027: il reattore sulla scheda grafica si prepara subito, su un altro filo
     }
 
     var body: some Scene {

@@ -13,6 +13,11 @@ extension RegistaTocco {
     /// Disegna tutto com'è sul telefono.
     static let vero: Bool = ((try? String(contentsOf: cartella.appendingPathComponent("prove.txt"), encoding: .utf8)) ?? "").contains("fluido")
     nonisolated(unsafe) static var battiti: [(t: Double, filo: Double, tutto: Double)] = []
+    /// I fotogrammi del reattore, che lavora su un filo suo.
+    nonisolated private static let chiaveLuci = NSLock()
+    nonisolated(unsafe) private static var luci: [Double] = []
+    nonisolated static func luce(_ t: Double) { chiaveLuci.lock(); luci.append(t); chiaveLuci.unlock() }
+    nonisolated static func luciFra(_ a: Double, _ b: Double) -> [Double] { chiaveLuci.lock(); defer { chiaveLuci.unlock() }; return luci.filter { $0 >= a && $0 <= b } }
     private static var segno: URL { cartella.appendingPathComponent("lancio.txt") }
     static var lancio: Int { Int((try? String(contentsOf: segno, encoding: .utf8)) ?? "") ?? 1 }
 
@@ -50,6 +55,9 @@ extension RegistaTocco {
                                 "buchi": Array(buchi.sorted { $0[1] > $1[1] }.prefix(12).sorted { $0[0] < $1[0] }),
                                 "filo_ms_s": Int((ultimo.filo - primo.filo) / max(0.001, durata) * 1000), "tutto_ms_s": Int((ultimo.tutto - primo.tutto) / max(0.001, durata) * 1000),
                                 "medio": (s.reduce(0, +) / Double(s.count) * 100).rounded() / 100, "p95": (s[min(s.count - 1, Int(Double(s.count) * 0.95))] * 100).rounded() / 100, "max": (s[s.count - 1] * 100).rounded() / 100]
+        let l = Self.luciFra(da, a)
+        r["reattore"] = l.count
+        r["reattore_buco"] = Int((zip(l, l.dropFirst()).map { $1 - $0 }.max() ?? 0) * 1000)
         for (k, x) in altro { r[k] = x }
         esito("fluido", r)
     }
@@ -89,6 +97,7 @@ extension RegistaTocco {
             await rilancia(2)
         case 2:
             await avvioMisurato()
+            await filoFermo()
             await casaMisurata()
             await sezioniMisurate()
             segna("I", "misure finite")
@@ -109,6 +118,17 @@ extension RegistaTocco {
         riassunto("avvio intero", t0, CACurrentMediaTime(), ["finito": Int((fine - t0) * 1000)])
         for (nome, da, a) in [("avvio: reattore e corona", 0.0, 3.1), ("avvio: chat che carica", 3.1, 3.8), ("avvio: chat che si stampa", 3.8, 5.2), ("avvio: voce, niente di nuovo", 5.2, 10.2),
                               ("avvio: ologrammi e tab", 10.2, 16.6), ("avvio: fine", 16.6, 21.0)] { riassunto(nome, t0 + da, t0 + a) }
+    }
+
+    /// Il filo dello schermo si ferma apposta per due secondi, come quando iOS accende il microfono: reattore e sfondo devono andare avanti lo stesso.
+    private func filoFermo() async {
+        await dormi(1)
+        for k in 0..<4 { try? JSONSerialization.data(withJSONObject: ["foto": "fermo-\(k)"]).write(to: Self.cartella.appendingPathComponent("cmd-\(prossimo()).json"), options: .atomic) }
+        let t0 = CACurrentMediaTime()
+        while CACurrentMediaTime() - t0 < 2 { usleep(2000) }
+        let l = Self.luciFra(t0, CACurrentMediaTime())
+        esito("fluido", ["ok": l.count > 40, "cosa": "filo fermo due secondi", "reattore": l.count, "reattore_buco": Int((zip(l, l.dropFirst()).map { $1 - $0 }.max() ?? 0) * 1000)])
+        await dormi(3)
     }
 
     private func casaMisurata() async {
@@ -153,7 +173,9 @@ extension RegistaTocco {
     private func fotografie() async {
         guard let g = ganci else { return }
         let t0 = CACurrentMediaTime()
-        for (n, q) in [("avvio-1", 1.2), ("avvio-3", 3.0), ("avvio-4", 4.3), ("avvio-5", 5.6), ("avvio-11", 11.4), ("avvio-13", 13.3), ("avvio-15", 15.7), ("avvio-18", 18.5)] {
+        for (n, q) in [("avvio-1", 1.2), ("avvio-2", 2.2), ("avvio-3", 3.0), ("avvio-3b", 3.4), ("avvio-3c", 3.8), ("avvio-4", 4.3), ("avvio-4b", 4.6), ("avvio-4c", 4.9), ("avvio-5", 5.6),
+                       ("avvio-10", 10.5), ("avvio-10b", 10.9), ("avvio-11", 11.4), ("avvio-12", 12.3), ("avvio-13", 13.3), ("avvio-14", 14.3), ("avvio-15", 15.7), ("avvio-16", 16.1),
+                       ("avvio-16b", 16.4), ("avvio-18", 18.5)] {
             let manca = t0 + q - CACurrentMediaTime()
             if manca > 0 { await dormi(manca) }
             await comanda(["foto": n])

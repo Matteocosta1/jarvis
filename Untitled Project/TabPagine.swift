@@ -549,13 +549,17 @@ final class Pagine: ObservableObject {
         let nasce = AvvioOlo.importing, posate = AvvioOlo.posate, operational = AvvioOlo.operational, spegni = AvvioOlo.spegni
         let gm = preparaMiniAvvio(nomi)                       // pronte molto prima di «Importing» (10,02 s)
         Task { @MainActor in
-            try? await Task.sleep(for: .seconds(max(0, zero.timeIntervalSinceNow + nasce)))
+            // 2 gen 2027 (fluidità): mezzo secondo prima di «Importing» la tab è già costruita, trasparente e ferma sulla prima carta: in quell'istante, con gli
+            // ologrammi in alto, si deve solo accendere. Prima si costruiva tutta lì (cornice, carte, miniature) e i primi fotogrammi si perdevano
+            try? await Task.sleep(for: .seconds(max(0, zero.timeIntervalSinceNow + nasce - 0.5)))
             guard mio == self.giro, vivo(), !self.su else { self.liberaMiniAvvio(gm); return }
             self.avvioSpegne = nil
-            self.avvio = Avvio(nomi: nomi, icone: icone, da: Date(), durata: max(0.8, posate - nasce - 0.1))
             self.piccola = false
             self.fissa = false
             self.chiusura = nil
+            self.avvio = Avvio(nomi: nomi, icone: icone, da: zero.addingTimeInterval(nasce), durata: max(0.8, posate - nasce - 0.1))
+            try? await Task.sleep(for: .seconds(max(0, zero.timeIntervalSinceNow + nasce)))
+            guard mio == self.giro, vivo(), !self.su else { self.avvio = nil; self.liberaMiniAvvio(gm); return }
             self.nataDa = Date()
             self.su = true
             self.giro += 1
@@ -722,7 +726,7 @@ struct StratoPagine: View {
                 let q = p.posto()
                 ZStack(alignment: .topLeading) {
                     Color.clear
-                    if p.su || pronta {
+                    if p.su || pronta || p.avvio != nil {
                         let misura = zoomPossibile ? (viva ?? p.scala) : 1
                         TabPagineVista(p: p, voci: visibili, icone: icone, apri: apri, chiudi: chiudi, nascosta: !p.su)
                             .frame(width: q.width, height: q.height)
@@ -1325,6 +1329,8 @@ private struct LibroPagine: View {
     private func nelLibro(_ q: CGPoint) -> CGPoint { CGPoint(x: q.x - origine.x, y: q.y - origine.y) }
     @ObservedObject private var trascina = Trascina.condiviso
 
+    /// Una carta che si vede e il posto in cui sta.
+    private struct InVista { let i: Int, posto: Int }
     /// 25 dic: le carte da disegnare, cioè quelle che si vedono. Oltre 3,2 posti dal centro una carta è trasparente: all'avvio, a ogni
     /// fotogramma, se ne muovevano 37 per vederne 7. La figura è la stessa (quelle fra 3,2 e 3,4 sono pronte, ancora invisibili).
     nonisolated static func visibili(_ off: Double, _ n: Int) -> Range<Int> {
@@ -1357,7 +1363,10 @@ private struct LibroPagine: View {
                             .foregroundStyle(Olo.ciano.opacity(0.45))
                             .frame(width: W, height: H)
                     }
-                    ForEach(Self.visibili(off, n), id: \.self) { i in
+                    // 2 gen 2027 (fluidità): all'avvio scorrono 38 carte in cinque secondi su otto posti fissi: una carta uscita di vista diventa la prossima. Prima se
+                    // ne buttava una e se ne costruiva un'altra ogni 70 millesimi. Con le pagine vere ogni carta resta la sua
+                    ForEach(Self.visibili(off, n).map { (i: Int) -> InVista in InVista(i: i, posto: avvio == nil ? i : i % 8) }, id: \.posto) { c in
+                        let i: Int = c.i
                         let d = Double(i) - off, ad = abs(d)
                         // 23 nov: ogni carta ha la miniatura fissa della sua sezione, all'avvio e da aperta (le lontane, invisibili, no)
                         let foto: UIImage? = {

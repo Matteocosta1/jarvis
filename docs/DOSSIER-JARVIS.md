@@ -32,13 +32,13 @@
 **La prima notte di una chat nuova è il momento più pericoloso.** Il 30 novembre una chat appena aperta ha pubblicato tre cervelli e una build in poche ore senza vederne funzionare uno
 sul telefono; lui: «la chat nuova mi ha creato solo problemi», e si è tornati indietro. All'inizio si osserva, si risponde e si fa solo quello che chiede.
 
-## 2. A che punto siamo (30 dicembre 2026, ore 7)
+## 2. A che punto siamo (1 gennaio 2027, ore 22:40)
 
 | Cosa | Adesso | Come si ricontrolla |
 |---|---|---|
-| App | **16.0 (1), MARK XVI**, codice nel commit `80616107` (le chiamate e il tocco del 26 dic; gli swipe, le due tab e il tocco leggero del 27; la scritta dell'avvio NOMI e le due tab che spariscono insieme mentre gira la griglia, 28; CIELO negli Occhi, 29; **il ricontrollo a fondo della notte del 30**: quattro difetti corretti, registro 29 dic 18:49; EDITH con la riga intera e le due pagine dentro IMPOSTAZIONI col velo ciano, registro 30 dic 04:14), controllo di GitHub verde (giro 52693114328, 30 dic alle 07:36, sul ramo di Xcode, 21 minuti, 0 errori, 0 warning) | `git log`, `tools/controlli/segui.py` |
+| App | **16.0 (1), MARK XVI**, codice nel commit `571e1731`. Dentro c'è tutto: chiamate e tocco (26 dic), swipe e due tab (27), la scritta dell'avvio NOMI (28), CIELO negli Occhi (29), EDITH e il ricontrollo del 30, il laboratorio del Workshop (7.8), il ricontrollo della notte del 1 gennaio, e **i conflitti fra voce, dito e sezioni del pomeriggio del 1 gennaio** (registro 1 gen 11:47). Controllo di GitHub verde (giro 53194822927, 20 minuti, 0 errori, 0 avvisi del codice) | `git log`, `tools/controlli/segui.py` |
 | **CIELO negli Occhi** | **nell'app** dal 29 dic, uguale al mockup «JARVIS Avvio»; provato col robot anche sul suo iOS 18.6. Nella notte del 30 il pannello è diventato un foglio solo (chiuso e riaperto di corsa a volte restava vuoto). Aspetta le prove sul suo telefono (sezione 11, A, punto 8) | `tools/cielo/LEGGIMI.md`, registro 29 dic 06:07 e 18:49 |
-| Sul suo telefono | **non ancora arrivata**: nessuna misura della 16.0, nessun gettone per le chiamate. L'ultima vista è la 15.0 (34), 22 dic | query 7.6 |
+| Sul suo telefono | **non ancora arrivata** (1 gen, 22:34; alle 21:59 gli ho detto che può fare Pull): nessuna misura della 16.0, nessun gettone per le chiamate. L'ultima vista è la 15.0 (34), 22 dic. Lui, 31 dic 23:58: «no nn l ho ancora messa quindi meglio metto tutto insieme» | query 7.6 |
 | Ramo di Xcode | `claude/build-23` (lui fa solo Integrate › Pull) | `git ls-remote` |
 | Cervello `jarvis` | versione 347, `index.ts` sha256 `0f017656…`, uguale al repository; in linea dal 31 dic, 19:25 (i minuti veri in Costi). Prima: 346, `53166a469ecc…`, nel commit `9cfa1a03` | sha del file; `source_sha256` `ea760fa8…` |
 | Cervello di riferimento | versione 333 del 10 dic (copia in `supabase/riferimento/cervello-migliore-10dic-v333`, comando di ritorno in testa al registro) | registro, righe 61–69 |
@@ -50,7 +50,7 @@ sul telefono; lui: «la chat nuova mi ha creato solo problemi», e si è tornati
 | Funzione | Versione | Impronta | A cosa serve |
 |---|---|---|---|
 | `jarvis` | 347 | source `ea760fa8` | il cervello: conversazione, strumenti, voce, schede |
-| `jarvis-app` | 29 | source `5af3f570` | Workshop, Obiettivi (`obi_*`), chiamate (`ch_*`, dal 26 dic anche quelle che si ripetono), automazioni. In linea dal 27 dic, 04:04 (registro, 26 dic 08:32, in fondo alla voce) |
+| `jarvis-app` | 45 | source `cf4c6eed` | Workshop col laboratorio (7.8), Obiettivi (`obi_*`), chiamate (`ch_*`), automazioni. In linea dal 31 dic, 20:41; le versioni di prima e come tornarci nel registro, 30 dic 07:50 |
 | `jarvis-briefing` | 64 | sha del file `618f8b85` | briefing, maggiordomo, notte, diario, novità, promesse, radar, isola |
 | `jarvis-bea-sos` | 34 | source `238e1526` | il «Tocco d'aiuto» |
 | `jarvis-deploy` | 40 | source `bd74ac17` | pubblica le altre funzioni da GitHub |
@@ -66,9 +66,9 @@ sul telefono; lui: «la chat nuova mi ha creato solo problemi», e si è tornati
 
 **Un cervello si riconosce dall'impronta, non dal numero:** ogni segreto aggiunto su Supabase alza di uno la versione di tutte le funzioni senza cambiarle.
 
-**Il numero della build.** La 16.0 (1) non l'aveva ancora caricata (lui, 29 dic 18:49: «la metto domani»; il 30 dic alle 04:24 il database non l'aveva mai vista). Se la carica, il prossimo cambio dell'app è la 16.0 (2); se non l'ha caricata, resta la (1). È l'unica cosa da chiedergli sul numero.
+**Il numero della build.** È rimasta la 16.0 (1) per sua scelta (31 dic, 23:58: «metti tutto nella 16.0(1)»; 1 gen, 11:50, sulle correzioni del pomeriggio: «restano nella 1»): quelle di prima non erano mai state caricate. Quando questa è su TestFlight, il prossimo cambio dell'app è la 16.0 (2).
 
-**Cosa aspettiamo da lui:** le prove della sezione 11 sulla 16.0 (1), che ha cominciato a installare il 31 dic alle 19:43. Il credito c'è: chat, voce, Workshop, Obiettivi e Studio rispondono.
+**Cosa aspettiamo da lui:** che la installi, e le prove della sezione 11.
 
 ## 3. Come si lavora con lui
 
@@ -239,7 +239,7 @@ Si aggiorna con `publish_files`, `slug` e `base_version` dell'ultima versione le
 Il registro cita cartelle come `prove-sorgenti/` e `/home/claude/mk16f`: stavano nel disco della chat di prima. I pezzi dei cerchi e delle icone sono dentro `index.html` di «JARVIS Prove»; i suoni originali li ha lui.
 La prova automatica è `python3 tools/prova_mockup.py <index.html>` (qui dura 8–9 minuti). Su «JARVIS Mark XVI» oggi ne passano **170 su 184**: è il punto di partenza. 12 delle 14 rosse sono lo stesso difetto del
 mockup (un cerchio disegnato col raggio negativo mentre le icone nascono con le scie, che nell'app non ci sono); le altre due sono «RADAR · ERRORE» e «tolti tutti i progetti».
-Su «JARVIS Avvio» (30 dic, `1798601388-7663`) ne passano **184 su 184**: vuole accanto anche `xray/*.txt` e `cielo/cielo.js`, e va lanciata da sola (due insieme scadono). Se balla un tempo degli ologrammi dell'avvio si rifà da solo con `tools/cielo/prove/solo.py index.html avvio_olo`.
+Su «JARVIS Avvio» ne passano **266 su 266** (31 dic; 79 sono il capitolo `laboratorio`, che si lancia anche da solo): vuole accanto anche `xray/*.txt`, `cielo/cielo.js` e `workshop/*.js`, e va lanciata da sola (due insieme scadono). Se balla un tempo degli ologrammi dell'avvio si rifà da solo con `tools/cielo/prove/solo.py index.html avvio_olo`.
 Su «JARVIS Prove» non arriva in fondo, la pagina è troppo pesante per sei browser insieme: lì si provano le cose toccate una per una.
 La pagina di Studio e Social dell'app si rigenera dal mockup con `tools/studio_app.py`: le toppe che non si trovano fermano lo script, apposta.
 
@@ -267,6 +267,15 @@ Gli errori delle funzioni si leggono con `query_logs`. Le risposte di `net._http
 `docs/REGISTRO-BUILD.md`, voce nuova **in fondo**: data e ora, build o funzione, la sua frase, cosa è cambiato e perché, cosa non è stato toccato, prove, controllo di GitHub (commit, giro, esito), costo, cosa provare, come tornare indietro.
 Le spese vere vanno anche in `jarvis_sviluppo` (`tipo`, `cosa`, `minuti`, `dollari`), così le vede in Costi › SVILUPPO: l'ultima riga è del 6 dicembre, quello che è venuto dopo non c'è.
 
+### 7.8 Il laboratorio del Workshop (30 dic)
+Com'è fatto e perché: registro, 30 dic 07:50. Per lavorarci:
+- **Il server** è `jarvis-app`, da «LABORATORIO» in giù: `scriviScheda` (le prove dalla sua richiesta), `testoProve` (cosa ne sa chi scrive l'app), `apriCorsa` e `macchina` (la corsa su GitHub), `decidi` (passata, si corregge, ci si ferma), `chiudiCorsa`, `dilloFine` (telefonata o notifica), `isolaLavoro`, `giroLaboratorio` (ogni minuto: corse ferme, STANOTTE alle 7).
+  Le storie intere, gratis: `node --no-warnings supabase/prove/prova-laboratorio.mjs "parola"`. Una regola nuova ha la sua storia.
+- **La macchina** sta in `jarvis-programmi` (privato: `add_repo` con accesso `push`): `.jarvis/pagina.mjs`, `programma.py`, `prova.mjs`; il suo banco in `.jarvis/banco`. Una prova uguale per tutti si cambia solo con una pagina rotta apposta che la fa scattare e una giusta che passa.
+- **L'interruttore:** `jarvis_cache` «workshop_prove» = `{"accese": true|false, "solo": "prova-"}`. Spento, si costruisce come prima; `solo` lo lascia acceso per i progetti di prova (nome «Prova …»), che poi si eliminano. **Acceso per tutti dal 1 gen, 03:56**, con la telefonata «lavoro finito» (`jarvis_chiamate_voci` «workshop»).
+- **Provare dal vivo senza mandargli niente sul telefono:** prima `update jarvis_cache set valore = jsonb_build_object('quando', (extract(epoch from now() + interval '2 hours') * 1000)::bigint) where chiave = 'workshop_visto'` (per il server sta guardando), alla fine `'quando', 0`.
+- **L'app e il server si capiscono?** `python3 tools/workshop/contratto/prova.py`. **I tipi e gli ologrammi senza Xcode:** `tools/workshop/LEGGIMI.md`. **Col dito, sull'iPhone virtuale:** ramo `claude/tocco-dopo`, `ProveWorkshop.swift`: le risposte vere del server coi loro tempi (`tools/tocco/workshop/racconta.mjs`), si lancia con `[tocco-cielo] 27: workshop workshop-isola workshop-corsa 18: …`.
+
 ## 8. Gli strumenti di controllo
 
 Xcode qui non c'è. `tools/controlli/` fa girare il **codice vero** su Linux, gratis. Quello che costruisce sta in `banco-jarvis`, accanto al repository.
@@ -274,15 +283,19 @@ Xcode qui non c'è. `tools/controlli/` fa girare il **codice vero** su Linux, gr
 | Comando | Cosa prova |
 |---|---|
 | `tutto.sh` | tutte le prove qui sotto, una riga l'una (un minuto) |
-| `.github/prove/` | dialogo, 1.071 prove a voce (sei a tappeto con le frasi delle chiamate, 238 sul cielo), nomi delle sezioni (346 controlli), 151 prove del palco, 111 frasi del palco: le stesse che rifà GitHub |
-| `gesti/prova.sh` | dita finte sul palco vero, sulle fasce delle tab, sulle tab che cambiano misura e sui bordi delle sezioni: 1.921 prove (gli swipe come li conta iOS 18 e come li conta iOS 27, col dito svelto e col dito calmo) e 120.000 passi a caso |
+| `.github/prove/` | dialogo, 1.139 prove a voce (sei a tappeto con le frasi delle chiamate, 238 sul cielo), nomi delle sezioni (346 controlli), 151 prove del palco, 111 frasi del palco: le stesse che rifà GitHub |
+| `gesti/prova.sh` | dita finte sul palco vero, sulle fasce delle tab, sulle tab che cambiano misura, sui bordi delle sezioni e sugli swipe di iOS: 14.066 prove (gli swipe come li conta iOS 18 e come li conta iOS 27, col dito svelto e col dito calmo) e 120.000 passi a caso |
 | `server/prova_server.py` | i tipi delle 17 funzioni; `noti.txt` sono gli avvisi già visti |
 | `supabase/prove/*` | le funzioni vere del server con dati finti (`prova-chiamate.ts`: le chiamate su un orologio fermo, 46 casi) |
 | `chiamate/prova.sh` | 63 dialoghi interi sulle chiamate (`dialoghi.txt`): l'app vera che parla col server vero. Una frase che non va si aggiunge lì prima di correggere |
+| `incroci/prova.py` | **ogni frase con ogni sezione davanti**: la strada vera di un comando a voce (`eseguiComandoLocale` e quelli che chiama), 5.182 combinazioni, comprese quelle dette dentro le sezioni col microfono. Le frasi che devono avere un padrone stanno in `attese.txt`. `prova.py "frase"` dice chi la prende da ogni sezione. Una frase nuova a voce si prova qui prima |
+| `lampo/prova.py` | **aperte e chiuse al volo**: le funzioni vere di Sentinella, Interprete, Trainer, Shazam, Musica, Wiretap e DETTA con fotocamera, microfono e voce finti, fermate in ogni momento; e `seCambia` con uno SwiftUI che salta le azioni (1.556 prove, un minuto) |
 | `studio/prova_studio.py` | la pagina vera dello Studio in un browser, coi casi d'errore |
 | `scritta/ProvaScritta.swift` | i passi della scritta dell'avvio (`PassiScritta.swift`, uguali su iPhone, orologio e mockup): lettere in ordine, niente scatti quando si ferma, cuffie solo a MARK scritta |
-| `giro.py` | quindici ricerche dei difetti già capitati (attese, impostazioni, cicli, risorse, forzature, tasti «occupato», ponte col polso, frasi col tu, simboli, margini della finestra, dito misurato dentro la cosa che si muove…, pagine del polso senza guscio). Mostra solo i punti nuovi rispetto alla 16.0 (1): sospetti da leggere, non errori |
+| `giro.py` | diciassette ricerche dei difetti già capitati (attese, impostazioni, cicli, risorse, forzature, tasti «occupato», ponte col polso, frasi col tu, simboli, margini della finestra, dito misurato dentro la cosa che si muove…, pagine del polso senza guscio, `.onChange` nuovi, sezioni che restano in memoria). Mostra solo i punti nuovi rispetto alla 16.0 (1): sospetti da leggere, non errori |
 | `disegno/foto.sh` | un'immagine del palco disegnata dal codice vero: da guardare prima di una build con la grafica cambiata |
+| `tools/workshop/contratto/prova.py` (riga «contratto» di `tutto.sh`) | l'app vera e il server vero del Workshop si capiscono: 427 controlli su 107 risposte |
+| `tools/workshop/controlla.py NomeFile` | i tipi di un file dell'app senza Xcode, contro finte firme di iOS (`LEGGIMI.md`) |
 | `segui.py` | segue il controllo di GitHub |
 | `tools/prova_mockup.py` | clicca tutto il mockup intero (7.5) |
 | `.github/prove/cielo/` (riga «cielo» di `tutto.sh`) | CIELO sul codice vero: dove stanno gli astri contro un'altra libreria, i satelliti, il dito, i nomi, il lavoro per fotogramma (3.178); sul Mac di GitHub anche il programma della scheda grafica, fotografato e misurato |
@@ -328,6 +341,21 @@ Una prova che si ferma perché un pezzo dell'app ha cambiato forma si aggiorna i
     (Vitals sul 44 mm, 30 dic: 4.478 ridisegni in 41 secondi). Un guscio vuoto è sempre uguale a sé stesso. Come si è trovato: `_printChanges()` nella pagina (migliaia di «@self changed») e un campione dei fili (`TypeDescriptorCache::drain_queue` al lavoro in sottofondo). Lo controlla `giro.py pagine`. Con `item:` non succede.
 24. **I blocchi dei primi minuti si cercano a freddo, e si spiegano guardando su cosa è fermo il filo principale.** Su un telefono o un orologio virtuale acceso da un po' le ripetizioni escono tutte buone e non dicono niente: la tastiera chiusa sette volte senza un difetto, poi a freddo ferma 17 secondi al primo colpo; Vitals com'era prima 0 su 10 sul Mac caldo, 9 su 9 su quello freddo (30 dic).
     Quindi: dispositivo appena creato, app appena installata, e subito la mossa. La riga `B` della spia ha chiuso la questione della tastiera in un colpo: aspettava iOS (`UIKeyboardTaskQueue waitUntilAllTasksAreFinished`), non JARVIS.
+25. **`DragGesture` dentro una pagina che scorre: su iOS 27 il colpo svelto non scorre più** (31 dic e 1 gen: l'elenco del Workshop, la chat, FILO, le mappe, gli ologrammi in cima alle sezioni). Se il dito passa la distanza minima in un fotogramma solo, il gesto di SwiftUI parte insieme allo scorrimento e iOS annulla quest'ultimo; vale anche partendo fino a 16 punti sopra la riga.
+    Su iOS 18.6, con gli stessi colpi, non succede. Il rimedio è uno swipe di iOS che in verticale non comincia mai, e sta tutto in `GestoFasce.swift`: `SwipeSinistra` (righe e messaggi), `TrascinaDiLato` (destra, sinistra o tutt'e due: FILO, Satellite, LiDAR), `DitoOlo` (gli ologrammi: gira, sceglie, ferma lo slancio). Ogni trascinamento nuovo in una pagina si fa con questi.
+    Si prova con colpi da 500 a 4.000 punti al secondo, non con uno solo, e partendo da ogni punto della pagina (`scorri-tutto`, `olo`).
+26. **Una prova rossa si legge fino in fondo prima di chiamarla difetto, e prima di chiamarla errore della prova.** Lo stesso giorno la pagina che non scorreva sembrava colpa del robot ed era vera; la pagina nera dietro il foglio PROVE sembrava vera ed era il Mac virtuale lento. Le ha distinte una prova fatta apposta.
+    E la notte dopo, al contrario: il reattore piccolo «che non risponde al secondo tocco» (27 dic) era quello che non risponde se preso in pieno: il robot si spostava di qualche punto a ogni tocco e nessuno aveva guardato dove.
+27. **Gli oggetti di iOS che parlano con un servizio si creano una volta e si tengono** (1 gen). Liberare un `SFSpeechRecognizer` (la pagina di un progetto col suo DETTA che si chiude) fa aspettare il filo principale: 0,3–0,7 secondi su iOS 18.6, una volta 20. L'elenco delle voci (`AVSpeechSynthesisVoice.speechVoices()`) si chiede da dietro e si tiene; iOS 18.6, solo perché lo si è chiesto, dice tre volte che le voci sono cambiate: chi rilegge a ogni avviso non finisce più.
+28. **`.onChange` non è una garanzia** (1 gen, il robot). Con lo schermo occupato SwiftUI salta l'azione dal terzo cambio dello stesso fotogramma in poi («tried to update multiple times per frame») e non la ripete: una sezione chiusa restava davanti e «Chiudi» non faceva più niente, le icone prendevano il dito da sotto una sezione.
+    Lo stato che decide chi è davanti, di chi sono le dita, di chi è il microfono, e ogni richiesta, si segue con **`seCambia`** (`PaginaPiena.swift`), non con `.onChange`. E una richiesta è un conto che sale (`repartiChiesti`, `chiudiChiesto`, al polso `richieste`), non un valore da azzerare dopo averlo letto: azzerarlo è già un secondo cambio.
+29. **Chi si accende piano, dopo l'attesa si chiede se lo vogliono ancora.** Fotocamera, riconoscitore, voce scaricata, brano: in quell'attimo la sezione può essere chiusa o andata dietro (`voluta`, `turno`, `fermato`, `partenza`). La Sentinella sorvegliava a schermata chiusa. E chi finisce col microfono non spegne l'audio se intanto è di un altro (`richiamoAcceso`, `unAltroAscolta`): il «Jarvis» in attesa restava sordo.
+    E una sezione chiusa è viva finché non è scesa: `.onDisappear` arriva dopo (circa un secondo, su iOS 27 anche tre), e il suo `.task` intanto va avanti. Chi accende il microfono chiede prima se la sezione è ancora fra le aperte (`OrecchioComandi.eChiusa`).
+30. **Andare dietro non è sparire.** `.onDisappear` non scatta: le sezioni restano vive. Quello che ascolta, misura o si ridisegna si ferma con `.pausaDietro` o `.chiudiFoglioDietro` (DETTA, la bussola, «La mia voce»).
+31. **Un'azione a voce col valore libero («apri *») dice quando è sua** con `.solo`: la frase è sua solo se nomina una cosa che c'è. Senza, la sezione davanti ruba le frasi a tutte le altre.
+32. **Una funzione messa dentro un oggetto della sezione si toglie alla chiusura** (`orecchio.comando = { … }`, i dati di un ologramma con le sue azioni): la funzione tiene la sezione, la sezione tiene l'oggetto, e restano in memoria tutti e due a ogni chiusura. Erano otto sezioni. `congeda()` in `.onDisappear`; la ricerca `resta` del giro dei difetti trova i posti nuovi, e il robot li conta
+    (`esiti/conta/` su iOS 18: a sezioni chiuse gli oggetti dell'app non devono crescere da una prova all'altra).
+33. **La catena dei collegamenti di `ContentView` è al limite del compilatore:** una riga in più e Xcode si ferma («unable to type-check this expression in reasonable time»), e da qui non si vede. Si fa compilare prima al robot, poi si spende il `[compila]`.
 
 ## 10. Decisioni prese: non riaprirle
 
@@ -346,7 +374,7 @@ Una prova che si ferma perché un pezzo dell'app ha cambiato forma si aggiorna i
 
 ## 11. In sospeso, in ordine
 
-**A. Quando installa la 16.0 (1)** (anche senza credito). Prove sul telefono, da dargli poche alla volta:
+**A. Quando installa la 16.0 (1)**. Prove sul telefono, da dargli poche alla volta:
 1. l'avvio: icone sui click, accanto ad AVVIO il nome della sezione che si accende (NOMI, 27 dic), poi SISTEMI IN LINEA e MARK XVI che si scrivono da sinistra; ultima carta OBIETTIVI;
 2. pizzico avanti e indietro lungo la SCALA, tasto VISTA, ruota, ruota dentro un cerchio, rullo in alto; le due tab con PERCEPTION e BIOMETRICS aperti; la griglia girata con le due tab aperte (spariscono e tornano insieme, 28 dic);
 3. a voce: «apri i cerchi», «apri Perception», «nascondi le icone», «chiudi il Workshop», «apri lo Studio e metti i raggi X»;
@@ -358,6 +386,10 @@ Una prova che si ferma perché un pezzo dell'app ha cambiato forma si aggiorna i
 7. le due tab: i tre tasti della bassa (più larghi) e della alta, col tocco leggero su riduci e apri; mandate via piano e richiamate piano dai bordi, al primo colpo; la bassa segue il dito senza tremare; piccola, toccata sulle icone, si riapre; ingrandite con due dita, il dito dentro la tab non tocca le icone sotto; il tocco leggero nell'allarme di Bea, in Cuore (SOS), su «Apri Mail», «Apri la pagina» e sul reattore piccolo.
 8. **CIELO** (di sera, all'aperto; di giorno col Sole): negli Occhi il cerchio CIELO, l'ultimo a destra. Le stelle cadono su quelle vere? Se no: «allinea il cielo» e toccare l'astro vero. Trascinare, lanciare, SEGUI; toccare stelle e nomi; i sette tasti; un altro cerchio lo chiude.
    A voce: «guarda il cielo», «che stella è quella?», «un'altra», «dov'è Giove?», «cosa si vede stanotte?», «quando passa la Stazione?», «raccontami il mito», «che senso ha?», «chiudi il cielo». E «com'è il cielo?» deve restare del Meteo.
+9. **IL WORKSHOP CHE SI PROVA DA SOLO:** «crea un'app per i lotti in magazzino, con pezzi, prezzo e il totale in euro», poi chiudere l'app: l'isola segue i cinque passi, alla fine JARVIS chiama (o notifica). Il tasto PROVE; MODIFICA («fondo più chiaro») e intanto usare la versione di prima; CORREGGI su «Mostra».
+   A voce: «a che punto è…», «prova…», «correggi…», «non chiamarmi per il Workshop». Un'automazione nuova: si vede la notifica che arriverà e le prossime tre volte.
+10. **LE SEZIONI E IL MICROFONO** (1 gen, pomeriggio; sul virtuale JARVIS in attesa non c'è): dopo ognuna, «Jarvis» deve rispondere subito. Shazam chiuso mentre ascolta (e la canzone non parte); Interprete aperto e chiuso senza scegliere la lingua; una frase tradotta dalla tab alta; DETTA acceso in un messaggio e poi «Jarvis, apri il meteo»; Sentinella aperta e chiusa subito.
+    Scanner aperto e chiuso subito, prima che finisca di aprirsi. Nel Trainer: «Jarvis, apri la musica» (il Trainer va dietro e torna come prima). E «Jarvis, apri la spesa» con la virgola, «apri la rubrica», «riapri il meteo».
 Poi si leggono i fotogrammi (7.6): è la prima volta che la MARK XVI si misura a 120 Hz. E i tempi della voce: `app->>'ms_testo'`, `'ms_frase'`, `'ms_orecchio'`, `'ms_suono_vero'` nelle righe `turno_app` di `jarvis_consumi`
 (prima della 16.0: 1,11 s dalla prima parola al suono; stima della 16.0: 0,91).
 
@@ -366,7 +398,7 @@ Poi si leggono i fotogrammi (7.6): è la prima volta che la MARK XVI si misura a
    Per vedere i prossimi senza mandare niente: `{ "anteprima": true, "giorni": 31 }` con le intestazioni interne; per spegnerli: `spento: true` in `jarvis_cache` «cielo». Le prove: `supabase/prove/prova-cielo.ts`.
    Da non rompere: «scansiona il cielo» è di AEREO, «com'è il cielo» è del Meteo (`schemaMeteo` in `Insieme.swift` prende la parola «cielo»). Al polso niente: senza fotocamera non c'è CIELO, e «cosa si vede stanotte?» detto lì va al cervello, che non ha questi conti;
 2. **ricerche e pagamenti sempre con la sua autorizzazione.** Studiato il 29 dic: oggi JARVIS da solo in Italia non può pagare con carta (il portafoglio per assistenti di Stripe Link vale per USA e Canada; in Europa la conferma della banca è quasi sempre richiesta). Si può: JARVIS cerca, prepara e apre la pagina, lui paga con Apple Pay;
-3. **Workshop che costruisce a passi e si prova da solo**, senza difetti né conflitti. Oggi: una sola risposta da 16.000 token, un file solo, la «prova» controlla solo che il file sia intero (la costruzione più grande: 9.734 token, 59 secondi). **Il piano gliel'ho consegnato in chat il 30 dic: aspetta il suo sì, non si costruisce niente prima**;
+3. **Workshop che costruisce a passi e si prova da solo**: **fatto** (30 dic – 1 gen): app, orologio, server, mockup e macchina delle prove; registro 30 dic 07:50, qui 7.8;
 4. **negozio che incassa con Stripe.**
 Le altre due idee del 29 dic (menù e carta dei vini, foto notturne con la posa lunga) le ha **scartate**: non riproporle.
 
@@ -381,15 +413,17 @@ Le altre due idee del 29 dic (menù e carta dei vini, foto notturne con la posa 
 **B bis. Proposte coi numeri, NON ancora approvate** (registro, «STUDIO DEL DIALOGO SUI DATI VERI», 26 dic):
 1. cervello: i ricordi delle conversazioni in tempo (`TETTO_SIGNIFICATO_MS` da 150 a 450) e la ricerca fra le conversazioni del cervello nuovo (organo 8) dentro lo strumento che c'è già;
 2. app: audio e microfono pronti mentre il cervello pensa (stima altri 0,4 s a risposta). Prima si leggono `ms_testo` e `ms_orecchio` della 16.0, poi un tentativo solo.
+3. app: la risposta anticipata anche nelle pause a metà frase (a 0,35 · 0,45 · 0,6 · 0,8 s, quattro tentativi invece di tre): stima dell'altra chat su 279 turni veri, 0,2 s in meno in media e 0,7 nei discorsi lunghi, con le chiamate al cervello da −8 a +2 %.
+   Il pezzo è scritto in `cervello/telefono/voce.patch` sul ramo `cervello/clone` (si legge, quel ramo non si unisce). La «sveglia dopo 15 secondi di silenzio» che sta nello stesso file vale solo se la porta `sveglia` del server fa quello che fa l'allerta del clone: da controllare prima. Tocca l'ascolto: solo col suo sì, un pezzo da solo;
+4. misurare sul suo telefono quanto si ferma ogni sezione quando si apre («apre-…» in `jarvis_fotogrammi`): una riga nell'elenco della funzione `jarvis-fotogrammi` e poche nell'app, 0 $. Oggi le aperture si conoscono solo sull'iPhone virtuale.
 Da non riaprire senza dati nuovi: accorciare la pausa di fine frase, i riconoscitori pronti di fine turno.
 
-**B ter. Del tocco, rimaste dalla notte del 27 dic:** il reattore piccolo in alto (tastiera aperta): sull'iPhone virtuale con iOS 18.6 il secondo tocco di fila non risponde, su iOS 27 sì; prima lui prova sul telefono, poi si cerca la causa. Icone, ruota, cerchi, pizzico, chat e tastiera su iOS 18.6: provati il 27 dic, uguali a iOS 27 (registro, 05:04).
+**B ter. Del tocco:** niente in sospeso. Il reattore piccolo (tastiera aperta) che preso in pieno non rispondeva su iOS 18 è corretto nella 16.0 (1) (registro, 1 gen 00:38).
 
 **C. Piccole, solo se le chiede:** il tasto IDEE del Workshop dice «Oggi non mi viene niente di buono, Sir» anche quando manca il credito (la frase sta nell'app); oltre 300 fatti nel nucleo va portato a lui l'elenco dei doppioni;
 «chiamami domattina presto» senza un'ora va al cervello, che le chiamate non le programma (dal 30 dic guardare cosa risponde: non deve promettere); «aggiungi il latte e chiamami alle 8» fa solo la chiamata.
 
-**C bis. Visto nel ricontrollo del 30 dic e non toccato** (registro, 29 dic 18:49, «Visti e non toccati»; EDITH e le due pagine dentro IMPOSTAZIONI sono state sistemate, registro 30 dic 04:14): **prima di passare a iOS 27 o all'iPhone 16 Pro Max** riguardare `Jarvis.voceScelta()`,
-che a ogni frase chiede a iOS l'elenco delle voci sul filo principale: su iOS 27, su un telefono virtuale appena nato, la prima volta l'app è rimasta ferma 65–85 secondi (sul suo iOS 18.6 al massimo 0,26).
+**C bis. Prima di passare a iOS 27 o all'iPhone 16 Pro Max:** l'elenco delle voci sul filo principale (`Jarvis.voceScelta()`, 65–85 secondi su un telefono virtuale appena nato) e i colpi svelti che non facevano scorrere le pagine sono corretti nella 16.0 (1) (registro, 1 gen 00:38). Resta da provarlo su un telefono vero con iOS 27, e da riguardare la chat: sull'iPhone virtuale 57 colpi svelti giusti su 60 (prima 8 su 24), i tre mancati nello stesso giro, sul Mac più lento (53073296307). E il microfono di una sezione chiusa quando se ne apre subito un'altra: su iOS 27 resta acceso due o tre secondi in più (registro, 1 gen 11:47). Se sul telefono vero succede, l'orecchio si ferma quando la sezione esce dall'elenco (`PilaSezioni.spenta`), non in `.onDisappear`.
 
 **D. Idee approvate o raccontate, senza data:** i potenziamenti del Workshop (più orari, app condivise, intelligenza nelle app, contatti dei siti…: elenco nel registro, 13 dic); JARVIS multipiattaforma (issue 25); iniziativa del maggiordomo (issue 44).
 Del 30 novembre, senza traccia nel registro: JARVIS da un QR su uno schermo qualsiasi (in vetrina), voce e schermo su TV e casse con AirPlay, agenti interni (uno per scadenze e posta, uno per memoria e archivio, uno per i briefing),
@@ -416,6 +450,12 @@ archivio dei lavori con le checklist, lo swipe che cancella davvero un messaggio
   Righe nuove negli esiti: `B` nella spia = su cosa era fermo il filo principale (oltre 1,4 s anche in `controllo-blocchi.txt`), `lamentele*.txt` = gli avvisi di SwiftUI. Su iOS 27 i Mac di GitHub sono lenti: un blocco vale solo se la riga `B` indica il nostro codice o se c'è anche su iOS 18.6.
   **L'orologio** (30 dic, ramo `claude/tocco-dopo`: `ProvaPolso.swift`, `tools/tocco/orologio*.sh`, `DitoPolso.m`): `[orologio]` compila l'app del polso, apre da sé le 29 schermate, le fotografa e misura quanto resta ferma, su watchOS 27 (SE 3) e 11.5 (SE 2 da 44, il suo, e da 40); `[orologio11] app GIRO` rifà solo watchOS 11.5 con l'app già compilata.
   Una riga `sole: vitals:22:3 vitals:0:4 riavvia …` (schermata, variante, volte; la 22 è Vitals com'era prima della correzione) apre una schermata sola tante volte con l'app appena partita. Una riga `dito: vitals|Organismo|0;…` (schermata, inizio della scritta, variante) tocca davvero quella riga con un dito finto; `[solo-dito]` fa solo questo. Per watchOS 27 le stesse righe si chiamano `sole27:` e `dito27:`.
+- **Per il Workshop** (31 dic, `claude/tocco-dopo`, `ProveWorkshop.swift`): `[tocco-cielo] 27: workshop workshop-isola workshop-corsa workshop-scorri 18: …`. Il server è finto ma le risposte sono quelle vere coi loro tempi (`tools/tocco/workshop/racconta.mjs`). `workshop-scorri`: colpi di dito da 500 a 4.000 punti al secondo sull'elenco, sulla chat e su FILO, e lo swipe di ELIMINA in tutti i modi.
+  **Per tutta l'app** (1 gen, `ProveTutto.swift`): `scorri-tutto` (35 sezioni, 18 colpi ciascuna da una griglia di punti), `olo` (gli ologrammi: scorrere, toccare, girare), `filo`, `filo-svelto`, `reattorino`. Con `[tocco-cielo18] app GIRO 18: …` si riusa l'app già compilata da un altro giro, senza aspettare la compilazione.
+  **Per gli incroci fra dito, voce e sezioni** (1 gen, `ProveTocca.swift`): `tocca-1…4` (ogni tasto di ogni sezione), `scimmia-1…3` (dita, voce e chiusure a caso, sempre le stesse per lo stesso numero), `incroci` (50 frasi dette nell'app vera), `aperture` (quanto si ferma ogni sezione la prima volta e la seconda), `raffica` (due o tre richieste nello stesso attimo), `volo` (le sezioni col microfono chiuse o mandate dietro mentre si accendono), `detta`, `riposo` e `dietro` (chi si ridisegna a schermo fermo).
+  Per leggerli: `tools/tocco/leggi/` nel ramo del robot; `incoerenti.py spia.log` a ogni giro (dice se una sezione accesa non è quella davanti, se le dita sono delle icone con una sezione aperta, e quante volte è servita la ronda di `seCambia`).
+  **Se l'app si chiude da sola sull'iPhone virtuale 18.6** (`esiti/crash-*.ips.txt`) si legge il filo caduto: `_ReportRPCTimeout` sotto `AURemoteIO` è l'audio del Mac virtuale fermo (nel simulatore il servizio audio gira dentro l'app), non una riga nostra: si rilancia con la stessa app, e `volo` da solo. Tre volte il 1 gennaio. Qualunque altro nome è un difetto vero.
+  Al polso: `[orologio]` con una riga `lab: sì`. Su watchOS `URLSession.shared` non passa da `URLProtocol`: lì il finto risponde dentro la pagina.
 - JARVIS stesso può scrivere codice, solo su rami `jarvis/…`.
 - `claude/build-24` è di ottobre nonostante il numero. I rami `archivio/…` e i vecchi `claude/…` sono punti di ritorno: non si cancellano.
 - `main` ha solo un `CLAUDE.md` che manda al ramo di Xcode: se il ramo cambia, va cambiato anche lì.

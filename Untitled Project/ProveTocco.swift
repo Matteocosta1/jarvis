@@ -333,13 +333,27 @@ extension RegistaTocco {
         func aCasa() async { if g.palco.fisica.attiva { _ = g.palco.comando(.icone); await dormi(0.5) }; await fermo(per: 0.3); presi = [] }
         for (dx, dy) in [(0.0, 0.0), (-12, 0), (12, 0), (0, -12), (0, 12), (-18, 0), (18, 0), (0, -18), (0, 18), (-24, 0), (24, 0), (0, -24), (0, 24), (0, 30)] {
             await aCasa()
-            await tocco(sulPalco(160 + dx, 243 + dy))
+            await tocco(sulPalco(160 + dx, rigaFase(cerchi: false) + dy))
             await dormi(0.06)
             esito("vista", ["dx": dx, "dy": dy, "cambia": g.palco.fisica.metaVista == 1, "ruota": g.palco.ruota.vivo])
         }
+        // 2 gen 2027: sta sulla riga di «IN ATTESA», e coi cerchi scende con lei
+        await aCasa()
+        let riga = Pagine.condivisa.fase
+        esito("vista-riga", ["ok": abs(Double(sulPalco(160, rigaFase(cerchi: false)).y - riga.midY)) < 1.5, "tasto": Double(sulPalco(160, rigaFase(cerchi: false)).y), "scritta": Double(riga.midY)])
+        await comanda(["foto": "vista-icone"])
+        for (dx, dy) in [(0.0, 0.0), (-16, 0), (16, 0), (0, -16), (0, 16)] {
+            await aCasa()
+            _ = g.palco.comando(.cerchi)
+            await dormi(1.2)
+            if dx == 0, dy == 0 { await comanda(["foto": "vista-cerchi"]) }
+            await tocco(sulPalco(160 + dx, rigaFase(cerchi: true) + dy))
+            await dormi(0.06)
+            esito("vista-cerchi", ["ok": g.palco.fisica.metaVista == 0, "dx": dx, "dy": dy])
+        }
         for d in [4.0, 8, 12, 16, 24] {
             await aCasa()
-            await tocco(sulPalco(160, 243), scivola: CGPoint(x: d * 0.8, y: -d * 0.6), durata: 0.08)
+            await tocco(sulPalco(160, rigaFase(cerchi: false)), scivola: CGPoint(x: d * 0.8, y: -d * 0.6), durata: 0.08)
             await dormi(0.06)
             esito("vista-scivolo", ["d": d, "cambia": g.palco.fisica.metaVista == 1])
         }
