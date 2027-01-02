@@ -12,3 +12,6 @@
 1539.6532 I fluidogrande, lancio 3, come sul Mac
 1568.6105 E {"cambia":true,"dove":"mac","ok":true,"prova":"vista-grande","quale":"icone","scarto":-0.0625,"schermo":[1210,834],"scritta":[540.625,462.5,128.75,18.125],"tasto":[730.29999999999995,451.5,40,40]}
 1574.5836 E {"cambia":true,"dove":"mac","ok":true,"prova":"vista-grande","quale":"cerchi","scarto":52.137500000000045,"schermo":[1210,834],"scritta":[540.625,462.5,128.75,18.125],"tasto":[730.29999999999995,503.69999999999999,40,40]}
+1632.1454 E {"dopo":false,"giro":0,"icona":1075.5,"ok":false,"prima":false,"prova":"puntatore","sopra":false,"sulRullo":false,"zona":[1017.5,103,180,38]}
+1686.4179 E {"dopo":false,"giro":1,"icona":1075.5,"ok":false,"prima":false,"prova":"puntatore","sopra":false,"sulRullo":false,"zona":[1017.5,103,180,38]}
+1693.8613 E {"aperta":"Social","dove":"mac","ok":true,"prova":"rullo-grande","zona":[1017.5,103,180,38]}
