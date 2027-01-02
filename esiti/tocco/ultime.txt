@@ -1,0 +1,40 @@
+600.8551 T giu 365.3 148.7 arrivato 600.8711
+600.9218 T su 365.3 148.7 arrivato 600.9348
+600.9349 M 0
+601.0305 P dock6
+601.0507 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+601.1672 F 67
+601.2339 F 49
+601.3339 F 48
+601.6144 E {"da":5,"k":6,"ok":true,"presi":["dock6"],"prova":"rullo-accanto"}
+602.1338 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx350.17 dt1 ds6 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+602.3173 F 115
+602.4672 F 48
+602.6034 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (226.33333333333331, 148.66666666666666) dentro false foglio false stato 0
+602.6034 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (226.33333333333331, 148.66666666666666) dentro false foglio false stato 0
+602.6008 T giu 226.3 148.7 arrivato 602.6037
+602.6674 T su 226.3 148.7 arrivato 602.6846
+602.6847 M 0
+602.7997 P dock5
+602.8053 F 55
+602.8052 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+602.8505 F 45
+602.9176 F 50
+602.9839 F 48
+603.0505 F 49
+603.1006 F 50
+603.3940 E {"da":6,"k":5,"ok":true,"presi":["dock5"],"prova":"rullo-accanto"}
+603.9172 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx350.17 dt1 ds6 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+604.1341 F 49
+604.2172 F 48
+604.4029 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (379.66666666666663, 148.66666666666666) dentro true foglio false stato 0
+604.4030 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (379.66666666666663, 148.66666666666666) dentro false foglio false stato 0
+604.3880 T giu 379.7 148.7 arrivato 604.4035
+604.4546 T su 379.7 148.7 arrivato 604.4678
+604.4679 M 0
+604.5787 P dock7
+604.5839 F 49
+604.5838 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+604.8339 F 48
+604.9006 F 48
+605.1644 E {"da":6,"k":7,"ok":true,"presi":["dock7"],"prova":"rullo-accanto"}
