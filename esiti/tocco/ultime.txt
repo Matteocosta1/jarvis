@@ -1,40 +1,40 @@
-555.4442 F 51
-555.5006 F 57
-555.5505 F 50
-555.6208 F 70
-555.6207 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P-0.00 riv0.00 ks0 si0 fa105,230
-555.6854 F 65
-555.6854 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.03 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P-0.00 riv0.00 ks0 si0 fa105,0
-555.7586 F 73
-555.7586 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.15 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P-0.00 riv0.00 ks0 si0 fa105,0
-555.8427 F 84
-555.8427 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.35 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P-0.00 riv0.00 ks0 si0 fa105,0
-556.0370 F 194
-556.0369 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr0.60 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P-0.00 riv0.00 ks0 si0 fa105,0
-556.3671 F 330
-556.3671 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sezSpesa n1 accSpesa navnormale bor0.00 P-0.00 riv0.00 ks0 si0 fa105,0
-556.5672 F 200
-556.7387 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (3.0, 200.66665649414062) dentro false foglio false stato 0
-556.7388 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (3.0, 200.66665649414062) dentro false foglio false stato 0
-556.6903 T giu 3.0 200.7 arrivato 556.7395
-556.7404 F 173
-556.8528 F 112
-556.9848 F 132
-557.0403 T su 146.3 197.7 arrivato 557.1137
-557.1137 M 7
-557.2843 F 299
-557.5172 F 48
-557.8585 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (183.66665649414062, 708.0) dentro false foglio false stato 0
-557.8586 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (183.66665649414062, 708.0) dentro false foglio false stato 0
-557.8333 T giu 183.7 708.0 arrivato 557.8592
-557.8999 T su 183.7 708.0 arrivato 557.9187
-557.9188 M 0
-560.1506 F 115
-560.2838 F 133
-560.4614 F 127
-560.4613 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P-0.00 riv0.00 ks0 si0 fa105,0
-560.5378 F 76
-560.9453 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Spesa","fermo":330,"giro":21,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"«apri la tab bassa» · «passa al globo»✗ · «apri la spesa» · bordo-sx · tocco 183,708","tab":true,"voci":0}
-560.9515 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1010 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P-0.00 riv0.00 ks0 si0 fa105,0
-561.0460 F 79
-561.1547 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P-0.00 riv0.00 ks0 si0 fa105,230
+625.5006 B 329 0x108afea74 < 0x108afea28 < 0x108afca44 < libobjc.A.dylib`sel_lookUpByName < Foundation`NSResolvedSelectorForName < Foundation`NSKeyValueMethodForPattern < Foundation`+[NSObject(NSKeyValueCodingPrivate) _createValueGetterWithContainerClassID:key:] < Foundation`-[NSObject(NSKeyValueCoding) valueForKey:] < AXCoreUtilities`__57-[NSObject(UIAccessibilitySafeCategory) safeValueForKey:]_block_invoke < AXCoreUtilities`-[NSObject(UIAccessibilitySafeCategory) _accessibilityPerformSafeValueKeyBlock:withKey:onClass:] < AXCoreUtilities`-[NSObject(UIAccessibilitySafeCategory) safeValueForKey:] < UIKit`-[UIViewAccessibility _accessibilityViewController] < PhotosUIFramework`__61-[UIButtonAccessibility__PhotosUI__UIKit accessibilityTraits]_block_invoke < UIAccessibility`-[NSObject(AXPrivCategory) _accessibilityFindAncestor:startWithSelf:findTopmostAncestor:] < PhotosUIFramework`-[UIButtonAccessibility__PhotosUI__UIKit accessibilityTraits] < UIKit`-[UICollectionViewCellAccessibility _setPopupMenuButton:] < SwiftUI`$s7SwiftUI26ListCollectionViewCellBaseC07hostingE0_20didChangePreferencesyAA010_UIHostingE0Cyqd__G_AA16PreferenceValuesVtAA0E0Rd__lFyAA7WeakBoxVySo8UIButtonCGSgXEfU_ < SwiftUI`$s7SwiftUI18VersionSeedTrackerV9didChange_6actionyAA16PreferenceValuesV_y5ValueQzXEtFAA018BridgedPopUpButtonI3KeyV_Tg5 < SwiftUI`$s7SwiftUI26ListCollectionViewCellBaseC07hostingE0_20didChangePreferencesyAA010_UIHostingE0Cyqd__G_AA16PreferenceValuesVtAA0E0Rd__lFTf4dnn_n < SwiftUI`$s7SwiftUI14_UIHostingViewC20preferencesDidChangeyyF < SwiftUICore`$s7SwiftUI9ViewGraphC13updateOutputs33_7D9EDEF832940A362646A6E979F296C8LL5asyncySb_tFyyXEfU_ < SwiftUICore`$s7SwiftUI9ViewGraphC13updateOutputs33_7D9EDEF832940A362646A6E979F296C8LL5asyncySb_tF < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtFyyXEfU_yyXEfU0_ < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtFyyXEfU_ < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtF < SwiftUI`$s7SwiftUI17UIHostingViewBaseC14layoutSubviewsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14layoutSubviewsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14layoutSubviewsyyFTo < UIKitCore`-[UIView(CALayerDelegate) layoutSublayersOfLayer:] < QuartzCore`_ZN2CA5Layer16layout_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRun < UIKitCore`schedulerStepScheduledMainSection < UIKitCore`runloopSourceCallback < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < 0x108add3d4 < 0x108876b98
+625.5963 F 58
+625.6673 F 48
+625.7707 F 70
+625.8506 F 80
+626.0452 F 195
+626.0452 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg-0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n1 acc navnormale bor0.00 P-0.00 riv0.00 ks0 si0 fa105,230
+626.2912 F 246
+626.2911 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg-0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n2 accMessaggi navnormale bor0.00 P-0.00 riv0.00 ks0 si0 fa105,230
+626.4672 F 176
+626.5378 F 53
+626.5844 F 47
+626.6511 F 67
+626.7790 F 128
+626.8726 F 94
+627.0349 F 162
+627.0349 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg-0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n2 accMessaggi navnormale bor0.00 P-0.00 riv0.00 ks0 si0 fa105,0
+627.1121 F 77
+628.4388 F 182
+628.6505 F 212
+628.9950 F 211
+628.9950 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg-0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P-0.00 riv0.00 ks0 si0 fa105,230
+629.0903 F 95
+629.1980 F 80
+629.3828 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Messaggi","fermo":349,"giro":30,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"bordo-dx · tocco 331,415 · tocco-chiudi · dal-basso · scorre↑ · «apri i messaggi»","tab":false,"voci":0}
+629.4432 F 73
+629.4432 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P-0.00 riv0.00 ks0 si0 fa105,230
+629.5869 F 144
+629.5869 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezDiario n1 accDiario navnormale bor0.00 P-0.00 riv0.00 ks0 si0 fa105,230
+629.6930 F 54
+629.7887 F 96
+629.7887 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezDiario n1 accDiario navaggancio bor0.00 P-0.00 riv0.00 ks0 si0 fa105,230
+629.9958 F 207
+630.0673 F 71
+630.0672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezDiario n1 accDiario navaggancio bor0.00 P-0.00 riv0.00 ks0 si0 fa105,0
+630.1952 F 128
+630.4838 F 289
+630.4838 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezDiario n1 accDiario navaggancio bor0.00 P-0.00 riv0.00 ks0 si0 fa105,230
+630.6955 F 110
+630.8172 F 122
