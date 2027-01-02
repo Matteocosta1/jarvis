@@ -1,0 +1,40 @@
+480.6163 F 63
+480.7339 F 118
+481.2078 F 89
+481.2607 F 53
+481.3706 F 110
+481.4007 E {"arrivato":true,"chieste":1,"davanti":"-","detti":2,"dove":"16,538 361×48","fermo":307,"foglio":"","fuori":false,"nuove":13,"ok":true,"prova":"tocca","rumori":1,"sez":"sonno","tasto":"Com'ho dormito? Chieda a JARVIS","tipo":9,"tolte":29}
+481.4797 F 45
+481.7308 F 62
+483.7672 F 47
+485.6112 F 61
+485.7387 F 127
+486.1247 F 58
+486.2653 F 141
+486.2653 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSonno n1 accSonno navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+486.5007 F 83
+486.5810 F 80
+486.7138 F 58
+486.7839 F 70
+486.7839 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSonno n1 accSonno navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+486.9266 F 143
+487.0397 F 113
+488.4171 F 65
+488.8049 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"sonno","tasti":4}
+489.1697 F 219
+489.1697 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+489.7252 F 240
+489.7252 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSonno n1 accSonno navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+489.7894 F 64
+489.9175 F 47
+489.9173 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSonno n1 accSonno navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+490.0610 F 119
+490.1713 F 46
+490.2173 F 46
+490.4203 F 166
+490.5506 F 130
+492.0214 F 71
+492.1692 F 50
+492.4627 F 244
+492.4626 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+492.6862 F 46
