@@ -1,0 +1,5 @@
+Untitled Project/PalcoIcone.swift:196:38: warning: call to main actor-isolated static method 'inMemoria' in a synchronous nonisolated context [#ActorIsolatedCall]
+Untitled Project/RegistaTocco.swift:40:56: warning: main actor-isolated static property 'vero' can not be referenced from a nonisolated context
+Untitled Project/RegistaTocco.swift:80:53: warning: main actor-isolated static property 'vero' can not be referenced from a nonisolated context
+Untitled Project/RegistaTocco.swift:80:94: warning: main actor-isolated static property 'vero' can not be referenced from a nonisolated context
+Untitled Project/RulloNomi.swift:35:38: warning: call to main actor-isolated static method 'inMemoria' in a synchronous nonisolated context [#ActorIsolatedCall]
