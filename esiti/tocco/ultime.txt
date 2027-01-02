@@ -1,40 +1,40 @@
-496.2006 F 83
-496.2005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-496.9239 F 88
-496.9239 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si1 fa105,230
-497.5702 G fascia -1 riceve? accesa false spenta true rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (366.0, 308.0) dentro false foglio false stato 0
-497.5703 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (366.0, 308.0) dentro false foglio false stato 0
-497.5653 T giu 366.0 308.0 arrivato 497.5735
-497.6320 T su 366.0 308.0 arrivato 497.6509
-497.6510 M 0
-497.6514 P tick
-497.6531 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 accCosti navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.7357 F 83
-497.7357 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n1 accCosti navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-497.8921 F 57
-498.0052 F 45
-498.1281 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n1 accCosti navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-498.3269 F 60
-498.4100 F 83
-498.7960 E {"davanti":"Costi","ok":true,"prova":"sistemi","voce":"Costi","x":366}
-498.8389 F 55
-498.8388 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-499.5841 F 65
-499.5841 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si1 fa105,230
-500.2523 G fascia -1 riceve? accesa false spenta true rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (170.0, 355.0) dentro false foglio false stato 0
-500.2524 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (170.0, 355.0) dentro false foglio false stato 0
-500.2490 T giu 170.0 355.0 arrivato 500.2532
-500.3157 T su 170.0 355.0 arrivato 500.3176
-500.3176 M 0
-500.3180 P tick
-500.3183 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 accEDITH navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-500.8922 F 574
-500.8922 B 325 CoreFoundation`-[__NSDictionary0 count] < UIFoundation`attributeDictionaryHash < Foundation`hashProbe < Foundation`-[NSConcreteHashTable getItem:] < UIFoundation`+[NSAttributeDictionary newWithDictionary:] < Foundation`-[NSConcreteMutableAttributedString setAttributes:range:] < UIFoundation`__NSConcreteTextStorageLockedForwarding < UIFoundation`-[NSConcreteTextStorage setAttributes:range:] < UIKitCore`-[UITextField setDefaultTextAttributes:] < SwiftUI`$sSo11UITextFieldC7SwiftUI14UIKitTextInputA2cDP09uiDefaultF10AttributesSDySo21NSAttributedStringKeyaypGvsTW < SwiftUI`$s7SwiftUI14UIKitTextInputPAAE20setDefaultAttributes33_B5BBFA0CB2C8606BFE1A8A9B1471B7CFLL8resolved2inSbAA0D0V8ResolvedV_AA17EnvironmentValuesVtF < SwiftUI`$s7SwiftUI14UIKitTextInputPAAE03setD033_B5BBFA0CB2C8606BFE1A8A9B1471B7CFLL_11environmentSbSS_AA17EnvironmentValuesVtF < SwiftUI`$s7SwiftUI28PlatformTextFieldCoordinatorC6updateyyF < SwiftUI`$s7SwiftUI24PlatformTextFieldAdaptor33_B5BBFA0CB2C8606BFE1A8A9B1471B7CFLLV12updateUIView_7contextySo06UITextE0C_AA0R20RepresentableContextVyADGtF < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU3_yyXEfU_yyXEfU_yyXEfU_AA0cD20RepresentableAdaptor33_19642D833A8FE469B137699ED1426762LLVyAA0c9TextFieldI0020_B5BBFA0CB2C8606BFE1K11A9B1471B7CFLLVG_Tg5 < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU3_yyXEfU_yyXEfU_AA0cD20RepresentableAdaptor33_19642D833A8FE469B137699ED1426762LLVyAA04TextdI0020_B5BBFA0CB2C8606BFE1K11A9B1471B7CFLLVG_Tg5Tm < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU3_yyXEfU_yyXEfU_AA0cD20RepresentableAdaptor33_19642D833A8FE469B137699ED1426762LLVyAA0c9TextFieldI0020_B5BBFA0CB2C8606BFE1K11A9B1471B7CFLLVG_TG5TA < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE21performExternalUpdateyyyyXEF < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU3_yyXEfU_7performL_4workyyyXE_tAA0cD13RepresentableRzlFyyXEfU_ < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU3_yyXEfU_7performL_4workyyyXE_tAA0cD13RepresentableRzlFyyXEfU_TA < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU3_yyXEfU_7performL_4workyyyXE_tAA0cD13RepresentableRzlFyyXEfU_TA.226 < SwiftUICore`$s7SwiftUI6UpdateO6ensureyxxyKXEKlFZxyKXEfU_ < SwiftUICore`$s7SwiftUI6UpdateO6ensureyxxyKXEKlFZ < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU3_AA0cD20RepresentableAdaptor33_19642D833A8FE469B137699ED1426762LLVyAA0c9TextFieldI0020_B5BBFA0CB2C8606BFE1K11A9B1471B7CFLLVG_Tg5 < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU3_AA0cD30ControllerRepresentableAdaptorVyAA12TabItemGroupV04HostD0VG_Tg5TATm < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU3_AA0cD20RepresentableAdaptor33_19642D833A8FE469B137699ED1426762LLVyAA0c9TextFieldI0020_B5BBFA0CB2C8606BFE1K11A9B1471B7CFLLVG_Tg5TA < SwiftUICore`$s7SwiftUI16_withObservation2dox5value_0D00D8TrackingV11_AccessListVSg06accessI0txyKXE_tKlFxSpyAJGKXEfU_ < SwiftUICore`$s7SwiftUI16_withObservation2dox5value_0D00D8TrackingV11_AccessListVSg06accessI0txyKXE_tKlFxSpyAJGKXEfU_TA < SwiftUICore`$ss17withUnsafePointer2to_q0_x_q0_SPyxGq_YKXEtq_YKs5ErrorR_Ri_zRi_0_r1_lF < SwiftUICore`$s14AttributeGraph12StatefulRuleP7SwiftUIE15withObservation2doqd__qd__yKXE_tKlFTm < SwiftUICore`$s14AttributeGraph12StatefulRuleP7SwiftUIE15withObservation2doqd__qd__yKXE_tKlF < SwiftUI`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_AA0cD20RepresentableAdaptor33_19642D833A8FE469B137699ED1426762LLVyAA0c9TextFieldI0020_B5BBFA0CB2C8606BFE1K11A9B1471B7CFLLVG_Tg5 < SwiftUICore`$s7SwiftUI8SignpostV13traceInterval6object__7closurexyXlSg_s12StaticStringVSays7CVarArg_pGyXKxyXEtlF < SwiftUI`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_7SwiftUI08ViewLeafI0VyAK08PlatformI20RepresentableAdaptor33_19642D833A8FE469B137699ED1426762LLVyAK12SystemSlider33_8AA246B2E0E916EFA5AD706DCC8A0FE8LLVGG_AK0kI5ChildVyATGTt1g5Tm < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetValue < SwiftUI`$s7SwiftUI31InvalidatableLeafLayoutComputer33_A513612C07DFA438E70B9FA90719B40DLLV4viewAA04ViewdO0VyxGvgTm < SwiftUI`$s7SwiftUI31InvalidatableLeafLayoutComputer33_A513612C07DFA438E70B9FA90719B40DLLV11updateValueyyF < SwiftUI`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetInputValue < SwiftUICore`$s7SwiftUI11StackLayoutV12makeChildren33_00690F480F8D293143B214DBE6D72CD0LLyyF < SwiftUICore`$s7SwiftUI7HVStackPAAE9makeCache8subviewsAA012_StackLayoutE0VAA0H8SubviewsV_tFAA07_HStackH0V_TB5Tm < SwiftUICore`$s7SwiftUI16ViewLayoutEngineV6layout7context8childrenACyxGx_AA21SizeAndSpacingContextVAA0D15ProxyCollectionVtcfC < SwiftUICore`$s7SwiftUI6LayoutPAAE06updateC8Computer4rule13layoutContext8childrenyqd__z_AA014SizeAndSpacingH0VAA0C15ProxyCollectionVt14AttributeGraph12StatefulRuleRd__AA0cE0V5ValueRtd__lFAA04ViewC6EngineVyxGyXEfU0_ < SwiftUICore`$s7SwiftUI6LayoutPAAE06updateC8Computer4rule13layoutContext8childrenyqd__z_AA014SizeAndSpacingH0VAA0C15ProxyCollectionVt14AttributeGraph12StatefulRuleRd__AA0cE0V5ValueRtd__lFAA04ViewC6EngineVyxGyXEfU0_TA < SwiftUICore`$s14AttributeGraph12StatefulRuleP7SwiftUIAD14LayoutComputerV5ValueRtzrlE6update6modify6createyyqd__zXE_qd__yXEtAD0G6EngineRd__lF < SwiftUICore`$s7SwiftUI6LayoutPAAE06updateC8Computer4rule13layoutContext8childrenyqd__z_AA014SizeAndSpacingH0VAA0C15ProxyCollectionVt14AttributeGraph12StatefulRuleRd__AA0cE0V5ValueRtd__lF < SwiftUICore`$s14AttributeGraph12StatefulRuleP7SwiftUIAD14LayoutComputerV5ValueRtzrlE06updategH06layout11environment10attributesyqd___AA0A0VyAD17EnvironmentValuesVGSayAD0G15ProxyAttributesVGtAD0G0Rd__lF < SwiftUICore`$s7SwiftUI21DynamicLayoutComputer33_FF3C661D9D8317A1C8FE2B7FD4EDE12CLLV11updateValueyyF < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph20input_value_ref_slowENS_4data3ptrINS_4NodeEEENS_11AttributeIDEjjPK15AGSwiftMetadataRhl < AttributeGraph`AGGraphGetInputValue < SwiftUICore`$s7SwiftUI11LayoutProxyV4size2inSo6CGSizeVAA13_ProposedSizeV_tF < SwiftUICore`$s7SwiftUI16_AlignmentLayoutV12sizeThatFits2in7context5childSo6CGSizeVAA13_ProposedSizeV_AA0M17AndSpacingContextVAA0D5ProxyVtF < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFTm < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLVyxGAA0dE0A2aFP12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFTW < SwiftUICore`$s7SwiftUI15LayoutEngineBox33_91FCB5522C30220AE13689E45789FEF2LLC12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVF
-500.8921 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEDITH n1 accEDITH navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-501.0341 F 58
-501.1051 F 71
-501.4129 F 258
-501.5339 F 121
-501.5338 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEDITH n1 accEDITH navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-501.7173 F 183
-501.7892 E {"davanti":"EDITH","ok":true,"prova":"sistemi","voce":"EDITH","x":170}
+562.4200 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx286.33 dt1 ds3 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+562.7055 E {"dy":26,"ingrandita":3,"prova":"dock-primo"}
+562.7117 F 52
+562.7117 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+562.9399 F 64
+563.0688 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (286.3333282470703, 130.0) dentro false foglio false stato 0
+563.0688 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (286.3333282470703, 130.0) dentro false foglio false stato 0
+563.0659 T giu 286.3 130.0 arrivato 563.0698
+563.0839 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+563.1326 T su 286.3 130.0 arrivato 563.1510
+563.1510 M 0
+563.1514 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+563.4110 E {"dy":30,"ingrandita":-1,"prova":"dock-primo"}
+563.7523 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (220.66665649414062, 100.0) dentro false foglio false stato 0
+563.7524 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (220.66665649414062, 100.0) dentro false foglio false stato 0
+563.7374 T giu 220.7 100.0 arrivato 563.7536
+563.8033 T su 220.7 100.0 arrivato 563.8176
+563.8176 M 0
+563.8191 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx220.67 dt1 ds0 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+564.1044 E {"i":0,"ingrandita":0,"prova":"dock-quale"}
+564.1109 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+564.3537 F 75
+564.4369 F 48
+564.4707 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (242.66665649414062, 100.0) dentro false foglio false stato 0
+564.4710 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (242.66665649414062, 100.0) dentro false foglio false stato 0
+564.4548 T giu 242.7 100.0 arrivato 564.4724
+564.5215 T su 242.7 100.0 arrivato 564.5349
+564.5350 M 0
+564.5506 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx242.67 dt1 ds1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+564.8152 E {"i":1,"ingrandita":1,"prova":"dock-quale"}
+564.8218 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+565.1768 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (264.3333282470703, 100.0) dentro false foglio false stato 0
+565.1769 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (264.3333282470703, 100.0) dentro false foglio false stato 0
+565.1437 T giu 264.3 100.0 arrivato 565.1794
+565.1814 F 56
+565.2104 T su 264.3 100.0 arrivato 565.2342
+565.2343 M 0
+565.2349 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx264.50 dt1 ds2 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+565.4143 F 62
+565.5269 E {"i":2,"ingrandita":2,"prova":"dock-quale"}
