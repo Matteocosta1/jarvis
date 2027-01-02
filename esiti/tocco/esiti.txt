@@ -20,3 +20,33 @@
 452.9189 E {"chi":"RBDrawingView","colDito":true,"dove":"222,99 19×19","giro":0,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
 453.7177 E {"chi":"_UIShapeHitTestingView","colDito":true,"dove":"196,329","giro":0,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
 457.3176 E {"chi":"RBDrawingView","colDito":true,"dove":"215,99 19×19","giro":1,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+458.1196 E {"chi":"_UIShapeHitTestingView","colDito":true,"dove":"196,329","giro":1,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+461.6790 E {"chi":"RBDrawingView","colDito":true,"dove":"229,99 19×19","giro":2,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+462.4769 E {"chi":"_UIShapeHitTestingView","colDito":true,"dove":"196,329","giro":2,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+466.1052 E {"chi":"RBDrawingView","colDito":true,"dove":"222,99 19×19","giro":3,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+466.9069 E {"chi":"_UIShapeHitTestingView","colDito":true,"dove":"196,329","giro":3,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+470.4256 E {"chi":"RBDrawingView","colDito":true,"dove":"222,99 19×19","giro":4,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+471.2379 E {"chi":"_UIShapeHitTestingView","colDito":true,"dove":"196,329","giro":4,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+474.7899 E {"chi":"RBDrawingView","colDito":false,"dove":"222,99 19×19","giro":0,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+475.5975 E {"chi":"_UIShapeHitTestingView","colDito":false,"dove":"196,329","giro":0,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+478.8786 E {"chi":"RBDrawingView","colDito":false,"dove":"215,99 19×19","giro":1,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+479.6774 E {"chi":"_UIShapeHitTestingView","colDito":false,"dove":"196,329","giro":1,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+482.9184 E {"chi":"RBDrawingView","colDito":false,"dove":"229,99 19×19","giro":2,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+483.7432 E {"chi":"_UIShapeHitTestingView","colDito":false,"dove":"196,329","giro":2,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+487.1012 E {"chi":"RBDrawingView","colDito":false,"dove":"222,99 19×19","giro":3,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+487.9010 E {"chi":"_UIShapeHitTestingView","colDito":false,"dove":"196,329","giro":3,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+491.1945 E {"chi":"RBDrawingView","colDito":false,"dove":"222,99 19×19","giro":4,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+492.0405 E {"chi":"_UIShapeHitTestingView","colDito":false,"dove":"196,329","giro":4,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+492.7491 I finita reattorino in 43.7 s, fotogrammi 2404
+492.7499 I prova tabavvio
+494.8076 E {"avvio":true,"caso":"pronta","giro":0,"manca":0,"mini":38,"ok":true,"prova":"tabavvio","su":false}
+495.3641 E {"avvio":true,"caso":"non ancora","giro":0,"manca":0,"mini":38,"ok":true,"prova":"tabavvio","su":false}
+495.7688 E {"avvio":true,"caso":"nata","giro":0,"manca":0,"mini":38,"ok":true,"prova":"tabavvio","su":true}
+498.1241 E {"avvio":false,"caso":"finita","giro":0,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":false}
+501.6692 E {"avvio":false,"caso":"swipe","giro":0,"manca":1.5,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+505.5461 E {"avvio":false,"caso":"swipe","giro":0,"manca":1,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+509.7186 E {"avvio":false,"caso":"swipe","giro":0,"manca":0.59999999999999998,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+513.6343 E {"avvio":false,"caso":"swipe","giro":0,"manca":0.40000000000000002,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+517.5181 E {"avvio":false,"caso":"voce","giro":0,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+521.3525 E {"avvio":false,"caso":"interrotta","giro":0,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":false}
+524.3577 E {"avvio":true,"caso":"viva dopo","giro":0,"manca":0,"mini":38,"ok":true,"prova":"tabavvio","su":true}
