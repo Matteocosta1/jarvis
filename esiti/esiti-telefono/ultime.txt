@@ -1,5 +1,3 @@
-1108.3855 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (196.66666666666666, 349.0) dentro false foglio false stato 0
-1108.3782 T giu 196.7 349.0 arrivato 1108.3867
 1108.4005 S lib1 dita1 prem-1 att0 v0.00 m- fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
 1108.4948 T su 216.7 349.0 arrivato 1108.5347
 1108.5347 M 4
@@ -38,3 +36,5 @@
 1123.4339 F 48
 1127.2839 F 48
 1142.5008 F 49
+1181.4737 F 55
+1211.4172 F 48
