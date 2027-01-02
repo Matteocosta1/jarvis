@@ -79,3 +79,4 @@
 674.0536 V voci arrivate in 4714 ms
 674.1685 V iOS: le voci sono cambiate
 675.9053 V iOS: le voci sono cambiate
+723.3024 I fine

@@ -1,11 +1,20 @@
-total 23552
-drwxr-xr-x  23 runner  wheel      736 Jan  2 06:21 .
+total 38816
+drwxr-xr-x  40 runner  wheel     1280 Jan  2 06:22 .
 drwxrwxrwt  22 root    wheel      704 Jan  2 06:20 ..
--rw-r--r--   1 runner  wheel       19 Jan  2 06:21 cmd-12.json
--rw-r--r--   1 runner  wheel    19057 Jan  2 06:20 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel        3 Jan  2 06:22 bloccato.txt
+-rw-r--r--   1 runner  wheel    23248 Jan  2 06:22 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel        4 Jan  2 06:22 fine.txt
 -rw-r--r--   1 runner  wheel   332349 Jan  2 06:21 foto-avvio-1.jpg
 -rw-r--r--   1 runner  wheel   407992 Jan  2 06:21 foto-avvio-10.jpg
 -rw-r--r--   1 runner  wheel   414323 Jan  2 06:21 foto-avvio-10b.jpg
+-rw-r--r--   1 runner  wheel   417634 Jan  2 06:21 foto-avvio-11.jpg
+-rw-r--r--   1 runner  wheel   417284 Jan  2 06:21 foto-avvio-12.jpg
+-rw-r--r--   1 runner  wheel   421229 Jan  2 06:22 foto-avvio-13.jpg
+-rw-r--r--   1 runner  wheel   427737 Jan  2 06:22 foto-avvio-14.jpg
+-rw-r--r--   1 runner  wheel   426923 Jan  2 06:22 foto-avvio-15.jpg
+-rw-r--r--   1 runner  wheel   427294 Jan  2 06:22 foto-avvio-16.jpg
+-rw-r--r--   1 runner  wheel   428927 Jan  2 06:22 foto-avvio-16b.jpg
+-rw-r--r--   1 runner  wheel   428860 Jan  2 06:22 foto-avvio-18.jpg
 -rw-r--r--   1 runner  wheel   367651 Jan  2 06:21 foto-avvio-2.jpg
 -rw-r--r--   1 runner  wheel   424654 Jan  2 06:21 foto-avvio-3.jpg
 -rw-r--r--   1 runner  wheel   408113 Jan  2 06:21 foto-avvio-3b.jpg
@@ -14,11 +23,19 @@ drwxrwxrwt  22 root    wheel      704 Jan  2 06:20 ..
 -rw-r--r--   1 runner  wheel   412229 Jan  2 06:21 foto-avvio-4b.jpg
 -rw-r--r--   1 runner  wheel   409386 Jan  2 06:21 foto-avvio-4c.jpg
 -rw-r--r--   1 runner  wheel   412096 Jan  2 06:21 foto-avvio-5.jpg
+-rw-r--r--   1 runner  wheel   420872 Jan  2 06:22 foto-casa-ascolto.jpg
+-rw-r--r--   1 runner  wheel   427614 Jan  2 06:22 foto-casa-attesa.jpg
+-rw-r--r--   1 runner  wheel   415833 Jan  2 06:22 foto-casa-elaboro.jpg
+-rw-r--r--   1 runner  wheel   421322 Jan  2 06:22 foto-casa-parlo.jpg
 -rw-r--r--   1 runner  wheel   422187 Jan  2 06:17 foto-fermo-0.jpg
 -rw-r--r--   1 runner  wheel   424115 Jan  2 06:17 foto-fermo-1.jpg
 -rw-r--r--   1 runner  wheel   425664 Jan  2 06:17 foto-fermo-2.jpg
 -rw-r--r--   1 runner  wheel   428847 Jan  2 06:17 foto-fermo-3.jpg
+-rw-r--r--   1 runner  wheel   410444 Jan  2 06:22 foto-fine.jpg
+-rw-r--r--   1 runner  wheel   427713 Jan  2 06:22 foto-rullo.jpg
+-rw-r--r--   1 runner  wheel   389502 Jan  2 06:22 foto-sistemi.jpg
+-rw-r--r--   1 runner  wheel   418296 Jan  2 06:22 foto-tastiera.jpg
 -rw-r--r--   1 runner  wheel        1 Jan  2 06:21 lancio.txt
 -rw-r--r--   1 runner  wheel        7 Jan  2 06:11 prove.txt
--rw-r--r--   1 runner  wheel      888 Jan  2 06:21 robot.log
--rw-r--r--   1 runner  wheel  5541557 Jan  2 06:21 spia.log
+-rw-r--r--   1 runner  wheel      938 Jan  2 06:22 robot.log
+-rw-r--r--   1 runner  wheel  5984004 Jan  2 06:23 spia.log
