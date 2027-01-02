@@ -1,40 +1,40 @@
-1534.0839 F 56
-1534.0839 B 318 libswiftCore.dylib`_swift_stdlib_getBinaryProperties < libswiftCore.dylib`$sSJ8isLetterSbvg < Untitled Project`$s16Untitled_Project5RegiaC12destinazioneyAC12DestinazioneVSgSSFZTf4nd_n < Untitled Project`$s16Untitled_Project5RegiaC5metti_4nome5stato6azioni7davantiy10Foundation4UUIDV_S2SSayAA06AzioneC0VGSbtF < Untitled Project`$s16Untitled_Project13PresentaRegia33_AF8973160BD3723B025532E864DCEA0ELLV4body7contentQr7SwiftUI21_ViewModifier_ContentVyADG_tFySS_SStcfU0_ < Untitled Project`$s16Untitled_Project11ValoreDettoC5dillo_5primo_yx_Sbyx_xtXEtF < Untitled Project`$s16Untitled_Project8SeCambia33_D39F519903D496675659FC482C49C8D8LLV4body7contentQr7SwiftUI21_ViewModifier_ContentVyADyxGG_tFyx_xtcfU_TA < SwiftUICore`$s7SwiftUI21_ValueActionModifier2V04sendD03oldyACyxGSg_tF < SwiftUICore`$s7SwiftUI21ValueActionDispatcherV06updateC0yyFyycfU0_TA < SwiftUICore`$s7SwiftUI11UpdateGroupC6Action33_6733BA79212FB37D3E5D979DE425452BLLV14callAsFunctionyyF < SwiftUICore`$s7SwiftUI11UpdateGroupC15dispatchActionsyyF0E0L_yyF < SwiftUICore`$s7SwiftUI11UpdateGroupC15dispatchActionsyyF < SwiftUICore`$s7SwiftUI11UpdateGroupC3endyyF < SwiftUICore`$sSo9NSRunLoopC7SwiftUIE14flushObserversyyFZTf4d_n < SwiftUICore`$sSo9NSRunLoopC7SwiftUIE11addObserveryyyycFZySo05CFRunbF3RefaSg_So0gB8ActivityVSvSgtcfU_To < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__ < CoreFoundation`__CFRunLoopDoObservers < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < dyld`dyld-internal < 0x1049e5e80
-1534.1507 F 67
-1534.1506 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBea n1 accBea navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1534.2840 F 133
-1534.3509 F 67
-1534.4506 F 100
-1534.5173 F 67
-1534.7339 F 217
-1534.8184 F 85
-1534.8841 F 66
-1535.0673 F 50
-1535.1340 F 67
-1535.1839 F 50
-1535.2672 F 50
-1535.4196 F 133
-1535.4672 F 48
-1535.7174 F 84
-1535.8024 F 51
-1535.8675 F 65
-1535.9339 F 67
-1536.1006 F 114
-1536.2172 F 66
-1536.2673 F 50
-1536.7840 F 400
-1536.7840 B 322 libswiftCore.dylib`$ss6HasherV5_hash4seed_S2i_s6UInt64VtFZ < UIKitCore`__swift_closure_destructor.53 < UIKitCore`block_destroy_helper.19 < UIKitCore`__swift_closure_destructor.22 < UIKitCore`__swift_closure_destructor.22 < UIKitCore`-[UITraitCollection _setValue:forTraitWithMetadata:acquireLock:] < UIKitCore`-[UITraitCollection _setNSIntegerValue:forTraitToken:] < UIKitCore`__78-[UIWindowScene _screenTraitCollectionWithOverridesAppliedFromSceneUISettings]_block_invoke_2 < UIKitCore`-[UITraitCollection _traitCollectionByModifyingTraitsCopyOnWrite:] < UIKitCore`-[UIWindowScene _screenTraitCollectionWithOverridesAppliedFromSceneUISettings] < UIKitCore`-[UIWindowScene _systemUserInterfaceStyle] < SwiftUI`$s7SwiftUI14_UIHostingViewC24baseDidUpdateEnvironmentyyAA0H6ValuesVzF < UIKitCore`__swift_closure_destructor.55 < SwiftUI`$s7SwiftUI14_UIHostingViewC17updateEnvironmentyyF < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE06updateD0yyFyyXEfU_ < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE06updateD0yyF < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE07_updatecD04bodyqd__Sgqd__AA0cD0CXE_tlF < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlF < SwiftUICore`$s7SwiftUI9GraphHostC11instantiateyyF < SwiftUICore`$s7SwiftUI9GraphHostC19instantiateIfNeededyyF < SwiftUICore`$s7SwiftUI9GraphHostC17flushTransactionsyyF < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtFyyXEfU_ < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtF < UIKitCore`__swift_closure_destructor.55 < SwiftUI`$s7SwiftUI14_UIHostingViewC14layoutSubviewsyyFTm < SwiftUI`$s7SwiftUI14_UIHostingViewC14layoutSubviewsyyFTo < UIKitCore`block_destroy_helper < UIKitCore`block_destroy_helper < UIKitCore`-[UIView(CALayerDelegate) layoutSublayersOfLayer:] < QuartzCore`-[CALayer layoutSublayers] < QuartzCore`_ZN2CA5Layer15perform_update_EPS0_P7CALayerjNS_17LayerUpdateReasonEPNS_11TransactionE < QuartzCore`_ZN2CA5Layer17update_if_needed_EPNS_11TransactionENS_17LayerUpdateReasonE < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < dyld`dyld-internal < 0x1049e5e80
-1537.0450 F 244
-1537.2425 F 197
-1537.4239 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.33333333333331, 697.6666666666666) dentro false foglio false stato 0
-1537.4241 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.33333333333331, 697.6666666666666) dentro false foglio false stato 0
-1537.3780 T giu 196.3 697.7 arrivato 1537.4306
-1537.4447 T su 196.3 697.7 arrivato 1537.4571
-1537.4572 M 0
-1537.4596 F 92
-1537.8174 F 49
-1537.9005 F 66
-1538.0840 F 66
-1538.5838 F 165
-1538.7672 F 183
-1538.8990 E {"arrivato":true,"chieste":0,"davanti":"Bea","detti":0,"dove":"11,671 370×52","fermo":91,"foglio":"","fuori":false,"nuove":6,"ok":true,"prova":"tocca","rumori":0,"sez":"bea","tasto":"","tipo":75,"tolte":5}
+1605.1007 F 66
+1605.1674 F 50
+1605.2342 F 48
+1605.3673 F 70
+1605.4672 F 82
+1605.5508 F 49
+1605.6006 F 50
+1605.7506 F 98
+1605.9340 F 50
+1606.0842 F 67
+1606.2675 F 92
+1606.3673 F 65
+1606.5842 F 129
+1606.8007 F 50
+1606.9506 F 100
+1607.0485 E {"chieste":"serate serata","davanti":"Serata","ok":true,"prova":"tocca-sezione","reparto":"serata"}
+1607.0508 F 48
+1607.3006 F 250
+1607.6262 F 272
+1607.7527 F 47
+1608.0825 F 330
+1608.0825 B 312 libobjc.A.dylib`_ZN19AutoreleasePoolPage24moveTLSAutoreleaseToPoolE21ReturnAutoreleaseInfo < libobjc.A.dylib`objc_claimAutoreleasedReturnValue < libobjc.A.dylib`objc_claimAutoreleasedReturnValue < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSArray(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSArray(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSArray(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSArray(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSArray(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSArray(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSArray(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSArray(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`-[NSDictionary(AXPropertyListCoersion) _axRecursivelyPropertyListCoercedRepresentationWithError:] < AXRuntime`AXSerializeCFType3 < AXRuntime`AXSerializeWrapper < AXRuntime`_AXXMIGCopyParameterizedAttributeValue < AXRuntime`_XCopyParameterizedAttributeValue < AXRuntime`mshMIGPerform < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource1 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < dyld`dyld-internal < 0x1049e5e80
+1608.3341 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (58.666666666666664, 141.0) dentro false foglio false stato 0
+1608.3348 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (58.666666666666664, 141.0) dentro false foglio false stato 0
+1608.2141 T giu 58.7 141.0 arrivato 1608.3402
+1608.2808 T su 58.7 141.0 arrivato 1608.3450
+1608.3451 M 0
+1608.3457 P tick
+1608.3677 F 150
+1608.4340 F 47
+1608.5508 F 65
+1608.7340 F 116
+1608.8673 F 67
+1608.9339 F 50
+1609.0005 F 67
+1609.3007 F 66
+1609.5344 F 217
+1609.5841 F 50
+1609.8506 F 250
+1609.9876 E {"arrivato":true,"chieste":0,"davanti":"Serata","detti":0,"dove":"16,119 85×44","fermo":150,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"serata","tasto":"Notte Uno, 26 dic 26","tipo":9,"tolte":1}

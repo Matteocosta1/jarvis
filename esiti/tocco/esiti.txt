@@ -152,3 +152,16 @@
 1530.7186 E {"arrivato":true,"chieste":0,"davanti":"Bea","detti":0,"dove":"11,586 370×33","fermo":166,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"bea","tasto":"","tipo":75,"tolte":0}
 1533.0106 E {"arrivato":true,"chieste":0,"davanti":"Bea","detti":0,"dove":"11,619 370×52","fermo":83,"foglio":"","fuori":false,"nuove":6,"ok":true,"prova":"tocca","rumori":0,"sez":"bea","tasto":"","tipo":75,"tolte":6}
 1538.8990 E {"arrivato":true,"chieste":0,"davanti":"Bea","detti":0,"dove":"11,671 370×52","fermo":91,"foglio":"","fuori":false,"nuove":6,"ok":true,"prova":"tocca","rumori":0,"sez":"bea","tasto":"","tipo":75,"tolte":5}
+1544.7326 E {"arrivato":true,"chieste":0,"davanti":"Bea","detti":0,"dove":"11,741 370×32","fermo":83,"foglio":"","fuori":false,"nuove":5,"ok":true,"prova":"tocca","rumori":0,"sez":"bea","tasto":"","tipo":75,"tolte":5}
+1550.6013 E {"arrivato":true,"chieste":0,"davanti":"Bea","detti":0,"dove":"11,773 370×52","fermo":33,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"bea","tasto":"","tipo":75,"tolte":0}
+1553.9923 E {"arrivato":true,"chieste":0,"davanti":"Bea","detti":0,"dove":"11,378 370×32","fermo":75,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"bea","tasto":"","tipo":75,"tolte":0}
+1556.2931 E {"arrivato":true,"chieste":0,"davanti":"Bea","detti":0,"dove":"11,410 370×52","fermo":83,"foglio":"","fuori":false,"nuove":5,"ok":true,"prova":"tocca","rumori":0,"sez":"bea","tasto":"","tipo":75,"tolte":5}
+1562.1585 E {"arrivato":true,"chieste":0,"davanti":"Bea","detti":0,"dove":"11,462 370×52","fermo":66,"foglio":"","fuori":false,"nuove":6,"ok":true,"prova":"tocca","rumori":0,"sez":"bea","tasto":"","tipo":75,"tolte":5}
+1568.0206 E {"arrivato":true,"chieste":0,"davanti":"Bea","detti":0,"dove":"11,514 370×52","fermo":64,"foglio":"","fuori":false,"nuove":5,"ok":true,"prova":"tocca","rumori":0,"sez":"bea","tasto":"","tipo":75,"tolte":6}
+1573.9679 E {"arrivato":true,"chieste":0,"davanti":"Bea","detti":0,"dove":"11,583 370×32","fermo":52,"foglio":"","fuori":false,"nuove":6,"ok":true,"prova":"tocca","rumori":0,"sez":"bea","tasto":"","tipo":75,"tolte":5}
+1579.7659 E {"arrivato":true,"chieste":0,"davanti":"Bea","detti":0,"dove":"11,615 370×52","fermo":65,"foglio":"","fuori":false,"nuove":6,"ok":true,"prova":"tocca","rumori":0,"sez":"bea","tasto":"","tipo":75,"tolte":5}
+1585.5745 E {"arrivato":true,"chieste":0,"davanti":"Bea","detti":0,"dove":"31,624 330×34","fermo":50,"foglio":"","fuori":false,"nuove":6,"ok":true,"prova":"tocca","rumori":0,"sez":"bea","tasto":"Cosa, Le piace","tipo":9,"tolte":5}
+1591.8300 E {"arrivato":true,"chieste":0,"davanti":"Bea","detti":0,"dove":"11,667 370×52","fermo":83,"foglio":"","fuori":false,"nuove":6,"ok":true,"prova":"tocca","rumori":0,"sez":"bea","tasto":"","tipo":75,"tolte":5}
+1596.1449 E {"ok":true,"prova":"tocca-finita","schermate":4,"sez":"bea","tasti":44}
+1607.0485 E {"chieste":"serate serata","davanti":"Serata","ok":true,"prova":"tocca-sezione","reparto":"serata"}
+1609.9876 E {"arrivato":true,"chieste":0,"davanti":"Serata","detti":0,"dove":"16,119 85×44","fermo":150,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"serata","tasto":"Notte Uno, 26 dic 26","tipo":9,"tolte":1}
