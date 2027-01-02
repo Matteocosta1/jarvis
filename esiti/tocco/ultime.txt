@@ -1,40 +1,40 @@
-1094.8788 E {"arrivato":true,"chieste":0,"davanti":"Ricordi","detti":0,"dove":"137,119 119×29","fermo":419,"foglio":"","fuori":false,"nuove":51,"ok":true,"prova":"tocca","rumori":1,"sez":"ricordi","tasto":"RICORDI","tipo":9,"tolte":33}
-1095.1278 F 92
-1095.1277 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1095.6841 F 115
-1095.6840 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezRicordi n1 accRicordi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1095.8048 F 69
-1095.9521 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezRicordi n1 accRicordi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-1096.1307 F 52
-1096.2647 F 64
-1096.3951 F 130
-1097.1716 F 53
-1097.4762 F 54
-1097.8846 F 82
-1098.1019 F 66
-1098.1927 F 53
-1098.3411 F 71
-1098.4758 F 89
-1098.6839 F 132
-1098.8494 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (322.0, 133.66665649414062) dentro false foglio false stato 0
-1098.8500 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (322.0, 133.66665649414062) dentro false foglio false stato 0
-1098.8358 T giu 322.0 133.7 arrivato 1098.8525
-1098.9025 T su 322.0 133.7 arrivato 1098.9193
-1098.9193 M 0
-1098.9199 P tick
-1099.2236 F 303
-1099.2521 B 300 UIKitCore`-[UIScene activationState] < UIKitCore`-[UIScene activationState] < UIKitCore`-[_UISceneLifecycleMultiplexer applicationState] < UIKitCore`-[UIApplication isSuspended] < UIAccessibility`_UIAXBroadcastMainThread < libdispatch.dylib`_dispatch_call_block_and_release < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_main_queue_drain.cold.7 < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < 0x104e9d3d4 < 0x104d72b98
-1100.0426 F 58
-1100.1173 F 71
-1100.1655 E {"arrivato":true,"chieste":0,"davanti":"Ricordi","detti":0,"dove":"262,119 119×29","fermo":302,"foglio":"","fuori":false,"nuove":48,"ok":true,"prova":"tocca","rumori":1,"sez":"ricordi","tasto":"POSTI","tipo":9,"tolte":33}
-1100.3773 F 60
-1100.3773 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1100.9069 F 88
-1100.9068 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezRicordi n1 accRicordi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1100.9751 F 68
-1101.1434 F 76
-1101.2254 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezRicordi n1 accRicordi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-1101.2778 F 52
-1101.3233 F 46
-1101.4637 F 69
-1101.6228 F 159
+1169.5031 M 0
+1169.5042 P tick
+1169.8095 F 56
+1170.6005 F 71
+1170.7505 F 132
+1170.8190 E {"arrivato":true,"chieste":0,"davanti":"Bea","detti":0,"dove":"252,614 99×26","fermo":55,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"bea","tasto":"RITRATTO","tipo":9,"tolte":1}
+1170.8812 F 60
+1171.0006 F 119
+1171.1406 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (325.3333282470703, 150.66665649414062) dentro false foglio false stato 0
+1171.1409 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (325.3333282470703, 150.66665649414062) dentro false foglio false stato 0
+1171.1095 T giu 325.3 150.7 arrivato 1171.1423
+1171.1497 F 62
+1171.1762 T su 325.3 150.7 arrivato 1171.1866
+1171.1868 M 0
+1171.1882 P tick
+1171.5172 F 327
+1171.5172 B 310 libsystem_malloc.dylib`nanov2_find_block_and_allocate < 0x636 < libsystem_malloc.dylib`nanov2_allocate_outlined < libsystem_malloc.dylib`nanov2_calloc_type < libxpc.dylib`_xpc_alloc_typed < libxpc.dylib`_xpc_dictionary_insert < libxpc.dylib`xpc_dictionary_set_uint64 < libsystem_trace.dylib`_os_activity_stream_entry_encode < libsystem_trace.dylib`_os_activity_stream_reflect < libsystem_trace.dylib`_os_log_impl_stream < libsystem_trace.dylib`_os_log_impl_flatten_and_send < libsystem_trace.dylib`_os_log < libsystem_trace.dylib`_os_log_impl < UIAccessibility`_UIAXBroadcastMainThread < libdispatch.dylib`_dispatch_call_block_and_release < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_main_queue_drain.cold.7 < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < 0x104e9d3d4 < 0x104d72b98
+1171.5172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBea n1 accBea navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa113,0
+1171.8058 F 83
+1171.9520 F 59
+1172.0343 F 53
+1172.1096 F 47
+1172.3505 F 82
+1172.4347 E {"arrivato":true,"chieste":0,"davanti":"Bea","detti":0,"dove":"296,137 58×26","fermo":326,"foglio":"PresentationHostingController<AnyV","fuori":false,"nuove":5,"ok":true,"prova":"tocca","rumori":1,"sez":"bea","tasto":"Scegli la foto di Bea per l'ologramma","tipo":9,"tolte":132}
+1172.5864 F 178
+1172.5863 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBea n1 accBea navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1172.8401 F 254
+1172.8400 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1173.1340 F 65
+1173.3378 F 204
+1173.3378 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBea n1 accBea navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1173.4672 F 97
+1173.5251 F 58
+1173.5250 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBea n1 accBea navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1173.6409 F 86
+1173.7005 F 60
+1173.8506 F 61
+1174.0764 F 226
+1174.1938 F 58
+1174.5313 F 62
