@@ -1,4 +1,5 @@
 #if DEBUG && os(iOS)
+import AVFoundation
 import Foundation
 import SwiftUI
 import UIKit
