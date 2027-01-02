@@ -11,6 +11,9 @@ import AVFoundation
 // «AIRPODS», altre cuffie Bluetooth «HEADPHONES». Tolte: «SCOLLEGATE» per 1,5 s, poi sparisce (dissolvenza 0,3 s).
 
 struct IndicatoreCuffie: View {
+    /// Falso finché la MARK non è scritta. 2 gen 2027 (fluidità): c'è già, invisibile, e tiene l'altezza della riga. Arrivando dopo la alzava di un punto: a avvio
+    /// quasi finito tutta la casa scendeva di quel punto, rifatta a ogni fotogramma per sei decimi.
+    let attivo: Bool
     @State private var nome: String?          // le cuffie collegate adesso (nil: nessuna)
     @State private var simbolo = "headphones"
     @State private var scollegate = false
@@ -35,9 +38,11 @@ struct IndicatoreCuffie: View {
         .accessibilityElement(children: .combine)
         .accessibilityLabel(testo.map { scollegate ? "Cuffie scollegate" : "\($0.capitalized) collegate" } ?? "")
         .accessibilityHidden(testo == nil)
-        .onAppear { leggi(cambio: false) }
+        .opacity(attivo ? 1 : 0)
+        .animation(.easeOut(duration: 0.6), value: attivo)
+        .seCambia(attivo, initial: true) { _, si in if si { leggi(cambio: false) } }
         .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.routeChangeNotification).receive(on: RunLoop.main)) { _ in
-            leggi(cambio: true)
+            if attivo { leggi(cambio: true) }
         }
     }
 

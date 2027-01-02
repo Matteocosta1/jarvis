@@ -141,26 +141,31 @@ final class PalcoIcone: NSObject {
         disegna()
     }
 
-    /// Le figure ferme, tutte subito: prima che all'avvio si muova qualcosa. 2 gen 2027 (fluidità): i 27 disegni si facevano uno alla volta proprio mentre le icone si
-    /// accendevano, e ognuno costava un fotogramma.
+    /// Le figure ferme che servono subito: il vetro e i 27 disegni delle icone, prima che all'avvio si muova qualcosa. 2 gen 2027 (fluidità): i disegni si facevano
+    /// uno alla volta proprio mentre le icone si accendevano, e ognuno costava un fotogramma. Il resto si fa a avvio fermo (`disegnaIlResto`): JARVIS compare prima.
     private func disegna() {
-        LettereRullo.prepara(RulloNomi.nomi)
         figure.disco = PalcoIcone.figura(34, 34, scala: 4.5) { g in DisegnoPalco.vetro(g, 17, 17, 15.2, 1) }
-        figure.cerchio = PalcoIcone.figura(264, 264, scala: 1.5) { g in DisegnoPalco.vetroCerchio(g, 132, denso: false) }
-        figure.denso = PalcoIcone.figura(264, 264, scala: 1.5) { g in DisegnoPalco.vetroCerchio(g, 132, denso: true) }
-        let a = angoli
-        figure.numeri = PalcoIcone.figura(240, 240, scala: 3) { g in DisegnoPalco.numeriGhiera(g, angoli: a) }
         if figure.disegni.count != simboli.count || figure.disegni.contains(where: { $0 == nil }) { figure.disegni = PalcoIcone.disegni(simboli) }
         // l'app è uscita proprio adesso e qualcuna manca: si rifanno al ritorno
         if figure.disegni.contains(where: { $0 == nil }) { disegnate = false }
         anello.batti()
-        Task { @MainActor in
-            // le icone vive si leggono a riposo, a corona e chat finite: la prima scelta non aspetta
-            try? await Task.sleep(for: .seconds(7))
-            for n in Vive.nomi {
-                _ = Vive.parti(n)
-                try? await Task.sleep(for: .milliseconds(12))
-            }
+    }
+
+    /// I vetri dei cinque cerchi, i numeri della ghiera, le lettere del rullo e le icone vive: una cosa alla volta, a corona e chat finite, quando non si muove
+    /// niente. Chi le chiede prima le vede lo stesso, disegnate dal vivo.
+    func disegnaIlResto() async {
+        let a = angoli
+        var lavori: [() -> Void] = [
+            { [self] in figure.cerchio = PalcoIcone.figura(264, 264, scala: 1.5) { g in DisegnoPalco.vetroCerchio(g, 132, denso: false) } },
+            { [self] in figure.denso = PalcoIcone.figura(264, 264, scala: 1.5) { g in DisegnoPalco.vetroCerchio(g, 132, denso: true) } },
+            { [self] in figure.numeri = PalcoIcone.figura(240, 240, scala: 3) { g in DisegnoPalco.numeriGhiera(g, angoli: a) } },
+            { LettereRullo.prepara(RulloNomi.nomi) },
+        ]
+        for n in Vive.nomi { lavori.append { _ = Vive.parti(n) } }
+        for fai in lavori {
+            while UIApplication.shared.applicationState == .background { try? await Task.sleep(for: .seconds(1)) }      // da dietro iOS può darle vuote
+            fai()
+            try? await Task.sleep(for: .milliseconds(12))
         }
     }
 
@@ -188,11 +193,19 @@ final class PalcoIcone: NSObject {
         .foregroundStyle(Tinta.c)
         let r = ImageRenderer(content: striscia), largo = lato * scala
         r.scale = scala
-        guard let cg = r.cgImage, cg.width == Int(largo.rounded()) * simboli.count else { return simboli.map { _ in nil } }
+        guard let cg = r.cgImage.map(inMemoria), cg.width == Int(largo.rounded()) * simboli.count else { return simboli.map { _ in nil } }
         return simboli.indices.map { (k: Int) -> Image? in
             guard let q = cg.cropping(to: CGRect(x: CGFloat(k) * largo, y: 0, width: largo, height: CGFloat(cg.height))), !vuota(q) else { return nil }
             return Image(decorative: q, scale: scala)
         }
+    }
+
+    /// Una striscia letta dalla scheda grafica una volta sola: se no ogni suo ritaglio la rilegge, quando si controlla e la prima volta che si vede.
+    static func inMemoria(_ cg: CGImage) -> CGImage {
+        guard let c = CGContext(data: nil, width: cg.width, height: cg.height, bitsPerComponent: 8, bytesPerRow: 0, space: cg.colorSpace ?? CGColorSpaceCreateDeviceRGB(),
+                                bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue) else { return cg }
+        c.draw(cg, in: CGRect(x: 0, y: 0, width: cg.width, height: cg.height))
+        return c.makeImage() ?? cg
     }
 
     /// Una figura uscita trasparente non si usa: si disegna dal vivo.

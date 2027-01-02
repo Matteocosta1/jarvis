@@ -720,7 +720,7 @@ struct ContentView: View {
                 guard passi.scritta == ScrittaAvvio.linea else { return }
                 passi.scritta = ContentView.marca
                 try? await Task.sleep(for: .seconds(PassiScritta.cuffie))
-                withAnimation(.easeOut(duration: 0.6)) { passi.cuffie = true }
+                passi.cuffie = true
             }
             if !Suoni.avvioSuona {                                        // senza la voce dell'avvio (file mancante): come prima
                 passi.arrivate = ContentView.postoTesta.totale             // per sicurezza: a sistemi in linea ci sono tutte
@@ -728,6 +728,10 @@ struct ContentView: View {
                 withAnimation(.easeOut(duration: 1.6)) { passi.bagliore = true }    // MARK X: il bagliore bianco si accende e resta fermo
             }
             await chatStampa?.value                                       // v266: la chat è partita sull'ultima icona
+            Task { @MainActor [palco] in                                  // 2 gen 2027: le figure che servono dopo, adesso che non si muove niente
+                try? await Task.sleep(for: .seconds(0.9))
+                await palco.disegnaIlResto()
+            }
             // 12.0 (14): la voce di JARVIS II continua dopo icone e chat (fino a 16,6 s). Il microfono aspetta che finisca: aperto
             // prima sentirebbe la voce dell'avvio. Se il signore chiede qualcosa (tasto Azione, reattore, notifica) sfuma in 0,5 s.
             if jarvis.ascoltoDaAvvio { Suoni.sfumaAvvio() }              // 13 nov: il tocco sul reattore durante le icone vale adesso
@@ -2789,24 +2793,29 @@ struct VetroBarra: View {
 }
 
 /// 2 gen 2027 (fluidità): mentre la chat si stampa o si svuota il testo vero tiene il suo posto, fermo, e i caratteri che girano gli stanno sopra. Prima a ogni
-/// fotogramma cambiava il testo stesso: a capo diversi, righe che si alzavano e si abbassavano, tutta la chat da rimisurare.
+/// fotogramma cambiava il testo stesso: a capo diversi, righe che si alzavano e si abbassavano, tutta la chat da rimisurare. Quanto girano lo dice la riga
+/// (`tempoRiga`); si rifanno solo loro.
 private struct Rimescolato: ViewModifier {
-    let testo: String, quanto: Double
+    let testo: String
+    @Environment(\.tempoRiga) private var tempo
     func body(content: Content) -> some View {
-        content
-            .opacity(quanto > 0 ? .quasiNiente : 1)
-            .overlay(alignment: .topLeading) {
-                if quanto > 0 {
-                    GeometryReader { g in
-                        Text(Glifi.rimescola(testo, quanto))
-                            .fixedSize(horizontal: g.size.height < 26, vertical: true)          // una riga sola non va a capo
-                            .frame(width: g.size.width, height: g.size.height, alignment: .topLeading)
-                            .clipShape(FinoInFondo())
+        TimelineView(.animation(minimumInterval: nil, paused: tempo == nil)) { ctx in
+            let quanto = tempo?.momento(ctx.date).rimescola ?? 0                                    // 0 = testo vero, 1 = caratteri da computer
+            content
+                .opacity(quanto > 0 ? .quasiNiente : 1)
+                .overlay(alignment: .topLeading) {
+                    if quanto > 0 {
+                        GeometryReader { g in
+                            Text(Glifi.rimescola(testo, quanto))
+                                .fixedSize(horizontal: g.size.height < 26, vertical: true)          // una riga sola non va a capo
+                                .frame(width: g.size.width, height: g.size.height, alignment: .topLeading)
+                                .clipShape(FinoInFondo())
+                        }
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
                     }
-                    .allowsHitTesting(false)
-                    .accessibilityHidden(true)
                 }
-            }
+        }
     }
 }
 /// Taglia solo sotto: una riga in più dei caratteri che girano non finisce sul messaggio dopo.
@@ -2816,7 +2825,6 @@ private struct FinoInFondo: Shape {
 
 struct RigaMessaggio: View {
     let m: Messaggio
-    var rimescola: Double = 0          // 0 = testo vero, 1 = caratteri da computer (chat che carica o si svuota)
     var body: some View {
         let jarvis = m.ruolo == "assistant"
         let chi: String = "\(jarvis ? "JARVIS" : "SIGNORE") · \(m.data.formatted(date: .omitted, time: .shortened))"
@@ -2828,13 +2836,13 @@ struct RigaMessaggio: View {
                 .shadow(color: jarvis ? Color.ciano.opacity(0.75) : .clear, radius: jarvis ? 3 : 0)   // 13.9 (15) · chat TAB: la barra di JARVIS si illumina
             VStack(alignment: .leading, spacing: 4) {
                 Text(chi)
-                    .modifier(Rimescolato(testo: chi, quanto: rimescola))
+                    .modifier(Rimescolato(testo: chi))
                     .font(.system(size: 9, weight: .medium, design: .monospaced))      // MARK XVI (il signore, 22 dic 17:19): le scritte della chat un filo più piccole
                     .tracking(2)
                     .foregroundStyle(jarvis ? Color.ciano : Color.tenue)
                 Text(testo)
                     .textSelection(.enabled)
-                    .modifier(Rimescolato(testo: testo, quanto: rimescola))
+                    .modifier(Rimescolato(testo: testo))
                     .font(.system(size: 14)).lineSpacing(2.3)          // MARK XVI: erano 16
                     .foregroundStyle(Color(red: 0.81, green: 0.91, blue: 0.95))
                     .shadow(color: jarvis ? Color.ciano.opacity(0.2) : .clear, radius: jarvis ? 5 : 0)  // 13.9 (15) · il testo di JARVIS ha la sua luce
@@ -3226,11 +3234,11 @@ private struct BagliorTitolo: ViewModifier {
             .shadow(color: .white.opacity(passi.bagliore ? 0.15 : 0), radius: 16)
     }
 }
-/// Le cuffie accanto alla MARK, quando la MARK è scritta; con la tastiera no.
+/// Le cuffie accanto alla MARK: si vedono quando la MARK è scritta, il loro posto c'è da subito; con la tastiera no.
 private struct CuffieAvvio: View {
     @ObservedObject var passi: PassiAvvio
     let mini: Bool
-    var body: some View { if !mini && passi.cuffie { IndicatoreCuffie() } }
+    var body: some View { if !mini { IndicatoreCuffie(attivo: passi.cuffie) } }
 }
 extension View {
     /// L'icona in alto arriva quando tocca a lei (vedi `accendi()`): da destra, o (avvio SINGOLO) al posto del suo ologramma.

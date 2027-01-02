@@ -15,9 +15,11 @@ struct CAFrameRateRange { init(minimum: Float, maximum: Float, preferred: Float?
 protocol ObservableObject: AnyObject {}
 @propertyWrapper struct Published<T> { var wrappedValue: T; init(wrappedValue: T) { self.wrappedValue = wrappedValue } }
 func CGColorSpaceCreateDeviceRGB() -> Int { 0 }
-enum CGImageAlphaInfo: UInt32 { case premultipliedLast }
+enum CGImageAlphaInfo: UInt32 { case premultipliedLast, premultipliedFirst }
+struct CGBitmapInfo { let rawValue: UInt32; static let byteOrder32Little = CGBitmapInfo(rawValue: 8192) }
+extension CGImage { var colorSpace: Int? { nil } }
 enum CGInterpolationQuality { case high }
-class CGContext { init?(data: UnsafeMutableRawPointer?, width: Int, height: Int, bitsPerComponent: Int, bytesPerRow: Int, space: Int, bitmapInfo: UInt32) {}; var interpolationQuality = CGInterpolationQuality.high; func draw(_ c: CGImage, in: CGRect) {} }
+class CGContext { init?(data: UnsafeMutableRawPointer?, width: Int, height: Int, bitsPerComponent: Int, bytesPerRow: Int, space: Int, bitmapInfo: UInt32) {}; var interpolationQuality = CGInterpolationQuality.high; func draw(_ c: CGImage, in: CGRect) {}; func makeImage() -> CGImage? { nil } }
 struct UIColor { static let clear = UIColor() }
 @MainActor class UIView { var bounds = CGRect(x: 0, y: 0, width: 393, height: 852); var superview: UIView?; func convert(_ p: CGPoint, from: UIView?) -> CGPoint { CGPoint(x: p.x - origine.x, y: p.y - origine.y) }
   var origine = CGPoint.zero, isMultipleTouchEnabled = true, isAccessibilityElement = false, backgroundColor: UIColor?; init() {}; init(frame: CGRect) {}; required init?(coder: NSCoder) {}     // 2 gen 2027: una vista vera che riceve il dito (il rullo)

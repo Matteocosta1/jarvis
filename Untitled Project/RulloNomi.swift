@@ -14,7 +14,7 @@ import UIKit
 struct LettereRullo {
     var davanti: [Character: Image] = [:], dietro: [Character: Image] = [:]
     static let riquadro = CGSize(width: 14, height: 16)
-    /// Pronte all'avvio, insieme alle icone (PalcoIcone.disegna).
+    /// Pronte a avvio fermo, con quello che serve dopo (PalcoIcone.disegnaIlResto).
     private(set) static var pronte = LettereRullo()
 
     static func prepara(_ nomi: [String]) {
@@ -32,7 +32,7 @@ struct LettereRullo {
         }
         let r = ImageRenderer(content: striscia)
         r.scale = scala
-        guard let cg = r.cgImage, cg.width == Int((w * scala).rounded()) * lettere.count, !PalcoIcone.vuota(cg) else { return [:] }
+        guard let cg = r.cgImage.map(PalcoIcone.inMemoria), cg.width == Int((w * scala).rounded()) * lettere.count, !PalcoIcone.vuota(cg) else { return [:] }
         var fatte: [Character: Image] = [:]
         for (i, c) in lettere.enumerated() {
             let pezzo = CGRect(x: CGFloat(i) * w * scala, y: 0, width: w * scala, height: CGFloat(cg.height))
