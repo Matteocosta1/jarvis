@@ -588,3 +588,29 @@ Dopo la prova vera (30 coppie: 16 a 11 per il clone, 2 pari, non basta) e le 15 
 
 ### Il JARVIS 347
 `INCLUSI_GITHUB` fra le chiavi note (`costruisci.py`, `teca.ts`). Costruito dal sorgente pubblicato: a organi spenti 225 richieste su 225 identiche. Organi in 83 combinazioni, 996 turni: nessun errore. Sedici richieste insieme con organi diversi: 48 su 48 come da sole.
+
+## Le due prove vere dell'1 e 2 gennaio 2027 (clone v48)
+### Il dialogo, 30 frasi mai viste: non passa
+Cervello nuovo tutto acceso contro JARVIS, voto alla cieca: 9 al cervello nuovo, 16 a JARVIS, 5 pari. Ne servivano 18 su 25. Quattro giri di voti insieme: 45 a 42, 19 pari.
+Dove perde è più asciutto: 27 parole contro 34 nelle 16 coppie perse. I pezzi del dialogo non si propongono per JARVIS.
+
+### La memoria da sola, 40 domande con la risposta nota: passa
+`laboratorio/dialogo/prova30.py --memoria`, `laboratorio/peso/` (sorteggio, conto a vuoto, foglio alla cieca, conto finale). Regola scritta prima: contano le domande dove uno solo risponde giusto.
+Sono a discorso iniziato; le domande dell'esame vengono solo dalla metà aperta e partono dal database col loro numero. JARVIS può cercare coi suoi strumenti, e i vettori delle ricerche nuove li fa la chiave del clone.
+
+| domande | quante | memoria nuova | JARVIS |
+|---|---|---|---|
+| esame | 19 | 18 | 17 |
+| conversazioni passate | 7 | 6 | 2 |
+| seguito della battuta di prima | 4 | 4 | 1 |
+| nome storpiato dalla voce | 4 | 4 | 2 |
+| dopo un cambio di argomento | 2 | 2 | 0 |
+| cose cambiate | 2 | 2 | 2 |
+| **totale** | **38** | **36** | **24** |
+
+Una sola giusta: 12 a 0. Due domande fuori, serviva GitHub, chiuso nella prova. JARVIS ha cercato in 18 domande su 40, la memoria in 7. 106 chiamate, 2,37 $.
+
+Limiti: sull'esame i due sono quasi pari; il vantaggio è sulle domande scritte costruendo la memoria. Ha giudicato Claude, alla cieca (senza le dubbie 10 a 0).
+Gli appunti della notte erano scritti a mano: senza, il fatto giusto è davanti in 32 domande su 40 (con 36, JARVIS 17) e in 434 su 487 (con 469, JARVIS 280).
+
+**Tempi.** Prima parola 0,46 s JARVIS, 1,22 la copia. Il salto segue l'organo 12 (`svelto`, `thinking: between_tools`), non la memoria: la notte dell'1 gennaio le versioni con `svelto` erano le più veloci (0,67–0,70 contro 1,21), nelle due prove dopo le più lente. La memoria va portata senza `svelto`.

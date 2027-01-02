@@ -1,19 +1,20 @@
 # Le prove del 30 dicembre, con la richiesta vera del telefono (vero/telefono.py): 94 strumenti, voce, ascolto libero, riga dello schermo, tutta la conversazione di prima. COSTA: parte solo col sì del signore e a portafoglio aperto.
 #   --tutto       JARVIS com'è contro il clone con tutto acceso, 30 frasi vere mai votate (approvata il 28 dic)
 #   --intero      il cervello nuovo intero, cioè tutto acceso più le istruzioni corte, sulle stesse 30 frasi: al posto delle novità, solo se lui dice sì (29 dic)
+#   --memoria     domande con la risposta nota, a discorso iniziato: JARVIS com'è contro JARVIS con la sola memoria nuova (approvata il 2 gen 2027, stop a 2,60 $). Le domande dell'esame partono dal database col loro numero (§E12§), mai dal testo
 #   --novita      dopo la prima, sulle stesse frasi (una su tre): JARVIS con una novità sola, cioè senza ragionare prima (svelto), istruzioni corte, Sonnet 5.6. Il confronto è con le risposte di JARVIS già pagate
 # Nel laboratorio, gratis:   secco | impronte
 # SQL per il connettore:     dati 0|1|…   (i dati delle prove, una volta sola, in clone_consumi)   ·   sql K [--vuoto] (blocco K; a vuoto non costa)   ·   sql continua [--vuoto]   ·   sql apri|spesa|leggi|chiudi
 # Il telefono è finto ma il giro è quello vero: se il cervello chiede uno strumento dell'iPhone si risponde come risponderebbe l'app e il turno continua; dopo «[aspetto]» si rifà la domanda come fa l'app quando lui non aggiunge altro
 import sys,json,hashlib,os,random
 sys.path[:0]=['/home/claude/lab/vero','/home/claude/lab','/home/claude/lab/dialogo']; from telefono import telefono,giro,chiedi,TUTTO,SCHERMO,PAROLE,ESITI,modo_al
-BASE={"banco":False}; NOVITA="--novita" in sys.argv; INTERO="--intero" in sys.argv; VUOTO="--vuoto" in sys.argv
-TUTTE=[("base",BASE),("tutto",TUTTO),("svelto",{**BASE,"svelto":True}),("corte",{**BASE,"corte":True}),("cinque-sei",{**BASE,"sonnet56":True}),("intero",{**TUTTO,"corte":True})]; VERSIONI=TUTTE[2:5] if NOVITA else TUTTE[5:] if INTERO else TUTTE[:2]
+BASE={"banco":False}; NOVITA="--novita" in sys.argv; MEMORIA="--memoria" in sys.argv; INTERO="--intero" in sys.argv; VUOTO="--vuoto" in sys.argv
+TUTTE=[("base",BASE),("tutto",TUTTO),("svelto",{**BASE,"svelto":True}),("corte",{**BASE,"corte":True}),("cinque-sei",{**BASE,"sonnet56":True}),("intero",{**TUTTO,"corte":True}),("memoria",{k:TUTTO[k] for k in ("banco","sonno","tempo","sapere","continuita","seguito","indice","cancello","ricerca","svelto")})]; VERSIONI=[TUTTE[0],TUTTE[6]] if MEMORIA else TUTTE[2:5] if NOVITA else TUTTE[5:] if INTERO else TUTTE[:2]
 if os.environ.get('SOLO'): VERSIONI=[v for v in VERSIONI if v[0] in os.environ['SOLO'].split(',')]      # SOLO=cinque-sei: una novità soltanto
-FRASI=os.environ.get("FRASI","/home/claude/lab/gen/tutto30.json"); NOME="tutto"
+FRASI=os.environ.get("FRASI","/home/claude/lab/gen/memoria40.json" if MEMORIA else "/home/claude/lab/gen/tutto30.json"); NOME="memoria" if MEMORIA else "tutto"
 # Quanti caratteri fa un token: misurato sul riscaldo vero di JARVIS (strumenti e istruzioni: 158.212 caratteri, 72.251 token, 16–21 dic); per i messaggi: le frasi di metà dicembre rifatte qui hanno 26–32 mila caratteri e nella vita vera erano 12–16 mila token
 FISSO,PARLATO=2.19,2.15; PREZZI=dict(ingresso=2,letta=.1,ora=4,cinque=2.5,uscita=10)     # dollari per milione: uguali per 5.5 e 5.6
-TETTO=3.5; PER=int(os.environ.get("PER","3"))
+TETTO=2.6 if MEMORIA else 3.5; PER=int(os.environ.get("PER","3"))
 def corpo(x,org,secco=False,v=""):
     o={**org,"cinque":True}
     return telefono(x["messaggi"],x["adesso"],o,nome=x.get("nome",False),mente=x.get("mente") if o.get("mente") else None,secco=secco,posto=False,etichetta=f"{v}|{x['n']}")
@@ -71,12 +72,16 @@ def dati():
         if (o=="dopamina" and any(t<x["adesso"] for x in X)) or (o=="mente" and any(0<x["adesso"]-t<259200000 for x in X)):
             if [o[0],d] not in V: V.append([o[0],d])
             G.append([t,V.index([o[0],d])])
-    out+=[("modo",M),("mente",{"voci":V,"righe":G}),("schermo",SCHERMO),("sql",{"domanda":DOMANDE,"continua":CONTINUA})]
+    out+=[("modo",M),("mente",{"voci":V,"righe":G}),("schermo",SCHERMO),("sql",{"domanda":DOMANDE.replace("§NOME§",NOME),"continua":CONTINUA.replace("§NOME§",NOME)})]
+    if MEMORIA:
+        es={s["n"].split("-")[0]:s["esame"] for s in json.load(open("/home/claude/lab/chiavi/memoria40.json")) if s.get("esame")}
+        for ep,n in es.items(): conv[ep][-1][2]=f"§E{n}§"
+        out=[(c,[f[:5]+[[]] for f in v] if c=="frasi" else {k:v[k] for k in("base","memoria")} if c=="organi" else v) for c,v in out if c not in("modo","mente")]
     return out
 def sql_dati(k):
     D=dati(); c,v=D[int(k)]; s=json.dumps(v,ensure_ascii=False,separators=(",",":")); assert "$d$" not in s
     print(f"insert into clone_consumi(riga) values (jsonb_build_object('tipo','prova30','prova','{NOME}','chiave','{c}','v',$d${s}$d$::jsonb)) returning id, length(riga::text) n, md5((riga->'v')::text) impronta;")
-DATI="""k as (select distinct on (riga->>'chiave') riga->>'chiave' c, riga->'v' v from clone_consumi where riga->>'tipo'='prova30' and riga->>'prova'='tutto' order by riga->>'chiave', id desc),
+DATI="""k as (select distinct on (riga->>'chiave') riga->>'chiave' c, riga->'v' v from clone_consumi where riga->>'tipo'='prova30' and riga->>'prova'='§NOME§' order by riga->>'chiave', id desc),
  i as (select valore->'nomi' nomi, valore->'descritti' def from (select case jsonb_typeof(valore) when 'string' then (valore#>>'{}')::jsonb else valore end valore from jarvis_cache where chiave='strumenti_iphone') z),
  f as (select x->>0 n, x->>1 ep, (x->>2)::int nb, (x->>3)::bigint q, (x->>4)::boolean nome, x->5 im from k, jsonb_array_elements(v) x where c='frasi')"""
 POSTA="net.http_post(url := 'https://axalouhijcsizqgnneco.supabase.co/functions/v1/jarvis-cervello', headers := public.intestazioni_interne(), body := corpo, timeout_milliseconds := 240000)"
@@ -89,11 +94,11 @@ DOMANDA="""jsonb_build_object('messaggi',(select jsonb_agg(jsonb_build_object('r
 TIPO="prova30_vuoto" if VUOTO else "prova30_giro"
 RIGHE="(select z.l from regexp_split_to_table(h.content,E'\\n') z(l) where h.content not like '{\"stato\"%' union all select z.l from jsonb_array_elements_text(case when h.content like '{\"stato\"%' then h.content::jsonb->'eventi' else '[]'::jsonb end) z(l)) righe(l)"      # a pagamento una riga per evento, a vuoto dentro «eventi»
 CHIEDE={"testo":"[azione, neutro] ","strumento":"regia","argomenti":{"sezione":"Meteo","azione":"apri"}}
-SEGNA=", s as (insert into clone_consumi(riga) select jsonb_build_object('tipo','§TIPO§','prova30','tutto','e',e,'id',id,'passo',passo) from p returning 1) select e, id, passo from p"
+SEGNA=", s as (insert into clone_consumi(riga) select jsonb_build_object('tipo','§TIPO§','prova30','§NOME§','e',e,'id',id,'passo',passo) from p returning 1) select e, id, passo from p"
 MANDA=f",\n p as (select e, passo, {POSTA.replace('corpo','corpo §FINTO§')} id from r){SEGNA}"
 DOMANDE=f"with {DATI},\n e(e) as (values §E§),\n r as (select e.e, 0 passo, {COMUNE} || {DOMANDA} || '{{\"capisce_aspetto\":true}}' corpo from e join f on f.n=split_part(e.e,'|',2), i){MANDA}"
 # chi si è fermato su uno strumento del telefono, su una risposta sospesa o su «[aspetto]», e non ha ancora continuato
-CONTINUA=f"with {DATI},\n u as (select distinct on (riga->>'e') riga->>'e' e, (riga->>'id')::bigint id, (riga->>'passo')::int passo from clone_consumi where riga->>'tipo'='§TIPO§' and riga->>'prova30'='tutto' order by riga->>'e', id desc),\n e as (select u.e, u.passo, l::jsonb ev from u join net._http_response h on h.id=u.id, lateral {RIGHE} where l like '{{\"t\":\"client\"%' or l like '{{\"t\":\"sospeso\"%' or l like '{{\"t\":\"aspetto\"%'),\n r as (select e.e, e.passo+1 passo, {COMUNE} || case e.ev->>'t' when 'aspetto' then {DOMANDA} || '{{\"dopo_aspetto\":true}}' else jsonb_build_object('messaggi','[]'::jsonb,'continua',jsonb_build_object('lavoro',e.ev->'lavoro','modello',coalesce(e.ev->'modello','\"\"'),'azioni',coalesce(e.ev->'azioni','[]'),'detto',coalesce(e.ev->'detto','\"\"')) || case e.ev->>'t' when 'sospeso' then '{{\"esegui\":true}}' else jsonb_build_object('risultati',coalesce(nullif(e.ev->'risultati_server','null'),'[]')||(select coalesce(jsonb_agg(jsonb_build_object('tool_use_id',rq.x->>'id','content',coalesce((select k.v->>(rq.x->>'name') from k where k.c='esiti'),'Fatto.'))),'[]') from jsonb_array_elements(e.ev->'richieste') rq(x))) end) end corpo from e join f on f.n=split_part(e.e,'|',2), i where e.passo<6){MANDA}"
+CONTINUA=f"with {DATI},\n u as (select distinct on (riga->>'e') riga->>'e' e, (riga->>'id')::bigint id, (riga->>'passo')::int passo from clone_consumi where riga->>'tipo'='§TIPO§' and riga->>'prova30'='§NOME§' order by riga->>'e', id desc),\n e as (select u.e, u.passo, l::jsonb ev from u join net._http_response h on h.id=u.id, lateral {RIGHE} where l like '{{\"t\":\"client\"%' or l like '{{\"t\":\"sospeso\"%' or l like '{{\"t\":\"aspetto\"%'),\n r as (select e.e, e.passo+1 passo, {COMUNE} || case e.ev->>'t' when 'aspetto' then {DOMANDA} || '{{\"dopo_aspetto\":true}}' else jsonb_build_object('messaggi','[]'::jsonb,'continua',jsonb_build_object('lavoro',e.ev->'lavoro','modello',coalesce(e.ev->'modello','\"\"'),'azioni',coalesce(e.ev->'azioni','[]'),'detto',coalesce(e.ev->'detto','\"\"')) || case e.ev->>'t' when 'sospeso' then '{{\"esegui\":true}}' else jsonb_build_object('risultati',coalesce(nullif(e.ev->'risultati_server','null'),'[]')||(select coalesce(jsonb_agg(jsonb_build_object('tool_use_id',rq.x->>'id','content',coalesce((select k.v->>(rq.x->>'name') from k where k.c='esiti'),'Fatto.'))),'[]') from jsonb_array_elements(e.ev->'richieste') rq(x))) end) end corpo from e join f on f.n=split_part(e.e,'|',2), i where e.passo<6){MANDA}"
 def finto(parte): return " || jsonb_build_object('banco_prova',coalesce(corpo->'banco_prova','{}')||'"+json.dumps({'copione':parte},ensure_ascii=False)+"')" if VUOTO and "--telefono" in sys.argv else ""      # a vuoto: Claude finto che chiede uno strumento del telefono, per provare la continuazione
 def riempi(modello,E="",copione=()): return modello.replace("§E§",E).replace("§SECCO§","|| '{\"a_secco\":true}'" if VUOTO else "").replace("§TIPO§",TIPO).replace("§FINTO§",finto(copione))
 def chiama(quale,E,copione): q=lambda x:"$q$"+x+"$q$"; print("do $x$ begin execute "+"replace("*4+f"(select riga->'v'->>'{quale}' from clone_consumi where riga->>'tipo'='prova30' and riga->>'chiave'='sql' order by id desc limit 1),'§E§',{q(E)}),'§SECCO§',{q(riempi('§SECCO§'))}),'§TIPO§','{TIPO}'),'§FINTO§',{q(finto(copione))}); end $x$;")
