@@ -140,3 +140,25 @@
 726.8122 E {"aperta":"dock3","dx":-22,"i":4,"prova":"dock-secondo"}
 728.1840 E {"aperta":"dock5","dx":22,"i":4,"prova":"dock-secondo"}
 729.5287 E {"aperta":"dock6","dx":0,"i":6,"prova":"dock-secondo"}
+730.8641 E {"aperta":"dock6","dx":-6,"i":6,"prova":"dock-secondo"}
+732.2200 E {"aperta":"dock6","dx":6,"i":6,"prova":"dock-secondo"}
+733.5515 E {"aperta":"dock6","dx":-10,"i":6,"prova":"dock-secondo"}
+734.9279 E {"aperta":"dock6","dx":10,"i":6,"prova":"dock-secondo"}
+736.2709 E {"aperta":"dock6","dx":-13,"i":6,"prova":"dock-secondo"}
+737.5837 E {"aperta":"dock6","dx":13,"i":6,"prova":"dock-secondo"}
+738.9408 E {"aperta":"dock5","dx":-16,"i":6,"prova":"dock-secondo"}
+740.3008 E {"aperta":"dock7","dx":16,"i":6,"prova":"dock-secondo"}
+741.6281 E {"aperta":"dock5","dx":-19,"i":6,"prova":"dock-secondo"}
+742.9918 E {"aperta":"dock7","dx":19,"i":6,"prova":"dock-secondo"}
+744.3435 E {"aperta":"dock5","dx":-22,"i":6,"prova":"dock-secondo"}
+745.6888 E {"aperta":"dock7","dx":22,"i":6,"prova":"dock-secondo"}
+751.2278 E {"aperte":4,"d":2,"prova":"dock-scivolo","su":4}
+756.7275 E {"aperte":4,"d":4,"prova":"dock-scivolo","su":4}
+762.3769 E {"aperte":4,"d":5,"prova":"dock-scivolo","su":4}
+768.1642 E {"aperte":4,"d":6,"prova":"dock-scivolo","su":4}
+773.7323 E {"aperte":4,"d":7,"prova":"dock-scivolo","su":4}
+779.4033 E {"aperte":4,"d":8,"prova":"dock-scivolo","su":4}
+785.0200 E {"aperte":2,"d":10,"prova":"dock-scivolo","su":4}
+790.6402 E {"aperte":0,"d":12,"prova":"dock-scivolo","su":4}
+790.9609 I finita dock in 123.2 s, fotogrammi 14331
+790.9615 I prova icone
