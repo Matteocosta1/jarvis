@@ -2,3 +2,12 @@
 2453.9071 I fluidogrande, lancio 1
 2493.0993 V voci chieste
 2496.5709 I fluidogrande, lancio 2
+2563.2438 E {"cambia":true,"dove":"ipad","ok":true,"prova":"vista-grande","quale":"icone","scarto":-0.35000000000002274,"schermo":[1210,834],"scritta":[553.5,492,103,14.5],"tasto":[741.10000000000002,477.19999999999999,43.399999999999999,43.399999999999999]}
+2569.2981 E {"cambia":true,"dove":"ipad","ok":true,"prova":"vista-grande","quale":"cerchi","scarto":41.650000000000091,"schermo":[1210,834],"scritta":[553.5,492,103,14.5],"tasto":[741.10000000000002,519.20000000000005,43.399999999999999,43.399999999999999]}
+2578.0524 E {"aperta":"Social","dove":"ipad","ok":true,"prova":"rullo-grande","zona":[1017.5,103,180,38]}
+2598.1755 E {"cambia":true,"dove":"ipad-verticale","ok":true,"prova":"vista-grande","quale":"icone","scarto":0,"schermo":[834,1210],"scritta":[365.5,510.25,103,14.5],"tasto":[555,495.5,44,44]}
+2604.2210 E {"cambia":true,"dove":"ipad-verticale","ok":true,"prova":"vista-grande","quale":"cerchi","scarto":42,"schermo":[834,1210],"scritta":[365.5,510.25,103,14.5],"tasto":[555,537.5,44,44]}
+2623.8099 V voci chieste
+2627.7922 I fluidogrande, lancio 3, come sul Mac
+2653.8462 E {"cambia":true,"dove":"mac","ok":true,"prova":"vista-grande","quale":"icone","scarto":-0.0625,"schermo":[1210,834],"scritta":[540.625,462.5,128.75,18.125],"tasto":[730.29999999999995,451.5,40,40]}
+2658.9945 E {"cambia":true,"dove":"mac","ok":true,"prova":"vista-grande","quale":"cerchi","scarto":52.137500000000045,"schermo":[1210,834],"scritta":[540.625,462.5,128.75,18.125],"tasto":[730.29999999999995,503.69999999999999,40,40]}
