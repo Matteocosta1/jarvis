@@ -74,3 +74,22 @@
 693.7252 E {"fissa":true,"piccola":false,"prova":"mano-piccola-pressione","su":true}
 696.9880 E {"da":1,"davanti":"-","durata":0.5,"dx":-36,"off":3,"prova":"mano-bassa-carte","su":true}
 700.2264 E {"da":2,"davanti":"-","durata":0.5,"dx":36,"off":0,"prova":"mano-bassa-carte","su":true}
+703.0212 E {"da":1,"davanti":"-","durata":0.20000000000000001,"dx":-30,"off":3,"prova":"mano-bassa-carte","su":true}
+705.9841 E {"davanti":"-","prova":"mano-bassa-alza","quanto":18,"su":true,"voci":4}
+709.6029 E {"davanti":"-","presa":true,"prova":"mano-bassa-presa","su":true,"tornata":true,"voci":4}
+712.4971 E {"davanti":"Spesa","prova":"mano-bassa-apre","scivola":0,"su":true}
+716.7834 E {"davanti":"Spesa","prova":"mano-bassa-apre","scivola":3,"su":true}
+723.5861 E {"davanti":"-","dopo":[10,425,187.5,225],"grande":1.5,"off":1,"prima":[10,425,125,150],"prova":"mano-bassa-zoom","segue":{"cambi":0,"indietro":44,"passi":32,"valori":[0,-1.7,-3,-3.2999999999999998,-5,-6.7000000000000002,-7,-8.3000000000000007,-10,-10.300000000000001,-11.699999999999999,-13.300000000000001,-13.699999999999999,-15,-16.699999999999999,-17,-18.300000000000001,-20,-20.300000000000001,-22,-23.300000000000001,-23.699999999999999,-25.300000000000001,-26.699999999999999,-27,-28.699999999999999]},"su":true}
+726.8009 E {"davanti":"-","durata":0.20000000000000001,"dy":0,"prova":"mano-bassa-richiamo","su":true}
+730.3313 E {"davanti":"-","durata":0.45000000000000001,"dy":0,"prova":"mano-bassa-richiamo","su":true}
+733.8659 E {"davanti":"-","durata":0.45000000000000001,"dy":60,"prova":"mano-bassa-richiamo","su":true}
+737.3842 E {"davanti":"-","durata":0.45000000000000001,"dy":-60,"prova":"mano-bassa-richiamo","su":true}
+741.2238 E {"davanti":"-","durata":0.69999999999999996,"dy":30,"prova":"mano-bassa-richiamo","su":true}
+745.1023 E {"davanti":"-","durata":0.69999999999999996,"dy":-30,"prova":"mano-bassa-richiamo","su":true}
+749.3874 E {"davanti":"-","durata":1,"dy":0,"prova":"mano-bassa-richiamo","su":true}
+753.5878 E {"davanti":"-","durata":1,"dy":40,"prova":"mano-bassa-richiamo","su":true}
+754.4855 I finita mano in 316.2 s, fotogrammi 12292
+754.4860 I prova fasce
+758.1257 E {"alta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"aperta":false,"bassa":[0,385,64,230],"chi":"alta","dopo":0.050000000000000003,"giro":0,"prova":"fasce","spenta":false,"su":false,"swipe":true}
+762.7762 E {"alta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"aperta":false,"bassa":[0,385,64,230],"chi":"bassa","dopo":0.050000000000000003,"giro":0,"prova":"fasce","spenta":false,"su":false,"swipe":true}
+766.1896 R dita mai arrivate (2)
