@@ -1,40 +1,40 @@
-1927.0343 F 99
-1927.2005 F 166
-1927.2934 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (302.0, 431.0) dentro false foglio false stato 0
-1927.2936 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (302.0, 431.0) dentro false foglio false stato 0
-1927.2670 T giu 302.0 431.0 arrivato 1927.2946
-1927.3336 T su 302.0 431.0 arrivato 1927.3519
-1927.3520 M 0
-1927.3534 P tick
-1927.4555 F 88
-1927.7012 F 217
-1927.8173 F 116
-1927.8839 F 67
-1927.9839 F 47
-1928.2010 F 165
-1928.2672 F 49
-1928.7454 F 288
-1928.8581 E {"arrivato":true,"chieste":0,"davanti":"Spesa","detti":0,"dove":"252,418 99×26","fermo":217,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"spesa","tasto":"ANELLO","tipo":9,"tolte":1}
-1928.9673 F 107
-1929.0672 F 100
-1929.3896 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.33333333333331, 496.0) dentro false foglio false stato 0
-1929.3896 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.33333333333331, 496.0) dentro false foglio false stato 0
-1929.3074 T giu 196.3 496.0 arrivato 1929.3901
-1929.3732 T su 196.3 496.0 arrivato 1929.3924
-1929.3924 M 0
-1929.3936 F 223
-1929.4672 F 65
-1929.6506 F 95
-1929.7172 F 49
-1930.0839 F 83
-1930.1505 F 67
-1930.3840 F 77
-1930.8950 F 494
-1930.9009 B 484 libsystem_malloc.dylib`_xzm_segment_group_segment_span_free < libsystem_malloc.dylib`_xzm_segment_group_find_and_allocate_chunk < libsystem_malloc.dylib`xzm_segment_group_alloc_chunk < libsystem_malloc.dylib`_xzm_malloc_large_huge < CoreFoundation`__CFBasicHashRehash < CoreFoundation`__CFBasicHashAddValue < CoreFoundation`CFBasicHashAddValue < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`_flattenPlist < CoreFoundation`__CFBinaryPlistWriteOrPresize < CoreFoundation`CFPropertyListWrite < CoreFoundation`CFPropertyListCreateData < Foundation`+[NSPropertyListSerialization dataWithPropertyList:format:options:error:] < AXRuntime`AXSerializeCFType3 < AXRuntime`AXSerializeWrapper < AXRuntime`_AXXMIGCopyParameterizedAttributeValue < AXRuntime`AXUIElementCopyParameterizedAttributeValueRecursive < AXRuntime`AXUIElementCopyParameterizedAttributeValue < XCTAutomationSupport`-[XCTAccessibilityFramework userTestingSnapshotForElement:options:error:] < XCTAutomationSupport`-[XCTElementSnapshotRequest(PlatformImplementation) accessibilitySnapshotOrError:] < XCTAutomationSupport`__56-[XCTElementSnapshotRequest loadSnapshotAndReturnError:]_block_invoke_2 < XCTAutomationSupport`__XCTPerformOnMainRunLoop_block_invoke < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_BLOCK__ < CoreFoundation`__CFRunLoopDoBlocks < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < dyld`dyld-internal < 0x104ca5e80
-1931.0005 F 100
-1931.0731 E {"arrivato":true,"chieste":0,"davanti":"Spesa","detti":0,"dove":"11,469 370×54","fermo":223,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"spesa","tasto":"","tipo":75,"tolte":0}
-1931.0839 F 45
-1931.1505 F 48
-1931.2839 F 56
-1931.6172 F 107
-1931.7505 F 116
+2002.2672 F 50
+2002.4174 F 83
+2002.4672 F 50
+2002.5839 F 67
+2002.7610 F 59
+2002.8339 F 49
+2003.1037 F 253
+2003.1037 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n1 accSpesa navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2003.2005 F 97
+2003.3172 F 83
+2003.6931 F 376
+2003.6932 B 304 AttributeGraph`_ZN2AG5Graph19compare_edge_valuesENS_9InputEdgeEPKNS_13AttributeTypeEPKvS6_ < AttributeGraph`_ZN2AG5Graph19compare_edge_valuesENS_9InputEdgeEPKNS_13AttributeTypeEPKvS6_ < AttributeGraph`AGGraphSetOutputValue < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA4RuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_ < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG8Subgraph6updateEj < SwiftUICore`$s7SwiftUI9GraphHostC17flushTransactionsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14_renderForTest8intervalySd_tFyAA9GraphHostCXEfU_ < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlFqd__AA0cD0CXEfU_TA < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE07_updatecD04bodyqd__Sgqd__AA0cD0CXE_tlF < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlF < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_ < UIKitCore`__swift_closure_destructor.95 < UIKitCore`__swift_closure_destructor.5 < UIKitCore`__swift_closure_destructor < SwiftUICore`$s7SwiftUI11UpdateGroupC19dispatchImmediately6reason_xAA16CustomEventTraceV06ActionI4TypeO6ReasonOSg_xyXEtlF < SwiftUICore`$s7SwiftUI19ViewGraphHostUpdateV19dispatchImmediatelyyxxyXElFZ < UIKitCore`__swift_closure_destructor < UIKitCore`__swift_closure_destructor.182 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < dyld`dyld-internal < 0x104ca5e80
+2003.7505 F 57
+2003.7505 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n1 accSpesa navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+2004.0172 F 48
+2004.1005 F 61
+2004.1672 F 47
+2004.5005 F 65
+2005.1339 F 48
+2005.1839 F 50
+2005.3673 F 81
+2005.5005 F 48
+2005.6845 F 117
+2005.8006 F 116
+2005.8891 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.33333333333331, 792.6666666666666) dentro false foglio false stato 0
+2005.8894 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.33333333333331, 792.6666666666666) dentro false foglio false stato 0
+2005.8697 T giu 196.3 792.7 arrivato 2005.8904
+2005.9363 T su 196.3 792.7 arrivato 2005.9515
+2005.9516 M 0
+2005.9550 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+2006.1035 F 149
+2006.1035 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2006.1518 F 48
+2006.2505 F 99
+2006.3006 F 50
+2006.5005 F 49
+2006.7839 F 117
+2006.9869 F 120
+2007.0621 F 75
+2007.1037 E {"arrivato":true,"chieste":1,"davanti":"-","detti":2,"dove":"11,746 370×52","fermo":148,"foglio":"","fuori":false,"nuove":18,"ok":true,"prova":"tocca","rumori":0,"sez":"spesa","tasto":"Me la legga JARVIS","tipo":9,"tolte":57}
