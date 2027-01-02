@@ -1,12 +1,14 @@
-total 49592
-drwxr-xr-x  102 runner  wheel    3264 Jan  2 13:44 .
+total 52096
+drwxr-xr-x  108 runner  wheel    3456 Jan  2 13:46 .
 drwxrwxrwt   21 root    wheel     672 Jan  2 13:24 ..
--rw-r--r--    1 runner  wheel    2027 Jan  2 13:25 controllo-blocchi.txt
+-rw-r--r--    1 runner  wheel       3 Jan  2 13:46 bloccato.txt
+-rw-r--r--    1 runner  wheel   19099 Jan  2 13:46 controllo-blocchi.txt
 -rw-r--r--    1 runner  wheel  189675 Jan  2 13:25 foto-inizio.jpg
 -rw-r--r--    1 runner  wheel  233832 Jan  2 13:28 foto-sordo-1.jpg
 -rw-r--r--    1 runner  wheel  230946 Jan  2 13:37 foto-sordo-2.jpg
 -rw-r--r--    1 runner  wheel  227396 Jan  2 13:38 foto-sordo-3.jpg
 -rw-r--r--    1 runner  wheel  247807 Jan  2 13:43 foto-tocca-app-1.jpg
+-rw-r--r--    1 runner  wheel  108419 Jan  2 13:44 foto-tocca-app-27.jpg
 -rw-r--r--    1 runner  wheel  248139 Jan  2 13:43 foto-tocca-app.jpg
 -rw-r--r--    1 runner  wheel  244067 Jan  2 13:39 foto-tocca-bea-2.jpg
 -rw-r--r--    1 runner  wheel  267933 Jan  2 13:41 foto-tocca-bea-24.jpg
@@ -82,8 +84,12 @@ drwxrwxrwt   21 root    wheel     672 Jan  2 13:24 ..
 -rw-r--r--    1 runner  wheel  216960 Jan  2 13:33 foto-tocca-messaggi.jpg
 -rw-r--r--    1 runner  wheel  191614 Jan  2 13:27 foto-tocca-meteo.jpg
 -rw-r--r--    1 runner  wheel  161702 Jan  2 13:43 foto-tocca-musica.jpg
+-rw-r--r--    1 runner  wheel  228520 Jan  2 13:45 foto-tocca-obiettivi-1.jpg
+-rw-r--r--    1 runner  wheel  210195 Jan  2 13:46 foto-tocca-obiettivi-4.jpg
+-rw-r--r--    1 runner  wheel  229463 Jan  2 13:45 foto-tocca-obiettivi.jpg
 -rw-r--r--    1 runner  wheel  237009 Jan  2 13:37 foto-tocca-ricordi-4.jpg
 -rw-r--r--    1 runner  wheel  237618 Jan  2 13:37 foto-tocca-ricordi.jpg
+-rw-r--r--    1 runner  wheel  275019 Jan  2 13:46 foto-tocca-satellite.jpg
 -rw-r--r--    1 runner  wheel  281690 Jan  2 13:42 foto-tocca-serata-5.jpg
 -rw-r--r--    1 runner  wheel  279115 Jan  2 13:42 foto-tocca-serata.jpg
 -rw-r--r--    1 runner  wheel  199560 Jan  2 13:27 foto-tocca-spesa-1.jpg
@@ -100,4 +106,4 @@ drwxrwxrwt   21 root    wheel     672 Jan  2 13:24 ..
 -rw-r--r--    1 runner  wheel  217581 Jan  2 13:34 foto-tocca-telefono.jpg
 -rw-r--r--    1 runner  wheel      32 Jan  2 13:20 prove.txt
 -rw-r--r--    1 runner  wheel     943 Jan  2 13:43 robot.log
--rw-r--r--    1 runner  wheel  586087 Jan  2 13:44 spia.log
+-rw-r--r--    1 runner  wheel  738452 Jan  2 13:46 spia.log
