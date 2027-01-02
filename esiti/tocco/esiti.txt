@@ -1,0 +1,23 @@
+691.8413 V voci chieste
+698.9274 I regista partito
+708.0207 E {"angoli":[2.3561944901923448,2.5446900494077322,2.7331856086231197,2.9216811678385071,3.1101767270538945,3.2986722862692819,3.7384952577718527,3.9269908169872401,4.1154863762026279,4.3039819354180153,4.4924774946334027,4.9323004661359739,5.1207960253513614,5.3092915845667488,5.4977871437821362,5.6862827029975236,6.1261056745000948,6.3146012337154822,6.5030967929308696,6.691592352146257,6.8800879113616444,7.0685834705770318,7.476990515543708,7.6654860747590954,7.8539816339744828,8.0424771931898711,8.2309727524052576],"bassa":[10,425,117,150],"chat":[611.5,754],"corona":[-4.8500000000000227,143.16666666666666,402.70000000000016,372],"dock":[209.66666666666666,83,172.33333333333329,34.333333333333329],"fasciaAlta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"fasciaPagine":[0,385,64,230],"fila":[220.66666666666666,242.66666666666666,264.5,286.33333333333331,308.66666666666663,330.33333333333337,350.16666666666663,370.83333333333326],"lato":372,"nomi":["Diario","Confidente","Vitals","Sonno","Cuore","Trainer","Briefing","Meteo","Email","Messaggi","Spesa","Occhi","Cucina","Scanner","Shazam","Foto","Ricordi","Interprete","Browser","Serata","Telefono","LiDAR","Sentinella","Profiler","Wiretap","Satellite","Bea"],"prova":"geometria","schermo":[393,852],"sicura":[59,34],"sottoIcone":117.16666666666666}
+708.9614 I prova vista
+709.7976 E {"cambia":true,"dx":0,"dy":0,"prova":"vista","ruota":false}
+711.9278 E {"cambia":true,"dx":-12,"dy":0,"prova":"vista","ruota":false}
+714.3525 E {"cambia":true,"dx":12,"dy":0,"prova":"vista","ruota":false}
+715.7989 E {"cambia":true,"dx":0,"dy":-12,"prova":"vista","ruota":false}
+717.3934 E {"cambia":true,"dx":0,"dy":12,"prova":"vista","ruota":false}
+718.8754 E {"cambia":true,"dx":-18,"dy":0,"prova":"vista","ruota":false}
+720.5261 E {"cambia":true,"dx":18,"dy":0,"prova":"vista","ruota":false}
+722.1229 E {"cambia":true,"dx":0,"dy":-18,"prova":"vista","ruota":false}
+723.7678 E {"cambia":true,"dx":0,"dy":18,"prova":"vista","ruota":false}
+725.3313 E {"cambia":false,"dx":-24,"dy":0,"prova":"vista","ruota":false}
+725.8629 E {"cambia":true,"dx":24,"dy":0,"prova":"vista","ruota":false}
+727.6227 E {"cambia":true,"dx":0,"dy":-24,"prova":"vista","ruota":false}
+729.1758 E {"cambia":true,"dx":0,"dy":24,"prova":"vista","ruota":false}
+730.5943 E {"cambia":true,"dx":0,"dy":30,"prova":"vista","ruota":false}
+731.5136 E {"ok":true,"prova":"vista-riga","scritta":544.33333333333326,"tasto":544.36666666666656}
+734.2213 E {"dx":0,"dy":0,"ok":true,"prova":"vista-cerchi"}
+736.6532 E {"dx":-16,"dy":0,"ok":true,"prova":"vista-cerchi"}
+739.0932 E {"dx":16,"dy":0,"ok":true,"prova":"vista-cerchi"}
+741.6802 E {"dx":0,"dy":-16,"ok":true,"prova":"vista-cerchi"}
