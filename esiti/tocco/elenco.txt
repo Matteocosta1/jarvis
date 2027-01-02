@@ -1,14 +1,17 @@
-total 5832
-drwxr-xr-x  20 runner  wheel     640 Jan  2 15:37 .
+total 7920
+drwxr-xr-x  23 runner  wheel     736 Jan  2 15:39 .
 drwxrwxrwt  21 root    wheel     672 Jan  2 15:30 ..
--rw-r--r--   1 runner  wheel       3 Jan  2 15:34 bloccato.txt
+-rw-r--r--   1 runner  wheel       3 Jan  2 15:37 bloccato.txt
 -rw-r--r--   1 runner  wheel    8797 Jan  2 15:32 censimento-reattorino.json
--rw-r--r--   1 runner  wheel   27007 Jan  2 15:36 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel   42756 Jan  2 15:38 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel  223112 Jan  2 15:36 foto-chat.jpg
 -rw-r--r--   1 runner  wheel  189768 Jan  2 15:32 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  168841 Jan  2 15:32 foto-reattorino-codice.jpg
 -rw-r--r--   1 runner  wheel  168424 Jan  2 15:32 foto-reattorino-dito.jpg
 -rw-r--r--   1 runner  wheel  255407 Jan  2 15:37 foto-scimmia-2-0.jpg
+-rw-r--r--   1 runner  wheel  229963 Jan  2 15:38 foto-scimmia-2-11.jpg
+-rw-r--r--   1 runner  wheel  269122 Jan  2 15:38 foto-scimmia-2-13.jpg
+-rw-r--r--   1 runner  wheel  416965 Jan  2 15:37 foto-scimmia-2-5.jpg
 -rw-r--r--   1 runner  wheel  243465 Jan  2 15:35 foto-sordo-1.jpg
 -rw-r--r--   1 runner  wheel  189810 Jan  2 15:36 foto-tab-alta.jpg
 -rw-r--r--   1 runner  wheel  212260 Jan  2 15:34 foto-tab-bassa.jpg
@@ -18,4 +21,4 @@ drwxrwxrwt  21 root    wheel     672 Jan  2 15:30 ..
 -rw-r--r--   1 runner  wheel  168517 Jan  2 15:32 foto-tastiera.jpg
 -rw-r--r--   1 runner  wheel      48 Jan  2 15:26 prove.txt
 -rw-r--r--   1 runner  wheel     610 Jan  2 15:32 robot.log
--rw-r--r--   1 runner  wheel  460132 Jan  2 15:37 spia.log
+-rw-r--r--   1 runner  wheel  591208 Jan  2 15:39 spia.log
