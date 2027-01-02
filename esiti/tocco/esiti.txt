@@ -223,3 +223,13 @@
 1379.4128 E {"attesa":"app","attiva":true,"chi":"app","con":"cuore","davanti":"Cuore","fermo":98,"frase":"va bene","ok":true,"prova":"incrocio","resta":"Cuore","si":"fatta","stato":""}
 1384.3330 E {"attesa":"app","attiva":true,"chi":"app","con":"briefing","davanti":"Briefing","fermo":31,"frase":"vai","ok":true,"prova":"incrocio","resta":"Briefing","si":"fatta","stato":""}
 1389.1906 E {"attesa":"app","attiva":false,"chi":"app","con":"meteo","davanti":"Meteo","fermo":233,"frase":"spegni la sentinella","ok":false,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1396.2246 E {"attesa":"app","attiva":false,"chi":"app","con":"meteo","davanti":"Meteo","fermo":19,"frase":"chiudi la sentinella","ok":false,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1403.3422 E {"attesa":"app","attiva":false,"chi":"app","con":"github","davanti":"-","fermo":189,"frase":"indietro","ok":false,"prova":"incrocio","resta":"-","si":"","stato":""}
+1409.1893 E {"attesa":"app","attiva":false,"chi":"app","con":"github","davanti":"GitHub","fermo":453,"frase":"apri la prima","ok":false,"prova":"incrocio","resta":"GitHub","si":"","stato":"Sezione GitHub. repository aperto: prova-uno · dettaglio a schermo: {\"attivita\":[{\"commit\":0,\"giorno\":\"2027-01-02\"},{\"commit\":2,\"giorno\":\"2027-01-01\"},{\"commit\""}
+1415.9274 E {"attesa":"cervello","attiva":false,"chi":"cervello","con":"supabase","davanti":"Supabase","fermo":389,"frase":"ultimi commit","ok":false,"prova":"incrocio","resta":"Supabase","si":"","stato":""}
+1423.5165 E {"attesa":"app","attiva":false,"chi":"app","con":"supabase","davanti":"Supabase","fermo":327,"frase":"ultimi 3 giorni","ok":false,"prova":"incrocio","resta":"Supabase","si":"","stato":""}
+1429.7095 E {"attesa":"cervello","attiva":false,"chi":"cervello","con":"vitals","davanti":"Vitals","fermo":331,"frase":"ultimi commit di JARVIS","ok":false,"prova":"incrocio","resta":"Vitals","si":"","stato":""}
+1436.2305 E {"attesa":"cervello","attiva":false,"chi":"cervello","con":"allenatore","davanti":"Trainer","fermo":94,"frase":"metti in pausa la musica","ok":false,"prova":"incrocio","resta":"Trainer","si":"","stato":""}
+1442.7070 E {"attesa":"app","attiva":false,"chi":"app","con":"profiler","davanti":"Meteo","fermo":200,"frase":"vai al meteo","ok":false,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1449.7612 E {"attesa":"app","attiva":false,"chi":"app","con":"profiler","davanti":"Foto","fermo":381,"frase":"apri le foto","ok":false,"prova":"incrocio","resta":"Foto","si":"","stato":""}
+1455.8224 E {"attesa":"cervello","attiva":false,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":88,"frase":"apri la playlist allenamento","ok":false,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
