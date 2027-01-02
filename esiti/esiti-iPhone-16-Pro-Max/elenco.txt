@@ -1,6 +1,6 @@
 total 32104
 drwxr-xr-x  41 runner  wheel     1312 Jan  2 14:35 .
-drwxrwxrwt  22 root    wheel      704 Jan  2 14:35 ..
+drwxrwxrwt  22 root    wheel      704 Jan  2 14:45 ..
 -rw-r--r--   1 runner  wheel        3 Jan  2 14:33 bloccato.txt
 -rw-r--r--   1 runner  wheel    23986 Jan  2 14:34 censimento-vista-telefono-cerchi.json
 -rw-r--r--   1 runner  wheel    23979 Jan  2 14:34 censimento-vista-telefono-icone.json

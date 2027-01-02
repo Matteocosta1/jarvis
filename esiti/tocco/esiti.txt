@@ -1,2 +1,9 @@
 2642.7521 V voci chieste
 2648.3870 I fluidogrande, lancio 1
+2683.3467 V voci chieste
+2686.0903 I fluidogrande, lancio 2
+2751.0714 E {"cambia":false,"dove":"ipad","ok":false,"prova":"vista-grande","quale":"icone","scarto":-0.35000000000002274,"schermo":[1210,834],"scritta":[553.5,492,103,14.5],"tasto":[741.10000000000002,477.19999999999999,43.399999999999999,43.399999999999999]}
+2757.2234 E {"cambia":true,"dove":"ipad","ok":true,"prova":"vista-grande","quale":"cerchi","scarto":-0.35000000000002274,"schermo":[1210,834],"scritta":[553.5,492,103,14.5],"tasto":[741.10000000000002,477.19999999999999,43.399999999999999,43.399999999999999]}
+2769.7257 V voci chieste
+2772.1382 I fluidogrande, lancio 3, come sul Mac
+2788.3723 R robot muto al comando 1
