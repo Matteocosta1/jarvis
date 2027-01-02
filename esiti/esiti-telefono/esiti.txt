@@ -1,0 +1,63 @@
+1892.7008 V voci chieste
+1899.9711 I fluido, lancio 1
+1901.7545 V voci arrivate in 9053 ms
+1941.7728 V voci chieste
+1944.9577 I fluido, lancio 2
+1945.4317 V voci arrivate in 3658 ms
+1974.4570 E {"fermi":221,"fotogrammi":20,"giro":0,"prova":"fluidotab","ridisegni":262,"strati":{"3x5":1,"4x5":1,"4x8":1,"8x5":1,"11x11":3,"17x8":1,"22x8":1,"117x121":1,"144x128":1},"variante":"com'è"}
+1979.5785 E {"fermi":6,"fotogrammi":82,"giro":0,"prova":"fluidotab","ridisegni":34,"strati":{"11x11":3},"variante":"nudo"}
+1984.8839 E {"fermi":0,"fotogrammi":90,"giro":0,"prova":"fluidotab","ridisegni":28,"strati":{},"variante":"cura 1"}
+1990.0058 E {"fermi":0,"fotogrammi":91,"giro":0,"prova":"fluidotab","ridisegni":28,"strati":{},"variante":"cura 2"}
+1995.1236 E {"fermi":0,"fotogrammi":90,"giro":0,"prova":"fluidotab","ridisegni":28,"strati":{},"variante":"cura 3"}
+2000.2390 E {"fermi":0,"fotogrammi":90,"giro":0,"prova":"fluidotab","ridisegni":28,"strati":{},"variante":"cura 4"}
+2005.9734 E {"fermi":0,"fotogrammi":20,"giro":0,"prova":"fluidotab","ridisegni":106,"strati":{},"variante":"cura 5"}
+2011.8485 E {"fermi":0,"fotogrammi":88,"giro":0,"prova":"fluidotab","ridisegni":39,"strati":{},"variante":"solo 1"}
+2017.0943 E {"fermi":0,"fotogrammi":16,"giro":0,"prova":"fluidotab","ridisegni":2,"strati":{},"variante":"solo 2"}
+2022.2137 E {"fermi":0,"fotogrammi":54,"giro":0,"prova":"fluidotab","ridisegni":18,"strati":{},"variante":"solo 3"}
+2027.4289 E {"fermi":0,"fotogrammi":71,"giro":0,"prova":"fluidotab","ridisegni":28,"strati":{},"variante":"solo 4"}
+2032.6137 E {"fermi":0,"fotogrammi":72,"giro":0,"prova":"fluidotab","ridisegni":28,"strati":{},"variante":"solo 5"}
+2038.7837 E {"fermi":0,"fotogrammi":86,"giro":0,"prova":"fluidotab","ridisegni":37,"strati":{},"variante":"solo 6"}
+2043.8989 E {"fermi":0,"fotogrammi":50,"giro":0,"prova":"fluidotab","ridisegni":23,"strati":{},"variante":"solo 7"}
+2049.0086 E {"fermi":0,"fotogrammi":72,"giro":0,"prova":"fluidotab","ridisegni":27,"strati":{},"variante":"solo 8"}
+2054.4654 E {"fermi":0,"fotogrammi":73,"giro":0,"prova":"fluidotab","ridisegni":29,"strati":{},"variante":"solo 9"}
+2059.6286 E {"fermi":0,"fotogrammi":75,"giro":0,"prova":"fluidotab","ridisegni":26,"strati":{},"variante":"solo 10"}
+2064.7992 E {"fermi":0,"fotogrammi":71,"giro":0,"prova":"fluidotab","ridisegni":26,"strati":{},"variante":"solo 11"}
+2069.9716 E {"fermi":0,"fotogrammi":66,"giro":0,"prova":"fluidotab","ridisegni":22,"strati":{},"variante":"solo 12"}
+2075.0826 E {"fermi":0,"fotogrammi":90,"giro":0,"prova":"fluidotab","ridisegni":28,"strati":{},"variante":"solo 13"}
+2080.1982 E {"fermi":0,"fotogrammi":57,"giro":0,"prova":"fluidotab","ridisegni":24,"strati":{},"variante":"solo 14"}
+2085.4132 E {"fermi":200,"fotogrammi":20,"giro":0,"prova":"fluidotab","ridisegni":240,"strati":{"3x5":1,"4x5":1,"4x8":1,"8x5":1,"11x11":3,"17x8":1,"22x8":1,"144x128":1},"variante":"solo 15"}
+2090.5253 E {"fermi":0,"fotogrammi":64,"giro":0,"prova":"fluidotab","ridisegni":27,"strati":{},"variante":"solo 16"}
+2095.6338 E {"fermi":0,"fotogrammi":56,"giro":0,"prova":"fluidotab","ridisegni":25,"strati":{},"variante":"solo 17"}
+2100.7558 E {"fermi":0,"fotogrammi":66,"giro":0,"prova":"fluidotab","ridisegni":27,"strati":{},"variante":"solo 18"}
+2105.9647 E {"fermi":0,"fotogrammi":62,"giro":0,"prova":"fluidotab","ridisegni":29,"strati":{},"variante":"solo 19"}
+2111.0907 E {"fermi":0,"fotogrammi":43,"giro":0,"prova":"fluidotab","ridisegni":17,"strati":{},"variante":"nudo ancora"}
+2116.2743 E {"fermi":177,"fotogrammi":16,"giro":0,"prova":"fluidotab","ridisegni":210,"strati":{"3x5":1,"4x5":1,"4x8":1,"8x5":1,"11x11":3,"17x8":1,"22x8":1,"117x121":1,"144x128":1},"variante":"com'è ancora"}
+2121.5052 E {"fermi":209,"fotogrammi":19,"giro":1,"prova":"fluidotab","ridisegni":248,"strati":{"3x5":1,"4x5":1,"4x8":1,"8x5":1,"11x11":3,"17x8":1,"22x8":1,"117x121":1,"144x128":1},"variante":"com'è"}
+2126.6314 E {"fermi":0,"fotogrammi":63,"giro":1,"prova":"fluidotab","ridisegni":27,"strati":{},"variante":"nudo"}
+2131.7785 E {"fermi":0,"fotogrammi":83,"giro":1,"prova":"fluidotab","ridisegni":29,"strati":{},"variante":"cura 1"}
+2136.8936 E {"fermi":0,"fotogrammi":73,"giro":1,"prova":"fluidotab","ridisegni":28,"strati":{},"variante":"cura 2"}
+2142.0088 E {"fermi":0,"fotogrammi":72,"giro":1,"prova":"fluidotab","ridisegni":24,"strati":{},"variante":"cura 3"}
+2147.1432 E {"fermi":0,"fotogrammi":72,"giro":1,"prova":"fluidotab","ridisegni":28,"strati":{},"variante":"cura 4"}
+2152.4244 E {"fermi":0,"fotogrammi":17,"giro":1,"prova":"fluidotab","ridisegni":86,"strati":{},"variante":"cura 5"}
+2157.5781 E {"fermi":0,"fotogrammi":81,"giro":1,"prova":"fluidotab","ridisegni":30,"strati":{},"variante":"solo 1"}
+2164.3787 E {"fermi":0,"fotogrammi":74,"giro":1,"prova":"fluidotab","ridisegni":28,"strati":{},"variante":"solo 2"}
+2169.4978 E {"fermi":0,"fotogrammi":90,"giro":1,"prova":"fluidotab","ridisegni":28,"strati":{},"variante":"solo 3"}
+2174.6236 E {"fermi":0,"fotogrammi":90,"giro":1,"prova":"fluidotab","ridisegni":30,"strati":{},"variante":"solo 4"}
+2179.7447 E {"fermi":0,"fotogrammi":91,"giro":1,"prova":"fluidotab","ridisegni":30,"strati":{},"variante":"solo 5"}
+2184.8586 E {"fermi":0,"fotogrammi":90,"giro":1,"prova":"fluidotab","ridisegni":28,"strati":{},"variante":"solo 6"}
+2189.9734 E {"fermi":0,"fotogrammi":90,"giro":1,"prova":"fluidotab","ridisegni":28,"strati":{},"variante":"solo 7"}
+2195.0838 E {"fermi":0,"fotogrammi":90,"giro":1,"prova":"fluidotab","ridisegni":28,"strati":{},"variante":"solo 8"}
+2200.1933 E {"fermi":0,"fotogrammi":90,"giro":1,"prova":"fluidotab","ridisegni":28,"strati":{},"variante":"solo 9"}
+2205.3053 E {"fermi":0,"fotogrammi":90,"giro":1,"prova":"fluidotab","ridisegni":28,"strati":{},"variante":"solo 10"}
+2210.4240 E {"fermi":0,"fotogrammi":90,"giro":1,"prova":"fluidotab","ridisegni":29,"strati":{},"variante":"solo 11"}
+2215.5387 E {"fermi":0,"fotogrammi":90,"giro":1,"prova":"fluidotab","ridisegni":29,"strati":{},"variante":"solo 12"}
+2220.6488 E {"fermi":0,"fotogrammi":89,"giro":1,"prova":"fluidotab","ridisegni":29,"strati":{},"variante":"solo 13"}
+2225.7590 E {"fermi":0,"fotogrammi":89,"giro":1,"prova":"fluidotab","ridisegni":29,"strati":{},"variante":"solo 14"}
+2231.0336 E {"fermi":210,"fotogrammi":21,"giro":1,"prova":"fluidotab","ridisegni":253,"strati":{"3x5":1,"4x5":1,"4x8":1,"8x5":1,"11x11":3,"17x8":1,"22x8":1,"144x128":1},"variante":"solo 15"}
+2236.1570 E {"fermi":0,"fotogrammi":91,"giro":1,"prova":"fluidotab","ridisegni":29,"strati":{},"variante":"solo 16"}
+2241.2736 E {"fermi":0,"fotogrammi":90,"giro":1,"prova":"fluidotab","ridisegni":29,"strati":{},"variante":"solo 17"}
+2246.3911 E {"fermi":0,"fotogrammi":89,"giro":1,"prova":"fluidotab","ridisegni":29,"strati":{},"variante":"solo 18"}
+2251.4991 E {"fermi":0,"fotogrammi":89,"giro":1,"prova":"fluidotab","ridisegni":29,"strati":{},"variante":"solo 19"}
+2256.6216 E {"fermi":0,"fotogrammi":90,"giro":1,"prova":"fluidotab","ridisegni":29,"strati":{},"variante":"nudo ancora"}
+2261.8003 E {"fermi":232,"fotogrammi":21,"giro":1,"prova":"fluidotab","ridisegni":275,"strati":{"3x5":1,"4x5":1,"4x8":1,"8x5":1,"11x11":3,"17x8":1,"22x8":1,"117x121":1,"144x128":1},"variante":"com'è ancora"}
+2263.0032 I fine
