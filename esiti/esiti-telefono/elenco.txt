@@ -1,6 +1,6 @@
 total 12624
 drwxr-xr-x  39 runner  wheel    1248 Jan  2 14:10 .
-drwxrwxrwt  25 root    wheel     800 Jan  2 14:15 ..
+drwxrwxrwt  25 root    wheel     800 Jan  2 14:17 ..
 -rw-r--r--   1 runner  wheel       3 Jan  2 14:10 bloccato.txt
 -rw-r--r--   1 runner  wheel   14955 Jan  2 14:09 censimento-bea.json
 -rw-r--r--   1 runner  wheel   15729 Jan  2 14:09 censimento-mail.json
