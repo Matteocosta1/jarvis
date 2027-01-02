@@ -125,8 +125,11 @@ extension RegistaTocco {
         var n: UInt32 = 0
         guard let tutte = objc_copyClassList(&n) else { return }
         defer { free(UnsafeMutableRawPointer(tutte)) }
-        for i in 0..<Int(n) where String(cString: class_getName(tutte[i])).contains("CGDrawingLayer") {
-            guard let m = class_getInstanceMethod(tutte[i], #selector(CALayer.draw(in:))) else { continue }
+        // letti come puntatori nudi: passando da AnyClass Swift chiede qualcosa a ogni classe, e qualcuna di iOS non risponde (l'app del robot cadeva all'avvio)
+        let nude = UnsafeRawPointer(tutte).assumingMemoryBound(to: UnsafeRawPointer.self)
+        for i in 0..<Int(n) {
+            let c: AnyClass = unsafeBitCast(nude[i], to: AnyClass.self)
+            guard String(cString: class_getName(c)).contains("CGDrawingLayer"), let m = class_getInstanceMethod(c, #selector(CALayer.draw(in:))) else { continue }
             let prima = unsafeBitCast(method_getImplementation(m), to: Disegna.self)
             let fai: @convention(block) (CALayer, CGContext) -> Void = { l, g in RegistaTocco.strato("CG", l); prima(l, #selector(CALayer.draw(in:)), g) }
             method_setImplementation(m, imp_implementationWithBlock(fai))
