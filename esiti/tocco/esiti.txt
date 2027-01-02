@@ -45,3 +45,10 @@
 341.7393 E {"davanti":"Messaggi","gesti":"app","gira":"90:109 -120:-248 70:68","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:198 700:196 2600:197","sezione":"messaggi","tocchi":""}
 357.2285 E {"davanti":"Confidente","gesti":"app","gira":"90:109 -120:-204 70:71","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[11,185.33333333333331,370.66666666666663,250],"resta":true,"scorre":"1900:197 700:197 2600:200","sezione":"confidente","tocchi":"1→1 1→1 1→1"}
 364.3796 E {"davanti":"Meteo","ok":true,"ologramma":false,"prova":"olo","sezione":"meteo"}
+373.6545 E {"davanti":"Spesa","gesti":"app","gira":"90:105 -120:-213 70:70","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[31,130,330.66666666666663,280],"resta":true,"scorre":"","sezione":"spesa","tocchi":""}
+377.7407 E {"davanti":"Costi","ok":true,"ologramma":false,"prova":"olo","sezione":"costi"}
+393.0914 E {"davanti":"Bea","gesti":"app","gira":"90:108 -120:-190 70:75","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[31,130,330.66666666666663,480],"resta":true,"scorre":"1900:696 700:341 2600:589","sezione":"bea","tocchi":"100→100 100→100 100→100"}
+408.2765 E {"davanti":"Interprete","gesti":"app","gira":"90:103 -120:-228 70:63","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,250],"resta":true,"scorre":"1900:64 700:64 2600:65","sezione":"interprete","tocchi":"11→11 11→11 11→11"}
+417.6950 E {"davanti":"Obiettivi","gesti":"app","gira":"90:113 -120:-231 70:77","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"","sezione":"obiettivi","tocchi":""}
+427.0625 E {"davanti":"Cuore","gesti":"app","gira":"90:117 -120:-209 70:79","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"","sezione":"cuore","tocchi":""}
+437.1573 E {"davanti":"Sonno","gesti":"app","gira":"90:115 -120:-228 70:74","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,280],"resta":true,"scorre":"","sezione":"sonno","tocchi":""}
