@@ -632,3 +632,30 @@ Uguale a prima in 2.437 richieste su 2.437 (`uguali49.py`, `uguali327.py`, `batt
 - 31 volte JARVIS ha davanti una cosa davvero privata che non c'entra e la memoria nuova no; il contrario mai.
 - Le 162 righe diverse che la memoria nuova aggiunge sono state lette tutte: nessuna privata fuori posto.
 - Uguali in tutti e due: le conversazioni delle ultime 48 ore e la loro parte riservata, che mette JARVIS con la sua regola.
+
+## Il sonno col modello vero (2 gennaio 2027, v50)
+
+Haiku 5.5 ha riletto 101 conversazioni e scritto 301 appunti: 261 passavano il controllo, 40 no. Spesa 0,032 $. Le tre regole scritte il 25 dicembre:
+
+| regola | esito |
+|---|---|
+| 1. con dieci volte la memoria guadagna sul banco, perdendo al massimo una domanda | sì: sulle 85 conversazioni +9 −0, +8 −0, +8 −0 (tre estrazioni) |
+| 2. riletti tutti, sbagliati al massimo 2 su 100 | **no: 15 su 261 (5,7)**. Cinque copiano un anno sbagliato del riassunto; gli altri cambiano chi ha fatto cosa o aggiungono una parola. Tre erano cose private |
+| 3. l'esame di oggi non peggiora | sì: 78 su 80, senza appunti 77 |
+
+Risposte pronte sulle 487 domande (`peso/giri.py`, `peso/conta_giri.py`):
+
+| memoria | oggi | con dieci volte i ricordi |
+|---|---|---|
+| JARVIS | 280 | 199 |
+| memoria nuova senza appunti | 434 | 382 |
+| con gli appunti del modello | 450 | 428 |
+| con gli appunti scritti a mano | 469 | – |
+
+Togliendo sbagliati e privati il guadagno resta (449). Per questo il controllo del codice è più severo: **tutte** le parole dell'appunto vengono dalla
+conversazione (prima tre su quattro), l'anno del riassunto si corregge prima che il modello legga, il giorno della settimana deve tornare col calendario, più
+parole di coppia e di salute fra quelle che non passano. Sugli stessi appunti ne lascia 175, 3 sbagliati (1,7 su cento), nessuno privato; 445 su 487, e con dieci
+volte i ricordi +7 −0, +7 −0, +6 −0. **Non è una prova**: è stato scelto dopo aver visto gli sbagli. Serve un giro nuovo del modello, riletto da capo.
+Fino ad allora la memoria nuova si intende senza appunti: nelle 327 frasi vere mette davanti una cosa delicata fuori posto in 65 (JARVIS 109), con 24 ms di
+processore del database a turno (JARVIS 13).
+

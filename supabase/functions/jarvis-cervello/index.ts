@@ -478,7 +478,9 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
 //   comparire né sparire. Quello che non passa si scarta, col motivo;
 // · le conversazioni con una parte privata e quelle senza niente da ricordare non si leggono proprio;
 // · scrive solo in clone_notte, sulla copia.
-const SONNO_MAX = 6, SONNO_CAR = 220, SONNO_CONTENUTO = 0.75, SONNO_DOPPIONE = 0.85;
+const SONNO_MAX = 6, SONNO_CAR = 220, SONNO_DOPPIONE = 0.85;
+/// Quante parole piene dell'appunto devono venire dalla conversazione. Con tre su quattro il modello vero sbagliava 15 appunti su 261 (2 gennaio 2027): tutte.
+const SONNO_CONTENUTO = 1;
 type SonnoAppunto = { testo?: unknown; chi?: unknown; parole?: unknown; peso?: unknown };
 type SonnoConversazione = { id: number; inizio: Date; fine: Date; testo: string };
 
@@ -521,10 +523,29 @@ function sonnoContenuto(a: string, b: Set<string>): { quota: number; manca: stri
 const SONNO_NO = /(?<!\p{L})(non|mai|né|nessun[oa]?|niente|nulla|senza)(?!\p{L})/iu;
 const SONNO_RELATIVE = /(?<!\p{L})(oggi|ieri|domani|dopodomani|stasera|stamattina|stamani|stanotte|domattina|poco fa|adesso|(?:settimana|mese|anno) (?:scors|prossim)[oa]|(?:scors|prossim)[oa] (?:settimana|mese|anno))(?!\p{L})/iu;
 const SONNO_APPESI = /^(lui|lei|loro|quest[oaie]|quell[oaie]|ci[oò]|anche|inoltre|poi|infine|cos[iì]|quindi|per[oò]|ma|e|ed|invece|gli ha|le ha|lo ha|la ha|si )(?!\p{L})/iu;
-const SONNO_PRIVATE = /(question\w* personal|attacc\w+ di panico|depress|ossessiv|compulsiv|innamorat|tradiment|gelos[oi]a?|litigat|sfogat|carcere|\bdrog|password|parola d['’]ordine)/i;
+const SONNO_PRIVATE = /(question\w* personal|attacc\w+ di panico|depress|ossessiv|compulsiv|innamorat|tradiment|gelos[oi]a?|litigat|sfogat|carcere|\bdrog|password|parola d['’]ordine|(?:stare|restare|tornare|rimettersi) insieme|fidanzat|\bflirt|(?:sua|suo|una|un) ex\b|vertigin)/i;
 const SONNO_APERTURE = new Set("il lo la i gli le l un uno una per nel nella nei nelle nello nell negli al alla allo ai agli alle all ad a del della dei delle dello dell di da dal dalla dai dalle in con su sul sulla tra fra c ci non come dopo prima quando se secondo durante".split(" "));
 /// Le frasi di una conversazione, per sapere chi parla in quella da cui viene un appunto.
 const sonnoFrasi = (t: string) => String(t).replace(/\s+/g, " ").split(/(?<=[.!?])\s+(?=[\p{Lu}«"(])/u);
+
+/// Le date scritte per esteso («martedì 25 novembre 2026»). A volte un riassunto sbaglia anno o giorno della settimana, e l'appunto lo copierebbe: il calendario è del codice.
+const SONNO_DATA = new RegExp(`(?<!\\p{L})(?:(domenica|luned[iì]|marted[iì]|mercoled[iì]|gioved[iì]|venerd[iì]|sabato) )?(\\d{1,2}) (${SONNO_MESI.map((m) => `${m.slice(0, 3)}(?:${m.slice(3)})?`).join("|")})(?!\\p{L})(?: (20\\d\\d))?`, "giu");
+const SONNO_VICINO = 60 * 86_400_000;   // entro due mesi dalla conversazione l'anno è il suo
+/// Ogni data scritta: l'anno giusto (se quel giorno cade vicino alla conversazione) e se il giorno della settimana torna.
+function sonnoDate(testo: string, c: { inizio: Date }): { scritta: string; anno: string | null; giusto: number | null; settimana: boolean }[] {
+  const qui = c.inizio.getTime(), a0 = c.inizio.getUTCFullYear();
+  return [...testo.matchAll(SONNO_DATA)].map((m) => {
+    const mese = SONNO_MESI.findIndex((x) => x.startsWith(m[3].toLowerCase().slice(0, 3))), g = Number(m[2]);
+    const vicina = [a0 - 1, a0, a0 + 1].map((a) => Date.UTC(a, mese, g, 12)).sort((x, y) => Math.abs(x - qui) - Math.abs(y - qui))[0], giusto = Math.abs(vicina - qui) < SONNO_VICINO ? new Date(vicina).getUTCFullYear() : null;
+    const giorno = new Date(Date.UTC(giusto ?? (m[4] ? Number(m[4]) : new Date(vicina).getUTCFullYear()), mese, g, 12)).getUTCDay();
+    return { scritta: m[0], anno: m[4] ?? null, giusto, settimana: !m[1] || sonnoNorma(m[1]) === SONNO_GIORNI[giorno] };
+  });
+}
+/// Il riassunto con l'anno corretto, prima che il modello lo legga.
+function sonnoAnno(testo: string, c: { inizio: Date }): string {
+  for (const d of sonnoDate(testo, c)) if (d.anno && d.giusto && Number(d.anno) !== d.giusto) testo = testo.replaceAll(d.scritta, d.scritta.replace(/20\d\d$/, String(d.giusto)));
+  return testo;
+}
 
 /// Un appunto passa solo se tutto quello che dice viene dalla conversazione. Torna i motivi per cui non passa (vuoto: va bene).
 function sonnoControlla(a: { testo: string; chi: string; parole: string }, c: SonnoConversazione): string[] {
@@ -552,8 +573,10 @@ function sonnoControlla(a: { testo: string; chi: string; parole: string }, c: So
     if (!parole.has(n) && !(k === 0 && [...parole].some((x) => x.length > 3 && sonnoRadice(x) === sonnoRadice(n)))) nomi.push(w);
   }
   if (nomi.length) no.push(`nomi non detti: ${nomi.join(", ")}`);
-  // 4) le parole piene: almeno tre su quattro vengono dalla conversazione
-  const cont = sonnoContenuto(testo, new Set([...sonnoRadici(c.testo), ...[...date].map(sonnoRadice)]));
+  // 3b) le date: l'anno della conversazione, e il giorno della settimana che torna col calendario
+  for (const d of sonnoDate(testo, c)) { if (d.anno && d.giusto && Number(d.anno) !== d.giusto) no.push(`anno che non torna: ${d.scritta}`); else if (!d.settimana) no.push(`giorno che non torna: ${d.scritta}`); }
+  // 4) le parole piene vengono dalla conversazione (i giorni della settimana li controlla il calendario, qui sopra)
+  const cont = sonnoContenuto(testo, new Set([...sonnoRadici(c.testo), ...[...date, ...SONNO_GIORNI].map(sonnoRadice)]));
   if (cont.quota < SONNO_CONTENUTO) no.push(`aggiunge: ${cont.manca.join(", ")}`);
   // 5) un «non» che compare o che sparisce cambia il senso
   if (SONNO_NO.test(testo) !== SONNO_NO.test(a.parole)) no.push(SONNO_NO.test(testo) ? "una negazione in più" : "una negazione in meno");
@@ -624,7 +647,7 @@ async function sonnoGiro(o: any): Promise<any> {
      where e.riservato is null and not coalesce(e.banale, false) and ${episodi ? tecaSql`e.id = any(${episodi}::bigint[])` : tecaSql`e.fine >= ${da.toISOString()} and e.fine < ${a.toISOString()}`}
        and not exists (select 1 from clone_notte_letti l where l.giro = ${giro} and l.episodio = e.id and l.impronta = clone_impronta_testo(e.riassunto))
      order by e.id limit ${max}`;
-  const C = righe.map((r) => ({ id: Number(r.id), inizio: new _DateVera(r.inizio), fine: new _DateVera(r.fine), testo: String(r.riassunto).replace(/\s+/g, " ").trim(), impronta: String(r.impronta), notte: new _DateVera(r.notte) }));
+  const C = righe.map((r) => ({ id: Number(r.id), inizio: new _DateVera(r.inizio), fine: new _DateVera(r.fine), testo: sonnoAnno(String(r.riassunto).replace(/\s+/g, " ").trim(), { inizio: new _DateVera(r.inizio) }), impronta: String(r.impronta), notte: new _DateVera(r.notte) }));
   const conti = { conversazioni: C.length, grezze: 0, chiamate: 0, senza_risposta: 0, validi: 0, scartati: 0, token_in: 0, token_out: 0, dollari: 0, fermato: null as string | null };
   const motivi: Record<string, number> = {}, richieste: any[] = [], dettagli: any[] = [], falliti: string[] = [];
   for (let k = 0; k < C.length && !conti.fermato; k += 4) await Promise.all(C.slice(k, k + 4).map(async (c) => {

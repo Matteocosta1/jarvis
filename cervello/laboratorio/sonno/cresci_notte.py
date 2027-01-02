@@ -1,5 +1,5 @@
 # la memoria cresciuta (crescita/cresci.py) più gli appunti della notte finti per le conversazioni finte. Uso: cresci_notte.py K seme | togli | taratura
-import sys, re, json, numpy as np
+import sys, os, re, json, numpy as np
 sys.path.insert(0,'/home/claude/lab/crescita'); sys.path.insert(0,'/home/claude/lab/sonno')
 import cresci as G
 import dati_sonno as S
@@ -30,7 +30,7 @@ def cresci(K,seme):
     w.execute("create temp table if not exists tmp_n(e bigint, riassunto text, fine timestamptz, t text, chi text, v vector) on commit drop")
     with w.copy("copy tmp_n from stdin") as cp:
         for x in righe: cp.write_row((x[0],x[1],x[2],x[3],x[4],G.vt(x[5])))
-    w.execute("insert into clone_notte(giro,episodio,impronta,quando,creata,testo,chi) select 'a mano',e,clone_impronta_testo(riassunto),fine,clone_notte_dopo(fine),t,chi from tmp_n where length(t) between 15 and 260 on conflict do nothing"); n=w.rowcount
+    w.execute("insert into clone_notte(giro,episodio,impronta,quando,creata,testo,chi) select %s,e,clone_impronta_testo(riassunto),fine,clone_notte_dopo(fine),t,chi from tmp_n where length(t) between 15 and 260 on conflict do nothing",(os.environ.get('GIRO') or 'a mano',)); n=w.rowcount
     w.execute("insert into clone_vettori(impronta,tipo,testo,vettore) select distinct on (clone_impronta_riga(t)) clone_impronta_riga(t),'CRESCITA_FINTO',t,v from tmp_n on conflict (impronta) do nothing"); G.W.commit()
     G.W.autocommit=True; w.execute("vacuum analyze clone_notte"); w.execute("vacuum analyze clone_vettori"); G.W.autocommit=False; return r,n
 if __name__=="__main__":
