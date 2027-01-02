@@ -1,40 +1,40 @@
-450.6348 G fascia 1 stato 2 t (61.666656494140625, 0.0) v (204.00036621112304, 0.0) fatto true
-450.6509 G fascia 1 stato 2 t (69.66665649414062, 0.0) v (463.999511719172, 0.0) fatto true
-450.6971 G fascia 1 stato 2 t (87.66665649414062, 0.0) v (456.63806486845704, 0.0) fatto true
-450.6972 F 46
-450.7626 G fascia 1 stato 2 t (90.0, 0.0) v (299.8043614897323, 0.0) fatto true
-450.7434 T su 92.0 500.0 arrivato 450.7635
-450.7635 M 12
-450.7637 G fascia 1 stato 3 t (90.0, 0.0) v (299.8043614897323, 0.0) fatto true
-450.7672 F 70
-450.7672 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-450.8553 F 71
-450.9116 F 56
-451.0173 F 106
-451.0895 F 72
-451.1563 F 67
-451.3177 E {"avvio":false,"caso":"swipe","giro":1,"manca":0.40000000000000002,"mini":0,"ok":true,"prova":"tabavvio","su":true}
-451.3244 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1010 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-451.4737 F 113
-451.5521 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-452.9222 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0001 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-453.7230 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-453.7838 F 47
-453.8355 F 52
-453.8959 F 60
-454.0694 F 84
-454.1673 F 82
-454.2186 F 51
-454.4439 F 105
-455.2326 E {"avvio":false,"caso":"voce","giro":1,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":true}
-455.2380 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1010 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-455.4507 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-455.5078 F 57
-456.8018 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0001 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-458.6021 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-459.0923 E {"avvio":false,"caso":"interrotta","giro":1,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":false}
-461.7232 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1001 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-461.8571 F 71
-461.9436 F 86
-462.1123 E {"avvio":true,"caso":"viva dopo","giro":1,"manca":0,"mini":38,"ok":true,"prova":"tabavvio","su":true}
-462.5179 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+523.5984 T giu 2.0 500.0 arrivato 523.6029
+523.6037 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+523.6516 G fascia 1 comincia? t (10.333328247070312, 0.0) translation (0.3333282470703125, 0.0) v (188.76904572689637, 0.0) lavoro false
+523.6680 G fascia 1 stato 1 t (10.333328247070312, 0.0) v (188.76904572689637, 0.0) fatto false
+523.6846 G fascia 1 stato 2 t (16.333328247070312, 0.0) v (214.46819242347397, 0.0) fatto false
+523.6847 G fascia 1 stato 2 t (16.333328247070312, 0.0) v (214.46819242347397, 0.0) fatto false
+523.7176 G fascia 1 stato 2 t (21.666656494140625, 0.0) v (205.56797703055122, 0.0) fatto false
+523.7348 G fascia 1 stato 2 t (22.333328247070312, 0.0) v (263.99981689477136, 0.0) fatto false
+523.7351 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+523.7895 G fascia 1 stato 2 t (39.0, 0.0) v (82.00025939948863, 0.0) fatto true
+523.7895 F 54
+523.7895 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+523.8030 G fascia 1 stato 2 t (44.0, 0.0) v (260.00006103498345, 0.0) fatto true
+523.8175 G fascia 1 stato 2 t (45.0, 0.0) v (251.9999999985921, 0.0) fatto true
+523.8859 G fascia 1 stato 2 t (56.33332824707031, 0.0) v (93.33331298836612, 0.0) fatto true
+523.8860 F 52
+523.9391 G fascia 1 stato 2 t (72.66665649414062, 0.0) v (230.33323669446185, 0.0) fatto true
+523.9518 G fascia 1 stato 2 t (78.0, 0.0) v (263.17192207790686, 0.0) fatto true
+523.9521 F 66
+523.9850 G fascia 1 stato 2 t (78.66665649414062, 0.0) v (276.3270893918838, 0.0) fatto true
+524.0019 G fascia 1 stato 2 t (84.0, 0.0) v (94.55674982639992, 0.0) fatto true
+524.0178 G fascia 1 stato 2 t (89.0, 0.0) v (316.0004882815374, 0.0) fatto true
+524.0342 G fascia 1 stato 2 t (90.0, 0.0) v (252.0000000002292, 0.0) fatto true
+524.0484 T su 92.0 500.0 arrivato 524.1346
+524.1347 M 15
+524.1352 G fascia 1 stato 3 t (90.0, 0.0) v (252.0000000002292, 0.0) fatto true
+524.1360 F 85
+524.1360 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+524.1838 F 48
+524.2339 F 50
+524.3072 F 57
+524.4701 E {"alta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"aperta":false,"bassa":[0,385,64,230],"chi":"bassa","dopo":0.12,"giro":0,"prova":"fasce","spenta":false,"su":false,"swipe":true}
+524.4838 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1010 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+524.6173 F 74
+524.6743 F 57
+524.6743 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+525.3338 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+525.4354 F 51
+525.4354 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+525.5672 F 49
