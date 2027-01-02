@@ -33,3 +33,30 @@
 377.3890 E {"adesso":1,"da":0,"dx":-60,"ok":true,"presi":[],"prova":"rullo-gira"}
 379.7687 E {"adesso":6,"da":7,"dx":60,"ok":true,"presi":[],"prova":"rullo-gira"}
 382.2085 E {"adesso":4,"da":2,"dx":-120,"ok":true,"presi":[],"prova":"rullo-gira"}
+384.5245 E {"adesso":3,"da":5,"dx":120,"ok":true,"presi":[],"prova":"rullo-gira"}
+386.9053 E {"adesso":4,"da":1,"ok":true,"presi":[],"prova":"rullo-colpo"}
+389.2475 E {"adesso":3,"da":6,"ok":true,"presi":[],"prova":"rullo-colpo"}
+391.6693 E {"adesso":0,"da":0,"ok":true,"prova":"rullo-capo"}
+394.1266 E {"adesso":7,"da":7,"ok":true,"prova":"rullo-capo"}
+395.7858 E {"d":2,"ok":true,"presi":["dock4"],"prova":"rullo-trema"}
+397.4474 E {"d":4,"ok":true,"presi":["dock4"],"prova":"rullo-trema"}
+399.1286 E {"d":5,"ok":true,"presi":["dock4"],"prova":"rullo-trema"}
+400.8879 E {"ok":true,"presi":[],"prova":"rullo-scende"}
+404.8068 E {"ok":true,"presi":[],"prova":"rullo-si-chiude"}
+406.4520 E {"ok":true,"presi":[],"prova":"rullo-chiuso"}
+406.4535 I finita rullo in 74.0 s, fotogrammi 4379
+406.4537 I prova sistemi
+409.6469 E {"davanti":"GitHub","ok":true,"prova":"sistemi","voce":"GitHub","x":170}
+412.3706 E {"davanti":"GitHub","ok":true,"prova":"sistemi","voce":"GitHub","x":266}
+415.0468 E {"davanti":"GitHub","ok":true,"prova":"sistemi","voce":"GitHub","x":366}
+417.7063 E {"davanti":"Supabase","ok":true,"prova":"sistemi","voce":"Supabase","x":170}
+420.3687 E {"davanti":"Supabase","ok":true,"prova":"sistemi","voce":"Supabase","x":266}
+423.0479 E {"davanti":"Supabase","ok":true,"prova":"sistemi","voce":"Supabase","x":366}
+425.7072 E {"davanti":"Archivio","ok":true,"prova":"sistemi","voce":"Archivio","x":170}
+428.3573 E {"davanti":"Archivio","ok":true,"prova":"sistemi","voce":"Archivio","x":266}
+431.0350 E {"davanti":"Archivio","ok":true,"prova":"sistemi","voce":"Archivio","x":366}
+433.6877 E {"davanti":"Costi","ok":true,"prova":"sistemi","voce":"Costi","x":170}
+436.3272 E {"davanti":"Costi","ok":true,"prova":"sistemi","voce":"Costi","x":266}
+438.9687 E {"davanti":"Costi","ok":true,"prova":"sistemi","voce":"Costi","x":366}
+441.9809 E {"davanti":"EDITH","ok":true,"prova":"sistemi","voce":"EDITH","x":170}
+444.7040 E {"davanti":"EDITH","ok":true,"prova":"sistemi","voce":"EDITH","x":266}
