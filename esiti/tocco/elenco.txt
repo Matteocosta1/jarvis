@@ -1,5 +1,5 @@
-total 5192
-drwxr-xr-x  14 runner  wheel     448 Jan  2 13:34 .
+total 5448
+drwxr-xr-x  14 runner  wheel     448 Jan  2 13:35 .
 drwxrwxrwt  21 root    wheel     672 Jan  2 13:25 ..
 -rw-r--r--   1 runner  wheel  189700 Jan  2 13:26 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  189818 Jan  2 13:26 foto-scimmia-1-0.jpg
@@ -12,4 +12,4 @@ drwxrwxrwt  21 root    wheel     672 Jan  2 13:25 ..
 -rw-r--r--   1 runner  wheel  214987 Jan  2 13:27 foto-sordo-1.jpg
 -rw-r--r--   1 runner  wheel      38 Jan  2 13:21 prove.txt
 -rw-r--r--   1 runner  wheel     610 Jan  2 13:26 robot.log
--rw-r--r--   1 runner  wheel  736690 Jan  2 13:34 spia.log
+-rw-r--r--   1 runner  wheel  884465 Jan  2 13:35 spia.log
