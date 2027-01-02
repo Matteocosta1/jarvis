@@ -1,40 +1,40 @@
-2280.2715 F 126
-2280.4005 F 117
-2280.4617 E {"arrivato":true,"chieste":0,"davanti":"Messaggi","detti":0,"dove":"142,383 109×26","fermo":72,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"messaggi","tasto":"RETE","tipo":9,"tolte":1}
-2280.5505 F 87
-2280.6672 F 117
-2280.8561 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (312.66666666666663, 396.0) dentro false foglio false stato 0
-2280.8563 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (312.66666666666663, 396.0) dentro false foglio false stato 0
-2280.8440 T giu 312.7 396.0 arrivato 2280.8579
-2280.9106 T su 312.7 396.0 arrivato 2280.9247
-2280.9248 M 0
-2280.9252 P tick
-2280.9506 F 50
-2281.2172 F 48
-2282.1334 F 199
-2282.1882 E {"arrivato":true,"chieste":0,"davanti":"Messaggi","detti":0,"dove":"257,383 109×26","fermo":49,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"messaggi","tasto":"ORBITE","tipo":9,"tolte":1}
-2282.2841 F 95
-2282.3672 F 48
-2282.5240 F 140
-2282.6006 F 48
-2282.6441 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66666666666666, 521.0) dentro false foglio false stato 0
-2282.6442 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66666666666666, 521.0) dentro false foglio false stato 0
-2282.6245 T giu 196.7 521.0 arrivato 2282.6456
-2282.6912 T su 196.7 521.0 arrivato 2282.7028
-2282.7028 M 0
-2282.7034 P tick
-2282.7057 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-2282.9043 F 199
-2282.9043 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2283.0197 F 82
-2283.0674 F 48
-2283.1529 F 52
-2283.2672 F 83
-2283.3507 F 67
-2283.4175 F 50
-2283.5506 F 50
-2283.6172 F 50
-2283.6839 F 67
-2283.8132 F 113
-2283.9301 F 96
-2283.9842 E {"arrivato":true,"chieste":1,"davanti":"-","detti":2,"dove":"16,497 361×48","fermo":198,"foglio":"","fuori":false,"nuove":23,"ok":true,"prova":"tocca","rumori":1,"sez":"messaggi","tasto":"Detti a JARVIS: «scrivi a Marco…»","tipo":9,"tolte":51}
+2347.4891 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 accMessaggi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+2347.6345 F 73
+2347.6839 F 50
+2347.8047 F 100
+2347.8843 F 80
+2347.9672 F 50
+2349.1339 F 49
+2349.6839 F 115
+2349.8505 F 46
+2349.9172 F 48
+2350.3006 F 99
+2350.4506 F 150
+2350.7432 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66666666666666, 666.3333333333333) dentro false foglio false stato 0
+2350.7434 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66666666666666, 666.3333333333333) dentro false foglio false stato 0
+2350.7206 T giu 196.7 666.3 arrivato 2350.7445
+2350.7872 T su 196.7 666.3 arrivato 2350.8014
+2350.8014 M 0
+2350.8022 P tick
+2350.9005 F 97
+2351.0340 F 117
+2351.9339 F 133
+2352.0378 F 104
+2352.1105 E {"arrivato":true,"chieste":0,"davanti":"Messaggi","detti":0,"dove":"16,647 361×38","fermo":116,"foglio":"","fuori":false,"nuove":29,"ok":true,"prova":"tocca","rumori":1,"sez":"messaggi","tasto":"J, John Appleseed, 888-555-5512","tipo":9,"tolte":36}
+2352.3839 F 132
+2352.3839 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2352.4507 F 49
+2352.5339 F 50
+2352.6172 F 55
+2352.6839 F 48
+2352.9516 F 147
+2352.9515 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 accMessaggi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2353.0340 F 49
+2353.1672 F 50
+2353.2172 F 50
+2353.2172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 accMessaggi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+2353.3673 F 74
+2353.4673 F 48
+2353.5470 F 80
+2353.6505 F 104
+2353.7340 F 48
