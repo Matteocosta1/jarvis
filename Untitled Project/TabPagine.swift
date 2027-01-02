@@ -959,6 +959,7 @@ private struct TabPagineVista: View {
                 .animation(.easeInOut(duration: 0.9), value: calore.caldo)       // 13.9 (18) · issue 22: si scalda con lo sfondo
             LuceOlografica()
                 .padding(EdgeInsets(top: 24, leading: 4, bottom: 3, trailing: 4))
+                .modifier(PezzoFermo())
             TimelineView(.animation(minimumInterval: nil, paused: nascosta || quieta)) { tl in   // 15.0 (5): nascosta, ferma
                 let ora: Date = quieta ? .distantFuture : tl.date                                // quieta: tutto arrivato
                 let t = ora.timeIntervalSince(p.nataDa)
@@ -971,8 +972,10 @@ private struct TabPagineVista: View {
                 .padding(-CorniceFilo.sporge)
             }
             .allowsHitTesting(false)
+            .modifier(PezzoFermo())
             VStack(spacing: 0) {
                 rigaStato
+                    .modifier(PezzoFermo())
                 if !piccola {
                     LibroPagine(p: p, voci: voci, icone: icone, apri: apri, chiudi: chiudi,
                                 trascinaTab: { dx in trascinaDaCarte(dx) }, lasciaTab: { dx, vx in lasciaDaCarte(dx, vx) })
@@ -980,9 +983,9 @@ private struct TabPagineVista: View {
                         .padding(.horizontal, -4)
                         .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("tabPagine")) } action: { rettLibro = $0 }
                         .modifier(TremolioLibro(p: tremolio))
-                        .modifier(CarteDaSole(avvio: p.avvio != nil))
                 }
                 piede
+                    .modifier(PezzoFermo())
             }
             .padding(EdgeInsets(top: 24, leading: 10, bottom: 6, trailing: 8))
         }
@@ -1312,12 +1315,10 @@ private struct TremolioAvvio: ViewModifier {
 }
 
 /// 2 gen 2027 (fluidità), solo da iOS 26 in su: all'avvio la tab non prende il dito (`allowsHitTesting(false)`), e lì SwiftUI, a ogni passo delle carte, ridisegnava
-/// anche tutti i suoi pezzi fermi: l'ora, i tasti, la cornice, undici a fotogramma (sull'iPhone virtuale 13 fotogrammi al secondo invece di 60). Con le carte in un
-/// gruppo loro si rifanno solo loro. Su iOS 18 non succede: resta com'è.
-private struct CarteDaSole: ViewModifier {
-    let avvio: Bool
+/// anche i pezzi che stanno fermi: l'ora, i tasti, la luce, la cornice, undici a fotogramma. Ognuno in un gruppo suo resta disegnato. Su iOS 18 non succede: niente gruppo.
+private struct PezzoFermo: ViewModifier {
     @ViewBuilder func body(content: Content) -> some View {
-        if avvio, #available(iOS 26.0, *) { content.geometryGroup() } else { content }
+        if #available(iOS 26.0, *) { content.geometryGroup() } else { content }
     }
 }
 
