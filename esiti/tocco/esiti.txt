@@ -1,7 +1,0 @@
-1931.0138 V voci chieste
-1936.8283 I fluidogrande, lancio 1
-1991.8320 V voci chieste
-1994.9466 I fluidogrande, lancio 2
-2063.0560 E {"cambia":true,"dove":"telefono","ok":true,"prova":"vista-grande","quale":"icone","scarto":0.36666666666678793,"schermo":[440,956],"scritta":[168.5,540.16666666666663,103,14.333333333333371],"tasto":[358,525.70000000000005,44,44]}
-2070.5683 E {"cambia":true,"dove":"telefono","ok":false,"prova":"vista-grande","quale":"cerchi","scarto":42.366666666666788,"schermo":[440,956],"scritta":[168.5,540.16666666666663,103,14.333333333333371],"tasto":[358,567.70000000000005,44,44]}
-2072.2765 I fine
