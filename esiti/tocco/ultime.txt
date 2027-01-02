@@ -1,40 +1,40 @@
-854.4384 F 51
-854.5107 F 72
-854.5106 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 accMessaggi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-854.6033 F 93
-854.7672 F 164
-857.0172 F 65
-857.1672 F 115
-857.2426 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66665649414062, 385.0) dentro false foglio false stato 0
-857.2427 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 385.0) dentro false foglio false stato 0
-857.2174 T giu 196.7 385.0 arrivato 857.2437
-857.2841 T su 196.7 385.0 arrivato 857.3014
-857.3016 M 0
-857.3031 P tick
-857.3506 F 67
-858.3219 F 55
-858.4006 F 74
-858.4227 E {"arrivato":true,"chieste":0,"davanti":"Messaggi","detti":0,"dove":"16,366 361×38","fermo":66,"foglio":"","fuori":false,"nuove":27,"ok":true,"prova":"tocca","rumori":1,"sez":"messaggi","tasto":"A, Anna Haro, 555-522-8243","tipo":9,"tolte":36}
-858.6561 F 89
-858.6560 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-859.2406 F 156
-859.2406 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 accMessaggi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-859.3123 F 72
-859.4671 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 accMessaggi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-859.5295 F 62
-859.7101 F 74
-859.8338 F 82
-859.9623 F 128
-861.9374 F 58
-862.2680 F 83
-862.3523 F 84
-862.5095 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66665649414062, 455.3333282470703) dentro false foglio false stato 0
-862.5096 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 455.3333282470703) dentro false foglio false stato 0
-862.4888 T giu 196.7 455.3 arrivato 862.5118
-862.5555 T su 196.7 455.3 arrivato 862.5680
-862.5680 M 0
-862.5686 P tick
-862.6615 F 92
-863.6005 F 67
-863.6839 F 83
-863.7453 E {"arrivato":true,"chieste":0,"davanti":"Messaggi","detti":0,"dove":"16,436 361×38","fermo":92,"foglio":"","fuori":false,"nuove":29,"ok":true,"prova":"tocca","rumori":1,"sez":"messaggi","tasto":"D, Daniel Higgins, 555-478-7672","tipo":9,"tolte":36}
+933.9918 F 56
+934.0673 F 76
+934.1559 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (197.0, 151.66665649414062) dentro false foglio false stato 0
+934.1560 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (197.0, 151.66665649414062) dentro false foglio false stato 0
+934.1452 T giu 197.0 151.7 arrivato 934.1583
+934.2118 T su 197.0 151.7 arrivato 934.2345
+934.2345 M 0
+934.2356 P tick
+935.3172 F 71
+935.3430 E {"arrivato":true,"chieste":0,"davanti":"Telefono","detti":0,"dove":"142,138 109×26","fermo":33,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"telefono","tasto":"STARKPHONE","tipo":9,"tolte":1}
+935.4672 F 89
+935.5229 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (312.6666564941406, 151.66665649414062) dentro false foglio false stato 0
+935.5231 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (312.6666564941406, 151.66665649414062) dentro false foglio false stato 0
+935.5052 T giu 312.7 151.7 arrivato 935.5242
+935.5719 T su 312.7 151.7 arrivato 935.5851
+935.5852 M 0
+935.5870 P tick
+936.6039 F 53
+936.6838 F 76
+936.7151 E {"arrivato":true,"chieste":0,"davanti":"Telefono","detti":0,"dove":"257,138 109×26","fermo":33,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"telefono","tasto":"SATELLITI","tipo":9,"tolte":1}
+936.7672 F 48
+936.8338 F 67
+936.9214 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (74.33332824707031, 205.3333282470703) dentro false foglio false stato 0
+936.9216 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (74.33332824707031, 205.3333282470703) dentro false foglio false stato 0
+936.9067 T giu 74.3 205.3 arrivato 936.9229
+936.9734 T su 74.3 205.3 arrivato 936.9855
+936.9856 M 0
+936.9866 P tick
+938.0227 F 53
+938.1005 F 78
+938.1283 E {"arrivato":true,"chieste":0,"davanti":"Telefono","detti":0,"dove":"16,190 116×29","fermo":32,"foglio":"","fuori":false,"nuove":0,"ok":true,"prova":"tocca","rumori":1,"sez":"telefono","tasto":"TASTIERA","tipo":9,"tolte":0}
+938.1869 F 52
+938.2672 F 80
+938.3369 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (197.0, 205.3333282470703) dentro false foglio false stato 0
+938.3370 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (197.0, 205.3333282470703) dentro false foglio false stato 0
+938.3313 T giu 197.0 205.3 arrivato 938.3377
+938.3979 T su 197.0 205.3 arrivato 938.4179
+938.4179 M 0
+938.4184 P tick
+938.4849 F 66
