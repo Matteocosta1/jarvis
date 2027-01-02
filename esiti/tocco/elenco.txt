@@ -1,5 +1,5 @@
-total 13216
-drwxr-xr-x  29 runner  wheel     928 Jan  2 13:27 .
+total 20040
+drwxr-xr-x  42 runner  wheel    1344 Jan  2 13:28 .
 drwxrwxrwt  21 root    wheel     672 Jan  2 13:24 ..
 -rw-r--r--   1 runner  wheel    2027 Jan  2 13:25 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel  189675 Jan  2 13:25 foto-inizio.jpg
@@ -23,8 +23,21 @@ drwxrwxrwt  21 root    wheel     672 Jan  2 13:24 ..
 -rw-r--r--   1 runner  wheel  322815 Jan  2 13:26 foto-tocca-impostazioni-33.jpg
 -rw-r--r--   1 runner  wheel  322829 Jan  2 13:26 foto-tocca-impostazioni-34.jpg
 -rw-r--r--   1 runner  wheel  321959 Jan  2 13:27 foto-tocca-impostazioni-35.jpg
+-rw-r--r--   1 runner  wheel  321947 Jan  2 13:27 foto-tocca-impostazioni-36.jpg
+-rw-r--r--   1 runner  wheel  321910 Jan  2 13:27 foto-tocca-impostazioni-37.jpg
+-rw-r--r--   1 runner  wheel  321059 Jan  2 13:27 foto-tocca-impostazioni-38.jpg
+-rw-r--r--   1 runner  wheel  321063 Jan  2 13:27 foto-tocca-impostazioni-41.jpg
+-rw-r--r--   1 runner  wheel  321050 Jan  2 13:27 foto-tocca-impostazioni-42.jpg
+-rw-r--r--   1 runner  wheel  321172 Jan  2 13:27 foto-tocca-impostazioni-44.jpg
 -rw-r--r--   1 runner  wheel  277089 Jan  2 13:25 foto-tocca-impostazioni-9.jpg
 -rw-r--r--   1 runner  wheel  277110 Jan  2 13:25 foto-tocca-impostazioni.jpg
+-rw-r--r--   1 runner  wheel  191614 Jan  2 13:27 foto-tocca-meteo.jpg
+-rw-r--r--   1 runner  wheel  199560 Jan  2 13:27 foto-tocca-spesa-1.jpg
+-rw-r--r--   1 runner  wheel  200464 Jan  2 13:27 foto-tocca-spesa-2.jpg
+-rw-r--r--   1 runner  wheel  222943 Jan  2 13:27 foto-tocca-spesa-5.jpg
+-rw-r--r--   1 runner  wheel  235808 Jan  2 13:28 foto-tocca-spesa-6.jpg
+-rw-r--r--   1 runner  wheel  221344 Jan  2 13:28 foto-tocca-spesa-7.jpg
+-rw-r--r--   1 runner  wheel  204493 Jan  2 13:27 foto-tocca-spesa.jpg
 -rw-r--r--   1 runner  wheel      32 Jan  2 13:20 prove.txt
 -rw-r--r--   1 runner  wheel     610 Jan  2 13:25 robot.log
--rw-r--r--   1 runner  wheel  119730 Jan  2 13:27 spia.log
+-rw-r--r--   1 runner  wheel  156173 Jan  2 13:28 spia.log

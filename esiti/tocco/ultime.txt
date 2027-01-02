@@ -1,40 +1,40 @@
-439.8795 F 62
-439.9839 F 104
-440.0325 E {"arrivato":true,"chieste":0,"davanti":"Impostazioni","detti":0,"dove":"11,206 370×44","fermo":31,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"impostazioni","tasto":"Interruzione a voce","tipo":40,"tolte":0}
-440.3005 F 79
-440.3703 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.3333282470703, 272.3333282470703) dentro false foglio false stato 0
-440.3704 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.3333282470703, 272.3333282470703) dentro false foglio false stato 0
-440.3541 T giu 196.3 272.3 arrivato 440.3710
-440.4208 T su 196.3 272.3 arrivato 440.4348
-440.4348 M 0
-441.4772 F 60
-441.5672 F 89
-441.6470 E {"arrivato":true,"chieste":0,"davanti":"Impostazioni","detti":0,"dove":"11,250 370×44","fermo":31,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"impostazioni","tasto":"Richiamo «Jarvis» senza toccare","tipo":40,"tolte":0}
-442.0005 F 93
-442.0701 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.3333282470703, 326.3333282470703) dentro false foglio false stato 0
-442.0702 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.3333282470703, 326.3333282470703) dentro false foglio false stato 0
-442.0561 T giu 196.3 326.3 arrivato 442.0711
-442.1227 T su 196.3 326.3 arrivato 442.1343
-442.1343 M 0
-443.2327 F 94
-443.2911 E {"arrivato":true,"chieste":0,"davanti":"Impostazioni","detti":0,"dove":"11,294 370×64","fermo":32,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"impostazioni","tasto":"","tipo":75,"tolte":0}
-443.5505 F 50
-443.6506 F 100
-443.7212 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.3333282470703, 326.3333282470703) dentro false foglio false stato 0
-443.7212 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.3333282470703, 326.3333282470703) dentro false foglio false stato 0
-443.7129 T giu 196.3 326.3 arrivato 443.7223
-443.7796 T su 196.3 326.3 arrivato 443.7844
-443.7844 M 0
-444.8202 F 53
-444.9339 F 113
-444.9756 E {"arrivato":true,"chieste":0,"davanti":"Impostazioni","detti":0,"dove":"11,294 370×64","fermo":31,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"impostazioni","tasto":"Risponde a qualsiasi frase (non solo «Jarvis»)","tipo":40,"tolte":0}
-445.2230 F 55
-445.3172 F 94
-445.3873 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (338.3333282470703, 326.3333282470703) dentro false foglio false stato 0
-445.3873 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (338.3333282470703, 326.3333282470703) dentro false foglio false stato 0
-445.3742 T giu 338.3 326.3 arrivato 445.3887
-445.4408 T su 338.3 326.3 arrivato 445.4512
-445.4512 M 0
-446.5172 F 83
-446.6339 F 117
-446.6886 E {"arrivato":true,"chieste":0,"davanti":"Impostazioni","detti":0,"dove":"312,311 51×31","fermo":32,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"impostazioni","tasto":"","tipo":40,"tolte":0}
+510.2266 F 89
+510.3566 F 68
+510.5969 F 73
+510.7036 F 51
+510.9341 F 182
+511.1674 F 165
+511.4421 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.3333282470703, 584.6666564941406) dentro false foglio false stato 0
+511.4422 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.3333282470703, 584.6666564941406) dentro false foglio false stato 0
+511.4255 T giu 196.3 584.7 arrivato 511.4454
+511.4922 T su 196.3 584.7 arrivato 511.5012
+511.5012 M 0
+512.0839 F 48
+512.5406 F 72
+512.6838 F 143
+512.8368 E {"arrivato":true,"chieste":0,"davanti":"Spesa","detti":0,"dove":"11,566 370×35","fermo":48,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"spesa","tasto":"","tipo":75,"tolte":0}
+513.3314 F 63
+513.5007 F 132
+513.8303 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.3333282470703, 624.3333282470703) dentro false foglio false stato 0
+513.8306 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.3333282470703, 624.3333282470703) dentro false foglio false stato 0
+513.7959 T giu 196.3 624.3 arrivato 513.8313
+513.8349 F 49
+513.8626 T su 196.3 624.3 arrivato 513.8843
+513.8843 M 0
+514.0017 F 116
+514.4006 F 129
+514.9673 F 98
+515.1051 F 121
+515.2051 E {"arrivato":true,"chieste":1,"davanti":"Spesa","detti":0,"dove":"11,602 370×44","fermo":128,"foglio":"","fuori":false,"nuove":23,"ok":true,"prova":"tocca","rumori":1,"sez":"spesa","tasto":"","tipo":75,"tolte":25}
+515.4881 F 137
+515.4881 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+515.9493 F 64
+515.9493 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n1 accSpesa navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+516.0601 F 111
+516.2928 F 136
+516.3672 F 74
+516.3672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n1 accSpesa navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+516.4456 F 56
+516.5506 F 81
+516.7786 F 157
+516.8958 F 117
