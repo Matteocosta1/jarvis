@@ -1,1 +1,9 @@
 1229.1036 V voci arrivate in 665364 ms
+1282.0863 C i fili in comune (bassa) tacciono da 8 s
+1293.7005 F 50
+1294.1506 C i fili in comune (bassa) tacciono da 8 s
+1304.0672 C i fili in comune (bassa) tacciono da 8 s
+1321.4195 C i fili in comune (bassa) tacciono da 8 s
+1326.8517 F 51
+1329.8222 F 53
+1401.9172 F 50
