@@ -273,3 +273,26 @@
 1352.2541 E {"arrivato":true,"chieste":0,"davanti":"Bea","detti":0,"dove":"11,465 370×44","fermo":36,"foglio":"_UIContextMenuActionsOnlyViewContr","fuori":false,"nuove":28,"ok":true,"prova":"tocca","rumori":0,"sez":"bea","tasto":"Cosa, Le piace","tipo":9,"tolte":185}
 1357.6295 E {"arrivato":true,"chieste":0,"davanti":"Bea","detti":0,"dove":"11,509 370×44","fermo":31,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"bea","tasto":"","tipo":75,"tolte":0}
 1358.3421 E {"ok":true,"prova":"tocca-finita","schermate":4,"sez":"bea","tasti":44}
+1368.9229 E {"chieste":"serate serata","davanti":"Serata","ok":true,"prova":"tocca-sezione","reparto":"serata"}
+1371.4225 E {"arrivato":true,"chieste":0,"davanti":"Serata","detti":0,"dove":"16,119 85×44","fermo":47,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"serata","tasto":"Notte Uno, 26 dic 26","tipo":9,"tolte":1}
+1373.3519 E {"arrivato":true,"chieste":1,"davanti":"Serata","detti":0,"dove":"109,119 84×44","fermo":131,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"serata","tasto":"Notte Due, 19 dic 26","tipo":9,"tolte":1}
+1375.2269 E {"arrivato":true,"chieste":1,"davanti":"Serata","detti":0,"dove":"202,119 80×44","fermo":68,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"serata","tasto":"Notte Tre, 12 dic 26","tipo":9,"tolte":1}
+1377.0377 E {"arrivato":true,"chieste":1,"davanti":"Serata","detti":0,"dove":"290,119 107×44","fermo":114,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"serata","tasto":"Notte Quattro, 5 dic 26","tipo":9,"tolte":1}
+1378.8511 E {"arrivato":true,"chieste":0,"davanti":"Serata","detti":0,"dove":"30,721 107×26","fermo":49,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"serata","tasto":"FLUSSO","tipo":9,"tolte":0}
+1381.0140 E {"arrivato":true,"chieste":0,"davanti":"Serata","detti":0,"dove":"143,721 107×26","fermo":62,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"serata","tasto":"TORRI","tipo":9,"tolte":1}
+1382.7899 E {"arrivato":true,"chieste":0,"davanti":"Serata","detti":0,"dove":"256,721 107×26","fermo":65,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"serata","tasto":"REATTORE","tipo":9,"tolte":1}
+1385.4350 E {"arrivato":true,"chieste":0,"davanti":"Serata","detti":0,"dove":"30,257 107×26","fermo":89,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"serata","tasto":"FLUSSO","tipo":9,"tolte":1}
+1387.1851 E {"arrivato":true,"chieste":0,"davanti":"Serata","detti":0,"dove":"143,257 107×26","fermo":127,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"serata","tasto":"TORRI","tipo":9,"tolte":1}
+1389.3785 E {"arrivato":true,"chieste":0,"davanti":"Serata","detti":0,"dove":"256,257 107×26","fermo":103,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"serata","tasto":"REATTORE","tipo":9,"tolte":1}
+1392.1069 E {"arrivato":true,"chieste":1,"davanti":"-","detti":2,"dove":"16,724 361×48","fermo":306,"foglio":"","fuori":false,"nuove":53,"ok":true,"prova":"tocca","rumori":1,"sez":"serata","tasto":"Analisi di JARVIS","tipo":9,"tolte":85}
+1400.0292 E {"ok":true,"prova":"tocca-finita","schermate":3,"sez":"serata","tasti":11}
+1412.1155 E {"chieste":"","davanti":"Musica","ok":true,"prova":"tocca-sezione","reparto":"musica"}
+1412.2975 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"musica","tasti":0}
+1422.8176 E {"chieste":"","davanti":"Foto","ok":true,"prova":"tocca-sezione","reparto":"foto"}
+1423.0296 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"foto","tasti":0}
+1427.1175 I finita tocca-2 in 533.9 s, fotogrammi 44828
+1427.1177 I prova tocca-3
+1434.6517 E {"chieste":"","davanti":"Workshop","ok":true,"prova":"tocca-sezione","reparto":"app"}
+1437.5705 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"26,383 109×26","fermo":115,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"app","tasto":"ORBITA","tipo":9,"tolte":0}
+1440.1726 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"142,383 109×26","fermo":118,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"FUCINA","tipo":9,"tolte":1}
+1442.2692 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"257,383 109×26","fermo":102,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"ESPLOSO","tipo":9,"tolte":1}

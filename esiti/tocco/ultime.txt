@@ -1,40 +1,40 @@
-1357.5672 F 92
-1357.6295 E {"arrivato":true,"chieste":0,"davanti":"Bea","detti":0,"dove":"11,509 370×44","fermo":31,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"bea","tasto":"","tipo":75,"tolte":0}
-1357.8917 F 57
-1358.3421 E {"ok":true,"prova":"tocca-finita","schermate":4,"sez":"bea","tasti":44}
-1358.5882 F 103
-1358.5882 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1359.0993 F 97
-1359.0993 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBea n1 accBea navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1359.2223 F 123
-1359.4338 F 182
-1359.4672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBea n1 accBea navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-1359.5755 F 108
-1359.7228 F 147
-1359.8505 F 128
-1359.9623 F 112
-1360.0527 F 67
-1360.1507 F 55
-1360.2804 F 51
-1360.3673 F 65
-1360.4372 F 52
-1360.5617 F 58
-1361.1416 F 48
-1361.3241 F 66
-1361.6006 F 46
-1361.6729 F 54
-1362.0506 F 315
-1362.0505 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1362.7009 F 50
-1363.4561 F 288
-1363.4560 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSerata n1 accSerata navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1363.5349 F 79
-1363.6339 F 65
-1363.9638 F 277
-1364.0105 F 47
-1364.0104 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSerata n1 accSerata navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
-1364.1749 F 107
-1364.3579 F 183
-1364.5839 F 226
-1364.6442 F 60
-1364.6969 F 53
+1438.6713 T su 197.0 396.0 arrivato 1438.6981
+1438.6982 M 0
+1438.6988 P tick
+1438.7177 F 50
+1438.8063 F 89
+1438.9522 F 118
+1439.0338 F 47
+1439.1299 F 96
+1439.2196 F 69
+1439.3580 F 74
+1439.4782 F 93
+1439.5928 F 85
+1439.7579 F 57
+1439.8419 F 84
+1440.0340 F 192
+1440.1726 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"142,383 109×26","fermo":118,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"FUCINA","tipo":9,"tolte":1}
+1440.2585 F 84
+1440.3724 F 70
+1440.5840 F 212
+1440.7146 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (312.6666564941406, 396.0) dentro false foglio false stato 0
+1440.7149 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (312.6666564941406, 396.0) dentro false foglio false stato 0
+1440.6751 T giu 312.7 396.0 arrivato 1440.7175
+1440.7198 F 64
+1440.7417 T su 312.7 396.0 arrivato 1440.7516
+1440.7517 M 0
+1440.7529 P tick
+1440.8672 F 48
+1440.9716 F 66
+1441.1005 F 81
+1441.1508 F 50
+1441.2536 F 103
+1441.3212 F 68
+1441.3672 F 46
+1441.4525 F 55
+1441.5347 F 68
+1441.5846 F 50
+1441.7281 F 126
+1441.8304 F 102
+1442.1505 F 240
+1442.2692 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"257,383 109×26","fermo":102,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"ESPLOSO","tipo":9,"tolte":1}
