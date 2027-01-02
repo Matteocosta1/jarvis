@@ -94,7 +94,7 @@ extension RegistaTocco {
             presi = []
             await tocco(p)
             await dormi(0.5)
-            esito("sistemi-" + n, ["ok": g.sistemi() != chiude && g.pila.voceDavanti == nil && presi.isEmpty, "aperto": g.sistemi(), "presi": presi])
+            esito("sistemi-" + n, ["ok": g.sistemi() != chiude && g.pila.voceDavanti == nil && presi.isEmpty, "aperto": g.sistemi(), "presi": presi, "davanti": g.pila.voceDavanti?.sezione.nome ?? "-"])
         }
         g.chiudiSezioni()
         await dormi(0.6)
