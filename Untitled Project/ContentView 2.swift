@@ -1283,6 +1283,7 @@ struct ContentView: View {
         VStack(spacing: 0) {
             corona(reattoreFuori: telefono)
                 .padding(.top, 26)        // il reattore più verso il centro dello schermo
+                .zIndex(telefono ? 0 : 1)  // iPad: il tasto della vista sta all'altezza delle scritte, sopra di loro (sull'iPhone vola col reattore)
             testiHUD
                 .modifier(ScritteSottoCerchi(palco: palco, soloSuggerimento: false))         // MARK XVI: coi cerchi scendono, sotto c'è INTELLIGENCE
                 .contentShape(Rectangle())
@@ -1357,7 +1358,7 @@ struct ContentView: View {
                     .accessibilityLabel("Parla con Jarvis")
                     .modifier(VeloRuota(ruota: ruota))
                 ologramma
-                scenaPalco(piccolo: false, vista: vista)
+                scenaPalco(piccolo: false, tasto: false)
             }
             // MARK XVI: le icone le disegna il palco, tutte insieme (prima 27 tasti ricalcolati a ogni fotogramma). Qui restano per VoiceOver e
             // per le mani di JARVIS: un tasto vero per ogni sezione, al suo posto
@@ -1381,16 +1382,23 @@ struct ContentView: View {
         .contentShape(Rectangle())
         .highPriorityGesture(gestoCorona)                                          // MARK XI: la tendina (le icone, i cerchi e la ruota sono del palco)
         .frame(maxWidth: .infinity).frame(height: altezza, alignment: .top)       // sotto resta lo spazio per la chat
+        // 2 gen 2027: il tasto della vista sta più in basso del quadrato della corona, e fuori da lì il clic non gli arrivava (sul Mac e sull'iPad)
+        .overlay(alignment: .top) {
+            if !reattoreFuori { tastoVista(piccolo: false, vista).frame(height: ContentView.latoCorona) }
+        }
     }
 
     /// MARK XVI: quello che sta attorno al reattore e sopra di lui: le icone di vetro, i cinque cerchi, il tasto VISTA. `piccolo`: si scrive,
     /// le icone volano via col reattore, rimpicciolendo con lui.
-    @ViewBuilder private func scenaPalco(piccolo: Bool, vista: (riga: CGFloat, scende: CGFloat) = ContentView.rigaVista) -> some View {
+    @ViewBuilder private func scenaPalco(piccolo: Bool, tasto: Bool = true) -> some View {
         VistaAnello(palco: palco)
             .scaleEffect(piccolo ? ContentView.latoMini / ContentView.latoReattore : 1)
             .opacity(piccolo ? 0 : 1)
         VistaCerchi(palco: palco)
-        TastoVista(palco: palco, nascosto: piccolo || !jarvis.parziale.isEmpty || jarvis.avviso != nil, riga: vista.riga, scende: vista.scende)
+        if tasto { tastoVista(piccolo: piccolo, ContentView.rigaVista) }
+    }
+    private func tastoVista(piccolo: Bool, _ posto: (riga: CGFloat, scende: CGFloat)) -> some View {
+        TastoVista(palco: palco, nascosto: piccolo || !jarvis.parziale.isEmpty || jarvis.avviso != nil, riga: posto.riga, scende: posto.scende)
     }
 
     /// Il reattore toccato: parla (o, piccolo, chiude la tastiera e basta). Se il dito era del palco (un cerchio sopra il reattore, un
