@@ -1,0 +1,4 @@
+total 8
+drwxr-xr-x   3 runner  wheel   96 Jan  2 13:52 .
+drwxrwxrwt  21 root    wheel  672 Jan  2 13:56 ..
+-rw-r--r--   1 runner  wheel   55 Jan  2 13:52 prove.txt
