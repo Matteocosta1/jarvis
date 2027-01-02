@@ -1,40 +1,40 @@
-2002.2672 F 50
-2002.4174 F 83
-2002.4672 F 50
-2002.5839 F 67
-2002.7610 F 59
-2002.8339 F 49
-2003.1037 F 253
-2003.1037 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n1 accSpesa navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2003.2005 F 97
-2003.3172 F 83
-2003.6931 F 376
-2003.6932 B 304 AttributeGraph`_ZN2AG5Graph19compare_edge_valuesENS_9InputEdgeEPKNS_13AttributeTypeEPKvS6_ < AttributeGraph`_ZN2AG5Graph19compare_edge_valuesENS_9InputEdgeEPKNS_13AttributeTypeEPKvS6_ < AttributeGraph`AGGraphSetOutputValue < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA4RuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_ < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG8Subgraph6updateEj < SwiftUICore`$s7SwiftUI9GraphHostC17flushTransactionsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14_renderForTest8intervalySd_tFyAA9GraphHostCXEfU_ < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlFqd__AA0cD0CXEfU_TA < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE07_updatecD04bodyqd__Sgqd__AA0cD0CXE_tlF < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlF < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_ < UIKitCore`__swift_closure_destructor.95 < UIKitCore`__swift_closure_destructor.5 < UIKitCore`__swift_closure_destructor < SwiftUICore`$s7SwiftUI11UpdateGroupC19dispatchImmediately6reason_xAA16CustomEventTraceV06ActionI4TypeO6ReasonOSg_xyXEtlF < SwiftUICore`$s7SwiftUI19ViewGraphHostUpdateV19dispatchImmediatelyyxxyXElFZ < UIKitCore`__swift_closure_destructor < UIKitCore`__swift_closure_destructor.182 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < dyld`dyld-internal < 0x104ca5e80
-2003.7505 F 57
-2003.7505 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n1 accSpesa navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-2004.0172 F 48
-2004.1005 F 61
-2004.1672 F 47
-2004.5005 F 65
-2005.1339 F 48
-2005.1839 F 50
-2005.3673 F 81
-2005.5005 F 48
-2005.6845 F 117
-2005.8006 F 116
-2005.8891 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.33333333333331, 792.6666666666666) dentro false foglio false stato 0
-2005.8894 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.33333333333331, 792.6666666666666) dentro false foglio false stato 0
-2005.8697 T giu 196.3 792.7 arrivato 2005.8904
-2005.9363 T su 196.3 792.7 arrivato 2005.9515
-2005.9516 M 0
-2005.9550 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-2006.1035 F 149
-2006.1035 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2006.1518 F 48
-2006.2505 F 99
-2006.3006 F 50
-2006.5005 F 49
-2006.7839 F 117
-2006.9869 F 120
-2007.0621 F 75
-2007.1037 E {"arrivato":true,"chieste":1,"davanti":"-","detti":2,"dove":"11,746 370×52","fermo":148,"foglio":"","fuori":false,"nuove":18,"ok":true,"prova":"tocca","rumori":0,"sez":"spesa","tasto":"Me la legga JARVIS","tipo":9,"tolte":57}
+2119.1505 F 65
+2119.2513 F 48
+2119.3340 F 83
+2119.4340 F 70
+2119.6172 F 165
+2120.7339 F 46
+2121.0672 F 62
+2121.1692 F 52
+2121.5174 F 50
+2122.0005 F 167
+2122.1672 F 148
+2122.3826 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (319.0, 510.66666666666663) dentro false foglio false stato 0
+2122.3832 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (319.0, 510.66666666666663) dentro false foglio false stato 0
+2122.3675 T giu 319.0 510.7 arrivato 2122.3851
+2122.3990 F 48
+2122.4342 T su 319.0 510.7 arrivato 2122.4518
+2122.4519 M 0
+2122.4552 P tick
+2122.5339 F 78
+2122.6673 F 115
+2122.7340 F 50
+2122.8008 F 49
+2122.8854 F 60
+2123.1839 F 50
+2123.6352 F 135
+2123.8005 F 150
+2123.8840 E {"arrivato":true,"chieste":1,"davanti":"Email","detti":0,"dove":"260,496 116×28","fermo":115,"foglio":"","fuori":false,"nuove":79,"ok":true,"prova":"tocca","rumori":1,"sez":"email","tasto":"ARCHIVIO","tipo":9,"tolte":86}
+2124.1349 F 100
+2124.1348 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2124.2506 F 48
+2124.3339 F 62
+2124.7041 F 116
+2124.7041 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 accEmail navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2124.8517 F 148
+2124.9922 F 57
+2125.0137 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 accEmail navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+2125.1339 F 67
+2125.2507 F 82
+2125.3612 F 77
+2125.4505 F 89
