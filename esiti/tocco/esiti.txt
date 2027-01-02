@@ -370,3 +370,30 @@
 1774.6880 E {"arrivato":true,"chieste":0,"davanti":"GitHub","detti":0,"dove":"257,383 109×26","fermo":64,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"github","tasto":"PULSAR","tipo":9,"tolte":1}
 1777.6929 E {"arrivato":true,"chieste":1,"davanti":"-","detti":2,"dove":"16,435 175×48","fermo":634,"foglio":"","fuori":false,"nuove":56,"ok":true,"prova":"tocca","rumori":1,"sez":"github","tasto":"A che punto siamo?","tipo":9,"tolte":53}
 1787.5721 E {"arrivato":true,"chieste":1,"davanti":"-","detti":2,"dove":"202,435 175×48","fermo":116,"foglio":"","fuori":false,"nuove":57,"ok":true,"prova":"tocca","rumori":1,"sez":"github","tasto":"Qualcosa di rotto?","tipo":9,"tolte":52}
+1798.1049 E {"arrivato":true,"chieste":1,"davanti":"GitHub","detti":0,"dove":"15,498 362×75","fermo":648,"foglio":"","fuori":false,"nuove":84,"ok":true,"prova":"tocca","rumori":1,"sez":"github","tasto":"prova-uno, 1 ore fa, Un commit di prova, Swift","tipo":9,"tolte":36}
+1803.9552 E {"arrivato":true,"chieste":1,"davanti":"GitHub","detti":0,"dove":"15,588 362×75","fermo":195,"foglio":"","fuori":false,"nuove":84,"ok":true,"prova":"tocca","rumori":1,"sez":"github","tasto":"prova-due, 2 ore fa, Un commit di prova, TypeScript, 1 issue","tipo":9,"tolte":36}
+1809.4779 E {"arrivato":true,"chieste":1,"davanti":"GitHub","detti":0,"dove":"15,679 362×75","fermo":169,"foglio":"","fuori":false,"nuove":84,"ok":true,"prova":"tocca","rumori":1,"sez":"github","tasto":"prova-tre, 3 ore fa, Un commit di prova, HTML, 2 issue","tipo":9,"tolte":36}
+1816.1343 E {"arrivato":true,"chieste":1,"davanti":"GitHub","detti":0,"dove":"15,769 362×75","fermo":463,"foglio":"","fuori":false,"nuove":84,"ok":true,"prova":"tocca","rumori":1,"sez":"github","tasto":"prova-quattro, 4 ore fa, Un commit di prova, Python, 3 issue","tipo":9,"tolte":36}
+1820.3021 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"github","tasti":9}
+1833.0848 E {"chieste":"pulsazione consumi ore+supabase memoria","davanti":"Supabase","ok":true,"prova":"tocca-sezione","reparto":"supabase"}
+1836.7897 E {"arrivato":true,"chieste":0,"davanti":"Supabase","detti":0,"dove":"26,383 109×26","fermo":153,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"supabase","tasto":"REATTORE","tipo":9,"tolte":0}
+1843.7597 E {"arrivato":true,"chieste":0,"davanti":"Supabase","detti":0,"dove":"142,383 109×26","fermo":455,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"supabase","tasto":"RETE","tipo":9,"tolte":1}
+1848.1611 E {"arrivato":true,"chieste":0,"davanti":"Supabase","detti":0,"dove":"257,383 109×26","fermo":154,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"supabase","tasto":"BATTITO","tipo":9,"tolte":1}
+1854.0450 E {"arrivato":true,"chieste":2,"davanti":"-","detti":2,"dove":"16,736 175×48","fermo":1661,"foglio":"","fuori":false,"nuove":59,"ok":false,"prova":"tocca","rumori":1,"sez":"supabase","tasto":"Come sta?","tipo":9,"tolte":103}
+1866.4088 E {"arrivato":true,"chieste":2,"davanti":"-","detti":2,"dove":"202,736 175×48","fermo":664,"foglio":"","fuori":false,"nuove":58,"ok":true,"prova":"tocca","rumori":1,"sez":"supabase","tasto":"Cosa è andato storto?","tipo":9,"tolte":103}
+1877.7181 E {"arrivato":true,"chieste":1,"davanti":"Supabase","detti":0,"dove":"16,800 119×32","fermo":275,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":0,"sez":"supabase","tasto":"6 ore","tipo":9,"tolte":4}
+1880.6889 E {"arrivato":true,"chieste":1,"davanti":"Supabase","detti":0,"dove":"136,800 120×32","fermo":361,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":0,"sez":"supabase","tasto":"24 ore","tipo":9,"tolte":1}
+1883.4754 E {"arrivato":true,"chieste":1,"davanti":"Supabase","detti":0,"dove":"257,800 120×32","fermo":231,"foglio":"","fuori":false,"nuove":0,"ok":true,"prova":"tocca","rumori":0,"sez":"supabase","tasto":"3 giorni","tipo":9,"tolte":0}
+1889.4403 E {"arrivato":true,"chieste":2,"davanti":"-","detti":2,"dove":"16,272 175×48","fermo":233,"foglio":"","fuori":false,"nuove":60,"ok":true,"prova":"tocca","rumori":1,"sez":"supabase","tasto":"Come sta?","tipo":9,"tolte":102}
+1901.8547 E {"arrivato":true,"chieste":2,"davanti":"-","detti":2,"dove":"202,272 175×48","fermo":1264,"foglio":"","fuori":false,"nuove":62,"ok":false,"prova":"tocca","rumori":1,"sez":"supabase","tasto":"Cosa è andato storto?","tipo":9,"tolte":105}
+1913.5669 E {"arrivato":true,"chieste":1,"davanti":"Supabase","detti":0,"dove":"16,336 119×32","fermo":252,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":0,"sez":"supabase","tasto":"6 ore","tipo":9,"tolte":1}
+1916.2906 E {"arrivato":true,"chieste":1,"davanti":"Supabase","detti":0,"dove":"136,336 120×32","fermo":246,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":0,"sez":"supabase","tasto":"24 ore","tipo":9,"tolte":1}
+1919.9298 E {"arrivato":true,"chieste":1,"davanti":"Supabase","detti":0,"dove":"257,336 120×32","fermo":363,"foglio":"","fuori":false,"nuove":0,"ok":true,"prova":"tocca","rumori":0,"sez":"supabase","tasto":"3 giorni","tipo":9,"tolte":0}
+1933.2753 E {"arrivato":true,"chieste":0,"davanti":"Supabase","detti":0,"dove":"30,396 333×38","fermo":2421,"foglio":"","fuori":false,"nuove":40,"ok":false,"prova":"tocca","rumori":1,"sez":"supabase","tasto":"Mostra la memoria","tipo":9,"tolte":25}
+1962.0452 E {"arrivato":true,"chieste":0,"davanti":"Supabase","detti":0,"dove":"30,396 333×38","fermo":866,"foglio":"","fuori":false,"nuove":40,"ok":false,"prova":"tocca","rumori":1,"sez":"supabase","tasto":"Mostra la memoria","tipo":9,"tolte":25}
+1969.8760 E {"ok":true,"prova":"tocca-finita","schermate":4,"sez":"supabase","tasti":15}
+2010.1378 R robot muto al comando 1218
+2010.1528 E {"chieste":"archivio","davanti":"Archivio","ok":true,"prova":"tocca-sezione","reparto":"archivio"}
+2010.1800 E {"ok":true,"prova":"tocca-finita","schermate":0,"sez":"archivio","tasti":0}
+2018.5364 I finita tocca-3 in 591.4 s, fotogrammi 58151
+2018.5377 I fine
