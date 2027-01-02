@@ -1,40 +1,40 @@
-509.0475 T giu 242.7 106.0 arrivato 509.0551
-509.1141 T su 242.7 106.0 arrivato 509.1345
-509.1345 M 0
-509.1349 P dock1
-509.1359 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-509.4389 E {"aperta":"dock1","dx":0,"i":1,"prova":"dock-secondo"}
-509.7897 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (242.66665649414062, 100.0) dentro false foglio false stato 0
-509.7898 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (242.66665649414062, 100.0) dentro false foglio false stato 0
-509.7743 T giu 242.7 100.0 arrivato 509.7952
-509.8407 T su 242.7 100.0 arrivato 509.8514
-509.8514 M 0
-509.8533 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx242.67 dt1 ds1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-509.9554 F 53
-510.4184 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (236.66665649414062, 106.0) dentro false foglio false stato 0
-510.4185 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (236.66665649414062, 106.0) dentro false foglio false stato 0
-510.4147 T giu 236.7 106.0 arrivato 510.4201
-510.4812 T su 236.7 106.0 arrivato 510.4847
-510.4848 M 0
-510.4852 P dock1
-510.4863 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-510.6908 F 93
-510.7947 E {"aperta":"dock1","dx":-6,"i":1,"prova":"dock-secondo"}
-511.1368 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (242.66665649414062, 100.0) dentro false foglio false stato 0
-511.1370 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (242.66665649414062, 100.0) dentro false foglio false stato 0
-511.1272 T giu 242.7 100.0 arrivato 511.1388
-511.1938 T su 242.7 100.0 arrivato 511.2014
-511.2015 M 0
-511.2022 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx242.67 dt1 ds1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-511.3136 F 46
-511.4905 F 55
-511.7852 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (248.66665649414062, 106.0) dentro false foglio false stato 0
-511.7853 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (248.66665649414062, 106.0) dentro false foglio false stato 0
-511.7682 T giu 248.7 106.0 arrivato 511.7861
-511.8349 T su 248.7 106.0 arrivato 511.8513
-511.8514 M 0
-511.8518 P dock1
-511.8522 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-512.0528 F 77
-512.1275 F 60
-512.1631 E {"aperta":"dock1","dx":6,"i":1,"prova":"dock-secondo"}
+570.8608 T giu 308.7 100.0 arrivato 570.8686
+570.9275 T su 308.7 100.0 arrivato 570.9353
+570.9353 M 0
+570.9364 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx308.67 dt1 ds4 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+571.4849 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (308.6666564941406, 106.0) dentro false foglio false stato 0
+571.4850 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (308.6666564941406, 106.0) dentro false foglio false stato 0
+571.4800 T giu 308.7 106.0 arrivato 571.4854
+571.5966 T su 310.0 102.3 arrivato 571.6020
+571.6020 M 4
+571.6026 P dock4
+571.6032 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+571.9307 E {"aperte":4,"d":4,"prova":"dock-scivolo","su":4}
+571.9339 F 50
+572.2683 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (308.6666564941406, 100.0) dentro false foglio false stato 0
+572.2683 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (308.6666564941406, 100.0) dentro false foglio false stato 0
+572.2561 T giu 308.7 100.0 arrivato 572.2687
+572.3228 T su 308.7 100.0 arrivato 572.3351
+572.3352 M 0
+572.3367 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx308.67 dt1 ds4 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+572.9023 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (308.6666564941406, 106.0) dentro false foglio false stato 0
+572.9023 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (308.6666564941406, 106.0) dentro false foglio false stato 0
+572.9000 T giu 308.7 106.0 arrivato 572.9027
+573.0167 T su 313.3 108.0 arrivato 573.0346
+573.0347 M 6
+573.0349 P dock4
+573.0352 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+573.6518 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (308.6666564941406, 100.0) dentro false foglio false stato 0
+573.6518 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (308.6666564941406, 100.0) dentro false foglio false stato 0
+573.6451 T giu 308.7 100.0 arrivato 573.6523
+573.7118 T su 308.7 100.0 arrivato 573.7345
+573.7345 M 0
+573.7352 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx308.67 dt1 ds4 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+574.0592 F 57
+574.2848 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (308.6666564941406, 106.0) dentro false foglio false stato 0
+574.2849 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (308.6666564941406, 106.0) dentro false foglio false stato 0
+574.2816 T giu 308.7 106.0 arrivato 574.2852
+574.3973 T su 307.0 111.0 arrivato 574.4024
+574.4024 M 5
+574.4031 P dock4
+574.4039 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
