@@ -7,3 +7,12 @@
 1326.8517 F 51
 1329.8222 F 53
 1401.9172 F 50
+1411.4338 F 232
+1414.0506 F 233
+1416.2507 F 915
+1416.4346 B 906 BaseBoard`BSIntegerMapObjectForKey < BaseBoard`-[BSSettings objectForSetting:] < UIKitCore`-[UIApplicationSceneSettings deactivationReasons] < UIKitCore`_UISceneLifecycleStateIsSEO < UIKitCore`+[UIScene _activationStateFromSceneSettings:] < UIKitCore`-[_UIWindowSceneFBSSceneLifecycleMonitor currentActivationState] < UIKitCore`-[UIScene activationState] < UIKitCore`-[_UISceneLifecycleMultiplexer applicationState] < UIKitCore`-[UIApplication applicationState] < Untitled Project`$s16Untitled_Project7SiPolsoC9controllayyF < Untitled Project`$s16Untitled_Project7SiPolsoC5avviayyFyyYacfU_TY3_ < libswift_Concurrency.dylib`_ZN5swift34runJobInEstablishedExecutorContextEPNS_3JobENS_17SerialExecutorRefENS_15TaskExecutorRefE < libswift_Concurrency.dylib`_ZL17swift_job_runImplPN5swift3JobENS_17SerialExecutorRefE < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < dyld`dyld-internal < 0x108775e80
+1416.9672 F 48
+1424.2172 F 48
+1424.2638 F 47
+1433.5005 F 48
+1441.7339 F 67

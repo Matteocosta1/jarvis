@@ -1,5 +1,4 @@
-total 16
-drwxr-xr-x   4 runner  wheel  128 Jan  2 19:07 .
-drwxrwxrwt  23 root    wheel  736 Jan  2 19:06 ..
--rw-r--r--   1 runner  wheel    6 Jan  2 19:07 bloccato.txt
--rw-r--r--   1 runner  wheel  311 Jan  2 19:09 spia.log
+total 8
+drwxr-xr-x   3 runner  wheel    96 Jan  2 19:09 .
+drwxrwxrwt  28 root    wheel   896 Jan  2 19:09 ..
+-rw-r--r--   1 runner  wheel  1837 Jan  2 19:09 spia.log
