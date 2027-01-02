@@ -1,0 +1,4 @@
+getpwuid_r did not find a match for uid 501
+Timestamp               Ty Process[PID:TID]
+2027-01-02 11:48:59.365 Df log[21532:0] [com.apple.log:] log run noninteractively, parent: 1397 (launchd_sim), args: 'log' 'show' '--last' '100m' '--style' 'compact' '--predicate' 'eventMessage CONTAINS[c] "times per frame" OR eventMessage CONTAINS[c] "cycle detected" OR eventMessage CONTAINS[c] "from within vi
+2027-01-02 11:52:35.107 Df log[31297:0] [com.apple.log:] log run noninteractively, parent: 1397 (launchd_sim), args: 'log' 'show' '--last' '100m' '--style' 'compact' '--predicate' 'eventMessage CONTAINS[c] "times per frame" OR eventMessage CONTAINS[c] "cycle detected" OR eventMessage CONTAINS[c] "from within vi
