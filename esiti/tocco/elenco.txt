@@ -1,5 +1,5 @@
-total 36056
-drwxr-xr-x  54 runner  wheel     1728 Jan  2 15:40 .
+total 39536
+drwxr-xr-x  59 runner  wheel     1888 Jan  2 15:41 .
 drwxrwxrwt  21 root    wheel      672 Jan  2 15:38 ..
 -rw-r--r--   1 runner  wheel        3 Jan  2 15:40 bloccato.txt
 -rw-r--r--   1 runner  wheel    23781 Jan  2 15:39 censimento-vista-ipad-cerchi.json
@@ -8,8 +8,8 @@ drwxrwxrwt  21 root    wheel      672 Jan  2 15:38 ..
 -rw-r--r--   1 runner  wheel    22153 Jan  2 15:39 censimento-vista-ipad-verticale-icone.json
 -rw-r--r--   1 runner  wheel    27617 Jan  2 15:40 censimento-vista-mac-cerchi.json
 -rw-r--r--   1 runner  wheel    27384 Jan  2 15:40 censimento-vista-mac-icone.json
--rw-r--r--   1 runner  wheel       19 Jan  2 15:40 cmd-9.json
 -rw-r--r--   1 runner  wheel    22009 Jan  2 15:40 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel        4 Jan  2 15:41 fine.txt
 -rw-r--r--   1 runner  wheel   291376 Jan  2 15:37 foto-avvio-1.jpg
 -rw-r--r--   1 runner  wheel   345076 Jan  2 15:38 foto-avvio-10.jpg
 -rw-r--r--   1 runner  wheel   353678 Jan  2 15:38 foto-avvio-10b.jpg
@@ -34,10 +34,15 @@ drwxrwxrwt  21 root    wheel      672 Jan  2 15:38 ..
 -rw-r--r--   1 runner  wheel   351289 Jan  2 15:38 foto-casa-elaboro.jpg
 -rw-r--r--   1 runner  wheel   339828 Jan  2 15:38 foto-casa-parlo.jpg
 -rw-r--r--   1 runner  wheel   345007 Jan  2 15:38 foto-fine.jpg
+-rw-r--r--   1 runner  wheel   340732 Jan  2 15:40 foto-puntatore-icone.jpg
+-rw-r--r--   1 runner  wheel   348851 Jan  2 15:41 foto-puntatore-rullo.jpg
 -rw-r--r--   1 runner  wheel   357442 Jan  2 15:39 foto-rullo-ipad.jpg
+-rw-r--r--   1 runner  wheel   347832 Jan  2 15:41 foto-rullo-mac.jpg
 -rw-r--r--   1 runner  wheel   355953 Jan  2 15:38 foto-rullo.jpg
 -rw-r--r--   1 runner  wheel   354851 Jan  2 15:39 foto-sistemi-ipad-dopo.jpg
 -rw-r--r--   1 runner  wheel   380009 Jan  2 15:39 foto-sistemi-ipad.jpg
+-rw-r--r--   1 runner  wheel   350719 Jan  2 15:41 foto-sistemi-mac-dopo.jpg
+-rw-r--r--   1 runner  wheel   382029 Jan  2 15:41 foto-sistemi-mac.jpg
 -rw-r--r--   1 runner  wheel   366945 Jan  2 15:38 foto-sistemi.jpg
 -rw-r--r--   1 runner  wheel   358720 Jan  2 15:38 foto-tastiera.jpg
 -rw-r--r--   1 runner  wheel   338367 Jan  2 15:39 foto-vista-ipad-cerchi.jpg
@@ -51,5 +56,5 @@ drwxrwxrwt  21 root    wheel      672 Jan  2 15:38 ..
 -rw-r--r--   1 runner  wheel   345995 Jan  2 15:40 foto-vista-mac-icone.jpg
 -rw-r--r--   1 runner  wheel        1 Jan  2 15:39 lancio.txt
 -rw-r--r--   1 runner  wheel       13 Jan  2 15:36 prove.txt
--rw-r--r--   1 runner  wheel      648 Jan  2 15:40 robot.log
--rw-r--r--   1 runner  wheel  3330592 Jan  2 15:40 spia.log
+-rw-r--r--   1 runner  wheel      700 Jan  2 15:41 robot.log
+-rw-r--r--   1 runner  wheel  4090330 Jan  2 15:41 spia.log

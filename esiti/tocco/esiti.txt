@@ -11,3 +11,7 @@
 2627.7922 I fluidogrande, lancio 3, come sul Mac
 2653.8462 E {"cambia":true,"dove":"mac","ok":true,"prova":"vista-grande","quale":"icone","scarto":-0.0625,"schermo":[1210,834],"scritta":[540.625,462.5,128.75,18.125],"tasto":[730.29999999999995,451.5,40,40]}
 2658.9945 E {"cambia":true,"dove":"mac","ok":true,"prova":"vista-grande","quale":"cerchi","scarto":52.137500000000045,"schermo":[1210,834],"scritta":[540.625,462.5,128.75,18.125],"tasto":[730.29999999999995,503.69999999999999,40,40]}
+2693.8750 E {"dopo":false,"giro":0,"icona":1075.5,"ok":false,"prima":false,"prova":"puntatore","sopra":false,"sulRullo":false,"zona":[1017.5,103,180,38]}
+2725.0295 E {"dopo":false,"giro":1,"icona":1075.5,"ok":false,"prima":false,"prova":"puntatore","sopra":false,"sulRullo":false,"zona":[1017.5,103,180,38]}
+2729.7562 E {"aperta":"Social","dove":"mac","ok":true,"prova":"rullo-grande","zona":[1017.5,103,180,38]}
+2737.6342 I fine
