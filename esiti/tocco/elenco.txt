@@ -1,4 +1,4 @@
-total 56
+total 72
 drwxr-xr-x   3 runner  wheel     96 Jan  2 13:30 .
-drwxrwxrwt  22 root    wheel    704 Jan  2 13:31 ..
--rw-r--r--   1 runner  wheel  27516 Jan  2 13:35 spia.log
+drwxrwxrwt  23 root    wheel    736 Jan  2 13:35 ..
+-rw-r--r--   1 runner  wheel  34909 Jan  2 13:36 spia.log
