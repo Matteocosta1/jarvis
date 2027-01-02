@@ -630,7 +630,9 @@ jobs:
             cp /tmp/scarica/app-cielo.tgz /tmp/app-cielo.tgz; tar -C /tmp/app-cielo -xzf /tmp/app-cielo.tgz; ls -d /tmp/app-cielo/*.app; echo "app dal giro $ALTRO" > esiti/avvisi.txt; exit 0
           fi
           # 29 dic sera: [fili] trova due fili che toccano la stessa cosa insieme, [memoria] la memoria usata dopo averla lasciata (l'app va molto più piano)
-          PIU=(); echo "$MESSAGGIO" | grep -q "\[fili\]" && PIU=(-enableThreadSanitizer YES ENABLE_DEBUG_DYLIB=NO); echo "$MESSAGGIO" | grep -q "\[memoria\]" && PIU=(-enableAddressSanitizer YES ENABLE_DEBUG_DYLIB=NO); echo "in più: ${PIU[*]:-}"
+          PIU=(); echo "$MESSAGGIO" | grep -q "\[fili\]" && PIU=(-enableThreadSanitizer YES ENABLE_DEBUG_DYLIB=NO); echo "$MESSAGGIO" | grep -q "\[memoria\]" && PIU=(-enableAddressSanitizer YES ENABLE_DEBUG_DYLIB=NO)
+          # 2 gen 2027: [svelta] compila ottimizzata come quella di TestFlight (ma con gli agganci del robot), per misurare la fluidità
+          echo "$MESSAGGIO" | grep -q "\[svelta\]" && PIU=(SWIFT_OPTIMIZATION_LEVEL=-O GCC_OPTIMIZATION_LEVEL=s); echo "in più: ${PIU[*]:-}"
           xcodebuild -project "Untitled Project.xcodeproj" -scheme "Untitled Project" -configuration Debug -destination "id=$UDID" ${PIU[@]+"${PIU[@]}"} \
             -derivedDataPath dd CODE_SIGNING_ALLOWED=NO -skipPackagePluginValidation -skipMacroValidation build > app-build.log 2>&1 || { grep -E "error: " app-build.log | sort -u | head -80 | tee esiti/errori.txt; exit 1; }
           grep -E "BUILD" app-build.log
