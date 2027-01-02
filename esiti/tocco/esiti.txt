@@ -161,3 +161,28 @@
 800.9470 E {"aperte":0,"d":12,"prova":"dock-scivolo","su":4}
 801.2521 I finita dock in 118.1 s, fotogrammi 12642
 801.2530 I prova icone
+848.9994 E {"finita":27,"prova":"icone-mappa"}
+850.5942 E {"aperte":4,"d":3,"k":2,"prova":"icone-scivolo","ruota":0,"su":4}
+852.2302 E {"aperte":4,"d":5,"k":2,"prova":"icone-scivolo","ruota":0,"su":4}
+853.8106 E {"aperte":4,"d":6,"k":2,"prova":"icone-scivolo","ruota":0,"su":4}
+855.4294 E {"aperte":4,"d":7,"k":2,"prova":"icone-scivolo","ruota":0,"su":4}
+857.0292 E {"aperte":4,"d":8,"k":2,"prova":"icone-scivolo","ruota":0,"su":4}
+858.6673 E {"aperte":4,"d":9,"k":2,"prova":"icone-scivolo","ruota":0,"su":4}
+860.3714 E {"aperte":4,"d":10,"k":2,"prova":"icone-scivolo","ruota":0,"su":4}
+863.1694 E {"aperte":0,"d":12,"k":2,"prova":"icone-scivolo","ruota":2,"su":4}
+864.8273 E {"aperte":4,"d":3,"k":8,"prova":"icone-scivolo","ruota":0,"su":4}
+866.4552 E {"aperte":4,"d":5,"k":8,"prova":"icone-scivolo","ruota":0,"su":4}
+868.0735 E {"aperte":4,"d":6,"k":8,"prova":"icone-scivolo","ruota":0,"su":4}
+869.6717 E {"aperte":4,"d":7,"k":8,"prova":"icone-scivolo","ruota":0,"su":4}
+871.2742 E {"aperte":4,"d":8,"k":8,"prova":"icone-scivolo","ruota":0,"su":4}
+872.8754 E {"aperte":4,"d":9,"k":8,"prova":"icone-scivolo","ruota":0,"su":4}
+875.1072 E {"aperte":1,"d":10,"k":8,"prova":"icone-scivolo","ruota":3,"su":4}
+877.5140 E {"aperte":0,"d":12,"k":8,"prova":"icone-scivolo","ruota":4,"su":4}
+879.1368 E {"aperte":4,"d":3,"k":13,"prova":"icone-scivolo","ruota":0,"su":4}
+880.7641 E {"aperte":4,"d":5,"k":13,"prova":"icone-scivolo","ruota":0,"su":4}
+882.3936 E {"aperte":4,"d":6,"k":13,"prova":"icone-scivolo","ruota":0,"su":4}
+884.0314 E {"aperte":4,"d":7,"k":13,"prova":"icone-scivolo","ruota":0,"su":4}
+885.6501 E {"aperte":4,"d":8,"k":13,"prova":"icone-scivolo","ruota":0,"su":4}
+887.2659 E {"aperte":4,"d":9,"k":13,"prova":"icone-scivolo","ruota":0,"su":4}
+889.3792 E {"aperte":2,"d":10,"k":13,"prova":"icone-scivolo","ruota":2,"su":4}
+891.9154 E {"aperte":0,"d":12,"k":13,"prova":"icone-scivolo","ruota":4,"su":4}
