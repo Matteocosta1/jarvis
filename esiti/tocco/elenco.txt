@@ -1,12 +1,30 @@
-total 2304
-drwxr-xr-x  11 runner  wheel     352 Jan  2 13:25 .
+total 13216
+drwxr-xr-x  29 runner  wheel     928 Jan  2 13:27 .
 drwxrwxrwt  21 root    wheel     672 Jan  2 13:24 ..
--rw-r--r--   1 runner  wheel      28 Jan  2 13:25 cmd-36.json
 -rw-r--r--   1 runner  wheel    2027 Jan  2 13:25 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel  189675 Jan  2 13:25 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel  277042 Jan  2 13:26 foto-tocca-impostazioni-12.jpg
+-rw-r--r--   1 runner  wheel  277005 Jan  2 13:26 foto-tocca-impostazioni-13.jpg
+-rw-r--r--   1 runner  wheel  276127 Jan  2 13:26 foto-tocca-impostazioni-14.jpg
+-rw-r--r--   1 runner  wheel  276134 Jan  2 13:26 foto-tocca-impostazioni-15.jpg
+-rw-r--r--   1 runner  wheel  276131 Jan  2 13:26 foto-tocca-impostazioni-16.jpg
+-rw-r--r--   1 runner  wheel  276972 Jan  2 13:26 foto-tocca-impostazioni-17.jpg
 -rw-r--r--   1 runner  wheel  277393 Jan  2 13:25 foto-tocca-impostazioni-2.jpg
+-rw-r--r--   1 runner  wheel  277920 Jan  2 13:26 foto-tocca-impostazioni-20.jpg
+-rw-r--r--   1 runner  wheel  277975 Jan  2 13:26 foto-tocca-impostazioni-21.jpg
+-rw-r--r--   1 runner  wheel  277967 Jan  2 13:26 foto-tocca-impostazioni-22.jpg
+-rw-r--r--   1 runner  wheel  278892 Jan  2 13:26 foto-tocca-impostazioni-23.jpg
+-rw-r--r--   1 runner  wheel  278819 Jan  2 13:26 foto-tocca-impostazioni-24.jpg
+-rw-r--r--   1 runner  wheel  278865 Jan  2 13:26 foto-tocca-impostazioni-25.jpg
+-rw-r--r--   1 runner  wheel  293816 Jan  2 13:26 foto-tocca-impostazioni-27.jpg
+-rw-r--r--   1 runner  wheel  322854 Jan  2 13:26 foto-tocca-impostazioni-29.jpg
+-rw-r--r--   1 runner  wheel  322841 Jan  2 13:26 foto-tocca-impostazioni-31.jpg
+-rw-r--r--   1 runner  wheel  322837 Jan  2 13:26 foto-tocca-impostazioni-32.jpg
+-rw-r--r--   1 runner  wheel  322815 Jan  2 13:26 foto-tocca-impostazioni-33.jpg
+-rw-r--r--   1 runner  wheel  322829 Jan  2 13:26 foto-tocca-impostazioni-34.jpg
+-rw-r--r--   1 runner  wheel  321959 Jan  2 13:27 foto-tocca-impostazioni-35.jpg
 -rw-r--r--   1 runner  wheel  277089 Jan  2 13:25 foto-tocca-impostazioni-9.jpg
 -rw-r--r--   1 runner  wheel  277110 Jan  2 13:25 foto-tocca-impostazioni.jpg
 -rw-r--r--   1 runner  wheel      32 Jan  2 13:20 prove.txt
 -rw-r--r--   1 runner  wheel     610 Jan  2 13:25 robot.log
--rw-r--r--   1 runner  wheel   83302 Jan  2 13:25 spia.log
+-rw-r--r--   1 runner  wheel  119730 Jan  2 13:27 spia.log
