@@ -23,6 +23,7 @@ const bancoSql = tecaSql;   // solo lettura, sulla copia (vedi la teca)
 const BANCO_CATEGORIE_NUCLEO = ["profilo", "persone", "casa", "lessico"];
 const BANCO_DIM = 768;
 const BANCO_NUCLEO = 1000;           // lo stesso tetto di memoriaNucleo() nel clone (25 dic, il signore: 1000, prima 400)
+const BANCO_ZERO = `[${Array(768).fill(0).join(",")}]`;   // vettore + zero = lo stesso vettore, già fuori dal magazzino: chi lo usa tre volte lo tira fuori una sola
 const BANCO_PAVIMENTO = 0.58;        // sotto, nemmeno candidato
 const BANCO_SOGLIA = 0.70;           // attivazione minima per entrare
 const BANCO_SOGLIA_OPINIONI = 0.74;  // le opinioni di JARVIS su sé stesso e sulle cose: solo se richiamate forte
@@ -461,10 +462,10 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   let msVettori = 0;
   const centriP = organi.cancello === true && undici ? bancoCentri() : Promise.resolve(null);
   const [nucleo, vettoriTutti, df] = await Promise.all([nucleoP, bancoVettori(chiesti).then((v) => { msVettori = Date.now() - t0; return v; }),
-    parole.length ? bancoSql`select w, (select count(*) from ${T("memoria")} m
-      where to_tsvector('italian', m.fatto) @@ to_tsquery('italian', w))::int as df,
-      (select count(*) from ${T("memoria")})::int as n, ${organi.cancello === true ? bancoSql`exists (select 1 from ${T("memoria")} m where m.fatto ~ ('[^.!?:«(] ' || initcap(w) || '\\M'))` : bancoSql`false`} as nome
-      from unnest(${parole}::text[]) as w` : Promise.resolve([] as any[])]);
+    parole.length ? bancoSql`with m as materialized (select m.fatto ${_al ? bancoSql`, to_tsvector('italian', m.fatto) as t` : bancoSql``} from ${T("memoria")} m)
+      select x.w, ${_al ? bancoSql`(select count(*) from m where m.t @@ x.tq)` : bancoSql`(select count(*) from ${T("memoria")} m where to_tsvector('italian', m.fatto) @@ x.tq)`}::int as df, (select count(*) from m)::int as n,
+             ${organi.cancello === true ? bancoSql`exists (select 1 from m where strpos(m.fatto, x.nome) > 0 and m.fatto ~ ('[^.!?:«(]' || x.nome || '\\M'))` : bancoSql`false`} as nome
+        from (select u.w, u.k, to_tsquery('italian', u.w) as tq, ' ' || initcap(u.w) as nome from unnest(${parole}::text[]) with ordinality as u(w, k) offset 0) x order by x.k` : Promise.resolve([] as any[])]);
   const t1 = Date.now();
   const idNucleo = new Set<number>(nucleo.map((r: any) => Number(r.id)));
   const vettori = vettoriTutti.filter((v): v is string => !!v);
@@ -474,21 +475,24 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
 
   // ATTIVAZIONE · 1) significato
   const piu0 = dieci && P.esatto ? bancoSql`+ 0` : bancoSql``;   // «+ 0»: conto esatto, senza l'indice approssimato
-  const perSignificato = (v: string) => bancoSql`
-    (select 'fatto' as tipo, m.id, m.fatto as testo, m.categoria, m.creata as data, 1 - (m.vettore_g <=> ${v}::extensions.vector) as sem
-       from ${T("memoria")} m
-      where m.vettore_g is not null and m.creata < ${q} and (m.scade is null or m.scade >= ${oggi}::date)
-      order by (m.vettore_g <=> ${v}::extensions.vector) ${piu0} limit ${dieci ? P.candFatti : 25})
-    union all
-    (select 'episodio', e.id, e.riassunto, null, e.fine, 1 - (e.vettore_g <=> ${v}::extensions.vector)
-       from ${T("episodi")} e
-      where e.vettore_g is not null and ${pubbliche} and coalesce(e.banale, false) = false and e.fine < ${q}
-      order by (e.vettore_g <=> ${v}::extensions.vector) ${piu0} limit ${dieci ? P.candEpisodi : 15})
-    union all
-    (select 'ricordo', r.id, r.testo, r.tipo, coalesce(r.quando, r.creato), 1 - (r.vettore_g <=> ${v}::extensions.vector)
-       from ${T("ricordi")} r
-      where r.vettore_g is not null and r.creato < ${q}
-      order by (r.vettore_g <=> ${v}::extensions.vector) ${piu0} limit ${dieci ? P.candRicordi : 15})`;
+  // (2 gennaio, per pesare meno sul database: prima ogni indizio rileggeva tutta la memoria, e ogni distanza ritirava fuori il vettore dal suo magazzino. Ora una lettura sola per tutti gli indizi: «+ zero» lo tira fuori
+  // una volta, uguale. Stesse righe, stesso ordine)
+  const perSignificato = (V: string[]) => {
+    const dist = V.map((v, k) => bancoSql`, x.y <=> ${v}::extensions.vector as ${bancoSql(`d${k}`)}`), D = V.map((_, k) => bancoSql(`d${k}`));
+    const somma = (l: any[]) => l.reduce((a, b) => bancoSql`${a} ${b}`), unite = (l: any[]) => l.reduce((a, b) => bancoSql`${a} union all ${b}`);
+    const scelte = V.map((_, k) => bancoSql`
+      (select ${k}::int as k, 'fatto' as tipo, f.id, f.testo, f.categoria, f.data, 1 - f.${D[k]} as sem from f order by f.${D[k]} ${piu0} limit ${dieci ? P.candFatti : 25})
+      union all (select ${k}::int, 'episodio', e.id, e.testo, null, e.data, 1 - e.${D[k]} from e order by e.${D[k]} ${piu0} limit ${dieci ? P.candEpisodi : 15})
+      union all (select ${k}::int, 'ricordo', r.id, r.testo, r.categoria, r.data, 1 - r.${D[k]} from r order by r.${D[k]} ${piu0} limit ${dieci ? P.candRicordi : 15})`);
+    return bancoSql`with
+      f as materialized (select x.id, x.testo, x.categoria, x.data ${somma(dist)} from (select m.id, m.fatto as testo, m.categoria, m.creata as data, m.vettore_g + ${BANCO_ZERO}::extensions.vector as y
+        from ${T("memoria")} m where m.vettore_g is not null and m.creata < ${q} and (m.scade is null or m.scade >= ${oggi}::date) offset 0) x),
+      e as materialized (select x.id, x.testo, x.data ${somma(dist)} from (select e.id, e.riassunto as testo, e.fine as data, e.vettore_g + ${BANCO_ZERO}::extensions.vector as y
+        from ${T("episodi")} e where e.vettore_g is not null and ${pubbliche} and coalesce(e.banale, false) = false and e.fine < ${q} offset 0) x),
+      r as materialized (select x.id, x.testo, x.categoria, x.data ${somma(dist)} from (select r.id, r.testo, r.tipo as categoria, coalesce(r.quando, r.creato) as data, r.vettore_g + ${BANCO_ZERO}::extensions.vector as y
+        from ${T("ricordi")} r where r.vettore_g is not null and r.creato < ${q} offset 0) x)
+      ${unite(scelte)}`.then((righe: any[]) => V.map((_, k) => righe.filter((r) => Number(r.k) === k)));
+  };
   // 2) parole e nomi (ricerca per parole, italiano): solo le parole rare nella memoria, come fa l'IDF della ricerca classica
   const dfMax = undici ? Math.max(BANCO_DF_MAX, Math.ceil(P.dfQuota * (Number(df[0]?.n) || 0))) : BANCO_DF_MAX;   // v11: «comune» è una quota della memoria
   // 1° gennaio · prima erano le prime otto parole della frase, e in una frase detta a voce le prime otto sono quasi sempre riempitivi: la parola che contava non veniva cercata. Ora le guarda tutte (fino a 24) e tiene le più rare
@@ -504,25 +508,21 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   // 10 dic: niente più pareggi decisi dal caso (prima decideva l'ordine in cui il database restituiva le righe: la stessa frase poteva
   // dare ricordi diversi su JARVIS e sulla copia). Fra i fatti con le stesse parole, la spinta delle parole va al significato più
   // vicino; fra conversazioni e ricordi pari, al più vecchio (come l'ordine di prima, quasi sempre quello d'inserimento).
-  const quali = (col: any) => bancoSql`(select array(select w from unnest(${paroleBuone}::text[]) as w where t.v @@ to_tsquery('italian', w)) from (select to_tsvector('italian', ${col}) as v offset 0) t)`;   // il testo si scompone una volta sola, non una per parola
+  const conParole = bancoSql`pw as materialized (select u.w, to_tsquery('italian', u.w) as tq from unnest(${paroleBuone}::text[]) with ordinality as u(w, k) order by u.k)`;   // le parole cercate, preparate una volta sola e non una per riga
+  const qualiDi = (t: any) => bancoSql`(select array(select pw.w from pw where ${t} @@ pw.tq))`;
+  const quali = (col: any) => bancoSql`(select array(select pw.w from pw where t.v @@ pw.tq) from (select to_tsvector('italian', ${col}) as v offset 0) t)`;   // il testo si scompone una volta sola, non una per parola
   const perParole = tsq ? bancoSql`
-    with p as (select to_tsquery('italian', ${tsq}) as tq)
-    (select 'fatto' as tipo, m.id, m.fatto as testo, m.categoria, m.creata as data, ${simDi(bancoSql`m.vettore_g`)} as sem,
-            ts_rank(to_tsvector('italian', m.fatto), p.tq) as lex, ${quali(bancoSql`m.fatto`)} as quali
-       from ${T("memoria")} m, p
-      where to_tsvector('italian', m.fatto) @@ p.tq and m.creata < ${q} and (m.scade is null or m.scade >= ${oggi}::date)
+    with p as (select to_tsquery('italian', ${tsq}) as tq), ${conParole}
+    (select 'fatto' as tipo, m.id, m.fatto as testo, m.categoria, m.creata as data, ${simDi(bancoSql`m.vettore_g`)} as sem, ts_rank(m.t, p.tq) as lex, ${qualiDi(bancoSql`m.t`)} as quali
+       from (select m.id, m.fatto, m.categoria, m.creata, m.vettore_g, to_tsvector('italian', m.fatto) as t from ${T("memoria")} m, p where to_tsvector('italian', m.fatto) @@ p.tq and m.creata < ${q} and (m.scade is null or m.scade >= ${oggi}::date) offset 0) m, p
       order by lex desc, sem desc, m.id desc limit 15)
     union all
-    (select 'episodio', e.id, e.riassunto, null, e.fine, ${simDi(bancoSql`e.vettore_g`)}, ts_rank(to_tsvector('italian', e.riassunto), p.tq),
-            ${quali(bancoSql`e.riassunto`)}
-       from ${T("episodi")} e, p
-      where to_tsvector('italian', e.riassunto) @@ p.tq and ${pubbliche} and coalesce(e.banale, false) = false and e.fine < ${q}
+    (select 'episodio', e.id, e.riassunto, null, e.fine, ${simDi(bancoSql`e.vettore_g`)}, ts_rank(e.t, p.tq), ${qualiDi(bancoSql`e.t`)}
+       from (select e.id, e.riassunto, e.fine, e.vettore_g, to_tsvector('italian', e.riassunto) as t from ${T("episodi")} e, p where to_tsvector('italian', e.riassunto) @@ p.tq and ${pubbliche} and coalesce(e.banale, false) = false and e.fine < ${q} offset 0) e, p
       order by 7 desc, e.id limit 8)
     union all
-    (select 'ricordo', r.id, r.testo, r.tipo, coalesce(r.quando, r.creato), ${simDi(bancoSql`r.vettore_g`)}, ts_rank(to_tsvector('italian', r.testo), p.tq),
-            ${quali(bancoSql`r.testo`)}
-       from ${T("ricordi")} r, p
-      where to_tsvector('italian', r.testo) @@ p.tq and r.creato < ${q}
+    (select 'ricordo', r.id, r.testo, r.tipo, coalesce(r.quando, r.creato), ${simDi(bancoSql`r.vettore_g`)}, ts_rank(r.t, p.tq), ${qualiDi(bancoSql`r.t`)}
+       from (select r.id, r.testo, r.tipo, r.quando, r.creato, r.vettore_g, to_tsvector('italian', r.testo) as t from ${T("ricordi")} r, p where to_tsvector('italian', r.testo) @@ p.tq and r.creato < ${q} offset 0) r, p
       order by 7 desc, r.id limit 8)` : Promise.resolve([] as any[]);
   // 3) recenza: i fatti degli ultimi due giorni (come la memoria recente di JARVIS) e 4) il tempo nominato dalla frase
   const perRecenza = bancoSql`
@@ -550,17 +550,17 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   // v12 · gli appunti della notte: significato (il migliore fra gli indizi) e parole rare, in una lettura sola e col conto esatto
   const v1 = (altri.length ? vAltri[0] : vettori[1]) ?? v0, v2 = vAltri[1] ?? v1;
   // (prima si guarda chi è vicino, poi solo per quei pochi si controlla che la conversazione d'origine ci sia ancora, uguale e non privata. 28 dic, col cronometro sulle frasi vere: ogni distanza e ogni impronta si calcola
-  // una volta sola, 13 millesimi → 5 con le stesse righe)
+  // una volta sola, 13 millesimi → 5 con le stesse righe. 2 gen: gli spazi si mettono a posto solo se ce n'è bisogno, era il passaggio più caro)
   const perAppunti = notte && undici && v0 ? bancoSql`
-    with c as materialized (
-      select d.* from (select n.id, n.episodio, n.testo, n.chi, n.quando, n.impronta, 1 - (v.vettore <=> ${v0}::extensions.vector) as sem, 1 - (v.vettore <=> ${v1}::extensions.vector) as sem2, ${v2 !== v1 ? bancoSql`1 - (v.vettore <=> ${v2}::extensions.vector)` : bancoSql`0::float8`} as sem3,
-             ${centri ? bancoSql`(1 - (v.vettore <=> ${centri.testo}::extensions.vector)) * ${centri.norma}::float8` : bancoSql`0::float8`} as comune
-        from clone_notte n join clone_vettori v on v.impronta = n.impronta_riga
-       where n.giro = ${notte} and n.creata <= ${q} and n.quando < ${q} and n.stato <> 'scartato' and (n.ritirata is null or n.ritirata > ${q}) offset 0) d
+    with ${tsq ? bancoSql`${conParole},` : bancoSql``} c as materialized (
+      select d.* from (select x.id, x.episodio, x.testo, x.chi, x.quando, x.impronta, 1 - (x.y <=> ${v0}::extensions.vector) as sem, ${v1 !== v0 ? bancoSql`1 - (x.y <=> ${v1}::extensions.vector)` : bancoSql`null::float8`} as sem2, ${v2 !== v1 ? bancoSql`1 - (x.y <=> ${v2}::extensions.vector)` : bancoSql`0::float8`} as sem3, x.y
+        from (select n.id, n.episodio, n.testo, n.chi, n.quando, n.impronta, v.vettore + ${BANCO_ZERO}::extensions.vector as y
+          from clone_notte n join clone_vettori v on v.impronta = n.impronta_riga
+         where n.giro = ${notte} and n.creata <= ${q} and n.quando < ${q} and n.stato <> 'scartato' and (n.ritirata is null or n.ritirata > ${q}) offset 0) x offset 0) d
        order by greatest(d.sem, d.sem2, d.sem3) desc, d.id limit 60),
-    i as materialized (select e.id, clone_impronta_testo(e.riassunto) as impronta from clone_episodi e
+    i as materialized (select e.id, case when e.riassunto ~ '\\s\\s|[^\\S ]' then clone_impronta_testo(e.riassunto) else encode(sha256(convert_to(btrim(e.riassunto), 'UTF8')), 'hex') end as impronta from clone_episodi e
        where e.id in (select c.episodio from c where greatest(c.sem, c.sem2, c.sem3) >= ${BANCO_PAVIMENTO}) and e.riservato is null and not coalesce(e.banale, false))
-    select c.id, c.episodio, c.testo, c.chi, c.quando as data, c.sem, c.sem2, c.sem3, c.comune, ${tsq ? quali(bancoSql`c.testo`) : bancoSql`'{}'::text[]`} as quali,
+    select c.id, c.episodio, c.testo, c.chi, c.quando as data, c.sem, coalesce(c.sem2, c.sem) as sem2, c.sem3, ${centri ? bancoSql`(1 - (c.y <=> ${centri.testo}::extensions.vector)) * ${centri.norma}::float8` : bancoSql`0::float8`} as comune, ${tsq ? quali(bancoSql`c.testo`) : bancoSql`'{}'::text[]`} as quali,
            ${finestra ? bancoSql`(c.quando >= ${finestra.da.toISOString()} and c.quando < ${finestra.a.toISOString()})` : bancoSql`false`} as tempo
       from c join i on i.id = c.episodio and i.impronta = c.impronta
      where greatest(c.sem, c.sem2, c.sem3) >= ${BANCO_PAVIMENTO} order by greatest(c.sem, c.sem2, c.sem3) desc, c.id` : Promise.resolve([] as any[]);
@@ -570,14 +570,15 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   // frasi vere, contro 31 degli appunti). Niente modello; vale finché quella frase è ancora nel riassunto. Il vettore si trova per testo e non per impronta: calcolare 342 impronte a ogni frase costava 23 millesimi, ora 4
   const perIndice = organi.indice === true && undici && v0 ? bancoSql`
     with p as materialized (
-      select p.id_episodio, p.testo, 1 - ${vicinoA(bancoSql`v.vettore`)} as sem from clone_pezzi p join clone_vettori v on v.testo = p.testo and v.tipo = 'RETRIEVAL_DOCUMENT'
-       order by ${vicinoA(bancoSql`v.vettore`)}, p.id_episodio, p.n limit 40)
+      select x.id_episodio, x.testo, 1 - x.d as sem from (select z.id_episodio, z.testo, z.n, ${vicinoA(bancoSql`z.y`)} as d from (select p.id_episodio, p.testo, p.n, v.vettore ${vAltri.length ? bancoSql`+ ${BANCO_ZERO}::extensions.vector` : bancoSql``} as y
+        from clone_pezzi p join clone_vettori v on v.testo = p.testo and v.tipo = 'RETRIEVAL_DOCUMENT' offset 0) z offset 0) x
+       order by x.d, x.id_episodio, x.n limit 40)
     select e.id as episodio, p.testo, p.sem from p join ${T("episodi")} e on e.id = p.id_episodio and ${pubbliche} and not coalesce(e.banale, false)
-       and e.fine < ${q} and clone_notte_dopo(e.fine) <= ${q} and position(p.testo in btrim(regexp_replace(e.riassunto, '\\s+', ' ', 'g'))) > 0
+       and e.fine < ${q} and (e.fine < ${q}::timestamptz - interval '26 hours' or clone_notte_dopo(e.fine) <= ${q}) and (strpos(e.riassunto, p.testo) > 0 or position(p.testo in btrim(regexp_replace(e.riassunto, '\\s+', ' ', 'g'))) > 0)
      where p.sem >= ${BANCO_PAVIMENTO} order by p.sem desc, 1 limit 40` : Promise.resolve([] as any[]);
   // organo 2 · gli appunti di quel periodo, con quanto ognuno rappresenta la sua conversazione
   const perPeriodo = notte && undici && nelTempo ? bancoSql`
-    select n.id, n.episodio, n.testo, n.quando as data, ${v0 ? bancoSql`1 - (v.vettore <=> ${v0}::extensions.vector)` : bancoSql`0::float8`} as sem, 1 - (v.vettore <=> e.vettore_g) as centro,
+    ${tsq ? bancoSql`with ${conParole}` : bancoSql``} select n.id, n.episodio, n.testo, n.quando as data, ${v0 ? bancoSql`1 - (v.vettore <=> ${v0}::extensions.vector)` : bancoSql`0::float8`} as sem, 1 - (v.vettore <=> e.vettore_g) as centro,
            ${tsq ? quali(bancoSql`n.testo`) : bancoSql`'{}'::text[]`} as quali
       from clone_notte n join clone_vettori v on v.impronta = n.impronta_riga join clone_episodi e on e.id = n.episodio and e.riservato is null and not coalesce(e.banale, false)
      where n.giro = ${notte} and n.creata <= ${q} and n.quando >= ${finestra!.da.toISOString()} and n.quando < ${new Date(finestra!.a.getTime() + 3 * 3_600_000).toISOString()} and e.inizio < ${finestra!.a.toISOString()} and n.quando < ${q}
@@ -593,7 +594,7 @@ async function bancoDelTurno(frase: string, prima: BancoPrima | null, quando: Da
   const perConto = organi.cancello === true && undici && conTempo && lite && (nomiP.length || !/litig\p{L}* (?:\p{L}+ ){0,2}(?:con|col|coi|per)(?!\p{L})/iu.test(frase)) ? bancoConto(quante, nomiP, finestra?.da ?? (quante ? null : new Date(quando.getTime() - 60 * 86_400_000)), finestra?.a ?? quando, q, T)
     .catch((e) => { console.log(`banco, conto: ${(e as Error).message}`); return null; }) : Promise.resolve(null);
   const [semPerIndizio, lexRighe, recRighe, tempoRighe, jarvisRighe, appuntiRighe, periodoRighe, diarioRighe, indiceRighe, giaDavanti, conto] = await Promise.all([
-    Promise.all(vettori.map((v) => perSignificato(v))), perParole, perRecenza, perTempo, perJarvis, perAppunti.then(senzaLutti), perPeriodo.then(senzaLutti), perDiario, perIndice.then(senzaLutti), perGiaDavanti, perConto]);
+    vettori.length ? perSignificato(vettori) : Promise.resolve([] as any[][]), perParole, perRecenza, perTempo, perJarvis, perAppunti.then(senzaLutti), perPeriodo.then(senzaLutti), perDiario, perIndice.then(senzaLutti), perGiaDavanti, perConto]);
 
   const t2 = Date.now();
   // le attivazioni si sommano per ricordo (vale il significato migliore fra gli indizi)

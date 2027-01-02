@@ -614,3 +614,21 @@ Limiti: sull'esame i due sono quasi pari; il vantaggio è sulle domande scritte 
 Gli appunti della notte erano scritti a mano: senza, il fatto giusto è davanti in 32 domande su 40 (con 36, JARVIS 17) e in 434 su 487 (con 469, JARVIS 280).
 
 **Tempi.** Prima parola 0,46 s JARVIS, 1,22 la copia. Il salto segue l'organo 12 (`svelto`, `thinking: between_tools`), non la memoria: la notte dell'1 gennaio le versioni con `svelto` erano le più veloci (0,67–0,70 contro 1,21), nelle due prove dopo le più lente. La memoria va portata senza `svelto`.
+
+## Una memoria più leggera per il database (2 gennaio 2027, v49)
+Stesse identiche cose davanti a Claude, meno lavoro. Cinque letture riscritte in `banco.ts`, nessuna tabella nuova:
+- **significato**: una lettura sola per tutti gli indizi, e ogni vettore si tira fuori una volta (`vettore + zero`), non una per ogni distanza;
+- **quanto sono rare le parole**: il nome proprio si controlla prima con un'occhiata (`strpos`), poi con la regola intera; con la macchina del tempo la memoria si scompone una volta sola, non una per parola;
+- **parole**: `to_tsquery` si prepara una volta, non una per riga;
+- **appunti e indice**: gli spazi dei riassunti si mettono a posto solo se ce n'è bisogno (era il passaggio più caro: 30 millesimi di millesimo l'uno, su 40 riassunti).
+
+Processore del database a turno, in laboratorio (`laboratorio/peso/cpu.py`): JARVIS 14 ms, memoria nuova da 41 a 29; con la macchina del tempo, cioè nelle prove, da 110 a 63 (JARVIS 22).
+Il di più rispetto a JARVIS scende da 27 a 15 ms. Preparazione prima di Claude, mediana: da 48 a 41 ms (JARVIS 30).
+
+Uguale a prima in 2.437 richieste su 2.437 (`uguali49.py`, `uguali327.py`, `batteria_testi.py`): tre versioni, adesso e allora, le 487 domande e le 327 frasi vere dentro la loro conversazione.
+
+## Le cose private (2 gennaio 2027)
+`laboratorio/peso/private.py`: che cosa di delicato arriva accanto alla frase quando la frase non ne parla. 327 frasi vere, JARVIS contro la sola memoria nuova.
+- 31 volte JARVIS ha davanti una cosa davvero privata che non c'entra e la memoria nuova no; il contrario mai.
+- Le 162 righe diverse che la memoria nuova aggiunge sono state lette tutte: nessuna privata fuori posto.
+- Uguali in tutti e due: le conversazioni delle ultime 48 ore e la loro parte riservata, che mette JARVIS con la sua regola.
