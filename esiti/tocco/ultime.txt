@@ -1,40 +1,40 @@
-1228.4387 F 76
-1228.6839 F 45
-1228.7346 F 51
-1229.2175 F 60
-1229.2672 F 50
-1229.4924 F 65
-1229.6339 F 48
-1229.7964 F 111
-1229.8973 F 46
-1229.9480 F 51
-1230.4476 F 45
-1230.5967 F 92
-1230.6980 F 47
-1231.0239 F 88
-1231.1340 F 48
-1231.2593 F 75
-1231.4249 F 103
-1231.6509 F 199
-1231.8071 F 55
-1231.8431 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (196.66665649414062, 385.0) dentro false foglio false stato 0
-1231.8433 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 385.0) dentro false foglio false stato 0
-1231.8283 T giu 196.7 385.0 arrivato 1231.8448
-1231.8950 T su 196.7 385.0 arrivato 1231.9046
-1231.9047 M 0
-1231.9065 P tick
-1232.1929 F 345
-1232.1929 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1232.2339 B 333 CoreFoundation`-[__NSCFString isEqual:] < CoreFoundation`-[__NSFrozenDictionaryM objectForKey:] < UIKitCore`-[UITraitCollection _valueForTraitWithMetadata:] < UIKitCore`-[UITraitCollection _objectForTraitToken:] < UIKitCore`__swift_instantiateConcreteTypeFromMangledName < SwiftUI`$s7SwiftUI27TypesettingConfigurationKeyVAAE4read4fromAA0cD0VSo17UITraitCollectionC_tFZ < SwiftUI`$s7SwiftUI42UITraitBridgedEnvironmentPropertyKeyLookup33_859636D0EA4E0B7C4D7D1B41B613A4D5LLV6lookup2in5ValueQzSgSo0C10CollectionCSg_tFZAhKYbcfu_TA < SwiftUI`$sSq3mapyqd_0_Sgqd_0_xqd__YKXEqd__YKs5ErrorRd__Ri_d_0_r0_lF < SwiftUI`$s7SwiftUI42UITraitBridgedEnvironmentPropertyKeyLookup33_859636D0EA4E0B7C4D7D1B41B613A4D5LLV6lookup2in5ValueQzSgSo0C10CollectionCSg_tFZ < SwiftUICore`$s7SwiftUI28findValueWithSecondaryLookup33_D64CE6C88E7413721C59A34C0C940F2CLL_09secondaryG7Handler6filter0Q6Filter7Primary_0D0QZSgs9UnmanagedVyAA12PropertyListV7ElementCGSg_xmAA05BloomT0VATtAA0w3KeyG0RzlF < SwiftUICore`$s7SwiftUI12PropertyListV24valueWithSecondaryLookupy7Primary_5ValueQZxmAA0c3KeyH0RzlFAGyXEfU_ < SwiftUICore`$s7SwiftUI12PropertyListV24valueWithSecondaryLookupy7Primary_5ValueQZxmAA0c3KeyH0RzlFAGyXEfU_TA < SwiftUICore`$ss20withExtendedLifetimeyq0_x_q0_yq_YKXEtq_YKs5ErrorR_Ri_zRi_0_r1_lF < SwiftUICore`$s7SwiftUI12PropertyListV24valueWithSecondaryLookupy7Primary_5ValueQZxmAA0c3KeyH0RzlF < SwiftUICore`$s7SwiftUI27SecondaryLookupTrackedValue33_D64CE6C88E7413721C59A34C0C940F2CLLV011hasMatchingF02inSbAA12PropertyListV_tF < SwiftUICore`$s7SwiftUI7compare33_D64CE6C88E7413721C59A34C0C940F2CLL_7againstSbSDySOAA15AnyTrackedValueACLL_pG_AA12PropertyListVtF < SwiftUICore`$s7SwiftUI12PropertyListV7TrackerC22hasDifferentUsedValuesySbACF < SwiftUICore`$s7SwiftUI18ResolvedTextFilter33_641995D812913A47B866B20B88782376LLV11updateValueyyF < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_7SwiftUI18ResolvedStyledTextC_AK0iK6Filter33_641995D812913A47B866B20B88782376LLVTt1g5 < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG8Subgraph6updateEj < SwiftUICore`$s7SwiftUI9ViewGraphC13updateOutputs33_7D9EDEF832940A362646A6E979F296C8LL5asyncySb_tF < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtFyyXEfU_yyXEfU0_ < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtFyyXEfU_ < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtF < SwiftUI`$s7SwiftUI17UIHostingViewBaseC14layoutSubviewsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14layoutSubviewsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14layoutSubviewsyyFTo < UIKitCore`-[UIView(CALayerDelegate) layoutSublayersOfLayer:] < QuartzCore`_ZN2CA5Layer16layout_if_neededEPNS_11TransactionE < UIKitCore`-[UIView(Hierarchy) layoutBelowIfNeeded] < SwiftUI`$s7SwiftUI35UICollectionViewListCoordinatorBaseC6update_2to11transaction11performDiffySo0cD0C_xAA11TransactionVSbtF0K7UpdatesL_yyAA010Collectionde10DataSourceG0RzAA16SelectionManagerR_0R5ValueQy_AORtzr0_lFyyXEfU1_TA < SwiftUI`$s7SwiftUI19SubmitTriggerSourcePAAE14dispatchUpdateyyyyXEFyyXEfU_ < SwiftUI`$sIeg_IyB_TR < UIKitCore`+[UIView(Animation) performWithoutAnimation:] < SwiftUI`$s7SwiftUI35UICollectionViewListCoordinatorBaseC6update_2to11transaction11performDiffySo0cD0C_xAA11TransactionVSbtF0K7UpdatesL_yyAA010Collectionde10DataSourceG0RzAA16SelectionManagerR_0R5ValueQy_AORtzr0_lF < SwiftUI`$s7SwiftUI19SubmitTriggerSourcePAAE14dispatchUpdateyyyyXEFyyXEfU_ < SwiftUI`$sIeg_IyB_TR < UIKitCore`+[UIView(Animation) performWithoutAnimation:] < SwiftUI`$s7SwiftUI35UICollectionViewListCoordinatorBaseC6update_2to11transaction11performDiffySo0cD0C_xAA11TransactionVSbtFyycfU_ < SwiftUICore`$s7SwiftUI6UpdateO6ActionV14callAsFunctionyyF < SwiftUICore`$s7SwiftUI6UpdateO15dispatchActionsyyFZ < SwiftUICore`$s7SwiftUI6UpdateO3endyyFZ < SwiftUICore`$sSo9NSRunLoopC7SwiftUIE11addObserveryyyycFZySo05CFRunbF3RefaSg_So0gB8ActivityVSvSgtcfU_Tf4ddd_n < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__ < CoreFoundation`__CFRunLoopDoObservers < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < 0x104e9d3d4 < 0x104d72b98
-1232.3131 F 62
-1232.4006 F 87
-1232.6632 F 96
-1233.0677 F 72
-1233.2173 F 97
-1233.2712 E {"arrivato":true,"chieste":1,"davanti":"-","detti":2,"dove":"11,363 370×44","fermo":344,"foglio":"","fuori":false,"nuove":35,"ok":true,"prova":"tocca","rumori":1,"sez":"bea","tasto":"","tipo":75,"tolte":100}
-1233.4006 F 49
-1237.5508 F 94
-1237.9942 F 60
-1238.1017 F 108
-1238.1017 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBea n1 accBea navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
-1238.4240 F 322
+1291.5454 F 61
+1295.5677 F 60
+1296.0571 F 57
+1296.1740 F 117
+1296.1739 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBea n1 accBea navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1296.3271 F 153
+1296.4505 F 123
+1296.5747 F 96
+1296.6604 F 53
+1296.7224 F 62
+1296.8259 F 67
+1296.9257 F 100
+1296.9257 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBea n1 accBea navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1297.1343 F 209
+1297.2213 F 53
+1297.5808 F 45
+1297.7264 F 63
+1298.1915 F 54
+1298.4010 F 49
+1298.5006 F 49
+1298.6082 F 55
+1298.9864 F 247
+1299.2672 F 150
+1299.4005 F 133
+1299.5827 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (196.66665649414062, 517.0) dentro false foglio false stato 0
+1299.5830 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 517.0) dentro false foglio false stato 0
+1299.5661 T giu 196.7 517.0 arrivato 1299.5849
+1299.6327 T su 196.7 517.0 arrivato 1299.6523
+1299.6524 M 0
+1299.6563 P tick
+1299.6571 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBea n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1299.8618 F 205
+1299.8618 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1300.0177 F 84
+1300.1172 F 99
+1300.7216 F 85
+1300.8035 F 82
+1300.9172 F 114
+1300.9882 E {"arrivato":true,"chieste":1,"davanti":"-","detti":2,"dove":"11,495 370×44","fermo":204,"foglio":"","fuori":false,"nuove":50,"ok":true,"prova":"tocca","rumori":1,"sez":"bea","tasto":"Abbiamo discusso","tipo":9,"tolte":95}
+1301.1005 F 50

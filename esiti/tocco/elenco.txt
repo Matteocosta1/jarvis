@@ -1,5 +1,5 @@
 total 37152
-drwxr-xr-x  77 runner  wheel    2464 Jan  2 13:40 .
+drwxr-xr-x  77 runner  wheel    2464 Jan  2 13:41 .
 drwxrwxrwt  21 root    wheel     672 Jan  2 13:24 ..
 -rw-r--r--   1 runner  wheel    2027 Jan  2 13:25 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel  189675 Jan  2 13:25 foto-inizio.jpg
@@ -75,4 +75,4 @@ drwxrwxrwt  21 root    wheel     672 Jan  2 13:24 ..
 -rw-r--r--   1 runner  wheel  217581 Jan  2 13:34 foto-tocca-telefono.jpg
 -rw-r--r--   1 runner  wheel      32 Jan  2 13:20 prove.txt
 -rw-r--r--   1 runner  wheel     801 Jan  2 13:38 robot.log
--rw-r--r--   1 runner  wheel  439195 Jan  2 13:40 spia.log
+-rw-r--r--   1 runner  wheel  456260 Jan  2 13:41 spia.log
