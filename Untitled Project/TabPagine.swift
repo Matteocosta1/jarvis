@@ -368,7 +368,8 @@ final class Pagine: ObservableObject {
 
     /// Richiamata dal bordo sinistro (lo swipe verso destra): nasce come FILO, dall'angolo in alto a sinistra, col suono della tab.
     func apri(davanti: Int) {
-        guard !su, avvio == nil else { return }
+        guard !su else { return }
+        if avvio != nil { avvio = nil; liberaMiniAvvio(giroMini) }        // 2 gen 2027: quella dell'avvio era pronta ma non ancora nata: vince lui, come prima
         giro += 1
         piccola = false
         fissa = false
@@ -550,17 +551,23 @@ final class Pagine: ObservableObject {
         let nasce = AvvioOlo.importing, posate = AvvioOlo.posate, operational = AvvioOlo.operational, spegni = AvvioOlo.spegni
         let gm = preparaMiniAvvio(nomi)                       // pronte molto prima di «Importing» (10,02 s)
         Task { @MainActor in
-            // 2 gen 2027 (fluidità): mezzo secondo prima di «Importing» la tab è già costruita, trasparente e ferma sulla prima carta: in quell'istante, con gli
-            // ologrammi in alto, si deve solo accendere. Prima si costruiva tutta lì (cornice, carte, miniature) e i primi fotogrammi si perdevano
-            try? await Task.sleep(for: .seconds(max(0, zero.timeIntervalSinceNow + nasce - 0.5)))
-            guard mio == self.giro, vivo(), !self.su else { self.liberaMiniAvvio(gm); return }
+            // 2 gen 2027 (fluidità): poco prima di «Importing», a schermo fermo, la tab si costruisce e si disegna trasparente, ferma sulla prima carta: in
+            // quell'istante, con gli ologrammi in alto, si deve solo accendere. Prima si faceva tutto lì (cornice, carte, miniature, i programmi della scheda
+            // grafica) e i primi fotogrammi si perdevano. Finché non nasce non c'è: se lui chiama la tab, vince lui (`apri`)
+            try? await Task.sleep(for: .seconds(max(0, zero.timeIntervalSinceNow + nasce - 1.8)))
+            let carte = Avvio(nomi: nomi, icone: icone, da: zero.addingTimeInterval(nasce), durata: max(0.8, posate - nasce - 0.1))
+            if mio == self.giro, vivo(), !self.su { self.avvio = carte }
+            try? await Task.sleep(for: .seconds(max(0, zero.timeIntervalSinceNow + nasce)))
+            guard mio == self.giro, vivo(), !self.su else {
+                if !self.su { self.avvio = nil }
+                self.liberaMiniAvvio(gm)
+                return
+            }
             self.avvioSpegne = nil
+            if self.avvio == nil { self.avvio = carte }
             self.piccola = false
             self.fissa = false
             self.chiusura = nil
-            self.avvio = Avvio(nomi: nomi, icone: icone, da: zero.addingTimeInterval(nasce), durata: max(0.8, posate - nasce - 0.1))
-            try? await Task.sleep(for: .seconds(max(0, zero.timeIntervalSinceNow + nasce)))
-            guard mio == self.giro, vivo(), !self.su else { self.avvio = nil; self.liberaMiniAvvio(gm); return }
             self.nataDa = Date()
             self.su = true
             self.giro += 1
@@ -745,7 +752,7 @@ struct StratoPagine: View {
                             )
                             .offset(x: q.minX - o.x, y: q.minY - o.y)
                             .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.25), value: q)
-                            // 15.0 (5): pronta e nascosta. 2 gen 2027 (fluidità): nel mezzo secondo prima di nascere all'avvio è già disegnata, invisibile
+                            // 15.0 (5): pronta e nascosta. 2 gen 2027 (fluidità): prima di nascere all'avvio è già disegnata, invisibile
                             .opacity(p.su ? 1 : (p.avvio != nil ? .quasiNiente : 0))
                             .allowsHitTesting(p.su)
                             .accessibilityHidden(!p.su)
@@ -754,7 +761,7 @@ struct StratoPagine: View {
                     // 15.0 (3) (il signore, 11 dic 02:28: «quando faccio lo swipe da sinistra verso destra mi si apre la tab bassa… si prende
                     // male Bordi», scelta «giro solo tra le sezioni»): con una sezione davanti la fascia è spenta e tutto il bordo sinistro
                     // torna indietro nel giro delle sezioni (dal 10 dic 10:47 lì apriva la tab bassa). Da JARVIS la fascia c'è come sempre
-                    if !p.su && !tendina && p.avvio == nil && !sezioneDavanti {          // 13.9 (19) · issue 24: anche con la tastiera
+                    if !p.su && !tendina && !sezioneDavanti {                            // 13.9 (19) · issue 24: anche con la tastiera
                         let f = p.fascia(p.zona())
                         FasciaPagine(totale: visibili.count, ultima: visibili.firstIndex { $0.id == ultima } ?? max(0, visibili.count - 1), rett: f)
                             .frame(width: f.width, height: f.height)
@@ -973,6 +980,7 @@ private struct TabPagineVista: View {
                         .padding(.horizontal, -4)
                         .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("tabPagine")) } action: { rettLibro = $0 }
                         .modifier(TremolioLibro(p: tremolio))
+                        .modifier(CarteDaSole(avvio: p.avvio != nil))
                 }
                 piede
             }
@@ -1300,6 +1308,16 @@ private struct TremolioAvvio: ViewModifier {
         guard let nata else { return 1 }
         if let spenta { return AvvioOlo.spento(AvvioOlo.spegni + ora.timeIntervalSince(spenta)) }
         return max(.quasiNiente, AvvioOlo.accendi(ora.timeIntervalSince(nata) / AvvioOlo.accensioneAnello).opacita)     // mai zero: si rifarebbe tutta
+    }
+}
+
+/// 2 gen 2027 (fluidità), solo da iOS 26 in su: all'avvio la tab non prende il dito (`allowsHitTesting(false)`), e lì SwiftUI, a ogni passo delle carte, ridisegnava
+/// anche tutti i suoi pezzi fermi: l'ora, i tasti, la cornice, undici a fotogramma (sull'iPhone virtuale 13 fotogrammi al secondo invece di 60). Con le carte in un
+/// gruppo loro si rifanno solo loro. Su iOS 18 non succede: resta com'è.
+private struct CarteDaSole: ViewModifier {
+    let avvio: Bool
+    @ViewBuilder func body(content: Content) -> some View {
+        if avvio, #available(iOS 26.0, *) { content.geometryGroup() } else { content }
     }
 }
 
