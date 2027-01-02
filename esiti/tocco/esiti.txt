@@ -1,0 +1,6 @@
+274.7084 V voci chieste
+279.1387 I regista partito
+279.3946 V iOS: le voci sono cambiate
+279.4074 V voci arrivate in 4699 ms
+280.6722 V iOS: le voci sono cambiate
+283.6634 V iOS: le voci sono cambiate
