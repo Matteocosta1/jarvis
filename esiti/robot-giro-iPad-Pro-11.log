@@ -1,0 +1,217 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination id=95E0C633-D72A-4EF4-B855-CF877FAB733B -derivedDataPath ddRobot
+
+2027-01-02 17:01:38.095 xcodebuild[13407:51450] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2027-01-02 17:01:44.244936+0000 Dito-Runner[13706:52518] [Default] Running tests...
+2027-01-02 17:01:44.440522+0000 Dito-Runner[13706:52518] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2027-01-02 17:02:06.377.
+Test Suite 'Dito.xctest' started at 2027-01-02 17:02:06.378.
+Test Suite 'DitoRobot' started at 2027-01-02 17:02:06.379.
+Test Case '-[DitoRobot testRobot]' started.
+    t =     0.01s Start Test at 2027-01-02 17:02:06.393
+objc[13706]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.UPaegr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x107878310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.UPaegr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1078ac398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.19s Set Up
+    t =     1.32s Setting device orientation to Landscape Left
+    t =     1.35s     Device orientation changed to Landscape Left
+    t =     3.36s Open it.discosizer.jarvis
+    t =     3.37s     Launch it.discosizer.jarvis
+    t =     3.37s         Interface orientation changed to Landscape Right
+    t =     7.52s         Setting up automation session
+    t =    19.82s Waiting 1.5s for Alert (First Match) to exist
+    t =    20.89s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    20.89s         Checking existence of `Alert (First Match)`
+    t =    21.43s     Checking existence of `Alert (First Match)`
+    t =    21.48s Find the Alert (First Match)
+    t =    22.97s Waiting 0.8s for Alert (First Match) to exist
+    t =    23.78s     Checking existence of `Alert (First Match)`
+    t =    24.01s Collecting debug information to assist test failure triage
+    t =    24.01s     Requesting snapshot of accessibility hierarchy for app with pid 11457
+    t =    41.38s Waiting 1.5s for Alert (First Match) to exist
+    t =    42.45s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    42.45s         Checking existence of `Alert (First Match)`
+    t =    42.59s         Capturing element debug description
+    t =    42.89s     Checking existence of `Alert (First Match)`
+    t =    42.99s Collecting debug information to assist test failure triage
+    t =    42.99s     Requesting snapshot of accessibility hierarchy for app with pid 11457
+    t =    43.12s Terminate it.discosizer.jarvis:14074
+    t =    45.67s Open it.discosizer.jarvis
+    t =    45.67s     Launch it.discosizer.jarvis
+    t =    46.74s         Setting up automation session
+    t =    79.39s Waiting 1.5s for Alert (First Match) to exist
+    t =    80.47s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    80.47s         Checking existence of `Alert (First Match)`
+    t =    80.65s         Capturing element debug description
+    t =    80.90s     Checking existence of `Alert (First Match)`
+    t =    81.04s Collecting debug information to assist test failure triage
+    t =    81.05s     Requesting snapshot of accessibility hierarchy for app with pid 11457
+    t =   111.16s Find the Application 'it.discosizer.jarvis'
+    t =   113.55s Tap Application 'it.discosizer.jarvis'[0.00, 0.00] -> (762.8, 498.9)
+    t =   113.55s     Find the Application 'it.discosizer.jarvis'
+    t =   113.89s     Check for interrupting elements affecting "Jarvis" Application
+    t =   114.33s     Synthesize event
+    t =   114.34s         Find the Application 'it.discosizer.jarvis'
+    t =   114.59s         Find the Application 'it.discosizer.jarvis'
+    t =   114.91s         Find the Application 'it.discosizer.jarvis'
+    t =   117.74s Find the Application 'it.discosizer.jarvis'
+    t =   119.62s Tap Application 'it.discosizer.jarvis'[0.00, 0.00] -> (762.8, 540.9)
+    t =   119.62s     Find the Application 'it.discosizer.jarvis'
+    t =   120.09s     Check for interrupting elements affecting "Jarvis" Application
+    t =   120.45s     Synthesize event
+    t =   120.51s         Find the Application 'it.discosizer.jarvis'
+    t =   120.83s         Find the Application 'it.discosizer.jarvis'
+    t =   121.13s         Find the Application 'it.discosizer.jarvis'
+    t =   128.21s Tap Application 'it.discosizer.jarvis'[0.00, 0.00] -> (1107.5, 122.0)
+    t =   128.21s     Find the Application 'it.discosizer.jarvis'
+    t =   128.46s     Check for interrupting elements affecting "Jarvis" Application
+    t =   128.77s     Synthesize event
+    t =   128.78s         Find the Application 'it.discosizer.jarvis'
+    t =   129.05s         Find the Application 'it.discosizer.jarvis'
+    t =   129.31s         Find the Application 'it.discosizer.jarvis'
+    t =   137.80s Tap Application 'it.discosizer.jarvis'[0.00, 0.00] -> (605.0, 600.5)
+    t =   137.81s     Find the Application 'it.discosizer.jarvis'
+    t =   138.13s     Check for interrupting elements affecting "Jarvis" Application
+    t =   138.69s     Synthesize event
+    t =   138.70s         Find the Application 'it.discosizer.jarvis'
+    t =   139.03s         Find the Application 'it.discosizer.jarvis'
+    t =   139.55s         Find the Application 'it.discosizer.jarvis'
+    t =   144.01s Setting device orientation to Portrait
+    t =   144.04s     Device orientation changed to Portrait
+    t =   149.82s Find the Application 'it.discosizer.jarvis'
+    t =   149.84s     Interface orientation changed to Portrait
+    t =   151.55s Tap Application 'it.discosizer.jarvis'[0.00, 0.00] -> (577.0, 517.5)
+    t =   151.55s     Find the Application 'it.discosizer.jarvis'
+    t =   151.78s     Check for interrupting elements affecting "Jarvis" Application
+    t =   152.12s     Synthesize event
+    t =   152.14s         Find the Application 'it.discosizer.jarvis'
+    t =   152.49s         Find the Application 'it.discosizer.jarvis'
+    t =   152.73s         Find the Application 'it.discosizer.jarvis'
+    t =   155.21s Find the Application 'it.discosizer.jarvis'
+    t =   157.12s Tap Application 'it.discosizer.jarvis'[0.00, 0.00] -> (577.0, 559.5)
+    t =   157.12s     Find the Application 'it.discosizer.jarvis'
+    t =   157.59s     Check for interrupting elements affecting "Jarvis" Application
+    t =   157.87s     Synthesize event
+    t =   158.01s         Find the Application 'it.discosizer.jarvis'
+    t =   158.56s         Find the Application 'it.discosizer.jarvis'
+    t =   159.32s         Find the Application 'it.discosizer.jarvis'
+    t =   164.20s Setting device orientation to Landscape Left
+    t =   164.22s     Device orientation changed to Landscape Left
+    t =   167.82s Terminate it.discosizer.jarvis:14541
+    t =   167.83s     Interface orientation changed to Landscape Right
+    t =   193.35s Open it.discosizer.jarvis
+    t =   193.35s     Launch it.discosizer.jarvis
+    t =   211.87s         Setting up automation session
+    t =   213.30s Waiting 1.5s for Alert (First Match) to exist
+    t =   214.31s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   214.32s         Checking existence of `Alert (First Match)`
+    t =   214.47s         Capturing element debug description
+    t =   214.82s     Checking existence of `Alert (First Match)`
+    t =   214.95s Collecting debug information to assist test failure triage
+    t =   214.95s     Requesting snapshot of accessibility hierarchy for app with pid 11457
+    t =   222.65s Find the Application 'it.discosizer.jarvis'
+    t =   225.05s Tap Application 'it.discosizer.jarvis'[0.00, 0.00] -> (750.3, 471.5)
+    t =   225.05s     Find the Application 'it.discosizer.jarvis'
+    t =   225.34s     Check for interrupting elements affecting "Jarvis" Application
+    t =   225.69s     Synthesize event
+    t =   225.70s         Find the Application 'it.discosizer.jarvis'
+    t =   225.94s         Find the Application 'it.discosizer.jarvis'
+    t =   226.19s         Find the Application 'it.discosizer.jarvis'
+    t =   228.53s Find the Application 'it.discosizer.jarvis'
+    t =   230.39s Tap Application 'it.discosizer.jarvis'[0.00, 0.00] -> (750.3, 523.7)
+    t =   230.39s     Find the Application 'it.discosizer.jarvis'
+    t =   230.66s     Check for interrupting elements affecting "Jarvis" Application
+    t =   230.95s     Synthesize event
+    t =   231.03s         Find the Application 'it.discosizer.jarvis'
+    t =   231.33s         Find the Application 'it.discosizer.jarvis'
+    t =   231.82s         Find the Application 'it.discosizer.jarvis'
+    t =   236.02s Hover over Application 'it.discosizer.jarvis'[0.00, 0.00] -> (605.0, 417.0)
+    t =   236.02s     Find the Application 'it.discosizer.jarvis'
+    t =   236.38s     Check for interrupting elements affecting "Jarvis" Application
+    t =   236.71s     Synthesize event
+    t =   236.72s         Find the Application 'it.discosizer.jarvis'
+    t =   236.98s         Find the Application 'it.discosizer.jarvis'
+    t =   237.25s         Find the Application 'it.discosizer.jarvis'
+    t =   243.78s Hover over Application 'it.discosizer.jarvis'[0.00, 0.00] -> (1075.5, 73.2)
+    t =   243.78s     Find the Application 'it.discosizer.jarvis'
+    t =   244.03s     Check for interrupting elements affecting "Jarvis" Application
+    t =   244.34s     Synthesize event
+    t =   244.34s         Find the Application 'it.discosizer.jarvis'
+    t =   244.56s         Find the Application 'it.discosizer.jarvis'
+    t =   244.83s         Find the Application 'it.discosizer.jarvis'
+    t =   251.96s Hover over Application 'it.discosizer.jarvis'[0.00, 0.00] -> (1107.5, 122.0)
+    t =   251.97s     Find the Application 'it.discosizer.jarvis'
+    t =   252.19s     Check for interrupting elements affecting "Jarvis" Application
+    t =   252.52s     Synthesize event
+    t =   252.53s         Find the Application 'it.discosizer.jarvis'
+    t =   252.75s         Find the Application 'it.discosizer.jarvis'
+    t =   252.96s         Find the Application 'it.discosizer.jarvis'
+    t =   261.19s Hover over Application 'it.discosizer.jarvis'[0.00, 0.00] -> (605.0, 417.0)
+    t =   261.19s     Find the Application 'it.discosizer.jarvis'
+    t =   261.43s     Check for interrupting elements affecting "Jarvis" Application
+    t =   261.73s     Synthesize event
+    t =   261.74s         Find the Application 'it.discosizer.jarvis'
+    t =   261.97s         Find the Application 'it.discosizer.jarvis'
+    t =   262.20s         Find the Application 'it.discosizer.jarvis'
+    t =   268.80s Hover over Application 'it.discosizer.jarvis'[0.00, 0.00] -> (605.0, 417.0)
+    t =   268.86s     Find the Application 'it.discosizer.jarvis'
+    t =   269.16s     Check for interrupting elements affecting "Jarvis" Application
+    t =   269.74s     Synthesize event
+    t =   269.75s         Find the Application 'it.discosizer.jarvis'
+    t =   270.06s         Find the Application 'it.discosizer.jarvis'
+    t =   270.43s         Find the Application 'it.discosizer.jarvis'
+    t =   276.93s Hover over Application 'it.discosizer.jarvis'[0.00, 0.00] -> (1075.5, 73.2)
+    t =   276.93s     Find the Application 'it.discosizer.jarvis'
+    t =   277.15s     Check for interrupting elements affecting "Jarvis" Application
+    t =   277.51s     Synthesize event
+    t =   277.52s         Find the Application 'it.discosizer.jarvis'
+    t =   277.82s         Find the Application 'it.discosizer.jarvis'
+    t =   278.51s         Find the Application 'it.discosizer.jarvis'
+    t =   285.02s Hover over Application 'it.discosizer.jarvis'[0.00, 0.00] -> (1107.5, 122.0)
+    t =   285.03s     Find the Application 'it.discosizer.jarvis'
+    t =   285.27s     Check for interrupting elements affecting "Jarvis" Application
+    t =   285.62s     Synthesize event
+    t =   285.63s         Find the Application 'it.discosizer.jarvis'
+    t =   285.87s         Find the Application 'it.discosizer.jarvis'
+    t =   286.10s         Find the Application 'it.discosizer.jarvis'
+    t =   293.20s Hover over Application 'it.discosizer.jarvis'[0.00, 0.00] -> (605.0, 417.0)
+    t =   293.20s     Find the Application 'it.discosizer.jarvis'
+    t =   293.48s     Check for interrupting elements affecting "Jarvis" Application
+    t =   293.81s     Synthesize event
+    t =   293.81s         Find the Application 'it.discosizer.jarvis'
+    t =   294.04s         Find the Application 'it.discosizer.jarvis'
+    t =   294.28s         Find the Application 'it.discosizer.jarvis'
+    t =   302.28s Tap Application 'it.discosizer.jarvis'[0.00, 0.00] -> (1107.5, 122.0)
+    t =   302.28s     Find the Application 'it.discosizer.jarvis'
+    t =   302.60s     Check for interrupting elements affecting "Jarvis" Application
+    t =   302.94s     Synthesize event
+    t =   302.96s         Find the Application 'it.discosizer.jarvis'
+    t =   303.20s         Find the Application 'it.discosizer.jarvis'
+    t =   303.44s         Find the Application 'it.discosizer.jarvis'
+    t =   309.85s Tap Application 'it.discosizer.jarvis'[0.00, 0.00] -> (605.0, 600.5)
+    t =   309.85s     Find the Application 'it.discosizer.jarvis'
+    t =   310.43s     Check for interrupting elements affecting "Jarvis" Application
+    t =   310.83s     Synthesize event
+    t =   310.84s         Find the Application 'it.discosizer.jarvis'
+    t =   311.13s         Find the Application 'it.discosizer.jarvis'
+    t =   311.41s         Find the Application 'it.discosizer.jarvis'
+    t =   314.89s Tear Down
+Test Case '-[DitoRobot testRobot]' passed (326.606 seconds).
+Test Suite 'DitoRobot' passed at 2027-01-02 17:07:33.004.
+	 Executed 1 test, with 0 failures (0 unexpected) in 326.606 (326.625) seconds
+Test Suite 'Dito.xctest' passed at 2027-01-02 17:07:33.007.
+	 Executed 1 test, with 0 failures (0 unexpected) in 326.606 (326.629) seconds
+Test Suite 'All tests' passed at 2027-01-02 17:07:33.010.
+	 Executed 1 test, with 0 failures (0 unexpected) in 326.606 (326.633) seconds
+2027-01-02 17:07:34.090 xcodebuild[13407:51450] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2027-01-02 17:07:34.111 xcodebuild[13407:51450] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2027-01-02 17:07:34.199 xcodebuild[13407:51450] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2027-01-02 17:07:34.665 xcodebuild[13407:51450] [MT] IDETestOperationsObserverDebug: 358.873 elapsed -- Testing started completed.
+2027-01-02 17:07:34.666 xcodebuild[13407:51450] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 17:07:34.666 xcodebuild[13407:51450] [MT] IDETestOperationsObserverDebug: 358.873 sec, +358.873 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/jarvis/jarvis/ddRobot/Logs/Test/Test-Dito-2027.01.02_17-01-35-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
