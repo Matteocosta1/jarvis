@@ -1,0 +1,40 @@
+373.9506 F 48
+374.4671 F 165
+374.4671 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezImpostazioni n1 accImpostazioni navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+375.0045 F 537
+375.0045 B 314 AttributeGraph`_ZN2AG8Subgraph16foreach_ancestorIZNS0_21propagate_dirty_flagsEvE3$_0EEvRKT_ < AttributeGraph`_ZN2AG8Subgraph21propagate_dirty_flagsEv < AttributeGraph`_ZN2AG8Subgraph21propagate_dirty_flagsEv < AttributeGraph`_ZN2AG5Graph15propagate_dirtyENS_11AttributeIDE < AttributeGraph`_ZN2AG5Graph9value_setENS_4data3ptrINS_4NodeEEEPK15AGSwiftMetadataPKv < SwiftUICore`$s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm < SwiftUICore`$s7SwiftUI9GraphHostC17flushTransactionsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14_renderForTest8intervalySd_tFyAA9GraphHostCXEfU_ < SwiftUICore`$s7SwiftUI17ViewGraphDelegatePAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlFqd__AA0cD0CXEfU_TA < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE06updateC5Graph4bodyqd__qd__AA0cG0CXE_tlF < SwiftUICore`$s7SwiftUI17ViewGraphDelegatePAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlF < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_yyXEfU_ < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_yyXEfU_TA < SwiftUICore`$s7SwiftUI6UpdateO6ensureyxxyKXEKlFZxyKXEfU_ < SwiftUICore`$s7SwiftUI6UpdateO6ensureyxxyKXEKlFZ < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_TA < SwiftUI`$s7SwiftUI19SubmitTriggerSourcePAAE14dispatchUpdateyyyyXEFyyXEfU_ < SwiftUI`$s7SwiftUI16UIKitUpdateCycleO20addPreCommitObserveryyyycFZySvSg_SdSPySo15_UIUpdateTimingVGtcfU_ < SwiftUI`$sSvSgSdSPySo15_UIUpdateTimingVGIegyyy_AASdADIeyByyy_TR < UIKitCore`_UIUpdateSequenceRun < UIKitCore`schedulerStepScheduledMainSection < UIKitCore`runloopSourceCallback < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < 0x104e9d3d4 < 0x104d72b98
+375.1505 F 146
+375.1505 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezImpostazioni n1 accImpostazioni navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+375.2589 F 108
+375.4839 F 67
+377.3286 F 261
+377.4984 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.3333282470703, 367.0) dentro false foglio false stato 0
+377.4986 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.3333282470703, 367.0) dentro false foglio false stato 0
+377.4587 T giu 196.3 367.0 arrivato 377.5022
+377.5276 F 75
+377.5254 T su 196.3 367.0 arrivato 377.5349
+377.5349 M 0
+378.5613 F 61
+378.6672 F 105
+378.7178 E {"arrivato":true,"chieste":0,"davanti":"Impostazioni","detti":0,"dove":"11,334 370×65","fermo":75,"foglio":"","fuori":false,"nuove":5,"ok":true,"prova":"tocca","rumori":0,"sez":"impostazioni","tasto":"","tipo":75,"tolte":3}
+379.0509 F 182
+379.0509 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+379.1006 F 50
+379.5215 F 153
+379.5215 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezImpostazioni n1 accImpostazioni navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+379.9618 F 440
+379.9618 B 301 libsystem_kernel.dylib`__psynch_cvwait < libsystem_pthread.dylib`_pthread_cond_wait < Metal`-[_MTLCommandBuffer waitUntilScheduled] < RenderBox`_ZN2RB11RenderFrameD2Ev < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke.25 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`-[RBLayer displayWithBounds:callback:] < RenderBox`-[RBLayer display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRun < UIKitCore`schedulerStepScheduledMainSection < UIKitCore`runloopSourceCallback < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < 0x104e9d3d4 < 0x104d72b98
+379.9838 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezImpostazioni n1 accImpostazioni navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+380.2006 F 133
+380.2757 F 75
+380.3340 F 58
+382.3203 F 170
+382.4992 F 179
+382.6376 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.3333282470703, 419.0) dentro false foglio false stato 0
+382.6377 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.3333282470703, 419.0) dentro false foglio false stato 0
+382.6246 T giu 196.3 419.0 arrivato 382.6390
+382.6913 T su 196.3 419.0 arrivato 382.7017
+382.7018 M 0
+383.7240 F 57
+383.8506 F 117
+383.9135 E {"arrivato":true,"chieste":0,"davanti":"Impostazioni","detti":0,"dove":"11,399 370×38","fermo":32,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"impostazioni","tasto":"","tipo":75,"tolte":0}

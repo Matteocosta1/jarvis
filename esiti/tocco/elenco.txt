@@ -1,5 +1,12 @@
-total 16
-drwxr-xr-x   4 runner  wheel  128 Jan  2 13:24 .
-drwxrwxrwt  21 root    wheel  672 Jan  2 13:24 ..
--rw-r--r--   1 runner  wheel   32 Jan  2 13:20 prove.txt
--rw-r--r--   1 runner  wheel  520 Jan  2 13:24 robot.log
+total 2304
+drwxr-xr-x  11 runner  wheel     352 Jan  2 13:25 .
+drwxrwxrwt  21 root    wheel     672 Jan  2 13:24 ..
+-rw-r--r--   1 runner  wheel      28 Jan  2 13:25 cmd-36.json
+-rw-r--r--   1 runner  wheel    2027 Jan  2 13:25 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel  189675 Jan  2 13:25 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel  277393 Jan  2 13:25 foto-tocca-impostazioni-2.jpg
+-rw-r--r--   1 runner  wheel  277089 Jan  2 13:25 foto-tocca-impostazioni-9.jpg
+-rw-r--r--   1 runner  wheel  277110 Jan  2 13:25 foto-tocca-impostazioni.jpg
+-rw-r--r--   1 runner  wheel      32 Jan  2 13:20 prove.txt
+-rw-r--r--   1 runner  wheel     610 Jan  2 13:25 robot.log
+-rw-r--r--   1 runner  wheel   83302 Jan  2 13:25 spia.log
