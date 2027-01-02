@@ -21,5 +21,5 @@ drwxrwxrwt  24 root    wheel     768 Jan  2 16:04 ..
 -rw-r--r--   1 runner  wheel  262057 Jan  2 16:00 foto-scimmia-1-33.jpg
 -rw-r--r--   1 runner  wheel  199454 Jan  2 15:56 foto-sordo-1.jpg
 -rw-r--r--   1 runner  wheel      18 Jan  2 15:53 prove.txt
--rw-r--r--   1 runner  wheel     759 Jan  2 16:05 robot.log
--rw-r--r--   1 runner  wheel  916520 Jan  2 16:06 spia.log
+-rw-r--r--   1 runner  wheel     807 Jan  2 16:06 robot.log
+-rw-r--r--   1 runner  wheel  930593 Jan  2 16:07 spia.log
