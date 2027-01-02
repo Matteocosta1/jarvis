@@ -1,10 +1,11 @@
-total 2392
-drwxr-xr-x   9 runner  wheel     288 Jan  2 05:38 .
-drwxrwxrwt  21 root    wheel     672 Jan  2 05:37 ..
--rw-r--r--   1 runner  wheel    6334 Jan  2 05:36 controllo-blocchi.txt
--rw-r--r--   1 runner  wheel  189469 Jan  2 05:32 foto-inizio.jpg
--rw-r--r--   1 runner  wheel  160076 Jan  2 05:34 foto-vista-cerchi.jpg
--rw-r--r--   1 runner  wheel  188931 Jan  2 05:34 foto-vista-icone.jpg
--rw-r--r--   1 runner  wheel      55 Jan  2 05:31 prove.txt
--rw-r--r--   1 runner  wheel     610 Jan  2 05:31 robot.log
--rw-r--r--   1 runner  wheel  639766 Jan  2 05:38 spia.log
+total 5216
+drwxr-xr-x  10 runner  wheel      320 Jan  2 05:42 .
+drwxrwxrwt  21 root    wheel      672 Jan  2 05:37 ..
+-rw-r--r--   1 runner  wheel      115 Jan  2 05:42 cmd-794.json
+-rw-r--r--   1 runner  wheel     6334 Jan  2 05:36 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel   189469 Jan  2 05:32 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel   160076 Jan  2 05:34 foto-vista-cerchi.jpg
+-rw-r--r--   1 runner  wheel   188931 Jan  2 05:34 foto-vista-icone.jpg
+-rw-r--r--   1 runner  wheel       55 Jan  2 05:31 prove.txt
+-rw-r--r--   1 runner  wheel      610 Jan  2 05:31 robot.log
+-rw-r--r--   1 runner  wheel  1182196 Jan  2 05:42 spia.log
