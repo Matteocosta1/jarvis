@@ -15,6 +15,8 @@ nonisolated final class Campioni: @unchecked Sendable {
     private let coda = DispatchQueue(label: "banco.campioni", qos: .userInteractive)
     private var orologio: (any DispatchSourceTimer)?
     private var visti: [(t: Double, pila: [UInt])] = []
+    /// Chi ha la serratura quando il filo dello schermo l'aspetta: le pile degli altri fili.
+    private var altri: [(t: Double, pile: [[UInt]])] = []
 
     func parti() {
         guard orologio == nil else { return }
@@ -24,6 +26,11 @@ nonisolated final class Campioni: @unchecked Sendable {
             var dove = [UInt](repeating: 0, count: 90)
             let n = Int(guardia_guarda(&dove, 90))
             if n > 0, visti.count < 60_000 { visti.append((t: CACurrentMediaTime(), pila: Array(dove.prefix(n)))) }
+            if n > 0, altri.count < 400, guardia_serratura(dove[0]) != 0 {
+                var tutti = [UInt](repeating: 0, count: 60 * 40)
+                let f = Int(guardia_altri(&tutti, 40, 60))
+                altri.append((t: CACurrentMediaTime(), pile: (0..<f).map { k in Array(tutti[(k * 40)..<(k * 40 + 40)].prefix { $0 != 0 }) }))
+            }
         }
         t.resume()
         orologio = t
@@ -55,6 +62,20 @@ nonisolated final class Campioni: @unchecked Sendable {
             fuori.append((tipo: "Q", testo: aspetta ? "0" : p.map(String.init).joined(separator: " "), t: v.t))
         }
         visti = []
+        func nome(_ a: UInt) -> String {
+            var b = [CChar](repeating: 0, count: 400)
+            guardia_nome(a, &b, 400)
+            return String(cString: b)
+        }
+        var detti: [UInt: String] = [:]
+        for x in altri {
+            for p in x.pile {
+                let n = p.map { a -> String in if let c = detti[a] { return c }; let c = nome(a); detti[a] = c; return c }
+                guard n.contains(where: { $0.contains("QuartzCore`") || $0.contains("Metal") || $0.contains("RenderBox`") || $0.contains("IOSurface`") }) else { continue }
+                fuori.append((tipo: "P", testo: n.prefix(26).joined(separator: " < "), t: x.t))
+            }
+        }
+        altri = []
         return fuori
     }
 }
@@ -80,13 +101,50 @@ extension RegistaTocco {
         if tele.count < 200_000 { tele.append((t: CACurrentMediaTime(), nome: nome)) }
         chiaveLuci.unlock()
     }
-    /// «T quante nome» per ogni decimo di secondo.
+    /// Ogni strato che iOS fa ridisegnare alla scheda grafica (RBLayer) o a mano (CGDrawingLayer): misura, dove sta, dentro chi. Le tele hanno un nome, questi no.
+    nonisolated(unsafe) private static var strati: [(t: Double, nome: String)] = []
+    nonisolated static func strato(_ tipo: String, _ l: CALayer) {
+        guard spiaTele else { return }
+        func m(_ x: CALayer) -> String { "\(Int(x.bounds.width.rounded()))x\(Int(x.bounds.height.rounded()))" }
+        var su: [String] = [], p = l.superlayer
+        while let q = p, su.count < 4 { let z = m(q); if z != su.last { su.append(z) }; p = q.superlayer }
+        let c = l.convert(CGPoint(x: l.bounds.midX, y: l.bounds.midY), to: nil)
+        let nome = "\(tipo) \(m(l)) a \(Int(c.x / 10) * 10),\(Int(c.y / 10) * 10) in \(su.joined(separator: "<"))"
+        chiaveLuci.lock()
+        if strati.count < 200_000 { strati.append((t: CACurrentMediaTime(), nome: nome)) }
+        chiaveLuci.unlock()
+    }
+    nonisolated private static func spiaStrati() {
+        typealias Mostra = @convention(c) (CALayer, Selector) -> Void
+        typealias Disegna = @convention(c) (CALayer, Selector, CGContext) -> Void
+        if let c: AnyClass = NSClassFromString("RBLayer"), let m = class_getInstanceMethod(c, #selector(CALayer.display)) {
+            let prima = unsafeBitCast(method_getImplementation(m), to: Mostra.self)
+            let fai: @convention(block) (CALayer) -> Void = { l in RegistaTocco.strato("RB", l); prima(l, #selector(CALayer.display)) }
+            method_setImplementation(m, imp_implementationWithBlock(fai))
+        }
+        var n: UInt32 = 0
+        guard let tutte = objc_copyClassList(&n) else { return }
+        defer { free(UnsafeMutableRawPointer(tutte)) }
+        for i in 0..<Int(n) where String(cString: class_getName(tutte[i])).contains("CGDrawingLayer") {
+            guard let m = class_getInstanceMethod(tutte[i], #selector(CALayer.draw(in:))) else { continue }
+            let prima = unsafeBitCast(method_getImplementation(m), to: Disegna.self)
+            let fai: @convention(block) (CALayer, CGContext) -> Void = { l, g in RegistaTocco.strato("CG", l); prima(l, #selector(CALayer.draw(in:)), g) }
+            method_setImplementation(m, imp_implementationWithBlock(fai))
+        }
+    }
+    /// «T quante nome» per ogni decimo di secondo («L» per gli strati senza nome).
     private func scriviTele(_ da: Double, _ a: Double) {
         Self.chiaveLuci.lock()
         let v = Self.tele.filter { $0.t >= da && $0.t <= a }
         Self.chiaveLuci.unlock()
         var per: [Int: [String: Int]] = [:]
         for x in v { per[Int((x.t - da) * 10), default: [:]][x.nome, default: 0] += 1 }
+        Self.chiaveLuci.lock()
+        let w = Self.strati.filter { $0.t >= da && $0.t <= a }
+        Self.chiaveLuci.unlock()
+        var pes: [Int: [String: Int]] = [:]
+        for x in w { pes[Int((x.t - da) * 10), default: [:]][x.nome, default: 0] += 1 }
+        for k in pes.keys.sorted() { segna("L", pes[k, default: [:]].sorted { $0.value > $1.value }.prefix(14).map { "\($0.value) \($0.key)" }.joined(separator: " ; "), da + Double(k) / 10) }
         for k in per.keys.sorted() { segna("T", per[k, default: [:]].sorted { $0.value > $1.value }.map { "\($0.value) \($0.key)" }.joined(separator: ", "), da + Double(k) / 10) }
     }
     /// Da quando iOS ha fatto partire l'app (secondi).
@@ -101,6 +159,7 @@ extension RegistaTocco {
         guard acceso, vero, lancio == 2 else { return }
         guardia_prepara()
         spiaTele = true
+        spiaStrati()
         Campioni.solo.parti()
     }
 
@@ -235,13 +294,13 @@ extension RegistaTocco {
         for (n, f) in [("ascolto", Fase.ascolto), ("elaboro", .elaboro), ("parlo", .parlo), ("attesa", .attesa)] {
             g.jarvis.fase = f
             await dormi(0.1)
-            await misura("casa in \(n)", 3)
+            await misura("casa in \(n)", 3, pile: n == "ascolto")
         }
         // il rullo: si apre, scorre da un capo all'altro e torna, si chiude
         for k in 0..<3 {
-            await misura("rullo si apre \(k)", 0.6) { g.dock.mostra(3) }
+            await misura("rullo si apre \(k)", 0.6, pile: k == 1) { g.dock.mostra(3) }
             let c = g.dock.fila
-            await misura("rullo scorre \(k)", 2.4) {
+            await misura("rullo scorre \(k)", 2.4, pile: k == 1) {
                 for i in 0...130 { let p = Double(i) / 130, q = p < 0.5 ? p * 2 : 2 - p * 2; g.dock.segui(c[0] + (c[c.count - 1] - c[0]) * CGFloat(q)); await dormi(0.016) }
             }
             await misura("rullo si chiude \(k)", 0.8) { g.dock.lascia() }
@@ -261,7 +320,7 @@ extension RegistaTocco {
                 await comanda(["avvisi": 1], attesa: 60)
                 await misura("apre \(nome) \(giro)", 1.4, pile: true) { if nome == "Sistemi" { g.jarvis.repartoRichiesto = .sistemi } else { _ = g.jarvis.comandoScritto(frase) } }
                 await dormi(0.6)
-                await misura("chiude \(nome) \(giro)", 0.9) { g.chiudiSezioni() }
+                await misura("chiude \(nome) \(giro)", 0.9, pile: giro == 1) { g.chiudiSezioni() }
             }
         }
     }
