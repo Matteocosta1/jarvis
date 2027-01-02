@@ -1,12 +1,16 @@
-total 5016
-drwxr-xr-x  11 runner  wheel      352 Jan  2 17:32 .
+total 9880
+drwxr-xr-x  15 runner  wheel      480 Jan  2 17:34 .
 drwxrwxrwt  23 root    wheel      736 Jan  2 17:31 ..
--rw-r--r--   1 runner  wheel        3 Jan  2 17:32 bloccato.txt
--rw-r--r--   1 runner  wheel       14 Jan  2 17:32 cmd-2.json
--rw-r--r--   1 runner  wheel    19589 Jan  2 17:32 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel    27613 Jan  2 17:33 censimento-vista-mac-cerchi.json
+-rw-r--r--   1 runner  wheel    27392 Jan  2 17:33 censimento-vista-mac-icone.json
+-rw-r--r--   1 runner  wheel       26 Jan  2 17:34 cmd-13.json
+-rw-r--r--   1 runner  wheel    24126 Jan  2 17:32 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel   351498 Jan  2 17:32 foto-avvio-1.jpg
+-rw-r--r--   1 runner  wheel   347455 Jan  2 17:33 foto-puntatore-icone.jpg
+-rw-r--r--   1 runner  wheel   330700 Jan  2 17:33 foto-vista-mac-cerchi.jpg
+-rw-r--r--   1 runner  wheel   352453 Jan  2 17:33 foto-vista-mac-fine.jpg
+-rw-r--r--   1 runner  wheel   352245 Jan  2 17:33 foto-vista-mac-icone.jpg
 -rw-r--r--   1 runner  wheel        1 Jan  2 17:32 lancio.txt
--rw-r--r--@  1 runner  wheel        6 Jan  2 17:32 ok-1.txt
 -rw-r--r--   1 runner  wheel       13 Jan  2 17:29 prove.txt
--rw-r--r--   1 runner  wheel      624 Jan  2 17:32 robot.log
--rw-r--r--   1 runner  wheel  1268370 Jan  2 17:32 spia.log
+-rw-r--r--   1 runner  wheel     1803 Jan  2 17:33 robot.log
+-rw-r--r--   1 runner  wheel  2345032 Jan  2 17:34 spia.log

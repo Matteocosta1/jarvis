@@ -10,3 +10,6 @@
 1448.684 rilancio l'app
 1494.544 app rilanciata
 1522.274 rilancio l'app
+1536.314 app rilanciata
+1583.230 puntatore: il dispositivo lo ha? 1 · strada del mouse 1 · orientamento 3
+1583.246 strade: .cxx_destruct _addPointerEvent: containsMoveEvent description deviceID dragWithButton:toPoint:atOffset:duration: encodeWithCoder: eventStream firstEventAfterOffset: firstEventAtOffset: gestureSwipeWithDeltaVector:atOffset:duration: hash immutable index initForEventStream:frame:speed: initForMouseEvents initForMouseEventsAtLocation: initForMouseEventsWithDeviceID:atLocation: initForTextInput initForTouchAtPoint:offset: initForTouchBarAtPoint:offset: initWithCoder: initialMouseLocation isEqual: lastEventBeforeOffset: liftUpAtOffset: maximumOffset moveMouseToPoint:atOffset:duration: moveToPoint:atOffset: pathType pointerEvents pressButton:atOffset:clickCount: pressDownAtOffset: pressDownWithPressure:atOffset: pressDownWithPressure:stage:phase:atOffset: releaseButton:atOffset:clickCount: scrollAtPoint:byLines:atOffset: scrollWithDeltaVector:atOffset:duration: setDeviceID: setImmutable: setIndex: setModifiers:mergeWithCurrentModifierFlags:atOffset: speedFactor targetFrame typeKey:modifiers:atOffset: typeText:atOffset:typingSpeed:shouldRedact:
