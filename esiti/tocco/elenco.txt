@@ -1,8 +1,9 @@
-total 3608
-drwxr-xr-x  14 runner  wheel     448 Jan  2 14:07 .
+total 4000
+drwxr-xr-x  15 runner  wheel     480 Jan  2 14:08 .
 drwxrwxrwt  21 root    wheel     672 Jan  2 14:00 ..
 -rw-r--r--   1 runner  wheel       3 Jan  2 14:05 bloccato.txt
 -rw-r--r--   1 runner  wheel    9380 Jan  2 14:06 censimento-tendina.json
+-rw-r--r--   1 runner  wheel     324 Jan  2 14:08 cmd-234.json
 -rw-r--r--   1 runner  wheel    1936 Jan  2 14:05 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel  223172 Jan  2 14:01 foto-chat.jpg
 -rw-r--r--   1 runner  wheel  189677 Jan  2 14:01 foto-inizio.jpg
@@ -12,4 +13,4 @@ drwxrwxrwt  21 root    wheel     672 Jan  2 14:00 ..
 -rw-r--r--   1 runner  wheel  235540 Jan  2 14:06 foto-tendina.jpg
 -rw-r--r--   1 runner  wheel      44 Jan  2 13:57 prove.txt
 -rw-r--r--   1 runner  wheel     751 Jan  2 14:05 robot.log
--rw-r--r--   1 runner  wheel  436787 Jan  2 14:07 spia.log
+-rw-r--r--   1 runner  wheel  615175 Jan  2 14:08 spia.log
