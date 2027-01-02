@@ -1,6 +1,6 @@
 total 1616
 drwxr-xr-x   9 runner  wheel     288 Jan  2 15:22 .
-drwxrwxrwt  21 root    wheel     672 Jan  2 15:22 ..
+drwxrwxrwt  21 root    wheel     672 Jan  2 15:38 ..
 -rw-r--r--   1 runner  wheel       4 Jan  2 15:22 fine.txt
 -rw-r--r--   1 runner  wheel  189437 Jan  2 15:20 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  160192 Jan  2 15:20 foto-vista-cerchi.jpg
