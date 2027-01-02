@@ -1,3 +1,15 @@
 1809.3003 V voci chieste
 1817.1075 I fluido, lancio 1
 1818.7076 V voci arrivate in 9407 ms
+1858.8133 V voci chieste
+1862.2640 I fluido, lancio 2
+1862.2647 I dalla partenza dell'app: primo fotogramma 11633 ms, qui 11633 ms
+1862.9337 V voci arrivate in 4120 ms
+1882.4055 E {"buchi":[[836,350],[2102,122],[2225,124],[2419,138],[2869,219],[3089,130],[3643,192],[8887,486],[9409,243],[9788,248],[10769,117],[17341,232]],"buco":486,"cosa":"avvio intero","durata":19405,"filo_ms_s":310,"finito":17635,"fotogrammi":697,"max":357.05000000000001,"medio":8.6699999999999999,"ok":true,"p95":26.199999999999999,"persi_ms":7780,"prova":"fluido","reattore":519,"reattore_buco":250,"tutto_ms_s":844,"zero":1862.2642910000004}
+1886.3618 E {"buchi":[[836,350],[1186,69],[1452,84],[2019,83],[2102,122],[2225,124],[2349,70],[2419,138],[2557,104],[2662,94],[2757,112],[2869,219]],"buco":350,"cosa":"avvio: reattore e corona","durata":2358,"filo_ms_s":559,"fotogrammi":28,"max":282.39999999999998,"medio":48.869999999999997,"ok":true,"p95":128.61000000000001,"persi_ms":1911,"prova":"fluido","reattore":77,"reattore_buco":250,"tutto_ms_s":1399}
+1886.3626 E {"buchi":[[119,116],[236,50],[286,99],[420,65],[503,27]],"buco":116,"cosa":"avvio: chat che carica","durata":423,"filo_ms_s":519,"fotogrammi":10,"max":67.680000000000007,"medio":24.440000000000001,"ok":true,"p95":67.680000000000007,"persi_ms":276,"prova":"fluido","reattore":14,"reattore_buco":121,"tutto_ms_s":1148}
+1886.3633 E {"buchi":[[36,49],[86,50],[136,83],[219,66],[319,116],[436,66],[503,49],[552,83],[652,83],[937,73],[1286,50],[1336,49]],"buco":116,"cosa":"avvio: chat che si stampa","durata":1350,"filo_ms_s":262,"fotogrammi":42,"max":41.960000000000001,"medio":8.6400000000000006,"ok":true,"p95":22.489999999999998,"persi_ms":649,"prova":"fluido","reattore":41,"reattore_buco":95,"tutto_ms_s":917}
+1886.3640 E {"buchi":[[86,111],[197,72],[519,50],[636,66],[903,65],[1469,78],[1969,66],[3387,65],[3687,486],[4209,243],[4452,83],[4588,248]],"buco":486,"cosa":"avvio: voce, niente di nuovo","durata":4967,"filo_ms_s":213,"fotogrammi":197,"max":357.05000000000001,"medio":5.4000000000000004,"ok":true,"p95":18.539999999999999,"persi_ms":1712,"prova":"fluido","reattore":185,"reattore_buco":135,"tutto_ms_s":906}
+1886.3648 E {"buchi":[[569,117],[786,83],[2170,53],[2755,64],[3287,65],[4270,65],[4753,66],[5044,58],[5686,77],[5763,55],[5953,66],[6269,67]],"buco":117,"cosa":"avvio: ologrammi e tab","durata":6382,"filo_ms_s":361,"fotogrammi":228,"max":34.899999999999999,"medio":10.18,"ok":true,"p95":18.960000000000001,"persi_ms":2553,"prova":"fluido","reattore":102,"reattore_buco":160,"tutto_ms_s":718}
+1886.3651 E {"buchi":[[741,232],[973,65],[1039,31],[1102,33],[2053,33],[2919,48],[3036,33],[3152,25]],"buco":232,"cosa":"avvio: fine","durata":3533,"filo_ms_s":156,"fotogrammi":192,"max":215.22,"medio":2.8999999999999999,"ok":true,"p95":5.6799999999999997,"persi_ms":369,"prova":"fluido","reattore":129,"reattore_buco":96,"tutto_ms_s":524}
+1889.3926 E {"cosa":"filo fermo due secondi","ok":true,"prova":"fluido","reattore":48,"reattore_buco":206}
