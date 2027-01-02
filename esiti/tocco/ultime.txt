@@ -1,40 +1,40 @@
-688.8400 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (390.0, 626.6666564941406) dentro false foglio false stato 0
-688.8400 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (390.0, 626.6666564941406) dentro false foglio false stato 0
-688.7435 T giu 390.0 626.7 arrivato 688.8408
-688.8424 F 111
-688.9435 T su 201.3 626.7 arrivato 688.9511
-688.9512 M 7
-691.3055 F 148
-691.3054 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBriefing n1 accBriefing navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-691.5710 F 79
-691.7143 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBriefing n1 accBriefing navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-691.9747 F 118
-692.1187 F 144
-692.2291 F 79
-692.3168 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (390.0, 458.6666564941406) dentro false foglio false stato 0
-692.3174 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (390.0, 458.6666564941406) dentro false foglio false stato 0
-692.2750 T giu 390.0 458.7 arrivato 692.3215
-692.3238 F 72
-692.4750 T su 193.0 458.7 arrivato 692.4857
-692.4858 M 8
-692.6839 F 48
-692.9352 F 50
-693.0860 F 61
-693.3601 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (174.66665649414062, 828.0) dentro false foglio false stato 0
-693.3604 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (174.66665649414062, 828.0) dentro false foglio false stato 0
-693.3381 T giu 174.7 828.0 arrivato 693.3685
-693.6173 F 49
-693.6381 T su 162.7 340.7 arrivato 693.6515
-693.6516 M 14
-693.7759 F 74
-694.2869 F 145
-694.2869 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBriefing n1 accBriefing navtira bor0.00 P0.00 riv1.00 ks0 si0 fa105,0
-694.6290 F 342
-694.7056 F 77
-694.7595 F 54
-694.7595 B 327 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < libxpc.dylib`_xpc_pipe_mach_msg < libxpc.dylib`_xpc_send_serializer < libxpc.dylib`_xpc_pipe_simpleroutine < libsystem_trace.dylib`___os_activity_stream_reflect_block_invoke_3 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_block_invoke_direct < libdispatch.dylib`dispatch_block_perform < libsystem_trace.dylib`_os_activity_stream_reflect < libsystem_trace.dylib`_os_log_impl_stream < libsystem_trace.dylib`_os_log_impl_flatten_and_send < libsystem_trace.dylib`_os_log < libsystem_trace.dylib`_os_log_impl < UIAccessibility`_UIAccessibilityBroadcastNotificationFunction < SwiftUI`$s7SwiftUI29AccessibilityCoreNotificationPAAE4postyyF < SwiftUI`$s7SwiftUI17AccessibilityNodeC33scheduleNotifyForAttachmentChange33_2F6327E72581B7F866C81F7546545BE8LL4from2toyAA0cH0V_AISgtFyyScMYccfU_ < SwiftUI`$sIeg_IeyB_TR < libdispatch.dylib`_dispatch_call_block_and_release < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_main_queue_drain.cold.7 < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < 0x108add3d4 < 0x108876b98
-694.8347 F 75
-694.8925 F 58
-694.9443 F 52
-694.9443 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBriefing n1 accBriefing navsfoglio bor0.00 P0.00 riv1.00 ks0 si0 fa105,0
-695.0097 F 65
+762.2514 F 160
+762.2514 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezImpostazioni n3 accImpostazioni navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+763.4015 F 134
+763.5673 F 156
+763.9777 F 309
+763.9776 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+764.1174 F 140
+764.1174 B 305 libswiftCore.dylib`_ZL25_swift_getGenericMetadataN5swift15MetadataRequestEPKPKvPKNS_27TargetTypeContextDescriptorINS_9InProcessEEE < libswiftCore.dylib`__swift_instantiateCanonicalPrespecializedGenericMetadata < SwiftUICore`$s7SwiftUI34AccessibilityOptionalPropertiesKeyPAAE9isDefaultySb03NonD13PropertyValueQzSgFZ < SwiftUICore`$s7SwiftUI23AccessibilityPropertiesVy13PropertyValueQzxmcAA0cD3KeyRzluis < SwiftUI`$s7SwiftUI26AccessibilityChildBehaviorV14defaultCombine15childProperties20createsCustomActionsAA0cI0VSayAHG_SbtFZ < SwiftUI`$s7SwiftUI26AccessibilityChildBehaviorV7CombineV7combine8children7optionsAA0C10AttachmentVSayAA0C4NodeCG_AE7OptionsVtFZ < SwiftUI`$s7SwiftUI26AccessibilityChildBehaviorV7CombineV17initialAttachment3forAA0cH0VSayAA0C4NodeCG_tF < SwiftUI`$s7SwiftUI29AccessibilityChildBehaviorBox33_F0D4BE429651399A5FAD2DF7DCDF699DLLC17initialAttachment3forAA0cO0VSayAA0C4NodeCG_tF < SwiftUI`$s7SwiftUI31AccessibilityAttachmentModifierV07initialD03forAA0cD0VSayAA0C4NodeCG_tF < SwiftUI`$s7SwiftUI19PropertiesTransform33_71F62EDC1DAE3BBC7A74521E45BA5A66LLV11updateValueyyFAA31AccessibilityAttachmentModifierV_Tg5 < SwiftUI`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_7SwiftUI21AccessibilityNodeListV_AK19PropertiesTransform33_71F62EDC1DAE3BBC7A74521E45BA5A66LLVyAK0I18AttachmentModifierVGTt1g5 < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph9value_refENS_11AttributeIDEjPK15AGSwiftMetadataRh < AttributeGraph`AGGraphGetWeakValue < SwiftUI`$s7SwiftUI22AccessibilityViewGraphV11needsUpdate5graphSbAA0dE0C_tF < SwiftUICore`$s7SwiftUI22ViewGraphFeatureBufferV7_VTable33_8A0FC0E1EA10CEEE185C2315B618A95CLLC11needsUpdate3elt5graphSbAA020_UnsafeHeterogeneousF8_ElementV_AA0cD0CtFZ < SwiftUICore`$s7SwiftUI9ViewGraphC13updateOutputs33_7D9EDEF832940A362646A6E979F296C8LL5asyncySb_tF < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtFyyXEfU_yyXEfU0_ < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtFyyXEfU_ < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtF < SwiftUI`$s7SwiftUI17UIHostingViewBaseC14layoutSubviewsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14layoutSubviewsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14layoutSubviewsyyFTo < UIKitCore`-[UIView(CALayerDelegate) layoutSublayersOfLayer:] < QuartzCore`_ZN2CA5Layer16layout_if_neededEPNS_11TransactionE < UIKitCore`-[UIView(Hierarchy) layoutBelowIfNeeded] < SwiftUI`$s7SwiftUI35UICollectionViewListCoordinatorBaseC6update_2to11transaction11performDiffySo0cD0C_xAA11TransactionVSbtF0K7UpdatesL_yyAA010Collectionde10DataSourceG0RzAA16SelectionManagerR_0R5ValueQy_AORtzr0_lFyyXEfU1_TA < SwiftUI`$s7SwiftUI19SubmitTriggerSourcePAAE14dispatchUpdateyyyyXEFyyXEfU_ < SwiftUI`$sIeg_IyB_TR < UIKitCore`+[UIView(Animation) performWithoutAnimation:] < SwiftUI`$s7SwiftUI35UICollectionViewListCoordinatorBaseC6update_2to11transaction11performDiffySo0cD0C_xAA11TransactionVSbtF0K7UpdatesL_yyAA010Collectionde10DataSourceG0RzAA16SelectionManagerR_0R5ValueQy_AORtzr0_lF < SwiftUI`$s7SwiftUI19SubmitTriggerSourcePAAE14dispatchUpdateyyyyXEFyyXEfU_ < SwiftUI`$sIeg_IyB_TR < UIKitCore`+[UIView(Animation) performWithoutAnimation:] < SwiftUI`$s7SwiftUI35UICollectionViewListCoordinatorBaseC6update_2to11transaction11performDiffySo0cD0C_xAA11TransactionVSbtFyycfU_ < SwiftUICore`$s7SwiftUI6UpdateO6ActionV14callAsFunctionyyF < SwiftUICore`$s7SwiftUI6UpdateO15dispatchActionsyyFZ < SwiftUICore`$s7SwiftUI6UpdateO3endyyFZ < SwiftUICore`$sSo9NSRunLoopC7SwiftUIE11addObserveryyyycFZySo05CFRunbF3RefaSg_So0gB8ActivityVSvSgtcfU_Tf4ddd_n < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__ < CoreFoundation`__CFRunLoopDoObservers < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < 0x108add3d4 < 0x108876b98
+764.4550 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Impostazioni","fermo":362,"giro":14,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"«apri il diario» · «chiudi tutto» · «apri il satellite» · bordo-dx · «apri l'archivio» · «apri le impostazioni»","tab":false,"voci":0}
+764.4880 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (351.0, 76.0) dentro false foglio false stato 0
+764.4881 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (351.0, 76.0) dentro false foglio false stato 0
+764.4719 T giu 351.0 76.0 arrivato 764.4896
+764.5386 T su 351.0 76.0 arrivato 764.5522
+764.5523 M 0
+764.5546 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx350.17 dt1 ds6 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+764.6672 F 48
+765.2238 F 56
+765.9066 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (81.66665649414062, 620.0) dentro false foglio false stato 0
+765.9067 G fascia 1 riceve? accesa false spenta false rett (0.0, 385.0, 64.0, 230.0) dito (81.66665649414062, 620.0) dentro false foglio false stato 0
+765.8540 T giu 81.7 620.0 arrivato 765.9081
+766.0389 F 246
+766.0389 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBea n1 accBea navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+766.1040 T su 81.7 300.0 arrivato 766.1313
+766.1315 M 4
+766.1348 F 96
+766.2728 F 106
+766.3352 F 62
+766.4179 F 83
+766.5506 F 133
+766.6411 F 91
+766.6411 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBea n1 accBea navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+766.7460 F 105
+766.9012 F 51
+766.9857 F 50
+767.7188 F 67
+768.2710 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (186.3333282470703, 828.0) dentro false foglio false stato 0
+768.2711 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (186.3333282470703, 828.0) dentro false foglio false stato 0
+768.2647 T giu 186.3 828.0 arrivato 768.2719
+768.4273 F 58
+768.5792 F 152
