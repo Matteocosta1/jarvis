@@ -144,3 +144,5 @@
 1405.5101 E {"alta":0,"aperta":true,"davanti":"-","piccola":0,"prova":"griglia-casa","su":true,"via":0}
 1411.5985 E {"alta":0,"aperta":true,"davanti":"Spesa","k":10,"prova":"griglia-sezione","scelta":10,"su":true,"via":0,"voluta":"Spesa"}
 1413.4035 E {"alta":0,"aperta":true,"davanti":"-","piccola":0,"prova":"griglia-casa","su":true,"via":0}
+1414.3544 I finita griglia in 187.8 s, fotogrammi 33508
+1414.8675 I fine

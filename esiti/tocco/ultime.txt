@@ -1,13 +1,3 @@
-1409.5686 M 0
-1409.5692 P tick
-1409.5710 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.22 dx- dt0 ds-1 te0 tt0.00 ba1000 bo1.00 al11 as1.00 sez- n4 accSpesa navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa0,0
-1409.7719 F 201
-1409.7719 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.19 dx- dt0 ds-1 te0 tt0.00 ba1000 bo1.00 al11 as1.00 sezSpesa n4 accSpesa navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa0,0
-1409.8005 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.09 dx- dt0 ds-1 te0 tt0.00 ba1000 bo1.00 al11 as1.00 sezSpesa n4 accSpesa navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa0,0
-1409.8543 F 54
-1409.8543 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.07 dx- dt0 ds-1 te0 tt0.00 ba1000 bo1.00 al11 as1.00 sezSpesa n4 accSpesa navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa0,0
-1409.9384 F 84
-1409.9383 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.05 dx- dt0 ds-1 te0 tt0.00 ba1000 bo1.00 al11 as1.00 sezSpesa n4 accSpesa navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa0,0
 1410.0053 F 67
 1410.0052 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.02 dx- dt0 ds-1 te0 tt0.00 ba1000 bo1.00 al11 as1.00 sezSpesa n4 accSpesa navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa0,0
 1410.1505 F 145
@@ -38,3 +28,13 @@
 1413.4613 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1010 bo1.00 al01 as1.00 sez- n4 acc navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
 1413.5172 F 56
 1413.6129 F 78
+1413.6578 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo1.00 al01 as1.00 sez- n4 acc navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
+1413.7173 F 59
+1413.7967 F 79
+1414.3544 I finita griglia in 187.8 s, fotogrammi 33508
+1414.4708 F 120
+1414.4708 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
+1414.5340 F 63
+1414.8675 I fine
+1422.0005 F 150
+1422.7420 F 90
