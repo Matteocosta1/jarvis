@@ -1,40 +1,40 @@
-630.6006 F 50
-630.6505 F 50
-630.7339 F 50
-630.7839 F 50
-630.8672 F 50
-630.9173 F 50
-631.0298 F 113
-631.1566 F 127
-631.3340 F 100
-631.3839 F 50
-631.4507 F 67
-631.5006 F 50
-631.5674 F 67
-631.6339 F 67
-631.6839 F 50
-631.7339 F 50
-631.7839 F 50
-631.8506 F 67
-632.0402 F 190
-632.0402 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-632.1006 F 60
-632.1673 F 67
-632.2339 F 67
-632.3505 F 50
-632.4006 F 50
-632.4505 F 50
-632.5142 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Satellite","fermo":1562,"giro":2,"libero":true,"modo":"normale","ok":false,"prova":"scimmia","storia":"«apri Supabase» · «torna alla home» · «torna alla home» · «in fondo»✗ · «apri l'archivio» · tocco-chiudi · «apri il cuore» · «apri il satellite»","tab":false,"voci":0}
-632.5644 F 85
-633.3442 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (62.33333333333333, 620.0) dentro false foglio false stato 0
-633.3443 G fascia 1 riceve? accesa false spenta false rett (0.0, 385.0, 64.0, 230.0) dito (62.33333333333333, 620.0) dentro false foglio false stato 0
-632.6508 T giu 62.3 620.0 arrivato 633.3554
-632.9508 T su 62.3 300.0 arrivato 633.3783
-633.3783 M 2
-634.8372 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (3.0, 408.66666666666663) dentro false foglio false stato 0
-634.8373 G fascia 1 riceve? accesa false spenta false rett (0.0, 385.0, 64.0, 230.0) dito (3.0, 408.66666666666663) dentro true foglio false stato 0
-634.7915 T giu 3.0 408.7 arrivato 634.8388
-634.8507 F 2286
-634.8507 B 301 SwiftUICore`$s7SwiftUI20TextLayoutPropertiesV2eeoiySbAC_ACtFZTf4nnd_n < SwiftUICore`$s7SwiftUI19TrackedDerivedValue33_D64CE6C88E7413721C59A34C0C940F2CLLV011hasMatchingE02inSbAA12PropertyListV_tF < SwiftUICore`$sSD7SwiftUISORszAA15AnyTrackedValue33_D64CE6C88E7413721C59A34C0C940F2CLL_pRs_rlE13compareValuesACLL2toSbAA12PropertyListV_tF < SwiftUICore`$s7SwiftUI11TrackerData33_D64CE6C88E7413721C59A34C0C940F2CLLV22hasDifferentUsedValuesySbAA12PropertyListVF < SwiftUICore`$s7SwiftUI18ResolvedTextFilter33_641995D812913A47B866B20B88782376LLV11updateValueyyF < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_7SwiftUI18ResolvedStyledTextC_AK0iK6Filter33_641995D812913A47B866B20B88782376LLVTt1g5 < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG8Subgraph6updateEj < SwiftUICore`$s7SwiftUI9GraphHostC14runTransactionyyF < SwiftUICore`$s7SwiftUI9ViewGraphC13updateOutputs2atyAA4TimeV_tF < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtFyyXEfU_ < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtF < UIKitCore`__swift_closure_destructor.55 < SwiftUI`$s7SwiftUI14_UIHostingViewC14layoutSubviewsyyFTm < SwiftUI`$s7SwiftUI14_UIHostingViewC14layoutSubviewsyyFTo < _MapKit_SwiftUI`__swift_closure_destructor < _MapKit_SwiftUI`__swift_closure_destructor < _MapKit_SwiftUI`__swift_closure_destructor.80 < _MapKit_SwiftUI`__swift_closure_destructor.2 < _MapKit_SwiftUI`get_enum_tag_for_layout_string 15_MapKit_SwiftUI10MultiPointO < _MapKit_SwiftUI`get_enum_tag_for_layout_string 15_MapKit_SwiftUI10MultiPointO < SwiftUI`$s7SwiftUI32PlatformViewRepresentableAdaptor33_19642D833A8FE469B137699ED1426762LLV06updateD8Provider_7contexty10UIViewTypeQz_AA0cdE7ContextVyADyxGGtF < SwiftUICore`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_yyXEfU_ < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE21performExternalUpdateyyyyXEF < SwiftUICore`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_yyXEfU5_yyXEfU_ < SwiftUICore`$s7SwiftUI17PlatformViewChildV11updateValueyyFyyXEfU_ < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG8Subgraph6updateEj < SwiftUICore`$s7SwiftUI9GraphHostC17flushTransactionsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14_renderForTest8intervalySd_tFyAA9GraphHostCXEfU_ < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlFqd__AA0cD0CXEfU_TA < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE07_updatecD04bodyqd__Sgqd__AA0cD0CXE_tlF < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlF < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_ < UIKitCore`__swift_closure_destructor.95 < UIKitCore`__swift_closure_destructor.5 < UIKitCore`__swift_closure_destructor < SwiftUICore`$s7SwiftUI11UpdateGroupC19dispatchImmediately6reason_xAA16CustomEventTraceV06ActionI4TypeO6ReasonOSg_xyXEtlF < SwiftUICore`$s7SwiftUI19ViewGraphHostUpdateV19dispatchImmediatelyyxxyXElFZ < UIKitCore`__swift_closure_destructor < UIKitCore`__swift_closure_destructor.182 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < dyld`dyld-internal < 0x1049e5e80
-634.8507 B 703 libsystem_kernel.dylib`__psynch_cvwait < libsystem_pthread.dylib`_pthread_cond_wait < Metal`-[_MTLCommandBuffer waitUntilScheduled] < RenderBox`_ZN2RB11RenderFrameD2Ev < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke.27 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`-[RBLayer displayWithBounds:callback:] < RenderBox`-[RBLayer display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < dyld`dyld-internal < 0x1049e5e80
-634.8507 B 1503 libsystem_kernel.dylib`__psynch_rw_wrlock < libsystem_pthread.dylib`_pthread_rwlock_lock_wait < libsystem_pthread.dylib`_pthread_rwlock_lock_slow < SceneKit`C3DTransactionFlush < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__ < CoreFoundation`__CFRunLoopDoObservers < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < dyld`dyld-internal < 0x1049e5e80
+714.3341 F 78
+714.3892 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (131.66666666666666, 620.0) dentro false foglio false stato 0
+714.3896 G fascia 1 riceve? accesa false spenta false rett (0.0, 385.0, 64.0, 230.0) dito (131.66666666666666, 620.0) dentro false foglio false stato 0
+714.3550 T giu 131.7 620.0 arrivato 714.3917
+714.3942 F 60
+714.5419 F 91
+714.6192 F 77
+714.6192 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 accMessaggi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+714.7050 T su 131.7 300.0 arrivato 714.7096
+714.7096 M 12
+714.9882 F 169
+715.4877 F 292
+715.4877 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezObiettivi n2 accObiettivi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+715.5673 F 56
+715.7843 F 143
+715.9174 F 71
+716.0018 F 84
+716.0017 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezObiettivi n2 accObiettivi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+716.1121 F 110
+716.4173 F 305
+716.5339 F 117
+716.6339 F 79
+716.7506 F 117
+717.0840 F 49
+717.1339 F 50
+717.2006 F 67
+717.3005 F 67
+717.3839 F 64
+717.4839 F 78
+717.6172 F 50
+717.8173 F 80
+717.8840 F 48
+718.1359 F 234
+718.3600 F 191
+718.3600 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+718.4507 F 65
+718.5840 F 117
+718.6339 F 50
+718.7339 F 100
+718.8025 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Obiettivi","fermo":398,"giro":10,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"«apri la posta» · «compatta la tab» · «apri Supabase» · «torna su»✗ · «apri i messaggi» · «chiudi tutto» · «apri i messaggi» · scorre↑ · «apri gli obiettivi»","tab":false,"voci":0}
