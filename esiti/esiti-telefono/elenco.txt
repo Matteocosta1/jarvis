@@ -1,0 +1,13 @@
+total 5616
+drwxr-xr-x  12 runner  wheel      384 Jan  2 15:50 .
+drwxrwxrwt  22 root    wheel      704 Jan  2 15:50 ..
+-rw-r--r--   1 runner  wheel        3 Jan  2 15:50 bloccato.txt
+-rw-r--r--   1 runner  wheel     9717 Jan  2 15:50 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel        4 Jan  2 15:50 fine.txt
+-rw-r--r--   1 runner  wheel   189465 Jan  2 15:39 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel   189666 Jan  2 15:49 foto-tastiera.jpg
+-rw-r--r--   1 runner  wheel   160302 Jan  2 15:42 foto-vista-cerchi.jpg
+-rw-r--r--   1 runner  wheel   188889 Jan  2 15:42 foto-vista-icone.jpg
+-rw-r--r--   1 runner  wheel       64 Jan  2 15:38 prove.txt
+-rw-r--r--   1 runner  wheel      573 Jan  2 15:50 robot.log
+-rw-r--r--   1 runner  wheel  1359665 Jan  2 15:50 spia.log
