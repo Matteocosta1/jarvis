@@ -1,40 +1,40 @@
-627.3922 T giu 359.7 148.7 arrivato 627.4030
-627.4589 T su 359.7 148.7 arrivato 627.4675
-627.4676 M 0
-627.5339 F 66
-627.6007 F 49
-627.7044 P dock4
-627.7340 F 115
-627.7340 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-627.8507 F 100
-628.0343 F 50
-628.1878 E {"da":3,"k":4,"ok":true,"presi":["dock4"],"prova":"rullo-accanto"}
-628.7172 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx308.67 dt1 ds4 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-629.2218 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (232.0, 148.66666666666666) dentro false foglio false stato 0
-629.2220 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (232.0, 148.66666666666666) dentro false foglio false stato 0
-629.2015 T giu 232.0 148.7 arrivato 629.2228
-629.2682 T su 232.0 148.7 arrivato 629.2861
-629.2861 M 0
-629.3979 P dock3
-629.4055 F 53
-629.4055 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-629.4673 F 50
-629.6506 F 48
-629.7173 F 50
-629.9688 E {"da":4,"k":3,"ok":true,"presi":["dock3"],"prova":"rullo-accanto"}
-630.4838 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx308.67 dt1 ds4 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-630.5841 F 48
-630.7007 F 83
-630.9686 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (362.66666666666663, 148.66666666666666) dentro true foglio false stato 0
-630.9686 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (362.66666666666663, 148.66666666666666) dentro false foglio false stato 0
-630.9586 T giu 362.7 148.7 arrivato 630.9690
-631.0252 T su 362.7 148.7 arrivato 631.0346
-631.0347 M 0
-631.0840 F 48
-631.1664 P dock5
-631.1702 F 68
-631.1702 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-631.2506 F 66
-631.3505 F 50
-631.4674 F 100
-631.7087 E {"da":4,"k":5,"ok":true,"presi":["dock5"],"prova":"rullo-accanto"}
+692.4282 G fascia -1 riceve? accesa false spenta true rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (366.0, 214.0) dentro true foglio false stato 0
+692.4283 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (366.0, 214.0) dentro false foglio false stato 0
+692.4107 T giu 366.0 214.0 arrivato 692.4304
+692.4773 T su 366.0 214.0 arrivato 692.4843
+692.4843 M 0
+692.4848 P tick
+692.4856 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 accSupabase navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+692.6265 F 141
+692.6263 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSupabase n1 accSupabase navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+692.7340 F 50
+692.8005 F 48
+692.8672 F 50
+692.9839 F 47
+693.0064 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSupabase n1 accSupabase navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+693.0840 F 77
+693.3173 F 132
+693.6282 E {"davanti":"Supabase","ok":true,"prova":"sistemi","voce":"Supabase","x":366}
+693.6626 F 61
+693.6626 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+694.3783 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si1 fa105,230
+695.0871 G fascia -1 riceve? accesa false spenta true rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (170.0, 261.0) dentro false foglio false stato 0
+695.0872 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (170.0, 261.0) dentro false foglio false stato 0
+695.0728 T giu 170.0 261.0 arrivato 695.0879
+695.1395 T su 170.0 261.0 arrivato 695.1509
+695.1509 M 0
+695.1513 P tick
+695.1520 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 accArchivio navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+695.3506 F 199
+695.3505 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezArchivio n1 accArchivio navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+695.4175 F 48
+695.5673 F 80
+695.7173 F 65
+695.7381 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezArchivio n1 accArchivio navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+695.8175 F 79
+695.9683 F 117
+696.3386 E {"davanti":"Archivio","ok":true,"prova":"sistemi","voce":"Archivio","x":170}
+696.3840 F 48
+696.3839 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+697.0839 F 49
+697.0838 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si1 fa105,230
