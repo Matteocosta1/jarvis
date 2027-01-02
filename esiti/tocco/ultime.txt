@@ -1,40 +1,40 @@
-1791.6176 M 0
-1792.6682 F 84
-1792.7712 F 103
-1792.8435 E {"arrivato":true,"chieste":0,"davanti":"Impostazioni","detti":0,"dove":"11,297 370×52","fermo":32,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"impostazioni","tasto":"Voce di JARVIS (cloud)","tipo":40,"tolte":0}
-1793.1635 F 80
-1793.2672 F 100
-1793.3531 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (332.3333333333333, 323.3333333333333) dentro false foglio false stato 0
-1793.3532 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (332.3333333333333, 323.3333333333333) dentro false foglio false stato 0
-1793.3353 T giu 332.3 323.3 arrivato 1793.3541
-1793.4020 T su 332.3 323.3 arrivato 1793.4176
-1793.4176 M 0
-1793.6006 F 163
-1793.7005 F 50
-1794.5700 F 153
-1794.7548 F 171
-1794.8469 E {"arrivato":true,"chieste":0,"davanti":"Impostazioni","detti":0,"dove":"300,309 63×28","fermo":163,"foglio":"","fuori":false,"nuove":40,"ok":true,"prova":"tocca","rumori":0,"sez":"impostazioni","tasto":"","tipo":40,"tolte":40}
-1795.0875 F 103
-1795.0874 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1795.1355 F 48
-1795.5932 F 91
-1795.5932 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezImpostazioni n1 accImpostazioni navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1795.9038 F 311
-1795.9841 F 80
-1795.9841 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezImpostazioni n1 accImpostazioni navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1796.0839 F 82
-1796.2007 F 83
-1796.2506 F 50
-1796.3505 F 50
-1796.5005 F 130
-1798.3609 F 110
-1798.4838 F 117
-1798.5534 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.33333333333331, 375.3333333333333) dentro false foglio false stato 0
-1798.5535 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.33333333333331, 375.3333333333333) dentro false foglio false stato 0
-1798.5452 T giu 196.3 375.3 arrivato 1798.5551
-1798.6119 T su 196.3 375.3 arrivato 1798.6343
-1798.6343 M 0
-1798.9631 F 318
-1799.8172 F 82
-1799.8838 F 67
-1799.9190 E {"arrivato":true,"chieste":0,"davanti":"Impostazioni","detti":0,"dove":"11,349 370×61","fermo":318,"foglio":"","fuori":false,"nuove":20,"ok":true,"prova":"tocca","rumori":0,"sez":"impostazioni","tasto":"","tipo":75,"tolte":70}
+1860.2840 F 50
+1860.3120 T su 196.3 273.0 arrivato 1860.3343
+1860.3343 M 0
+1860.4348 F 59
+1861.5110 F 94
+1861.6338 F 117
+1861.6728 E {"arrivato":true,"chieste":0,"davanti":"Impostazioni","detti":0,"dove":"11,247 370×52","fermo":59,"foglio":"","fuori":false,"nuove":6,"ok":true,"prova":"tocca","rumori":0,"sez":"impostazioni","tasto":"","tipo":75,"tolte":3}
+1861.8898 F 73
+1861.8897 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1862.0960 F 162
+1862.4105 F 175
+1862.8037 F 393
+1862.8037 B 333 CoreFoundation`CFStringCompareWithOptionsAndLocale < CoreFoundation`CFStringCompareWithOptionsAndLocale < CoreFoundation`comparisonUsingOrderingForStringKeys < libsystem_c.dylib`bsearch < CoreFoundation`-[NSConstantDictionary objectForKeyedSubscript:] < CoreText`_ZL13FindTextStylemRN12_GLOBAL__N_112THIUsageSpecE23CTFontTextStylePlatform < CoreText`_ZN17TDescriptorSource24MapTextStyleSizeCategoryEPK10__CFStringj23CTFontTextStylePlatformPdS4_S4_S2_ < CoreText`_ZN17TDescriptorSource16GetTextStyleSizeEPK10__CFStringPKv23CTFontTextStylePlatformPdS6_bS2_ < UIFoundation`-[UIFont _fontAdjustedForContentSizeCategoryCompatibleWithTraitCollection:] < SwiftUI`$s7SwiftUI26ListCollectionViewCellBaseC07hostingE0_10willUpdateyAA010_UIHostingE0Cyqd__G_AA17EnvironmentValuesVztAA0E0Rd__lFTf4dnn_n < SwiftUI`$s7SwiftUI14_UIHostingViewC24baseDidUpdateEnvironmentyyAA0H6ValuesVzF < UIKitCore`__swift_closure_destructor.55 < SwiftUI`$s7SwiftUI14_UIHostingViewC17updateEnvironmentyyF < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE06updateD0yyFyyXEfU_ < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE06updateD0yyF < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE07_updatecD04bodyqd__Sgqd__AA0cD0CXE_tlF < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE18_explicitAlignment2of2at12CoreGraphics7CGFloatVSgAA010HorizontalI0V_So6CGSizeVtFTm < SwiftUI`$s7SwiftUI26ListCollectionViewCellBaseC17explicitAlignment2of2at12CoreGraphics7CGFloatVSgAA010HorizontalI0V_So6CGSizeVtF < SwiftUI`$s7SwiftUI31UICollectionViewListCoordinatorC22separatorConfiguration33_7ABF2D8EFC009E89140718C1ACB5A491LL9indexPath11uikitConfig5UIKit015UIListSeparatorH0V10Foundation05IndexQ0V_AJtF13explicitInsetL_2of4edge12CoreGraphics7CGFloatVSgAA19HorizontalAlignmentV_AA14HorizontalEdgeOtAA010CollectiondE14DataSourceBaseRzAA16SelectionManagerR_14SelectionValueQy_A_Rtzr0_lF < SwiftUI`$s7SwiftUI31UICollectionViewListCoordinatorC22separatorConfiguration33_7ABF2D8EFC009E89140718C1ACB5A491LL9indexPath11uikitConfig5UIKit015UIListSeparatorH0V10Foundation05IndexQ0V_AJtF < SwiftUI`$s7SwiftUI31UICollectionViewListCoordinatorC17listConfiguration33_7ABF2D8EFC009E89140718C1ACB5A491LL6offset11environment5UIKit0c6LayouteH0VSi_AA17EnvironmentValuesVtFAH015UIListSeparatorH0V10Foundation9IndexPathV_ANtcfU_ < UIKitCore`__swift_closure_destructor.163 < UIKitCore`__swift_closure_destructor.163 < UIKitCore`-[_UICollectionViewListLayoutSection _transformPreferredLayoutAttributes:interactionState:] < UIKitCore`__79-[UICollectionViewCompositionalLayout _postProcessPreferredAttributes:forView:]_block_invoke < UIKitCore`-[_UICollectionViewLayoutInteractionStateModule performPreferredAttributesProcessingBlock:withLayoutAttributes:forView:] < UIKitCore`-[UICollectionViewCompositionalLayout _postProcessPreferredAttributes:forView:] < UIKitCore`-[UICollectionView _checkForPreferredAttributesInView:originalAttributes:] < UIKitCore`-[UICollectionView _updateLayoutAttributesForExistingVisibleViewsFadingForBoundsChange:] < UIKitCore`-[UICollectionView _updateVisibleCellsNow:] < UIKitCore`-[UICollectionView layoutSubviews] < SwiftUI`$s7SwiftUI30UpdateCoalescingCollectionViewC14layoutSubviewsyyF < SwiftUI`$s7SwiftUI30UpdateCoalescingCollectionViewC14layoutSubviewsyyFTo < UIKitCore`block_destroy_helper < UIKitCore`block_destroy_helper < UIKitCore`-[UIView(CALayerDelegate) layoutSublayersOfLayer:] < QuartzCore`-[CALayer layoutSublayers] < QuartzCore`_ZN2CA5Layer15perform_update_EPS0_P7CALayerjNS_17LayerUpdateReasonEPNS_11TransactionE < QuartzCore`_ZN2CA5Layer17update_if_needed_EPNS_11TransactionENS_17LayerUpdateReasonE < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < dyld`dyld-internal < 0x104ca5e80
+1862.8037 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezImpostazioni n1 accImpostazioni navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1862.8843 F 81
+1862.8843 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezImpostazioni n1 accImpostazioni navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1862.9675 F 83
+1863.0839 F 72
+1863.2019 F 96
+1863.2507 F 49
+1863.3339 F 61
+1863.4674 F 116
+1863.6173 F 133
+1864.4339 F 116
+1865.0173 F 183
+1865.2338 F 100
+1865.7942 F 293
+1865.8719 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.33333333333331, 273.0) dentro false foglio false stato 0
+1865.8719 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.33333333333331, 273.0) dentro false foglio false stato 0
+1865.8673 T giu 196.3 273.0 arrivato 1865.8724
+1865.9007 F 48
+1865.9339 T su 196.3 273.0 arrivato 1865.9510
+1865.9510 M 0
+1866.0672 F 114
+1866.1339 F 67
+1866.3506 F 99
+1866.7371 F 253
+1867.0339 F 100
+1867.1505 F 117
+1867.2279 E {"arrivato":true,"chieste":0,"davanti":"Impostazioni","detti":0,"dove":"11,247 370×52","fermo":253,"foglio":"","fuori":false,"nuove":1,"ok":false,"prova":"tocca","rumori":0,"sez":"impostazioni","tasto":"Prova la voce","tipo":9,"tolte":0}
