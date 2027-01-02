@@ -1,40 +1,40 @@
-1438.6713 T su 197.0 396.0 arrivato 1438.6981
-1438.6982 M 0
-1438.6988 P tick
-1438.7177 F 50
-1438.8063 F 89
-1438.9522 F 118
-1439.0338 F 47
-1439.1299 F 96
-1439.2196 F 69
-1439.3580 F 74
-1439.4782 F 93
-1439.5928 F 85
-1439.7579 F 57
-1439.8419 F 84
-1440.0340 F 192
-1440.1726 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"142,383 109×26","fermo":118,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"FUCINA","tipo":9,"tolte":1}
-1440.2585 F 84
-1440.3724 F 70
-1440.5840 F 212
-1440.7146 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (312.6666564941406, 396.0) dentro false foglio false stato 0
-1440.7149 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (312.6666564941406, 396.0) dentro false foglio false stato 0
-1440.6751 T giu 312.7 396.0 arrivato 1440.7175
-1440.7198 F 64
-1440.7417 T su 312.7 396.0 arrivato 1440.7516
-1440.7517 M 0
-1440.7529 P tick
-1440.8672 F 48
-1440.9716 F 66
-1441.1005 F 81
-1441.1508 F 50
-1441.2536 F 103
-1441.3212 F 68
-1441.3672 F 46
-1441.4525 F 55
-1441.5347 F 68
-1441.5846 F 50
-1441.7281 F 126
-1441.8304 F 102
-1442.1505 F 240
-1442.2692 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"257,383 109×26","fermo":102,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"ESPLOSO","tipo":9,"tolte":1}
+1517.1144 F 57
+1517.1744 F 60
+1517.3057 F 50
+1517.7586 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (170.0, 378.6666564941406) dentro false foglio false stato 0
+1517.7590 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (170.0, 378.6666564941406) dentro false foglio false stato 0
+1517.7386 T giu 170.0 378.7 arrivato 1517.7600
+1517.7642 F 55
+1517.8052 T su 170.0 378.7 arrivato 1517.8176
+1517.8176 M 0
+1517.8189 P tick
+1518.0006 F 70
+1518.1518 F 66
+1518.4238 F 54
+1518.5512 F 62
+1518.6364 F 51
+1518.7172 F 66
+1518.8307 F 61
+1518.9304 F 78
+1519.0506 F 120
+1519.1892 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"148,356 44×44","fermo":69,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"Notifiche del Workshop, accese","tipo":9,"tolte":1}
+1519.2771 F 86
+1519.5339 F 148
+1519.6968 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (341.3333282470703, 378.6666564941406) dentro false foglio false stato 0
+1519.6969 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (341.3333282470703, 378.6666564941406) dentro false foglio false stato 0
+1519.6660 T giu 341.3 378.7 arrivato 1519.7006
+1519.7326 T su 341.3 378.7 arrivato 1519.7513
+1519.7513 M 0
+1519.7530 P tick
+1519.9180 F 50
+1520.0340 F 50
+1520.0840 F 50
+1520.2173 F 49
+1520.3178 F 81
+1520.3637 F 46
+1520.4192 F 55
+1520.6439 F 50
+1520.7243 F 55
+1520.8088 F 85
+1520.9507 F 142
+1521.1232 E {"arrivato":true,"chieste":0,"davanti":"Workshop","detti":0,"dove":"319,356 44×44","fermo":80,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"app","tasto":"Chiamata a lavoro finito, accesa","tipo":9,"tolte":1}
