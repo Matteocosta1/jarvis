@@ -70,3 +70,51 @@
 443.4328 E {"davanti":"Archivio","ok":true,"prova":"sistemi","voce":"Archivio","x":266}
 446.0720 E {"davanti":"Archivio","ok":true,"prova":"sistemi","voce":"Archivio","x":366}
 448.7753 E {"davanti":"Costi","ok":true,"prova":"sistemi","voce":"Costi","x":170}
+451.4326 E {"davanti":"Costi","ok":true,"prova":"sistemi","voce":"Costi","x":266}
+454.1018 E {"davanti":"Costi","ok":true,"prova":"sistemi","voce":"Costi","x":366}
+456.9965 E {"davanti":"EDITH","ok":true,"prova":"sistemi","voce":"EDITH","x":170}
+459.6875 E {"davanti":"EDITH","ok":true,"prova":"sistemi","voce":"EDITH","x":266}
+462.3727 E {"davanti":"EDITH","ok":true,"prova":"sistemi","voce":"EDITH","x":366}
+464.6680 E {"aperto":false,"davanti":"-","ok":true,"presi":[],"prova":"sistemi-fuori"}
+466.9046 E {"aperto":false,"davanti":"-","ok":true,"presi":[],"prova":"sistemi-accanto"}
+469.1850 E {"aperto":false,"davanti":"-","ok":true,"presi":[],"prova":"sistemi-sotto"}
+471.4358 E {"aperto":true,"davanti":"-","ok":true,"presi":[],"prova":"sistemi-titolo"}
+472.0712 E {"ok":true,"prova":"sistemi-chiusi"}
+472.0717 I finita sistemi in 50.7 s, fotogrammi 7056
+472.0718 I prova vista
+473.0496 E {"cambia":true,"dx":0,"dy":0,"prova":"vista","ruota":false}
+474.4117 E {"cambia":true,"dx":-12,"dy":0,"prova":"vista","ruota":false}
+475.7467 E {"cambia":true,"dx":12,"dy":0,"prova":"vista","ruota":false}
+477.3628 E {"cambia":true,"dx":0,"dy":-12,"prova":"vista","ruota":false}
+478.7028 E {"cambia":true,"dx":0,"dy":12,"prova":"vista","ruota":false}
+480.0153 E {"cambia":true,"dx":-18,"dy":0,"prova":"vista","ruota":false}
+481.3472 E {"cambia":true,"dx":18,"dy":0,"prova":"vista","ruota":false}
+482.6667 E {"cambia":true,"dx":0,"dy":-18,"prova":"vista","ruota":false}
+483.9655 E {"cambia":true,"dx":0,"dy":18,"prova":"vista","ruota":false}
+485.3119 E {"cambia":false,"dx":-24,"dy":0,"prova":"vista","ruota":false}
+485.6996 E {"cambia":true,"dx":24,"dy":0,"prova":"vista","ruota":false}
+486.9638 E {"cambia":false,"dx":0,"dy":-24,"prova":"vista","ruota":false}
+487.4140 E {"cambia":true,"dx":0,"dy":24,"prova":"vista","ruota":false}
+488.7460 E {"cambia":true,"dx":0,"dy":30,"prova":"vista","ruota":false}
+489.6175 E {"ok":true,"prova":"vista-riga","scritta":544.33333333333326,"tasto":544.36666666666656}
+491.8789 E {"dx":0,"dy":0,"ok":true,"prova":"vista-cerchi"}
+494.1775 E {"dx":-16,"dy":0,"ok":true,"prova":"vista-cerchi"}
+496.5517 E {"dx":16,"dy":0,"ok":true,"prova":"vista-cerchi"}
+498.7996 E {"dx":0,"dy":-16,"ok":true,"prova":"vista-cerchi"}
+501.1835 E {"dx":0,"dy":16,"ok":true,"prova":"vista-cerchi"}
+502.2876 E {"cambia":true,"d":4,"prova":"vista-scivolo"}
+503.7097 E {"cambia":true,"d":8,"prova":"vista-scivolo"}
+505.1936 E {"cambia":true,"d":12,"prova":"vista-scivolo"}
+506.6936 E {"cambia":true,"d":16,"prova":"vista-scivolo"}
+508.0718 E {"cambia":true,"d":24,"prova":"vista-scivolo"}
+509.0870 I finita vista in 37.0 s, fotogrammi 8557
+509.0873 I prova dock
+509.8375 E {"dy":-30,"ingrandita":3,"prova":"dock-primo"}
+510.5933 E {"dy":-26,"ingrandita":3,"prova":"dock-primo"}
+511.3304 E {"dy":-22,"ingrandita":3,"prova":"dock-primo"}
+512.0468 E {"dy":-18,"ingrandita":3,"prova":"dock-primo"}
+512.8610 E {"dy":-14,"ingrandita":3,"prova":"dock-primo"}
+513.5383 E {"dy":-8,"ingrandita":3,"prova":"dock-primo"}
+514.2275 E {"dy":0,"ingrandita":3,"prova":"dock-primo"}
+515.0113 E {"dy":8,"ingrandita":3,"prova":"dock-primo"}
+515.7406 E {"dy":14,"ingrandita":3,"prova":"dock-primo"}
