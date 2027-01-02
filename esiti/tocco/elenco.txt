@@ -65,5 +65,5 @@ drwxrwxrwt  21 root    wheel      672 Jan  2 18:27 ..
 -rw-r--r--   1 runner  wheel   215945 Jan  2 18:20 foto-tocca-telefono-35.jpg
 -rw-r--r--   1 runner  wheel   216757 Jan  2 18:18 foto-tocca-telefono.jpg
 -rw-r--r--   1 runner  wheel       26 Jan  2 18:11 prove.txt
--rw-r--r--   1 runner  wheel      734 Jan  2 18:29 robot.log
--rw-r--r--   1 runner  wheel  1642487 Jan  2 18:30 spia.log
+-rw-r--r--   1 runner  wheel      782 Jan  2 18:30 robot.log
+-rw-r--r--   1 runner  wheel  1718832 Jan  2 18:31 spia.log
