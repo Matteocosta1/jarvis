@@ -2769,26 +2769,56 @@ struct VetroBarra: View {
     }
 }
 
+/// 2 gen 2027 (fluidità): mentre la chat si stampa o si svuota il testo vero tiene il suo posto, fermo, e i caratteri che girano gli stanno sopra. Prima a ogni
+/// fotogramma cambiava il testo stesso: a capo diversi, righe che si alzavano e si abbassavano, tutta la chat da rimisurare.
+private struct Rimescolato: ViewModifier {
+    let testo: String, quanto: Double
+    func body(content: Content) -> some View {
+        content
+            .opacity(quanto > 0 ? 0 : 1)
+            .overlay(alignment: .topLeading) {
+                if quanto > 0 {
+                    GeometryReader { g in
+                        Text(Glifi.rimescola(testo, quanto))
+                            .fixedSize(horizontal: g.size.height < 26, vertical: true)          // una riga sola non va a capo
+                            .frame(width: g.size.width, height: g.size.height, alignment: .topLeading)
+                            .clipShape(FinoInFondo())
+                    }
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+                }
+            }
+    }
+}
+/// Taglia solo sotto: una riga in più dei caratteri che girano non finisce sul messaggio dopo.
+private struct FinoInFondo: Shape {
+    func path(in r: CGRect) -> Path { Path(CGRect(x: r.minX - 400, y: r.minY - 40, width: r.width + 800, height: r.height + 40)) }
+}
+
 struct RigaMessaggio: View {
     let m: Messaggio
     var rimescola: Double = 0          // 0 = testo vero, 1 = caratteri da computer (chat che carica o si svuota)
     var body: some View {
         let jarvis = m.ruolo == "assistant"
+        let chi: String = "\(jarvis ? "JARVIS" : "SIGNORE") · \(m.data.formatted(date: .omitted, time: .shortened))"
+        let testo: String = m.testo.isEmpty ? "…" : (m.conFoto ? (m.fotoVideo.map { "📷 \($0) · " } ?? m.video.map { "🎞 \($0) · " } ?? m.nFoto.map { "📷 \($0) foto · " } ?? "📷 ") + m.testo : m.testo)
         HStack(alignment: .top, spacing: 10) {
             Rectangle()
                 .fill(jarvis ? Color.ciano : Color(red: 0.11, green: 0.21, blue: 0.25))
                 .frame(width: 2)
                 .shadow(color: jarvis ? Color.ciano.opacity(0.75) : .clear, radius: jarvis ? 3 : 0)   // 13.9 (15) · chat TAB: la barra di JARVIS si illumina
             VStack(alignment: .leading, spacing: 4) {
-                Text(Glifi.rimescola("\(jarvis ? "JARVIS" : "SIGNORE") · \(m.data.formatted(date: .omitted, time: .shortened))", rimescola))
+                Text(chi)
+                    .modifier(Rimescolato(testo: chi, quanto: rimescola))
                     .font(.system(size: 9, weight: .medium, design: .monospaced))      // MARK XVI (il signore, 22 dic 17:19): le scritte della chat un filo più piccole
                     .tracking(2)
                     .foregroundStyle(jarvis ? Color.ciano : Color.tenue)
-                Text(Glifi.rimescola(m.testo.isEmpty ? "…" : (m.conFoto ? (m.fotoVideo.map { "📷 \($0) · " } ?? m.video.map { "🎞 \($0) · " } ?? m.nFoto.map { "📷 \($0) foto · " } ?? "📷 ") + m.testo : m.testo), rimescola))
+                Text(testo)
+                    .textSelection(.enabled)
+                    .modifier(Rimescolato(testo: testo, quanto: rimescola))
                     .font(.system(size: 14)).lineSpacing(2.3)          // MARK XVI: erano 16
                     .foregroundStyle(Color(red: 0.81, green: 0.91, blue: 0.95))
                     .shadow(color: jarvis ? Color.ciano.opacity(0.2) : .clear, radius: jarvis ? 5 : 0)  // 13.9 (15) · il testo di JARVIS ha la sua luce
-                    .textSelection(.enabled)
                 if let k = m.fotoOcchi, !k.isEmpty { FotoInChat(ids: k) }   // 13.9 (22): la pila delle FOTO di Occhi, un tocco apre FOTO
                 if let k = m.fotoChat, !k.isEmpty { FotoInChat(ids: k) }    // 13.9 (28): le foto mandate dalla libreria, un tocco le rivede
                 if let f = m.allegatoFile { ChipFile(file: f) }              // 6 dic · FILE: la chat, il PDF o il testo mandati

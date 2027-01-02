@@ -132,7 +132,7 @@ struct RigaAnimata<Contenuto: View>: View {
         switch regia.fase {
         case .stampa(let t0):
             let t = ora.timeIntervalSince(t0) - TempiChat.passaggioStampa(alto: cornice.rett.minY, altezza: regia.altezza)
-            return (rimescola: t < 0 ? 1 : max(0, 1 - t / TempiChat.decodifica), ritira: nil)
+            return (rimescola: t < 0 ? 0 : max(0, 1 - t / TempiChat.decodifica), ritira: nil)          // prima che arrivi la riga non si vede: resta ferma
         case .svuota(let t0):
             let p = min(1, max(0, (ora.timeIntervalSince(t0) - TempiChat.avvioSvuota(fondo: cornice.rett.maxY, altezza: regia.altezza)) / TempiChat.svuotaRiga))
             return (rimescola: min(1, p * 2.2), ritira: p)
