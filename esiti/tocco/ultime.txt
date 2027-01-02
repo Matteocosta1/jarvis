@@ -1,40 +1,40 @@
-1045.6107 F 73
-1045.7173 F 107
-1047.8229 E {"accese":"Meteo","attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"dietro","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
-1047.8618 G orecchio sentinella 8793 congedato: voluto false
-1047.8853 F 68
-1047.8853 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1047.8900 G orecchio via 8793
-1048.0996 F 79
-1048.2303 F 131
-1048.2303 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 accSentinella navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1048.2660 I volo Sentinella chiusa 0.1: davanti Sentinella
-1048.2940 F 64
-1048.4366 F 86
-1048.4366 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1048.5172 F 50
-1048.6089 F 47
-1048.9572 F 57
-1049.3929 G orecchio sentinella 7226 congedato: voluto false
-1049.3975 G orecchio via 7226
-1051.3704 E {"accese":"","attesa":0.10000000000000001,"davanti":"-","microfono":false,"modo":"chiusa","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
-1051.4627 I volo Sentinella sua 0.1: davanti Sentinella
-1051.4697 F 66
-1051.4697 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 accSentinella navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1051.6359 F 98
-1051.6358 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1051.7019 F 66
-1051.7019 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1051.7720 F 70
-1051.9208 F 81
-1051.9506 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1052.0133 F 63
-1052.1858 F 52
-1052.3506 F 105
-1052.4393 F 89
-1052.5006 F 61
-1054.5853 E {"accese":"Meteo","attesa":0.10000000000000001,"davanti":"Meteo","microfono":false,"modo":"sua","ok":true,"prova":"volo","sentinella":false,"sez":"Sentinella"}
-1054.6297 G orecchio sentinella 4208 congedato: voluto false
-1054.6405 F 56
-1054.6405 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1054.6446 G orecchio via 4208
+1112.6179 F 481
+1112.6179 B 328 0x108537f44 < 0x108537f34 < 0x10853a7b4 < 0x108514f10 < 0x10851e1d8 < 0x108506f5c < 0x10851e094 < 0x108520304 < libunwind.dylib`_ZN9libunwind12UnwindCursorINS_17LocalAddressSpaceENS_15Registers_arm64EE24setInfoBasedOnIPRegisterEb < libunwind.dylib`unwind_phase2 < libunwind.dylib`_Unwind_RaiseException < libc++abi.dylib`__cxa_throw < AudioCodecs`_ZN11ACBaseCodec11GetPropertyEjRjPv < AudioCodecs`_ZN19ACMP4AACBaseDecoder15GetPropertyInfoEjRjRh < AudioCodecs`_ZL15GetPropertyInfoPvjPjPh < AudioToolboxCore`_ZN4acv214CodecConverter21CodecSupportsPropertyEj < AudioToolboxCore`_ZN4acv214CodecConverter11SetPropertyEjjPKv < AudioToolboxCore`_ZN4acv219AudioConverterChain11SetPropertyEjjPKv < AudioToolboxCore`_ZN4acv216AudioConverterV211setPropertyEjjPKv < AudioToolboxCore`_ZL13with_resolvedP20OpaqueAudioConverterN5caulk12function_refIFiP17AudioConverterAPIEEE < AudioToolboxCore`AudioConverterSetProperty < AudioToolbox`_Z28applyCodecLoudnessPropertiesIP18AQConverterOrCodecEvRKT_RKN15LoudnessManager8SettingsE < AudioToolbox`_ZN16AudioQueueObject26SetCodecLoudnessParametersEPNS_19ConverterConnectionE < AudioToolbox`_ZN16AudioQueueObject19IONode_RouteChangedEv < AudioToolbox`_ZN10AQMEDevice23IO_DefaultDeviceChangedEb < AudioToolbox`_ZN10AQMEIO_HAL25HandleDefaultDeviceChangeEjb < AudioToolbox`_ZNSt3__110__function6__funcIZN10AQMEIO_HAL4InitEvE3$_1NS_9allocatorIS3_EEFbjRKN15CAListenerProxy27DeviceAggregateNotificationEEEclEOjS9_ < AudioToolbox`_ZN15CAListenerProxy23DeviceAggregateListener7calloutEjRKNS_12NotificationE < AudioToolbox`_ZN15CAListenerProxy20dispatchNotificationEbRNS_8ListenerERKNS_12NotificationE < AudioToolbox`_ZNSt3__110__function6__funcIZN15CAListenerProxy23DeviceAggregateListenerC1ERS2_NS_8functionIFbjRKNS2_27DeviceAggregateNotificationEEEEE3$_0NS_9allocatorISB_EEFvjEEclEOj < AudioToolbox`_ZN22DefaultDeviceAggregate13callObserversEv < AudioToolbox`_ZN22DefaultDeviceAggregate21buildDefaultAggregateEv < AudioToolbox`_ZN22DefaultDeviceAggregate39setPrimarySessionActiveAndRequiresInputEb < AudioToolbox`_ZZN5caulk15execution_queue4syncIZNS_7reactorI22DefaultDeviceAggregateE4syncIMS3_FvbEvJbEEEDaT_DpOT1_EUlvE_EENSt3__113invoke_resultIS9_JEE4typeEOS9_ENUlPvE_8__invokeESJ_ < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < AudioToolbox`-[ATDefaultDeviceAggregate primarySessionIsDeactivating] < AudioSession`-[AVAudioSession privateSetActive:withOptions:error:accessor:] < AudioSession`-[AVAudioSession setActive:withOptions:error:] < Untitled Project`$s16Untitled_Project7WiretapC5fermayyF < Untitled Project`$s16Untitled_Project8VistaAppV9conLavori33_A18D74826334B2C6A3C3CBBD4DCC6FE6LLQrvgyycfU4_TA < Untitled Project`$s16Untitled_Project11PausaDietroV4body7contentQr7SwiftUI21_ViewModifier_ContentVyACG_tFySb_SbtcfU_TATm < Untitled Project`$s16Untitled_Project11ValoreDettoC5dillo_5primo_yx_Sbyx_xtXEtF < Untitled Project`$s16Untitled_Project8SeCambia33_D39F519903D496675659FC482C49C8D8LLV4body7contentQr7SwiftUI21_ViewModifier_ContentVyADyxGG_tFyx_xtcfU_TA < SwiftUICore`$s7SwiftUI21_ValueActionModifier2V04sendD03oldyACyxGSg_tF < SwiftUICore`$s7SwiftUI21ValueActionDispatcherV06updateC0yyFyycfU0_TA < SwiftUICore`$s7SwiftUI6UpdateO6ActionV14callAsFunctionyyF < SwiftUICore`$s7SwiftUI6UpdateO15dispatchActionsyyFZ < SwiftUICore`$s7SwiftUI6UpdateO3endyyFZ < SwiftUICore`$sSo9NSRunLoopC7SwiftUIE11addObserveryyyycFZySo05CFRunbF3RefaSg_So0gB8ActivityVSvSgtcfU_Tf4ddd_n < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__ < CoreFoundation`__CFRunLoopDoObservers < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < 0x1085013d4 < 0x10829ab98
+1112.6179 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1112.7866 F 169
+1112.7866 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1112.9682 F 182
+1113.1909 F 71
+1113.3340 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n2 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1113.4783 F 50
+1113.5614 F 83
+1113.7172 F 156
+1114.6599 E {"accesa":true,"attesa":2.5,"davanti":"Meteo","foglio":false,"modo":"dietro","ok":true,"prova":"detta","resta":false,"sez":"app"}
+1114.9497 F 149
+1114.9496 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1115.4507 F 134
+1115.4507 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 accWorkshop navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1115.5174 F 67
+1115.6857 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWorkshop n1 accWorkshop navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1115.7731 F 55
+1115.8967 F 61
+1115.9542 F 58
+1116.0407 F 86
+1116.1172 F 77
+1116.3172 F 200
+1116.4036 F 70
+1116.4506 F 47
+1116.5446 F 61
+1116.6244 F 56
+1116.7589 F 62
+1116.8974 F 104
+1116.9957 F 77
+1117.0802 F 61
+1117.1551 F 45
+1117.2350 F 51
+1117.2839 F 49
+1117.4752 F 73
+1117.6041 F 65
+1117.6726 F 54
+1117.7862 F 46
+1118.3038 F 168
