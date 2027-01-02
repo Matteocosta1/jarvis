@@ -69,3 +69,15 @@
 729.3749 E {"buchi":[[196,45],[256,65],[322,49],[372,73],[471,136],[608,30],[638,55],[694,28],[722,52],[795,34],[829,27],[856,35]],"buco":136,"cosa":"chiude Posta 1","durata":695,"filo_ms_s":301,"fotogrammi":16,"max":40.119999999999997,"medio":13.98,"ok":true,"p95":40.119999999999997,"persi_ms":444,"prova":"fluido","reattore":18,"reattore_buco":83,"tutto_ms_s":602}
 734.3632 E {"buchi":[[78,766],[844,50],[1079,115],[1194,50],[1244,34]],"buco":766,"cosa":"apre Impostazioni 1","durata":1268,"filo_ms_s":781,"fotogrammi":21,"max":662.16999999999996,"medio":49.57,"ok":true,"p95":662.16999999999996,"persi_ms":932,"prova":"fluido","reattore":35,"reattore_buco":116,"tutto_ms_s":1251}
 736.9922 E {"buchi":[[131,28],[426,32]],"buco":32,"cosa":"chiude Impostazioni 1","durata":760,"filo_ms_s":213,"fotogrammi":45,"max":9.7200000000000006,"medio":3.6899999999999999,"ok":true,"p95":5.75,"persi_ms":27,"prova":"fluido","reattore":29,"reattore_buco":83,"tutto_ms_s":366}
+741.6002 E {"buchi":[[76,243],[394,35],[502,50],[552,50],[628,44],[672,91],[764,79],[843,86],[929,199],[1128,31],[1176,62],[1239,70]],"buco":243,"cosa":"apre Diario 1","durata":1252,"filo_ms_s":630,"fotogrammi":24,"max":193.09999999999999,"medio":34.350000000000001,"ok":true,"p95":145.44,"persi_ms":845,"prova":"fluido","reattore":20,"reattore_buco":101,"tutto_ms_s":1085}
+743.8790 E {"buchi":[[213,40],[254,72],[326,49],[376,47],[423,44],[468,58],[526,55],[582,68],[679,99],[800,30],[830,30],[861,38]],"buco":99,"cosa":"chiude Diario 1","durata":745,"filo_ms_s":250,"fotogrammi":18,"max":31.559999999999999,"medio":10.970000000000001,"ok":true,"p95":31.559999999999999,"persi_ms":446,"prova":"fluido","reattore":17,"reattore_buco":83,"tutto_ms_s":499}
+748.6665 E {"buchi":[[91,248],[339,243],[583,38],[621,279],[901,98],[999,64],[1064,177]],"buco":279,"cosa":"apre Vitals 1","durata":1150,"filo_ms_s":582,"fotogrammi":8,"max":221.19999999999999,"medio":95.769999999999996,"ok":true,"p95":221.19999999999999,"persi_ms":1033,"prova":"fluido","reattore":29,"reattore_buco":184,"tutto_ms_s":1178}
+751.3795 E {"buchi":[[225,97],[322,49],[372,62],[435,135],[570,97],[668,55],[723,82],[805,72]],"buco":135,"cosa":"chiude Vitals 1","durata":653,"filo_ms_s":447,"fotogrammi":9,"max":59.789999999999999,"medio":36.549999999999997,"ok":true,"p95":59.789999999999999,"persi_ms":519,"prova":"fluido","reattore":17,"reattore_buco":132,"tutto_ms_s":843}
+751.8371 I misure finite
+758.2980 V voci chieste
+761.5970 I fluido, lancio 3
+761.6679 V iOS: le voci sono cambiate
+762.7076 V voci arrivate in 4409 ms
+762.8290 V iOS: le voci sono cambiate
+764.7687 V iOS: le voci sono cambiate
+809.4466 I fine
