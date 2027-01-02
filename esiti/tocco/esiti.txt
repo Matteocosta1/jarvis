@@ -155,3 +155,15 @@
 978.5778 E {"aperta":true,"argomenti":1,"davanti":"-","durata":0.29999999999999999,"fisso":false,"prova":"mano-alta-meta","segue":{"cambi":1,"indietro":60,"passi":20,"valori":[190.30000000000001,191,194.30000000000001,198,202,205.30000000000001,206,209.30000000000001,213,213.30000000000001,217,220.30000000000001,221,224.30000000000001,228,228.69999999999999,232,235.30000000000001,236,176]},"x":[176,176]}
 982.3045 E {"aperta":true,"argomenti":1,"davanti":"-","durata":0.80000000000000004,"fisso":false,"prova":"mano-alta-meta","segue":{"cambi":0,"indietro":60,"passi":52,"valori":[186.30000000000001,187.69999999999999,188,189.30000000000001,190.69999999999999,191,192.30000000000001,193.69999999999999,194,195.30000000000001,196.69999999999999,197,198.30000000000001,199.69999999999999,200,201.30000000000001,202.69999999999999,203,204.30000000000001,205.69999999999999,206,207.30000000000001,208.69999999999999,209,210.30000000000001,211.69999999999999]},"x":[176,176]}
 985.3466 E {"argomenti":0,"davanti":"-","durata":0.25,"presi":"","prova":"mano-alta-sinistra","vuota":true}
+988.8455 E {"argomenti":0,"davanti":"-","durata":0.59999999999999998,"presi":"","prova":"mano-alta-sinistra","vuota":true}
+992.1075 E {"davanti":"Meteo","durata":0.10000000000000001,"presi":"tick","prova":"mano-alta-tocco","scivola":0}
+996.5081 E {"davanti":"Meteo","durata":0.14000000000000001,"presi":"tick","prova":"mano-alta-tocco","scivola":2}
+1000.9881 E {"davanti":"Meteo","durata":0.20000000000000001,"presi":"tick","prova":"mano-alta-tocco","scivola":3}
+1005.2635 E {"davanti":"-","fisso":true,"prova":"mano-alta-pressione"}
+1007.9483 E {"aperta":true,"davanti":"-","durata":0.20000000000000001,"fisso":false,"prova":"mano-alta-lista","punti":175}
+1011.0685 E {"aperta":true,"davanti":"-","durata":0.5,"fisso":false,"prova":"mano-alta-lista","punti":102.33333333333333}
+1014.7066 E {"aperta":true,"davanti":"-","durata":0.90000000000000002,"fisso":false,"prova":"mano-alta-lista","punti":110}
+1022.1467 E {"aperta":true,"argomenti":1,"caso":"casa","davanti":"-","dopo":[70,123.33333333333333,318,219],"grande":1.5,"piccola":1,"presi":"","prima":[176,123.33333333333333,212,146],"prova":"mano-alta-zoom","ruota":[0,0,0,0],"tendina":0}
+1029.5082 E {"aperta":true,"argomenti":1,"caso":"fuori","davanti":"-","dopo":[70,123.33333333333333,318,219],"grande":1.5,"piccola":1,"presi":"","prima":[176,123.33333333333333,212,146],"prova":"mano-alta-zoom","ruota":[0,0,0,0],"tendina":0}
+1037.9246 E {"aperta":true,"argomenti":1,"caso":"bassa","davanti":"-","dopo":[70,123.33333333333333,318,219],"grande":1.5,"piccola":1,"presi":"","prima":[176,123.33333333333333,212,146],"prova":"mano-alta-zoom","ruota":[0,0,0,0],"tendina":0}
+1048.1084 E {"aperta":true,"argomenti":1,"caso":"sezione","davanti":"Meteo","dopo":[70,123.33333333333333,318,219],"grande":1.5,"piccola":1,"presi":"","prima":[176,123.33333333333333,212,146],"prova":"mano-alta-zoom","ruota":[0,0,0,0],"tendina":0}
