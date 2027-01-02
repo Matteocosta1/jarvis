@@ -1,40 +1,40 @@
-933.9918 F 56
-934.0673 F 76
-934.1559 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (197.0, 151.66665649414062) dentro false foglio false stato 0
-934.1560 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (197.0, 151.66665649414062) dentro false foglio false stato 0
-934.1452 T giu 197.0 151.7 arrivato 934.1583
-934.2118 T su 197.0 151.7 arrivato 934.2345
-934.2345 M 0
-934.2356 P tick
-935.3172 F 71
-935.3430 E {"arrivato":true,"chieste":0,"davanti":"Telefono","detti":0,"dove":"142,138 109×26","fermo":33,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"telefono","tasto":"STARKPHONE","tipo":9,"tolte":1}
-935.4672 F 89
-935.5229 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (312.6666564941406, 151.66665649414062) dentro false foglio false stato 0
-935.5231 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (312.6666564941406, 151.66665649414062) dentro false foglio false stato 0
-935.5052 T giu 312.7 151.7 arrivato 935.5242
-935.5719 T su 312.7 151.7 arrivato 935.5851
-935.5852 M 0
-935.5870 P tick
-936.6039 F 53
-936.6838 F 76
-936.7151 E {"arrivato":true,"chieste":0,"davanti":"Telefono","detti":0,"dove":"257,138 109×26","fermo":33,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"telefono","tasto":"SATELLITI","tipo":9,"tolte":1}
-936.7672 F 48
-936.8338 F 67
-936.9214 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (74.33332824707031, 205.3333282470703) dentro false foglio false stato 0
-936.9216 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (74.33332824707031, 205.3333282470703) dentro false foglio false stato 0
-936.9067 T giu 74.3 205.3 arrivato 936.9229
-936.9734 T su 74.3 205.3 arrivato 936.9855
-936.9856 M 0
-936.9866 P tick
-938.0227 F 53
-938.1005 F 78
-938.1283 E {"arrivato":true,"chieste":0,"davanti":"Telefono","detti":0,"dove":"16,190 116×29","fermo":32,"foglio":"","fuori":false,"nuove":0,"ok":true,"prova":"tocca","rumori":1,"sez":"telefono","tasto":"TASTIERA","tipo":9,"tolte":0}
-938.1869 F 52
-938.2672 F 80
-938.3369 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (197.0, 205.3333282470703) dentro false foglio false stato 0
-938.3370 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (197.0, 205.3333282470703) dentro false foglio false stato 0
-938.3313 T giu 197.0 205.3 arrivato 938.3377
-938.3979 T su 197.0 205.3 arrivato 938.4179
-938.4179 M 0
-938.4184 P tick
-938.4849 F 66
+1014.6568 E {"arrivato":true,"chieste":0,"davanti":"Diario","detti":0,"dove":"16,419 361×93","fermo":103,"foglio":"","fuori":false,"nuove":18,"ok":true,"prova":"tocca","rumori":0,"sez":"diario","tasto":"venerdì 1 gennaio, Sereno, Una giornata di prova, numero 2.","tipo":9,"tolte":14}
+1014.9030 F 103
+1014.9030 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1015.4505 F 132
+1015.4505 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezDiario n1 accDiario navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1015.5534 F 65
+1015.6729 F 50
+1015.7063 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezDiario n1 accDiario navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1015.7746 F 68
+1015.8218 F 47
+1015.9771 F 80
+1016.1006 F 124
+1016.2589 F 158
+1017.2133 F 62
+1017.9673 F 49
+1018.0672 F 48
+1018.4886 F 71
+1018.6338 F 145
+1018.7406 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66665649414062, 575.3333282470703) dentro false foglio false stato 0
+1018.7411 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 575.3333282470703) dentro false foglio false stato 0
+1018.7195 T giu 196.7 575.3 arrivato 1018.7427
+1018.7862 T su 196.7 575.3 arrivato 1018.8015
+1018.8015 M 0
+1018.9416 F 56
+1019.8224 F 54
+1019.9673 F 114
+1020.1948 E {"arrivato":true,"chieste":0,"davanti":"Diario","detti":0,"dove":"16,528 361×93","fermo":56,"foglio":"","fuori":false,"nuove":14,"ok":true,"prova":"tocca","rumori":0,"sez":"diario","tasto":"giovedì 31 dicembre, Sereno, Una giornata di prova, numero 3","tipo":9,"tolte":10}
+1020.4674 F 115
+1020.4673 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1020.9872 F 118
+1020.9872 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezDiario n1 accDiario navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1021.0354 F 48
+1021.1079 F 73
+1021.2618 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezDiario n1 accDiario navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1021.3237 F 62
+1021.3723 F 49
+1021.4575 F 55
+1021.6173 F 160
+1021.7384 F 121
+1023.1414 F 56
