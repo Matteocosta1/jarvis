@@ -262,3 +262,76 @@
 827.2631 E {"aperto":true,"nome":"ENGINEERING","prova":"cerchio-apre","q":0.59999999999999998}
 828.4578 E {"aperto":true,"nome":"ENGINEERING","prova":"cerchio-apre","q":0.94999999999999996}
 829.6035 E {"aperto":false,"nome":"ENGINEERING","prova":"cerchio-apre","q":1.1000000000000001}
+842.4054 E {"nome":"ENGINEERING","prova":"cerchio-icone","r":84,"sbagli":["Ricordi 0,0: niente"]}
+844.1590 E {"aperte":4,"d":4,"nome":"ENGINEERING","prova":"cerchio-scivolo","su":4}
+845.9564 E {"aperte":4,"d":5,"nome":"ENGINEERING","prova":"cerchio-scivolo","su":4}
+847.8287 E {"aperte":4,"d":6,"nome":"ENGINEERING","prova":"cerchio-scivolo","su":4}
+849.5833 E {"aperte":4,"d":7,"nome":"ENGINEERING","prova":"cerchio-scivolo","su":4}
+851.3967 E {"aperte":4,"d":8,"nome":"ENGINEERING","prova":"cerchio-scivolo","su":4}
+853.2124 E {"aperte":1,"d":10,"nome":"ENGINEERING","prova":"cerchio-scivolo","su":4}
+855.1213 E {"aperte":0,"d":12,"nome":"ENGINEERING","prova":"cerchio-scivolo","su":4}
+855.6255 E {"aperto":true,"nome":"INTELLIGENCE","prova":"cerchio-apre","q":0}
+856.8726 E {"aperto":true,"nome":"INTELLIGENCE","prova":"cerchio-apre","q":0.59999999999999998}
+858.1397 E {"aperto":true,"nome":"INTELLIGENCE","prova":"cerchio-apre","q":0.94999999999999996}
+859.3909 E {"aperto":false,"nome":"INTELLIGENCE","prova":"cerchio-apre","q":1.1000000000000001}
+870.1919 E {"nome":"INTELLIGENCE","prova":"cerchio-icone","r":84,"sbagli":["Sentinella 0,0: niente"]}
+872.0783 E {"aperte":4,"d":4,"nome":"INTELLIGENCE","prova":"cerchio-scivolo","su":4}
+873.8425 E {"aperte":4,"d":5,"nome":"INTELLIGENCE","prova":"cerchio-scivolo","su":4}
+875.6400 E {"aperte":4,"d":6,"nome":"INTELLIGENCE","prova":"cerchio-scivolo","su":4}
+877.5300 E {"aperte":4,"d":7,"nome":"INTELLIGENCE","prova":"cerchio-scivolo","su":4}
+879.2771 E {"aperte":4,"d":8,"nome":"INTELLIGENCE","prova":"cerchio-scivolo","su":4}
+881.1023 E {"aperte":2,"d":10,"nome":"INTELLIGENCE","prova":"cerchio-scivolo","su":4}
+883.0252 E {"aperte":0,"d":12,"nome":"INTELLIGENCE","prova":"cerchio-scivolo","su":4}
+883.0262 I finita cerchi in 146.0 s, fotogrammi 25163
+883.0264 I prova pizzico
+883.9761 E {"aperte":0,"d":12,"durata":0.12,"gradino":1,"prova":"pizzico-soglia"}
+884.2912 E {"aperte":0,"d":18,"durata":0.12,"gradino":1,"prova":"pizzico-soglia"}
+884.6403 E {"aperte":0,"d":24,"durata":0.12,"gradino":1,"prova":"pizzico-soglia"}
+885.6326 E {"aperte":0,"d":30,"durata":0.12,"gradino":1,"prova":"pizzico-soglia"}
+886.4029 E {"aperte":0,"d":40,"durata":0.12,"gradino":1,"prova":"pizzico-soglia"}
+886.8351 E {"aperte":0,"d":60,"durata":0.12,"gradino":1,"prova":"pizzico-soglia"}
+887.1819 E {"aperte":0,"d":100,"durata":0.12,"gradino":1,"prova":"pizzico-soglia"}
+888.0273 E {"aperte":0,"d":12,"durata":0.25,"gradino":1,"prova":"pizzico-soglia"}
+888.3919 E {"aperte":0,"d":18,"durata":0.25,"gradino":1,"prova":"pizzico-soglia"}
+889.1840 E {"aperte":0,"d":24,"durata":0.25,"gradino":1,"prova":"pizzico-soglia"}
+890.0123 E {"aperte":0,"d":30,"durata":0.25,"gradino":1,"prova":"pizzico-soglia"}
+890.4592 E {"aperte":0,"d":40,"durata":0.25,"gradino":1,"prova":"pizzico-soglia"}
+890.8257 E {"aperte":0,"d":60,"durata":0.25,"gradino":1,"prova":"pizzico-soglia"}
+891.1640 E {"aperte":0,"d":100,"durata":0.25,"gradino":1,"prova":"pizzico-soglia"}
+891.9523 E {"aperte":0,"d":12,"durata":0.5,"gradino":1,"prova":"pizzico-soglia"}
+892.6805 E {"aperte":0,"d":18,"durata":0.5,"gradino":1,"prova":"pizzico-soglia"}
+893.6849 E {"aperte":0,"d":24,"durata":0.5,"gradino":1,"prova":"pizzico-soglia"}
+894.8585 E {"aperte":0,"d":30,"durata":0.5,"gradino":1,"prova":"pizzico-soglia"}
+895.6951 E {"aperte":0,"d":40,"durata":0.5,"gradino":1,"prova":"pizzico-soglia"}
+896.1098 E {"aperte":0,"d":60,"durata":0.5,"gradino":1,"prova":"pizzico-soglia"}
+896.5295 E {"aperte":0,"d":100,"durata":0.5,"gradino":1,"prova":"pizzico-soglia"}
+897.1490 E {"aperte":0,"d":18,"fuori":true,"prova":"pizzico-dentro"}
+897.8165 E {"aperte":0,"d":30,"fuori":false,"prova":"pizzico-dentro"}
+898.4884 E {"aperte":0,"d":60,"fuori":false,"prova":"pizzico-dentro"}
+899.2620 E {"aperte":0,"dentro":true,"dopo":0.029999999999999999,"prova":"pizzico-ritardo","ruota":false,"scivola":0}
+899.7193 E {"aperte":0,"dentro":true,"dopo":0.029999999999999999,"prova":"pizzico-ritardo","ruota":false,"scivola":5}
+900.4919 E {"aperte":0,"dentro":true,"dopo":0.029999999999999999,"prova":"pizzico-ritardo","ruota":false,"scivola":9}
+901.1912 E {"aperte":0,"dentro":true,"dopo":0.029999999999999999,"prova":"pizzico-ritardo","ruota":false,"scivola":16}
+901.8390 E {"aperte":0,"dentro":true,"dopo":0.080000000000000002,"prova":"pizzico-ritardo","ruota":false,"scivola":0}
+902.5969 E {"aperte":0,"dentro":true,"dopo":0.080000000000000002,"prova":"pizzico-ritardo","ruota":false,"scivola":5}
+903.0679 E {"aperte":0,"dentro":true,"dopo":0.080000000000000002,"prova":"pizzico-ritardo","ruota":false,"scivola":9}
+903.8773 E {"aperte":0,"dentro":true,"dopo":0.080000000000000002,"prova":"pizzico-ritardo","ruota":false,"scivola":16}
+904.5374 E {"aperte":0,"dentro":true,"dopo":0.14999999999999999,"prova":"pizzico-ritardo","ruota":false,"scivola":0}
+905.0382 E {"aperte":0,"dentro":true,"dopo":0.14999999999999999,"prova":"pizzico-ritardo","ruota":false,"scivola":5}
+905.5513 E {"aperte":0,"dentro":true,"dopo":0.14999999999999999,"prova":"pizzico-ritardo","ruota":false,"scivola":9}
+906.2787 E {"aperte":0,"dentro":true,"dopo":0.14999999999999999,"prova":"pizzico-ritardo","ruota":false,"scivola":16}
+907.2621 E {"aperte":0,"dentro":true,"dopo":0.22,"prova":"pizzico-ritardo","ruota":false,"scivola":0}
+908.0071 E {"aperte":0,"dentro":true,"dopo":0.22,"prova":"pizzico-ritardo","ruota":false,"scivola":5}
+908.4978 E {"aperte":0,"dentro":true,"dopo":0.22,"prova":"pizzico-ritardo","ruota":false,"scivola":9}
+909.2889 E {"aperte":0,"dentro":true,"dopo":0.22,"prova":"pizzico-ritardo","ruota":false,"scivola":16}
+910.2372 E {"aperte":0,"dentro":true,"dopo":0.29999999999999999,"prova":"pizzico-ritardo","ruota":false,"scivola":0}
+911.0057 E {"aperte":0,"dentro":true,"dopo":0.29999999999999999,"prova":"pizzico-ritardo","ruota":false,"scivola":5}
+911.7710 E {"aperte":0,"dentro":true,"dopo":0.29999999999999999,"prova":"pizzico-ritardo","ruota":false,"scivola":9}
+912.5548 E {"aperte":0,"dentro":true,"dopo":0.29999999999999999,"prova":"pizzico-ritardo","ruota":false,"scivola":16}
+913.6714 E {"aperte":0,"dentro":true,"dopo":0.45000000000000001,"prova":"pizzico-ritardo","ruota":false,"scivola":0}
+914.2190 E {"aperte":0,"dentro":true,"dopo":0.45000000000000001,"prova":"pizzico-ritardo","ruota":false,"scivola":5}
+914.6711 E {"aperte":0,"dentro":true,"dopo":0.45000000000000001,"prova":"pizzico-ritardo","ruota":false,"scivola":9}
+915.3882 E {"aperte":0,"dentro":true,"dopo":0.45000000000000001,"prova":"pizzico-ritardo","ruota":false,"scivola":16}
+915.3885 I finita pizzico in 32.4 s, fotogrammi 26510
+915.3885 I prova reattore
+916.7762 E {"icone":0,"preso":4,"prova":"reattore","raggio":0,"su":4}
