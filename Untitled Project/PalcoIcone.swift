@@ -201,7 +201,7 @@ final class PalcoIcone: NSObject {
     }
 
     /// Una striscia letta dalla scheda grafica una volta sola: se no ogni suo ritaglio la rilegge, quando si controlla e la prima volta che si vede.
-    static func inMemoria(_ cg: CGImage) -> CGImage {
+    nonisolated static func inMemoria(_ cg: CGImage) -> CGImage {
         guard let c = CGContext(data: nil, width: cg.width, height: cg.height, bitsPerComponent: 8, bytesPerRow: 0, space: cg.colorSpace ?? CGColorSpaceCreateDeviceRGB(),
                                 bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue) else { return cg }
         c.draw(cg, in: CGRect(x: 0, y: 0, width: cg.width, height: cg.height))

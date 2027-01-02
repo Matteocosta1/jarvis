@@ -728,8 +728,9 @@ struct ContentView: View {
                 withAnimation(.easeOut(duration: 1.6)) { passi.bagliore = true }    // MARK X: il bagliore bianco si accende e resta fermo
             }
             await chatStampa?.value                                       // v266: la chat è partita sull'ultima icona
-            Task { @MainActor [palco] in                                  // 2 gen 2027: le figure che servono dopo, adesso che non si muove niente
-                try? await Task.sleep(for: .seconds(0.9))
+            Task { @MainActor [palco] in                                  // 2 gen 2027: le figure che servono dopo. La MARK è scritta, e fino a «Importing» non si muove niente
+                let manca = zero + 6.5 - CACurrentMediaTime()
+                if manca > 0 { try? await Task.sleep(for: .seconds(manca)) }
                 await palco.disegnaIlResto()
             }
             // 12.0 (14): la voce di JARVIS II continua dopo icone e chat (fino a 16,6 s). Il microfono aspetta che finisca: aperto

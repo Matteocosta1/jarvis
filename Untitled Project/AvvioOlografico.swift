@@ -156,7 +156,10 @@ struct AvvioOlografico: View {
             let lampo = t > AvvioOlo.operational
                 ? AvvioOlo.spezzata(min(1, (t - AvvioOlo.operational) / 0.56), [(0, 0), (0.3, 1), (1, 0)]) : 0
             // lo spegnimento: alla fine (14,78 s) o, se l'avvio è stato interrotto, da quel momento (stesso tremolio, 0,34 s)
-            let visibile = t < AvvioOlo.importing ? 0 : min(AvvioOlo.spento(t), spento.map { AvvioOlo.spento(AvvioOlo.spegni + $0) } ?? 1)
+            // 2 gen 2027 (fluidità): fino a «Importing» campo, anello e scritte ci sono già, invisibili. iOS li disegna mentre non si muove niente, e in quell'istante
+            // deve solo accenderli
+            let prima = t < AvvioOlo.importing
+            let visibile: Double = prima ? .quasiNiente : min(AvvioOlo.spento(t), spento.map { AvvioOlo.spento(AvvioOlo.spegni + $0) } ?? 1)
             ZStack {
                 // il campo di proiezione: un buio morbido senza bordi, perché la luce si legga sopra la corona (06:06: più trasparente,
                 // la corona si intravede). Nel mockup è un cerchio da 250 col gradiente «circle» (che arriva all'angolo del riquadro:
@@ -166,15 +169,15 @@ struct AvvioOlografico: View {
                                                  .init(color: Self.buio.opacity(0.38), location: 0.58), .init(color: Self.buio.opacity(0), location: 0.72)],
                                          center: .center, startRadius: 0, endRadius: 176.78))   // 125 × √2
                     .frame(width: 250, height: 250)
-                    .opacity(min(1, max(0, (t - AvvioOlo.importing) / 0.36)))
+                    .opacity(prima ? .quasiNiente : min(1, max(0, (t - AvvioOlo.importing) / 0.36)))
                     .position(x: cx, y: cy + 14)
                 // l'anello con le tacche, che si riempie con la percentuale
                 Anello(percento: p)
                     .frame(width: Self.latoAnello, height: Self.latoAnello)
                     .shadow(color: Color.ciano.opacity(0.8), radius: 2 + 5 * lampo)
                     .brightness(0.3 * (acceso.luce - 1) + 0.18 * lampo)
-                    .clipShape(DallAlto(quanto: acceso.rivela))                    // si rivela dall'alto
-                    .opacity(acceso.opacita)
+                    .clipShape(DallAlto(quanto: prima ? 1 : acceso.rivela))        // si rivela dall'alto
+                    .opacity(prima ? .quasiNiente : acceso.opacita)
                     .scaleEffect(CGFloat(0.6 + 0.4 * entra))
                     .rotationEffect(.degrees(-40 * (1 - entra)))
                     .position(x: cx, y: cy)
@@ -191,8 +194,8 @@ struct AvvioOlografico: View {
                 .shadow(color: Color.ciano.opacity(0.95), radius: 3)
                 .shadow(color: Color.ciano.opacity(0.5), radius: 8)
                 .brightness(0.3 * (acceso.luce - 1))
-                .clipShape(DallAlto(quanto: acceso.rivela))
-                .opacity(acceso.opacita)
+                .clipShape(DallAlto(quanto: prima ? 1 : acceso.rivela))
+                .opacity(prima ? .quasiNiente : acceso.opacita)
                 .fixedSize()
                 .frame(width: 160, alignment: .top)
                 .position(x: cx, y: cy + AvvioOlo.raggio + 12 + 19)
