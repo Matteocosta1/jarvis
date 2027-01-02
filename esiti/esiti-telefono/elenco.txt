@@ -1,0 +1,10 @@
+total 5200
+drwxr-xr-x   9 runner  wheel      288 Jan  2 14:07 .
+drwxrwxrwt  22 root    wheel      704 Jan  2 14:07 ..
+-rw-r--r--   1 runner  wheel        4 Jan  2 14:07 fine.txt
+-rw-r--r--   1 runner  wheel   189454 Jan  2 13:57 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel   160170 Jan  2 13:59 foto-vista-cerchi.jpg
+-rw-r--r--   1 runner  wheel   188889 Jan  2 13:59 foto-vista-icone.jpg
+-rw-r--r--   1 runner  wheel       55 Jan  2 13:56 prove.txt
+-rw-r--r--   1 runner  wheel      573 Jan  2 14:07 robot.log
+-rw-r--r--   1 runner  wheel  1285962 Jan  2 14:07 spia.log
