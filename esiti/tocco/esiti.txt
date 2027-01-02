@@ -157,3 +157,11 @@
 714.0608 E {"aperta":"dock7","dx":22,"i":6,"prova":"dock-secondo"}
 719.7453 E {"aperte":4,"d":2,"prova":"dock-scivolo","su":4}
 725.5186 E {"aperte":4,"d":4,"prova":"dock-scivolo","su":4}
+731.1420 E {"aperte":4,"d":5,"prova":"dock-scivolo","su":4}
+736.6426 E {"aperte":4,"d":6,"prova":"dock-scivolo","su":4}
+742.1945 E {"aperte":4,"d":7,"prova":"dock-scivolo","su":4}
+747.7490 E {"aperte":4,"d":8,"prova":"dock-scivolo","su":4}
+753.2450 E {"aperte":2,"d":10,"prova":"dock-scivolo","su":4}
+758.8622 E {"aperte":0,"d":12,"prova":"dock-scivolo","su":4}
+759.1764 I finita dock in 113.7 s, fotogrammi 12595
+759.1771 I prova icone
