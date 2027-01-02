@@ -1,40 +1,40 @@
-989.2275 F 216
-989.3977 T su 250.7 300.0 arrivato 989.4871
-989.4871 M 4
-989.5842 F 357
-989.7006 F 116
-989.7007 B 331 libobjc.A.dylib`objc_msgSend < UIFoundation`-[NSCoreTypesetter _stringDrawingCoreTextEngineWithOriginalString:rect:padding:graphicsContext:forceClipping:attributes:stringDrawingOptions:drawingContext:stringDrawingInterface:] < UIKit`-[NSCoreTypesetterAccessibility__UIKit__UIFoundation _stringDrawingCoreTextEngineWithOriginalString:rect:padding:graphicsContext:forceClipping:attributes:stringDrawingOptions:drawingContext:stringDrawingInterface:] < UIFoundation`__NSStringDrawingEngine < UIFoundation`-[NSAttributedString(NSExtendedStringDrawing) boundingRectWithSize:options:context:] < SwiftUICore`$sSo18NSAttributedStringC7SwiftUIE8measured33_68D51D45BC7225E72FB030F887E5A492LL13requestedSize9lineLimit09lowerLineQ014minScaleFactor15bodyHeadOutdent15widthIsFlexible8kitCache13isCollapsible013wantsNumberOfS9Fragments7contextAbCE7MetricsVSo6CGSizeV_SiSgAT12CoreGraphics7CGFloatVAWSbyXlSgzS2bAC18TextDrawingContextCtFAQSo22NSStringDrawingContextCXEfU_ < SwiftUICore`$sSo18NSAttributedStringC7SwiftUIE8measured33_68D51D45BC7225E72FB030F887E5A492LL13requestedSize9lineLimit09lowerLineQ014minScaleFactor15bodyHeadOutdent15widthIsFlexible8kitCache13isCollapsible013wantsNumberOfS9Fragments7contextAbCE7MetricsVSo6CGSizeV_SiSgAT12CoreGraphics7CGFloatVAWSbyXlSgzS2bAC18TextDrawingContextCtF < SwiftUICore`$sSo18NSAttributedStringC7SwiftUIE12MetricsCacheV7metrics13requestedSize13layoutMargins26wantsNumberOfLineFragments7contextAbCE0E0VSo6CGSizeV_AC10EdgeInsetsVSbAC18TextDrawingContextCtF < SwiftUICore`$s7SwiftUI18ResolvedStyledTextC13StringDrawingC12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVF < SwiftUICore`$s7SwiftUI22StyledTextLayoutEngineV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVF < SwiftUICore`$s7SwiftUI15LayoutEngineBox33_91FCB5522C30220AE13689E45789FEF2LLC12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVF < SwiftUICore`$s7SwiftUI11LayoutProxyV4size2inSo6CGSizeVAA13_ProposedSizeV_tF < SwiftUICore`$s7SwiftUI14_PaddingLayoutV12sizeThatFits2in7context5childSo6CGSizeVAA13_ProposedSizeV_AA0M17AndSpacingContextVAA0D5ProxyVtF < SwiftUICore`$s7SwiftUI14_PaddingLayoutVAA05UnaryD0A2aDP12sizeThatFits2in7context5childSo6CGSizeVAA13_ProposedSizeV_AA0N17AndSpacingContextVAA0D5ProxyVtFTW < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFTm < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLVyxGAA0dE0A2aFP12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFTW < SwiftUICore`$s7SwiftUI15LayoutEngineBox33_91FCB5522C30220AE13689E45789FEF2LLC12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVF < SwiftUICore`$s7SwiftUI11LayoutProxyV4size2inSo6CGSizeVAA13_ProposedSizeV_tF < SwiftUICore`$s7SwiftUI16_FlexFrameLayoutV12sizeThatFits2in7context5childSo6CGSizeVAA13_ProposedSizeV_AA0N17AndSpacingContextVAA0E5ProxyVtF < SwiftUICore`$s7SwiftUI16_FlexFrameLayoutVAA05UnaryE0A2aDP12sizeThatFits2in7context5childSo6CGSizeVAA13_ProposedSizeV_AA0O17AndSpacingContextVAA0E5ProxyVtFTW < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFTm < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLVyxGAA0dE0A2aFP12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFTW < SwiftUICore`$s7SwiftUI12LayoutEnginePAAE14lengthThatFits_2in12CoreGraphics7CGFloatVAA13_ProposedSizeV_AA4AxisOtF < SwiftUICore`$s7SwiftUI15LayoutEngineBox33_91FCB5522C30220AE13689E45789FEF2LLC14lengthThatFits_2in12CoreGraphics7CGFloatVAA13_ProposedSizeV_AA4AxisOtF < SwiftUICore`$sSK7SwiftUISMRzrlE13insertionSort2byySb7ElementSTQz_AEtKXE_tKFAA36UnsafeMutableBufferProjectionPointerVyAA11StackLayoutV5Child33_00690F480F8D293143B214DBE6D72CD0LLVSiG_Tg503$s7a4UI11lm34V23UnmanagedImplementation33_00690opqrstu37LLV10prioritize_12proposedSizeySryAC5N78AELLVG_AA012ProposedViewP0VtF30areInDecreasingFittingPriorityL_2i02i1SbSi_SitFAGyALSdGAGyAlI19MajorAxisRangeCacheAKLL < SwiftUICore`$s7SwiftUI11StackLayoutV23UnmanagedImplementation33_00690F480F8D293143B214DBE6D72CD0LLV10prioritize_12proposedSizeySryAC5ChildAELLVG_AA012ProposedViewP0VtF < SwiftUICore`$s7SwiftUI11StackLayoutV23UnmanagedImplementation33_00690F480F8D293143B214DBE6D72CD0LLV46sizeChildrenGenerallyWithConcreteMajorProposal2in05minorT8ForChildyAA16ProposedViewSizeV_12CoreGraphics7CGFloatVSgAC0X0AELLVXEtF03$s7a4UI11cd3V23e22Implementation33_00690ghijklm26LLV13placeChildren2inyAA16yz36SizeV_tF12CoreGraphics7CGFloatVSgAC5X10AELLVXEfU_AOTf1ncn_n < SwiftUICore`$s7SwiftUI11StackLayoutV23UnmanagedImplementation33_00690F480F8D293143B214DBE6D72CD0LLV14placeChildren12in21minorProposalForChildyAA16ProposedViewSizeV_12CoreGraphics7CGFloatVSgAC0T0AELLVXEtF03$s7a4UI11cd3V23e22Implementation33_00690ghijklm26LLV13placeChildren2inyAA16uvw6V_tF12x9Graphics7z6VSgAC5T10AELLVXEfU_AOTf1ncn_n < SwiftUICore`$s7SwiftUI11StackLayoutV12sizeThatFitsySo6CGSizeVAA16ProposedViewSizeVFAfC23UnmanagedImplementation33_00690F480F8D293143B214DBE6D72CD0LLVXEfU_ < SwiftUICore`$s7SwiftUI13DerivedLayoutPAAE12sizeThatFits8proposal8subviews5cacheSo6CGSizeVAA16ProposedViewSizeV_AA0D8SubviewsV5CacheQzztFAA6VStackVyAA05EmptyM0VG_TB5Tf4ndnd_nTm < SwiftUICore`$s7SwiftUI6VStackVyxGAA6LayoutA2A9EmptyViewVRszrlAaEP12sizeThatFits8proposal8subviews5cacheSo6CGSizeVAA08ProposedF4SizeV_AA0D8SubviewsV5CacheQzztFTWTm < SwiftUICore`$s7SwiftUI16ViewLayoutEngineV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFAFyXEfU_ < SwiftUICore`$s7SwiftUI16ViewLayoutEngineV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVF < SwiftUICore`$s7SwiftUI12LayoutEnginePAAE14lengthThatFits_2in12CoreGraphics7CGFloatVAA13_ProposedSizeV_AA4AxisOtF < SwiftUICore`$s7SwiftUI15LayoutEngineBox33_91FCB5522C30220AE13689E45789FEF2LLC14lengthThatFits_2in12CoreGraphics7CGFloatVAA13_ProposedSizeV_AA4AxisOtF < SwiftUICore`$sSK7SwiftUISMRzrlE13insertionSort2byySb7ElementSTQz_AEtKXE_tKFAA36UnsafeMutableBufferProjectionPointerVyAA11StackLayoutV5Child33_00690F480F8D293143B214DBE6D72CD0LLVSiG_Tg503$s7a4UI11lm34V23UnmanagedImplementation33_00690opqrstu37LLV10prioritize_12proposedSizeySryAC5N78AELLVG_AA012ProposedViewP0VtF30areInDecreasingFittingPriorityL_2i02i1SbSi_SitFAGyALSdGAGyAlI19MajorAxisRangeCacheAKLL < SwiftUICore`$s7SwiftUI11StackLayoutV23UnmanagedImplementation33_00690F480F8D293143B214DBE6D72CD0LLV10prioritize_12proposedSizeySryAC5ChildAELLVG_AA012ProposedViewP0VtF < SwiftUICore`$s7SwiftUI11StackLayoutV23UnmanagedImplementation33_00690F480F8D293143B214DBE6D72CD0LLV46sizeChildrenGenerallyWithConcreteMajorProposal2in05minorT8ForChildyAA16ProposedViewSizeV_12CoreGraphics7CGFloatVSgAC0X0AELLVXEtF03$s7a4UI11cd3V23e22Implementation33_00690ghijklm26LLV13placeChildren2inyAA16yz36SizeV_tF12CoreGraphics7CGFloatVSgAC5X10AELLVXEfU_AOTf1ncn_n < SwiftUICore`$s7SwiftUI11StackLayoutV23UnmanagedImplementation33_00690F480F8D293143B214DBE6D72CD0LLV14placeChildren12in21minorProposalForChildyAA16ProposedViewSizeV_12CoreGraphics7CGFloatVSgAC0T0AELLVXEtF03$s7a4UI11cd3V23e22Implementation33_00690ghijklm26LLV13placeChildren2inyAA16uvw6V_tF12x9Graphics7z6VSgAC5T10AELLVXEfU_AOTf1ncn_n < SwiftUICore`$s7SwiftUI11StackLayoutV12sizeThatFitsySo6CGSizeVAA16ProposedViewSizeVFAfC23UnmanagedImplementation33_00690F480F8D293143B214DBE6D72CD0LLVXEfU_ < SwiftUICore`$s7SwiftUI13DerivedLayoutPAAE12sizeThatFits8proposal8subviews5cacheSo6CGSizeVAA16ProposedViewSizeV_AA0D8SubviewsV5CacheQzztFAA6VStackVyAA05EmptyM0VG_TB5Tf4ndnd_nTm < SwiftUICore`$s7SwiftUI6VStackVyxGAA6LayoutA2A9EmptyViewVRszrlAaEP12sizeThatFits8proposal8subviews5cacheSo6CGSizeVAA08ProposedF4SizeV_AA0D8SubviewsV5CacheQzztFTWTm < SwiftUICore`$s7SwiftUI16ViewLayoutEngineV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFAFyXEfU_ < SwiftUICore`$s7SwiftUI16ViewLayoutEngineV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVF < SwiftUICore`$s7SwiftUI12LayoutEnginePAAE14lengthThatFits_2in12CoreGraphics7CGFloatVAA13_ProposedSizeV_AA4AxisOtF < SwiftUICore`$s7SwiftUI15LayoutEngineBox33_91FCB5522C30220AE13689E45789FEF2LLC14lengthThatFits_2in12CoreGraphics7CGFloatVAA13_ProposedSizeV_AA4AxisOtF < SwiftUICore`$sSK7SwiftUISMRzrlE13insertionSort2byySb7ElementSTQz_AEtKXE_tKFAA36UnsafeMutableBufferProjectionPointerVyAA11StackLayoutV5Child33_00690F480F8D293143B214DBE6D72CD0LLVSiG_Tg503$s7a4UI11lm34V23UnmanagedImplementation33_00690opqrstu37LLV10prioritize_12proposedSizeySryAC5N78AELLVG_AA012ProposedViewP0VtF30areInDecreasingFittingPriorityL_2i02i1SbSi_SitFAGyALSdGAGyAlI19MajorAxisRangeCacheAKLL < SwiftUICore`$s7SwiftUI11StackLayoutV23UnmanagedImplementation33_00690F480F8D293143B214DBE6D72CD0LLV10prioritize_12proposedSizeySryAC5ChildAELLVG_AA012ProposedViewP0VtF < SwiftUICore`$s7SwiftUI11StackLayoutV23UnmanagedImplementation33_00690F480F8D293143B214DBE6D72CD0LLV46sizeChildrenGenerallyWithConcreteMajorProposal2in05minorT8ForChildyAA16ProposedViewSizeV_12CoreGraphics7CGFloatVSgAC0X0AELLVXEtF03$s7a4UI11cd3V23e22Implementation33_00690ghijklm26LLV13placeChildren2inyAA16yz36SizeV_tF12CoreGraphics7CGFloatVSgAC5X10AELLVXEfU_AOTf1ncn_n < SwiftUICore`$s7SwiftUI11StackLayoutV23UnmanagedImplementation33_00690F480F8D293143B214DBE6D72CD0LLV14placeChildren12in21minorProposalForChildyAA16ProposedViewSizeV_12CoreGraphics7CGFloatVSgAC0T0AELLVXEtF03$s7a4UI11cd3V23e22Implementation33_00690ghijklm26LLV13placeChildren2inyAA16uvw6V_tF12x9Graphics7z6VSgAC5T10AELLVXEfU_AOTf1ncn_n < SwiftUICore`$s7SwiftUI11StackLayoutV12sizeThatFitsySo6CGSizeVAA16ProposedViewSizeVFAfC23UnmanagedImplementation33_00690F480F8D293143B214DBE6D72CD0LLVXEfU_ < SwiftUICore`$s7SwiftUI13DerivedLayoutPAAE12sizeThatFits8proposal8subviews5cacheSo6CGSizeVAA16ProposedViewSizeV_AA0D8SubviewsV5CacheQzztFAA6VStackVyAA05EmptyM0VG_TB5Tf4ndnd_nTm < SwiftUICore`$s7SwiftUI6VStackVyxGAA6LayoutA2A9EmptyViewVRszrlAaEP12sizeThatFits8proposal8subviews5cacheSo6CGSizeVAA08ProposedF4SizeV_AA0D8SubviewsV5CacheQzztFTWTm < SwiftUICore`$s7SwiftUI16ViewLayoutEngineV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFAFyXEfU_ < SwiftUICore`$s7SwiftUI16ViewLayoutEngineV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVF < SwiftUICore`$s7SwiftUI15LayoutEngineBox33_91FCB5522C30220AE13689E45789FEF2LLC12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVF < SwiftUICore`$s7SwiftUI11LayoutProxyV4size2inSo6CGSizeVAA13_ProposedSizeV_tF < SwiftUICore`$s7SwiftUI16_FlexFrameLayoutV12sizeThatFits2in7context5childSo6CGSizeVAA13_ProposedSizeV_AA0N17AndSpacingContextVAA0E5ProxyVtF < SwiftUICore`$s7SwiftUI16_FlexFrameLayoutVAA05UnaryE0A2aDP12sizeThatFits2in7context5childSo6CGSizeVAA13_ProposedSizeV_AA0O17AndSpacingContextVAA0E5ProxyVtFTW < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLV12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFTm < SwiftUICore`$s7SwiftUI17UnaryLayoutEngine33_1C3B77B617AD058A6802F719E38F5D79LLVyxGAA0dE0A2aFP12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVFTW < SwiftUICore`$s7SwiftUI15LayoutEngineBox33_91FCB5522C30220AE13689E45789FEF2LLC12sizeThatFitsySo6CGSizeVAA13_ProposedSizeVF < SwiftUICore`$s7SwiftUI11LayoutProxyV10dimensions2inAA14ViewDimensionsVAA13_ProposedSizeV_tF < SwiftUICore`$s7SwiftUI13_ZStackLayoutV12sizeThatFits8proposal8subviews5cacheSo6CGSizeVAA16ProposedViewSizeV_AA0D8SubviewsVytztFAA0M10DimensionsVAA0D7SubviewVcfU1_TA
-989.8070 F 106
-990.0339 F 227
-990.0892 F 55
-990.0892 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sezSpesa n1 accSpesa navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,0
-990.1405 F 51
-990.2571 F 117
-990.3672 F 110
-990.4220 F 55
-990.5259 F 68
-990.5755 F 50
-990.6514 F 76
-990.7338 F 63
-990.8174 F 50
-990.8901 F 46
-991.0120 F 93
-991.1193 F 69
-991.1937 F 50
-991.2697 F 52
-991.3235 F 54
-991.3905 F 67
-991.5340 F 48
-991.6505 F 117
-991.8505 F 200
-992.1133 F 228
-992.1133 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
-992.1969 F 84
-992.3519 F 117
-992.4340 F 46
-992.5403 F 106
-992.6489 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Spesa","fermo":356,"giro":30,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"bordo-dx · tocco-chiudi · bordo-dx · «torna su»✗ · «apri la spesa» · scorre↑","tab":true,"voci":0}
-992.6744 F 134
-992.6744 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-992.7706 F 96
-992.9008 F 130
+1009.9777 T su 206.3 415.7 arrivato 1009.9847
+1009.9847 M 13
+1009.9865 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1011.0818 F 65
+1011.2532 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (235.3333282470703, 620.0) dentro false foglio false stato 0
+1011.2533 G fascia 1 riceve? accesa false spenta false rett (0.0, 385.0, 64.0, 230.0) dito (235.3333282470703, 620.0) dentro false foglio false stato 0
+1011.2496 T giu 235.3 620.0 arrivato 1011.2553
+1011.2562 F 174
+1011.2562 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEDITH n1 accEDITH navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1011.3249 F 69
+1011.5602 F 71
+1011.6172 F 57
+1011.6496 T su 235.3 300.0 arrivato 1011.7069
+1011.7069 M 13
+1011.7073 F 57
+1011.7506 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEDITH n1 accEDITH navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1011.8505 F 100
+1011.9627 F 112
+1012.1270 F 76
+1012.1734 F 46
+1012.3609 F 84
+1012.9471 F 212
+1012.9471 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1013.3672 F 67
+1013.6445 F 111
+1013.7511 F 107
+1013.8626 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (120.33332824707031, 828.0) dentro false foglio false stato 0
+1013.8626 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (120.33332824707031, 828.0) dentro false foglio false stato 0
+1013.7666 T giu 120.3 828.0 arrivato 1013.8630
+1013.8642 F 113
+1013.9666 T su 229.0 297.7 arrivato 1013.9749
+1013.9749 M 3
+1013.9839 F 120
+1014.1005 F 117
+1016.2006 F 64
+1016.6265 E {"attiva":true,"casa":true,"chiudi":false,"davanti":"-","fermo":211,"giro":33,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"«apri il diario»✗ · bordo-dx · «apri Edith» · scorre↑ · «mandala giù»✗ · «chiudi» · dal-basso","tab":false,"voci":0}
+1016.6268 I finita scimmia-2 in 281.7 s, fotogrammi 19973
+1016.6270 I fine
+1021.4696 F 69
+1022.0762 F 107
