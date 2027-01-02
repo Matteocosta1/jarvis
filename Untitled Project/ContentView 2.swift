@@ -344,6 +344,7 @@ struct ContentView: View {
                                 .frame(width: 430)
                                 .scaleEffect(scala, anchor: .top)                     // il reattore cresce con lo schermo
                                 .frame(width: g.size.width, height: (altezzaCorona + 12) * scala, alignment: .top)
+                                .zIndex(1)                                            // il tasto della vista sta all'altezza delle scritte, sopra di loro: se no il clic era loro
                             testiHUD
                                 .modifier(ScritteSottoCerchi(palco: palco, soloSuggerimento: false))
                                 .frame(maxWidth: max(0, min(640, (g.size.width - 32) / 1.25)))
@@ -639,6 +640,7 @@ struct ContentView: View {
             let ritardoAudio = AVAudioSession.sharedInstance().outputLatency   // il suono arriva all'altoparlante un attimo dopo
             let zero = CACurrentMediaTime() + ritardoAudio
             Aptica.avvio(tempi: tempiAptica.map { $0 + ritardoAudio })
+            misuraAvvio(zero: zero, corona: fineMusica + 0.2)
             // 20 nov · avvio SINGOLO (scelto dal signore sul mockup): le icone in alto nascono come ologrammi grandi in alto a destra,
             // una alla volta dentro l'anello della percentuale, e sul loro suono si stringono al loro posto (AvvioOlografico.swift).
             // Con «Riduci movimento» resta l'arrivo di prima (solo dissolvenza).
@@ -743,6 +745,21 @@ struct ContentView: View {
                 // (finito l'ascolto, il richiamo «Jarvis» e i battiti di mani riprendono come sempre)
                 try? await Task.sleep(for: .milliseconds(300))        // la coda dei suoni si spegne
                 jarvis.ascoltaSubito(bip: daTocco)
+            }
+        }
+    }
+
+    /// 2 gen 2027: l'avvio si misura da solo, pezzo per pezzo (jarvis_fotogrammi): i fotogrammi persi e il fermo più lungo, sul telefono vero.
+    private func misuraAvvio(zero: Double, corona: Double) {
+        let chat: Double = corona + TempiChat.carica + TempiChat.stampa + TempiChat.decodifica
+        let pezzi: [(quando: Double, nome: String?)] = [(quando: 0, nome: "avvio-corona"), (quando: corona, nome: "avvio-chat"), (quando: chat, nome: nil),
+                                                        (quando: AvvioOlo.importing, nome: "avvio-ologrammi"), (quando: AvvioOlo.fine, nome: nil)]
+        Task { @MainActor in
+            for p in pezzi {
+                let manca = zero + p.quando - CACurrentMediaTime()
+                if manca > 0 { try? await Task.sleep(for: .seconds(manca)) }
+                if p.nome == "avvio-ologrammi", passi.olo == nil || passi.spegne != nil { return }      // voce sfumata prima: gli ologrammi non ci sono
+                Fotogrammi.condiviso.avvio(p.nome)
             }
         }
     }

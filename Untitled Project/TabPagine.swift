@@ -932,6 +932,10 @@ private struct TabPagineVista: View {
     private static func luce(_ l: (da: Double, a: Double, t0: Date, dura: Double), _ ora: Date) -> Double {
         l.da + (l.a - l.da) * Olo.liscia(min(1, max(0, ora.timeIntervalSince(l.t0) / l.dura)))
     }
+    /// 2 gen 2027 (fluidità): accesa la cornice non si muove più niente: smette di ridisegnarsi 120 volte al secondo, come quella della tab alta. Si sveglia quando
+    /// nasce e quando cambia la luce della carta in mano.
+    @State private var quieta = false
+    private struct Momento: Equatable { let nata: Date, bersaglio: Int, nascosta: Bool }
 
     var body: some View {
         let piccola = p.piccola
@@ -946,7 +950,7 @@ private struct TabPagineVista: View {
                 .animation(.easeInOut(duration: 0.9), value: calore.caldo)       // 13.9 (18) · issue 22: si scalda con lo sfondo
             LuceOlografica()
                 .padding(EdgeInsets(top: 24, leading: 4, bottom: 3, trailing: 4))
-            TimelineView(.animation(minimumInterval: nil, paused: nascosta)) { tl in   // 15.0 (5): nascosta, ferma
+            TimelineView(.animation(minimumInterval: nil, paused: nascosta || quieta)) { tl in   // 15.0 (5): nascosta, ferma
                 let t = tl.date.timeIntervalSince(p.nataDa)
                 let bersaglio = Self.luce(luceBersaglio, tl.date)
                 // 23 nov: la tela sporge 12 punti per lato (il bagliore del punto di luce non si taglia), come FILO
@@ -997,6 +1001,11 @@ private struct TabPagineVista: View {
             withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.22)) { p.fissaOSgancia() }
         })
         .allowsHitTesting(p.avvio == nil && p.chiusura == nil)
+        .compitoPer(Momento(nata: p.nataDa, bersaglio: p.bersaglio, nascosta: nascosta)) {
+            quieta = false
+            try? await Task.sleep(for: .milliseconds(1100))
+            if !Task.isCancelled { quieta = true }
+        }
         .seCambia(p.bersaglio, initial: true) { _, n in
             let ora = Date()
             luceBersaglio = n == 3 ? (da: 1.6, a: 0, t0: ora, dura: 0.5)
@@ -1326,13 +1335,19 @@ private struct LibroPagine: View {
     private func nelLibro(_ q: CGPoint) -> CGPoint { CGPoint(x: q.x - origine.x, y: q.y - origine.y) }
     @ObservedObject private var trascina = Trascina.condiviso
 
-    /// Una carta che si vede e il posto in cui sta.
-    private struct InVista { let i: Int, posto: Int }
     /// 25 dic: le carte da disegnare, cioè quelle che si vedono. Oltre 3,2 posti dal centro una carta è trasparente: all'avvio, a ogni
     /// fotogramma, se ne muovevano 37 per vederne 7. La figura è la stessa (quelle fra 3,2 e 3,4 sono pronte, ancora invisibili).
     nonisolated static func visibili(_ off: Double, _ n: Int) -> Range<Int> {
         let da = max(0, min(n, Int((off - 3.4).rounded(.up))))
         return da..<max(da, min(n, Int((off + 3.4).rounded(.down)) + 1))
+    }
+    /// Una carta che si vede (`i`) e il posto in cui sta. 2 gen 2027 (fluidità): all'avvio scorrono 38 carte in cinque secondi su otto posti fissi, e una carta
+    /// uscita di vista diventa la prossima: prima se ne buttava una e se ne costruiva un'altra ogni 70 millesimi. Con le pagine vere ogni carta resta la sua.
+    private struct InVista: Identifiable { let i: Int, id: Int }
+    private static func inVista(_ off: Double, _ n: Int, avvio: Bool) -> [InVista] {
+        var v: [InVista] = []
+        for i in visibili(off, n) { v.append(InVista(i: i, id: avvio ? i % 8 : i)) }
+        return v
     }
 
     var body: some View {
@@ -1360,32 +1375,8 @@ private struct LibroPagine: View {
                             .foregroundStyle(Olo.ciano.opacity(0.45))
                             .frame(width: W, height: H)
                     }
-                    // 2 gen 2027 (fluidità): all'avvio scorrono 38 carte in cinque secondi su otto posti fissi: una carta uscita di vista diventa la prossima. Prima se
-                    // ne buttava una e se ne costruiva un'altra ogni 70 millesimi. Con le pagine vere ogni carta resta la sua
-                    ForEach(Self.visibili(off, n).map { (i: Int) -> InVista in InVista(i: i, posto: avvio == nil ? i : i % 8) }, id: \.posto) { c in
-                        let i: Int = c.i
-                        let d = Double(i) - off, ad = abs(d)
-                        // 23 nov: ogni carta ha la miniatura fissa della sua sezione, all'avvio e da aperta (le lontane, invisibili, no)
-                        let foto: UIImage? = {
-                            guard ad <= 3.4 else { return nil }
-                            if let a = avvio {
-                                guard a.nomi.indices.contains(i) else { return nil }
-                                return p.miniAvvio[a.nomi[i]]
-                            }
-                            return voci.indices.contains(i) ? Pagine.miniatura(voci[i]) : nil
-                        }()
-                        let icona: String = avvio.map { $0.icone[i] } ?? (icone[voci[i].nomeVisto] ?? voci[i].sezione.iconaDiRiserva)
-                        let inMano: Bool = avvio == nil && voci.indices.contains(i) && trascina.fantasma == voci[i].id   // 14.0 (29)
-                        CartaPagina(foto: foto, icona: icona, cur: ad < 0.5, lum: 1.15 - 0.45 * min(1, ad))
-                            .frame(width: CW, height: CH)
-                            .opacity(inMano ? 0.16 : 1)                    // 14.0 (29): la carta in mano resta come un'ombra
-                            .modifier(CoverFlow(d: d, cw: CW, ch: CH))
-                            .modifier(Alza(dy: cartaSu == i ? alzata : 0, ch: CH, via: vola == i))
-                            .opacity(ad > 3.2 ? 0 : min(1, 3.6 - ad))
-                            .opacity(avvio?.pronte == true ? 0 : 1)
-                            .brightness(avvio?.pronte == true ? 0.5 : 0)
-                            .offset(x: W / 2 - CW / 2, y: 3)
-                            .zIndex(200 - (ad * 10).rounded())
+                    ForEach(Self.inVista(off, n, avvio: avvio != nil)) { c in
+                        carta(c.i, off: off, avvio: avvio, W: W, CW: CW, CH: CH)
                     }
                 }
                 .frame(width: W, height: H, alignment: .topLeading)
@@ -1407,6 +1398,32 @@ private struct LibroPagine: View {
         }
         .frame(minHeight: 30)
         .mask(Rectangle().padding(.top, -90))                         // in alto la pagina tirata su esce e sfuma; ai lati e sotto resta dentro
+    }
+
+    /// La carta `i`, con la carta `off` al centro.
+    private func carta(_ i: Int, off: Double, avvio: Pagine.Avvio?, W: Double, CW: Double, CH: Double) -> some View {
+        let d = Double(i) - off, ad = abs(d)
+        // 23 nov: ogni carta ha la miniatura fissa della sua sezione, all'avvio e da aperta (le lontane, invisibili, no)
+        let foto: UIImage? = {
+            guard ad <= 3.4 else { return nil }
+            if let a = avvio {
+                guard a.nomi.indices.contains(i) else { return nil }
+                return p.miniAvvio[a.nomi[i]]
+            }
+            return voci.indices.contains(i) ? Pagine.miniatura(voci[i]) : nil
+        }()
+        let icona: String = avvio.map { $0.icone[i] } ?? (icone[voci[i].nomeVisto] ?? voci[i].sezione.iconaDiRiserva)
+        let inMano: Bool = avvio == nil && voci.indices.contains(i) && trascina.fantasma == voci[i].id   // 14.0 (29)
+        return CartaPagina(foto: foto, icona: icona, cur: ad < 0.5, lum: 1.15 - 0.45 * min(1, ad))
+            .frame(width: CW, height: CH)
+            .opacity(inMano ? 0.16 : 1)                    // 14.0 (29): la carta in mano resta come un'ombra
+            .modifier(CoverFlow(d: d, cw: CW, ch: CH))
+            .modifier(Alza(dy: cartaSu == i ? alzata : 0, ch: CH, via: vola == i))
+            .opacity(ad > 3.2 ? 0 : min(1, 3.6 - ad))
+            .opacity(avvio?.pronte == true ? 0 : 1)
+            .brightness(avvio?.pronte == true ? 0.5 : 0)
+            .offset(x: W / 2 - CW / 2, y: 3)
+            .zIndex(200 - (ad * 10).rounded())
     }
 
     /// 14.0 (29): fra 0,45 s (14.0 (30): 0,35), se il dito è ancora fermo sulla carta, la carta si aggancia.

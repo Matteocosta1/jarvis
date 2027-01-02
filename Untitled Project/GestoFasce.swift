@@ -515,6 +515,13 @@ final class Fotogrammi: NSObject {
         movimento(m, sezioni: 0)
     }
 
+    /// 2 gen 2027 (il signore: «un avvio fluidissimo che non perde frame»): i pezzi dell'avvio («avvio-corona», «avvio-chat», «avvio-ologrammi»); nil: finito. Un
+    /// movimento delle pagine ha la precedenza.
+    func avvio(_ m: String?) {
+        if let n = nome, !n.hasPrefix("avvio"), !n.hasPrefix("palco") { return }
+        movimento(m, sezioni: 0)
+    }
+
     /// 15.0 (4) (il signore, 11 dic 10:23: il Wiretap era ripartito da solo dopo SCARTA): un fatto senza fotogrammi, una riga col solo
     /// nome nella stessa spedizione. Oggi: da dove parte ogni REC del Wiretap («rec-tasto», «rec-scheda», «rec-nuova», «rec-voce»).
     func segna(_ evento: String) {
