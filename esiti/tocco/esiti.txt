@@ -176,3 +176,29 @@
 719.4322 E {"alto":611.5,"basso":754,"centro-palco":329.16666666666663,"prova":"chat"}
 720.0596 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":10,"y":625.5}
 720.7806 E {"prova":"chat-scorre","punti":-193.33333333333348,"ruota":false,"tab":false,"tira":0,"x":10,"y":682.75}
+721.4996 E {"prova":"chat-scorre","punti":-190.66666666666674,"ruota":false,"tab":false,"tira":0,"x":10,"y":740}
+722.2195 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":30,"y":625.5}
+722.9378 E {"prova":"chat-scorre","punti":-193.66666666666674,"ruota":false,"tab":false,"tira":0,"x":30,"y":682.75}
+723.6582 E {"prova":"chat-scorre","punti":-198.33333333333348,"ruota":false,"tab":false,"tira":0,"x":30,"y":740}
+724.3781 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":60,"y":625.5}
+725.1056 E {"prova":"chat-scorre","punti":-173.66666666666674,"ruota":false,"tab":false,"tira":0,"x":60,"y":682.75}
+725.8252 E {"prova":"chat-scorre","punti":-203,"ruota":false,"tab":false,"tira":0,"x":60,"y":740}
+726.5471 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":196,"y":625.5}
+727.2915 E {"prova":"chat-scorre","punti":-200.33333333333348,"ruota":false,"tab":false,"tira":0,"x":196,"y":682.75}
+728.0101 E {"prova":"chat-scorre","punti":-191.33333333333348,"ruota":false,"tab":false,"tira":0,"x":196,"y":740}
+728.7234 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":330,"y":625.5}
+729.4450 E {"prova":"chat-scorre","punti":-190.66666666666674,"ruota":false,"tab":false,"tira":0,"x":330,"y":682.75}
+730.1636 E {"prova":"chat-scorre","punti":-170.66666666666674,"ruota":false,"tab":false,"tira":0,"x":330,"y":740}
+730.9134 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":370,"y":625.5}
+731.6251 E {"prova":"chat-scorre","punti":-140.33333333333348,"ruota":false,"tab":false,"tira":0,"x":370,"y":682.75}
+732.3498 E {"prova":"chat-scorre","punti":-163.66666666666674,"ruota":false,"tab":false,"tira":0,"x":370,"y":740}
+733.0645 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":385,"y":625.5}
+733.7958 E {"prova":"chat-scorre","punti":-193.66666666666674,"ruota":false,"tab":false,"tira":0,"x":385,"y":682.75}
+734.5141 E {"prova":"chat-scorre","punti":-196.66666666666674,"ruota":false,"tab":false,"tira":0,"x":385,"y":740}
+734.9351 I finita chat in 16.5 s, fotogrammi 12643
+734.9353 I prova scimmia-2
+746.6809 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Spesa","fermo":1358,"giro":0,"libero":true,"modo":"normale","ok":false,"prova":"scimmia","storia":"«apri la spesa» · «apri il briefing»✗ · «apri le impostazioni»✗ · «apri i costi»✗ · «apri Supabase»✗ · bordo-dx · bordo-dx · scorre↑","tab":true,"voci":0}
+757.8977 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Sonno","fermo":582,"giro":1,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"«apri il sonno»✗ · «apri Bea»✗ · bordo-sx · scorre↑ · «riapri la tab» · «apri Perception» · tocco 85,435 · «apri i cerchi» · dal-basso · «apri il sonno»","tab":true,"voci":0}
+763.5954 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Archivio","fermo":293,"giro":2,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"«apri l'archivio» · «apri i cerchi»✗ · dal-basso · dal-basso","tab":false,"voci":0}
+771.5925 E {"attiva":true,"casa":true,"chiudi":true,"davanti":"Obiettivi","fermo":345,"giro":3,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"«apri il diario»✗ · «sezioni aperte» · dal-basso · bordo-dx · «apri gli obiettivi» · bordo-sx · tocco 275,178","tab":false,"voci":0}
+781.1831 E {"attiva":true,"casa":true,"chiudi":false,"davanti":"-","fermo":73,"giro":4,"libero":true,"modo":"normale","ok":true,"prova":"scimmia","storia":"«apri i messaggi»✗ · «chiudi» · bordo-dx · «sezioni aperte» · «quella di prima»✗ · «torna alla home»✗ · «apri il briefing»✗ · bordo-dx · dal-basso · «sezioni aperte»","tab":false,"voci":0}
