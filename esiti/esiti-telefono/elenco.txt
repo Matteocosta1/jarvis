@@ -1,6 +1,6 @@
 total 6520
 drwxr-xr-x   8 runner  wheel      256 Jan  2 11:09 .
-drwxrwxrwt  22 root    wheel      704 Jan  2 11:09 ..
+drwxrwxrwt  23 root    wheel      736 Jan  2 11:14 ..
 -rw-r--r--   1 runner  wheel    24318 Jan  2 11:08 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel        4 Jan  2 11:09 fine.txt
 -rw-r--r--   1 runner  wheel        1 Jan  2 11:06 lancio.txt
