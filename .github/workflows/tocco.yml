@@ -165,6 +165,12 @@ jobs:
           # 29 dic sera: se il filo principale dell'app resta fermo più di due secondi, il banco lascia un segno e qui si fotografa cosa fanno i suoi fili
           cat > /tmp/guardia.sh <<'FINE'
           while sleep 0.3; do
+            # 2 gen 2027: l'app si muove ma la prova non va più avanti (il robot aspetta lo stesso comando da due minuti): una fotografia di tutti i fili
+            if [ ! -f /tmp/muta-fatta ] && [ "$(grep "aspetto il comando" /tmp/tocco/robot.log 2>/dev/null | awk '{print $5}' | sort | uniq -c | awk '$1>1' | wc -l | tr -d ' ')" != "0" ]; then
+              touch /tmp/muta-fatta
+              P=$(ps -axo pid=,command= | grep -E "CoreSimulator/Devices/.*/Containers/Bundle/Application/.*\.app/" | grep -v -i "xctrunner\|Dito\|grep\|PlugIns" | head -1 | awk '{print $1}')
+              [ -n "$P" ] && sample "$P" 2 -mayDie -file "/tmp/campione-$(date +%H%M%S)-muta.txt" > /dev/null 2>&1
+            fi
             [ -f /tmp/tocco/bloccato.txt ] || continue
             S=$(cat /tmp/tocco/bloccato.txt); ORA=$(date +%H%M%S)
             P=$(ps -axo pid=,command= | grep -E "CoreSimulator/Devices/.*/Containers/Bundle/Application/.*\.app/" | grep -v -i "xctrunner\|Dito\|grep\|PlugIns" | head -1 | awk '{print $1}')
@@ -198,7 +204,7 @@ jobs:
           ID=$(xcrun simctl list devices booted | grep -oE "[0-9A-F-]{36}" | head -1); [ -n "$ID" ] || ID="$UDID"
           perl -e 'alarm shift; exec @ARGV' 280 xcrun simctl spawn "$ID" log show --last 100m --style compact --predicate 'eventMessage CONTAINS[c] "times per frame" OR eventMessage CONTAINS[c] "cycle detected" OR eventMessage CONTAINS[c] "from within view updates" OR eventMessage CONTAINS[c] "Modifying state during" OR eventMessage CONTAINS[c] "Publishing changes from"' > /tmp/lamentele.txt 2>&1 || true
           mkdir -p esiti; wc -l /tmp/lamentele.txt; cut -c1-400 /tmp/lamentele.txt | head -4000 > esiti/lamentele.txt || true
-          for f in /tmp/campione-*.txt; do [ -f "$f" ] && head -c 250000 "$f" > "esiti/$(basename "$f")"; done || true; cat /tmp/guardia.log | tail -3 || true
+          for f in /tmp/campione-*.txt; do [ -f "$f" ] && head -c 1500000 "$f" > "esiti/$(basename "$f")"; done || true; cat /tmp/guardia.log | tail -3 || true
 
       - name: Raccoglie gli esiti
         if: always()
@@ -293,6 +299,12 @@ jobs:
           # 29 dic sera: se il filo principale dell'app resta fermo più di due secondi, il banco lascia un segno e qui si fotografa cosa fanno i suoi fili
           cat > /tmp/guardia.sh <<'FINE'
           while sleep 0.3; do
+            # 2 gen 2027: l'app si muove ma la prova non va più avanti (il robot aspetta lo stesso comando da due minuti): una fotografia di tutti i fili
+            if [ ! -f /tmp/muta-fatta ] && [ "$(grep "aspetto il comando" /tmp/tocco/robot.log 2>/dev/null | awk '{print $5}' | sort | uniq -c | awk '$1>1' | wc -l | tr -d ' ')" != "0" ]; then
+              touch /tmp/muta-fatta
+              P=$(ps -axo pid=,command= | grep -E "CoreSimulator/Devices/.*/Containers/Bundle/Application/.*\.app/" | grep -v -i "xctrunner\|Dito\|grep\|PlugIns" | head -1 | awk '{print $1}')
+              [ -n "$P" ] && sample "$P" 2 -mayDie -file "/tmp/campione-$(date +%H%M%S)-muta.txt" > /dev/null 2>&1
+            fi
             [ -f /tmp/tocco/bloccato.txt ] || continue
             S=$(cat /tmp/tocco/bloccato.txt); ORA=$(date +%H%M%S)
             P=$(ps -axo pid=,command= | grep -E "CoreSimulator/Devices/.*/Containers/Bundle/Application/.*\.app/" | grep -v -i "xctrunner\|Dito\|grep\|PlugIns" | head -1 | awk '{print $1}')
@@ -326,7 +338,7 @@ jobs:
           ID=$(xcrun simctl list devices booted | grep -oE "[0-9A-F-]{36}" | head -1); [ -n "$ID" ] || ID="$UDID"
           perl -e 'alarm shift; exec @ARGV' 280 xcrun simctl spawn "$ID" log show --last 100m --style compact --predicate 'eventMessage CONTAINS[c] "times per frame" OR eventMessage CONTAINS[c] "cycle detected" OR eventMessage CONTAINS[c] "from within view updates" OR eventMessage CONTAINS[c] "Modifying state during" OR eventMessage CONTAINS[c] "Publishing changes from"' > /tmp/lamentele.txt 2>&1 || true
           mkdir -p esiti; wc -l /tmp/lamentele.txt; cut -c1-400 /tmp/lamentele.txt | head -4000 > esiti/lamentele.txt || true
-          for f in /tmp/campione-*.txt; do [ -f "$f" ] && head -c 250000 "$f" > "esiti/$(basename "$f")"; done || true; cat /tmp/guardia.log | tail -3 || true
+          for f in /tmp/campione-*.txt; do [ -f "$f" ] && head -c 1500000 "$f" > "esiti/$(basename "$f")"; done || true; cat /tmp/guardia.log | tail -3 || true
 
       - name: Raccoglie gli esiti
         if: always()
@@ -419,6 +431,12 @@ jobs:
           # 29 dic sera: se il filo principale dell'app resta fermo più di due secondi, il banco lascia un segno e qui si fotografa cosa fanno i suoi fili
           cat > /tmp/guardia.sh <<'FINE'
           while sleep 0.3; do
+            # 2 gen 2027: l'app si muove ma la prova non va più avanti (il robot aspetta lo stesso comando da due minuti): una fotografia di tutti i fili
+            if [ ! -f /tmp/muta-fatta ] && [ "$(grep "aspetto il comando" /tmp/tocco/robot.log 2>/dev/null | awk '{print $5}' | sort | uniq -c | awk '$1>1' | wc -l | tr -d ' ')" != "0" ]; then
+              touch /tmp/muta-fatta
+              P=$(ps -axo pid=,command= | grep -E "CoreSimulator/Devices/.*/Containers/Bundle/Application/.*\.app/" | grep -v -i "xctrunner\|Dito\|grep\|PlugIns" | head -1 | awk '{print $1}')
+              [ -n "$P" ] && sample "$P" 2 -mayDie -file "/tmp/campione-$(date +%H%M%S)-muta.txt" > /dev/null 2>&1
+            fi
             [ -f /tmp/tocco/bloccato.txt ] || continue
             S=$(cat /tmp/tocco/bloccato.txt); ORA=$(date +%H%M%S)
             P=$(ps -axo pid=,command= | grep -E "CoreSimulator/Devices/.*/Containers/Bundle/Application/.*\.app/" | grep -v -i "xctrunner\|Dito\|grep\|PlugIns" | head -1 | awk '{print $1}')
@@ -450,7 +468,7 @@ jobs:
           ID=$(xcrun simctl list devices booted | grep -oE "[0-9A-F-]{36}" | head -1); [ -n "$ID" ] || ID="$UDID"
           perl -e 'alarm shift; exec @ARGV' 280 xcrun simctl spawn "$ID" log show --last 100m --style compact --predicate 'eventMessage CONTAINS[c] "times per frame" OR eventMessage CONTAINS[c] "cycle detected" OR eventMessage CONTAINS[c] "from within view updates" OR eventMessage CONTAINS[c] "Modifying state during" OR eventMessage CONTAINS[c] "Publishing changes from"' > /tmp/lamentele.txt 2>&1 || true
           mkdir -p esiti; wc -l /tmp/lamentele.txt; cut -c1-400 /tmp/lamentele.txt | head -4000 > esiti/lamentele.txt || true
-          for f in /tmp/campione-*.txt; do [ -f "$f" ] && head -c 250000 "$f" > "esiti/$(basename "$f")"; done || true; cat /tmp/guardia.log | tail -3 || true
+          for f in /tmp/campione-*.txt; do [ -f "$f" ] && head -c 1500000 "$f" > "esiti/$(basename "$f")"; done || true; cat /tmp/guardia.log | tail -3 || true
 
       - name: Raccoglie gli esiti
         if: always()
@@ -534,6 +552,12 @@ jobs:
           # 29 dic sera: se il filo principale dell'app resta fermo più di due secondi, il banco lascia un segno e qui si fotografa cosa fanno i suoi fili
           cat > /tmp/guardia.sh <<'FINE'
           while sleep 0.3; do
+            # 2 gen 2027: l'app si muove ma la prova non va più avanti (il robot aspetta lo stesso comando da due minuti): una fotografia di tutti i fili
+            if [ ! -f /tmp/muta-fatta ] && [ "$(grep "aspetto il comando" /tmp/tocco/robot.log 2>/dev/null | awk '{print $5}' | sort | uniq -c | awk '$1>1' | wc -l | tr -d ' ')" != "0" ]; then
+              touch /tmp/muta-fatta
+              P=$(ps -axo pid=,command= | grep -E "CoreSimulator/Devices/.*/Containers/Bundle/Application/.*\.app/" | grep -v -i "xctrunner\|Dito\|grep\|PlugIns" | head -1 | awk '{print $1}')
+              [ -n "$P" ] && sample "$P" 2 -mayDie -file "/tmp/campione-$(date +%H%M%S)-muta.txt" > /dev/null 2>&1
+            fi
             [ -f /tmp/tocco/bloccato.txt ] || continue
             S=$(cat /tmp/tocco/bloccato.txt); ORA=$(date +%H%M%S)
             P=$(ps -axo pid=,command= | grep -E "CoreSimulator/Devices/.*/Containers/Bundle/Application/.*\.app/" | grep -v -i "xctrunner\|Dito\|grep\|PlugIns" | head -1 | awk '{print $1}')
@@ -558,7 +582,7 @@ jobs:
           ID=$(xcrun simctl list devices booted | grep -oE "[0-9A-F-]{36}" | head -1); [ -n "$ID" ] || ID="$UDID"
           perl -e 'alarm shift; exec @ARGV' 280 xcrun simctl spawn "$ID" log show --last 100m --style compact --predicate 'eventMessage CONTAINS[c] "times per frame" OR eventMessage CONTAINS[c] "cycle detected" OR eventMessage CONTAINS[c] "from within view updates" OR eventMessage CONTAINS[c] "Modifying state during" OR eventMessage CONTAINS[c] "Publishing changes from"' > /tmp/lamentele.txt 2>&1 || true
           mkdir -p esiti; wc -l /tmp/lamentele.txt; cut -c1-400 /tmp/lamentele.txt | head -4000 > esiti/lamentele.txt || true
-          for f in /tmp/campione-*.txt; do [ -f "$f" ] && head -c 250000 "$f" > "esiti/$(basename "$f")"; done || true; cat /tmp/guardia.log | tail -3 || true
+          for f in /tmp/campione-*.txt; do [ -f "$f" ] && head -c 1500000 "$f" > "esiti/$(basename "$f")"; done || true; cat /tmp/guardia.log | tail -3 || true
 
       - name: Raccoglie gli esiti
         if: always()
@@ -673,6 +697,12 @@ jobs:
           # 29 dic sera: se il filo principale dell'app resta fermo più di due secondi, il banco lascia un segno e qui si fotografa cosa fanno i suoi fili
           cat > /tmp/guardia.sh <<'FINE'
           while sleep 0.3; do
+            # 2 gen 2027: l'app si muove ma la prova non va più avanti (il robot aspetta lo stesso comando da due minuti): una fotografia di tutti i fili
+            if [ ! -f /tmp/muta-fatta ] && [ "$(grep "aspetto il comando" /tmp/tocco/robot.log 2>/dev/null | awk '{print $5}' | sort | uniq -c | awk '$1>1' | wc -l | tr -d ' ')" != "0" ]; then
+              touch /tmp/muta-fatta
+              P=$(ps -axo pid=,command= | grep -E "CoreSimulator/Devices/.*/Containers/Bundle/Application/.*\.app/" | grep -v -i "xctrunner\|Dito\|grep\|PlugIns" | head -1 | awk '{print $1}')
+              [ -n "$P" ] && sample "$P" 2 -mayDie -file "/tmp/campione-$(date +%H%M%S)-muta.txt" > /dev/null 2>&1
+            fi
             [ -f /tmp/tocco/bloccato.txt ] || continue
             S=$(cat /tmp/tocco/bloccato.txt); ORA=$(date +%H%M%S)
             P=$(ps -axo pid=,command= | grep -E "CoreSimulator/Devices/.*/Containers/Bundle/Application/.*\.app/" | grep -v -i "xctrunner\|Dito\|grep\|PlugIns" | head -1 | awk '{print $1}')
@@ -726,7 +756,7 @@ jobs:
           ID=$(xcrun simctl list devices booted | grep -oE "[0-9A-F-]{36}" | head -1); [ -n "$ID" ] || ID="$UDID"
           perl -e 'alarm shift; exec @ARGV' 280 xcrun simctl spawn "$ID" log show --last 100m --style compact --predicate 'eventMessage CONTAINS[c] "times per frame" OR eventMessage CONTAINS[c] "cycle detected" OR eventMessage CONTAINS[c] "from within view updates" OR eventMessage CONTAINS[c] "Modifying state during" OR eventMessage CONTAINS[c] "Publishing changes from"' > /tmp/lamentele.txt 2>&1 || true
           mkdir -p esiti; wc -l /tmp/lamentele.txt; cut -c1-400 /tmp/lamentele.txt | head -4000 > esiti/lamentele.txt || true
-          for f in /tmp/campione-*.txt; do [ -f "$f" ] && head -c 250000 "$f" > "esiti/$(basename "$f")"; done || true; cat /tmp/guardia.log | tail -3 || true
+          for f in /tmp/campione-*.txt; do [ -f "$f" ] && head -c 1500000 "$f" > "esiti/$(basename "$f")"; done || true; cat /tmp/guardia.log | tail -3 || true
 
       - name: Raccoglie gli esiti
         if: always()
@@ -809,6 +839,12 @@ jobs:
           # 29 dic sera: se il filo principale dell'app resta fermo più di due secondi, il banco lascia un segno e qui si fotografa cosa fanno i suoi fili
           cat > /tmp/guardia.sh <<'FINE'
           while sleep 0.3; do
+            # 2 gen 2027: l'app si muove ma la prova non va più avanti (il robot aspetta lo stesso comando da due minuti): una fotografia di tutti i fili
+            if [ ! -f /tmp/muta-fatta ] && [ "$(grep "aspetto il comando" /tmp/tocco/robot.log 2>/dev/null | awk '{print $5}' | sort | uniq -c | awk '$1>1' | wc -l | tr -d ' ')" != "0" ]; then
+              touch /tmp/muta-fatta
+              P=$(ps -axo pid=,command= | grep -E "CoreSimulator/Devices/.*/Containers/Bundle/Application/.*\.app/" | grep -v -i "xctrunner\|Dito\|grep\|PlugIns" | head -1 | awk '{print $1}')
+              [ -n "$P" ] && sample "$P" 2 -mayDie -file "/tmp/campione-$(date +%H%M%S)-muta.txt" > /dev/null 2>&1
+            fi
             [ -f /tmp/tocco/bloccato.txt ] || continue
             S=$(cat /tmp/tocco/bloccato.txt); ORA=$(date +%H%M%S)
             P=$(ps -axo pid=,command= | grep -E "CoreSimulator/Devices/.*/Containers/Bundle/Application/.*\.app/" | grep -v -i "xctrunner\|Dito\|grep\|PlugIns" | head -1 | awk '{print $1}')
@@ -855,7 +891,7 @@ jobs:
           ID=$(xcrun simctl list devices booted | grep -oE "[0-9A-F-]{36}" | head -1); [ -n "$ID" ] || ID="$UDID"
           perl -e 'alarm shift; exec @ARGV' 280 xcrun simctl spawn "$ID" log show --last 100m --style compact --predicate 'eventMessage CONTAINS[c] "times per frame" OR eventMessage CONTAINS[c] "cycle detected" OR eventMessage CONTAINS[c] "from within view updates" OR eventMessage CONTAINS[c] "Modifying state during" OR eventMessage CONTAINS[c] "Publishing changes from"' > /tmp/lamentele.txt 2>&1 || true
           mkdir -p esiti; wc -l /tmp/lamentele.txt; cut -c1-400 /tmp/lamentele.txt | head -4000 > esiti/lamentele.txt || true
-          for f in /tmp/campione-*.txt; do [ -f "$f" ] && head -c 250000 "$f" > "esiti/$(basename "$f")"; done || true; cat /tmp/guardia.log | tail -3 || true
+          for f in /tmp/campione-*.txt; do [ -f "$f" ] && head -c 1500000 "$f" > "esiti/$(basename "$f")"; done || true; cat /tmp/guardia.log | tail -3 || true
 
       - name: Raccoglie gli esiti
         if: always()
@@ -941,7 +977,7 @@ jobs:
           ID=$(xcrun simctl list devices booted | grep -oE "[0-9A-F-]{36}" | head -1); [ -n "$ID" ] || ID="$UDID"
           perl -e 'alarm shift; exec @ARGV' 280 xcrun simctl spawn "$ID" log show --last 100m --style compact --predicate 'eventMessage CONTAINS[c] "times per frame" OR eventMessage CONTAINS[c] "cycle detected" OR eventMessage CONTAINS[c] "from within view updates" OR eventMessage CONTAINS[c] "Modifying state during" OR eventMessage CONTAINS[c] "Publishing changes from"' > /tmp/lamentele.txt 2>&1 || true
           mkdir -p esiti; wc -l /tmp/lamentele.txt; cut -c1-400 /tmp/lamentele.txt | head -4000 > esiti/lamentele.txt || true
-          for f in /tmp/campione-*.txt; do [ -f "$f" ] && head -c 250000 "$f" > "esiti/$(basename "$f")"; done || true; cat /tmp/guardia.log | tail -3 || true
+          for f in /tmp/campione-*.txt; do [ -f "$f" ] && head -c 1500000 "$f" > "esiti/$(basename "$f")"; done || true; cat /tmp/guardia.log | tail -3 || true
 
       - name: Raccoglie gli esiti
         if: always()
