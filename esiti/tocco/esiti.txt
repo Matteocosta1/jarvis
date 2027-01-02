@@ -116,3 +116,16 @@
 1070.3965 E {"ok":true,"poi-max":169,"poi-su":189,"poi-tot":346,"prima-max":191,"prima-su":224,"prima-tot":378,"prova":"apertura","sez":"scanner"}
 1078.7523 E {"ok":true,"poi-max":92,"poi-su":142,"poi-tot":303,"prima-max":210,"prima-su":232,"prima-tot":451,"prova":"apertura","sez":"sentinella"}
 1086.6987 E {"ok":true,"poi-max":161,"poi-su":211,"poi-tot":757,"prima-max":171,"prima-su":124,"prima-tot":680,"prova":"apertura","sez":"profiler"}
+1094.5932 E {"ok":true,"poi-max":88,"poi-su":107,"poi-tot":186,"prima-max":112,"prima-su":127,"prima-tot":112,"prova":"apertura","sez":"allenatore"}
+1103.0968 E {"ok":true,"poi-max":184,"poi-su":210,"poi-tot":506,"prima-max":212,"prima-su":280,"prima-tot":447,"prova":"apertura","sez":"occhi"}
+1111.3899 E {"ok":true,"poi-max":203,"poi-su":268,"poi-tot":557,"prima-max":305,"prima-su":510,"prima-tot":876,"prova":"apertura","sez":"lidar"}
+1113.2747 I finita aperture in 304.0 s, fotogrammi 26432
+1113.2752 I prova incroci
+1115.9360 E {"attesa":"app","attiva":true,"chi":"app","con":"-","davanti":"Spesa","fermo":304,"frase":"Jarvis, apri la spesa","ok":true,"prova":"incrocio","resta":"Spesa","si":"","stato":""}
+1121.0727 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"Email","fermo":194,"frase":"Ok Jarvis, apri la posta","ok":true,"prova":"incrocio","resta":"Email","si":"","stato":""}
+1126.4908 E {"attesa":"app","attiva":true,"chi":"app","con":"cuore","davanti":"Spesa","fermo":498,"frase":"riapri la spesa","ok":true,"prova":"incrocio","resta":"Spesa","si":"","stato":""}
+1129.2017 E {"attesa":"app","attiva":true,"chi":"app","con":"-","davanti":"Telefono","fermo":466,"frase":"apri la rubrica","ok":true,"prova":"incrocio","resta":"Telefono","si":"","stato":"Sezione Telefono. pagina Rubrica"}
+1134.3652 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"Telefono","fermo":140,"frase":"apri le chiamate recenti","ok":true,"prova":"incrocio","resta":"Telefono","si":"","stato":"Sezione Telefono. pagina Recenti"}
+1139.3597 E {"attesa":"app","attiva":true,"chi":"app","con":"telefono","davanti":"Telefono","fermo":264,"frase":"apri la rubrica","ok":true,"prova":"incrocio","resta":"Telefono","si":"","stato":"Sezione Telefono. pagina Rubrica"}
+1144.2351 E {"attesa":"app","attiva":true,"chi":"app","con":"telefono","davanti":"Telefono","fermo":113,"frase":"vai in fondo","ok":true,"prova":"incrocio","resta":"Telefono","si":"","stato":""}
+1149.2883 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"telefono","davanti":"Telefono","fermo":212,"frase":"cerca su internet le serate di sabato","ok":true,"prova":"incrocio","resta":"Telefono","si":"","stato":""}

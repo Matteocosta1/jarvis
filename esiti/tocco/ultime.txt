@@ -1,40 +1,40 @@
-1080.2403 F 56
-1080.2403 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1081.3392 G orecchio sentinella 2523 congedato: voluto false
-1081.3429 G orecchio via 2523
-1081.7179 F 99
-1081.7179 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 accProfiler navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1081.7673 F 49
-1081.8762 F 73
-1082.0393 F 82
-1082.1907 F 55
-1082.1907 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 accProfiler navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1082.3884 F 171
-1082.5395 F 151
-1083.3888 F 87
-1083.3888 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1083.8672 F 115
-1083.9727 F 105
-1084.0784 F 106
-1084.1838 F 105
-1084.2876 F 104
-1084.3929 F 105
-1084.5006 F 108
-1084.5045 G orecchio ? 7874 congedato: voluto false
-1084.5088 G orecchio via 7874
-1085.0284 F 161
-1085.0284 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 accProfiler navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1085.1007 F 72
-1085.2950 F 57
-1085.3640 F 45
-1085.4838 F 82
-1085.5176 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezProfiler n1 accProfiler navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1085.6009 F 83
-1085.7020 F 101
-1085.8072 F 105
-1086.5672 F 50
-1086.6987 E {"ok":true,"poi-max":161,"poi-su":211,"poi-tot":757,"prima-max":171,"prima-su":124,"prima-tot":680,"prova":"apertura","sez":"profiler"}
-1087.2339 F 98
-1087.2339 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1087.7005 F 113
-1087.8085 F 108
+1145.1741 F 107
+1145.2851 F 111
+1145.3920 F 107
+1145.6580 F 266
+1145.6580 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTelefono n1 accTelefono navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1145.9561 F 54
+1146.0875 F 53
+1146.1629 F 75
+1146.1629 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTelefono n1 accTelefono navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1146.2211 F 58
+1146.3379 F 117
+1146.4750 F 137
+1146.6556 F 46
+1146.9219 F 55
+1147.1610 F 51
+1147.6967 F 51
+1147.8017 F 50
+1148.4172 F 212
+1148.5179 F 101
+1148.5674 F 49
+1148.6173 F 50
+1148.7281 F 78
+1148.8199 F 92
+1148.8848 F 49
+1148.9611 F 52
+1149.0305 F 47
+1149.1341 F 73
+1149.2883 E {"attesa":"cervello","attiva":true,"chi":"cervello","con":"telefono","davanti":"Telefono","fermo":212,"frase":"cerca su internet le serate di sabato","ok":true,"prova":"incrocio","resta":"Telefono","si":"","stato":""}
+1149.4954 F 322
+1149.4953 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1149.6744 F 179
+1150.0009 F 50
+1150.0626 F 62
+1150.5869 F 118
+1150.5869 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1150.6398 F 53
+1150.7116 F 72
+1151.0748 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1151.1749 F 57
+1151.2340 F 59
