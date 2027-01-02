@@ -68,3 +68,7 @@
 2160.3951 E {"buchi":[[41,186],[228,283],[511,129],[641,82],[723,292],[1016,41],[1057,49],[1107,33],[1140,66],[1207,33],[1240,83],[1323,49]],"buco":292,"cosa":"apre Vitals 1","durata":1332,"filo_ms_s":490,"fotogrammi":13,"max":187.44999999999999,"medio":54.490000000000002,"ok":true,"p95":187.44999999999999,"persi_ms":1132,"prova":"fluido","reattore":22,"reattore_buco":138,"tutto_ms_s":879}
 2162.3479 E {"buchi":[[120,30],[153,49],[203,49],[253,50],[320,49],[392,77],[499,70],[586,50],[658,45],[721,48],[792,61],[853,33]],"buco":77,"cosa":"chiude Vitals 1","durata":766,"filo_ms_s":328,"fotogrammi":21,"max":26.260000000000002,"medio":12.58,"ok":true,"p95":26.260000000000002,"persi_ms":430,"prova":"fluido","reattore":32,"reattore_buco":46,"tutto_ms_s":688}
 2162.5173 I misure finite
+2172.2874 V voci chieste
+2175.7166 I fluido, lancio 3
+2176.3949 V voci arrivate in 4107 ms
+2228.2590 I fine
