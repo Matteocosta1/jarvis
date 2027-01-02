@@ -1,40 +1,5 @@
-1367.2522 M 0
-1367.2534 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
-1367.2844 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1367.3673 F 83
-1367.4339 F 67
-1367.4838 F 50
-1367.5506 F 67
-1367.6173 F 67
-1367.6839 F 67
-1367.7339 F 50
-1367.7838 F 50
-1368.0328 E {"conClick":0,"dx":-11,"dy":0,"fatto":"chiudi","leggeri":0,"prova":"tasti-alta","tasto":"chiudi"}
-1368.4505 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1368.5672 F 67
-1368.6172 F 50
-1368.7005 F 65
-1368.7839 F 83
-1368.8506 F 67
-1368.8506 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
-1368.9172 F 67
-1368.9674 F 50
-1369.0340 F 67
-1369.0839 F 50
-1369.1505 F 67
-1369.3697 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (335.0, 157.33333333333331) dentro false foglio false stato 0
-1369.3698 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (335.0, 157.33333333333331) dentro false foglio false stato 0
-1369.3648 T giu 335.0 157.3 arrivato 1369.3711
-1369.4315 T su 335.0 157.3 arrivato 1369.4376
-1369.4376 M 0
-1369.4726 F 55
-1369.4725 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1369.5339 F 61
-1369.6006 F 67
-1369.6673 F 67
-1369.7172 F 50
-1369.7672 F 50
-1369.8844 F 100
-1369.9339 F 49
-1370.0006 F 67
-1370.2060 E {"conClick":0,"dx":11,"dy":0,"fatto":"chiudi","leggeri":0,"prova":"tasti-alta","tasto":"chiudi"}
+1464.7424 F 708
+1466.5747 F 157
+1470.4501 F 2683
+1470.5506 F 99
+1471.0384 F 54
