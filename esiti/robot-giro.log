@@ -1,0 +1,73 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination id=08214E09-A078-41E5-BEFB-F61A57D998E3 -derivedDataPath ddRobot
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:08214E09-A078-41E5-BEFB-F61A57D998E3, OS:18.6, name:Tocco }
+{ platform:iOS Simulator, arch:x86_64, id:08214E09-A078-41E5-BEFB-F61A57D998E3, OS:18.6, name:Tocco }
+2027-01-02 12:53:41.704587+0000 Dito-Runner[7033:25014] [Default] Running tests...
+2027-01-02 12:53:41.821654+0000 Dito-Runner[7033:25460] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2027-01-02 12:53:41.860452+0000 Dito-Runner[7033:25460] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2027-01-02 12:53:50.690.
+Test Suite 'Dito.xctest' started at 2027-01-02 12:53:50.693.
+Test Suite 'DitoRobot' started at 2027-01-02 12:53:50.693.
+Test Case '-[DitoRobot testRobot]' started.
+    t =     0.00s Start Test at 2027-01-02 12:53:50.695
+    t =     0.76s Set Up
+    t =     1.09s Open it.discosizer.jarvis
+    t =     1.09s     Launch it.discosizer.jarvis
+    t =     1.93s         Setting up automation session
+    t =    17.20s Waiting 1.5s for Alert (First Match) to exist
+    t =    18.27s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    18.27s         Checking existence of `Alert (First Match)`
+    t =    18.96s             Requesting snapshot of accessibility hierarchy for app with pid 2269
+    t =    18.97s         Capturing element debug description
+    t =    18.97s     Checking existence of `Alert (First Match)`
+    t =    18.97s         Requesting snapshot of accessibility hierarchy for app with pid 2269
+    t =    19.70s Find the Alert (First Match)
+    t =    19.70s     Requesting snapshot of accessibility hierarchy for app with pid 2269
+    t =    21.12s Waiting 0.8s for Alert (First Match) to exist
+    t =    21.92s     Checking existence of `Alert (First Match)`
+    t =    21.93s         Requesting snapshot of accessibility hierarchy for app with pid 2269
+    t =    22.06s Collecting debug information to assist test failure triage
+    t =    22.06s     Requesting snapshot of accessibility hierarchy for app with pid 2269
+    t =    42.26s Waiting 1.5s for Alert (First Match) to exist
+    t =    43.33s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    43.34s         Checking existence of `Alert (First Match)`
+    t =    43.34s             Requesting snapshot of accessibility hierarchy for app with pid 2269
+    t =    43.50s         Capturing element debug description
+    t =    43.78s     Checking existence of `Alert (First Match)`
+    t =    43.79s         Requesting snapshot of accessibility hierarchy for app with pid 2269
+    t =    43.84s Collecting debug information to assist test failure triage
+    t =    43.84s     Requesting snapshot of accessibility hierarchy for app with pid 2269
+    t =    44.07s Terminate it.discosizer.jarvis:7387
+    t =    46.60s Open it.discosizer.jarvis
+    t =    46.60s     Launch it.discosizer.jarvis
+    t =    47.71s         Setting up automation session
+    t =    82.50s Waiting 1.5s for Alert (First Match) to exist
+    t =    83.58s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    83.58s         Checking existence of `Alert (First Match)`
+    t =    83.58s             Requesting snapshot of accessibility hierarchy for app with pid 2269
+    t =    83.74s         Capturing element debug description
+    t =    84.01s     Checking existence of `Alert (First Match)`
+    t =    84.02s         Requesting snapshot of accessibility hierarchy for app with pid 2269
+    t =    84.15s Collecting debug information to assist test failure triage
+    t =    84.15s     Requesting snapshot of accessibility hierarchy for app with pid 2269
+    t =   196.48s Tear Down
+Test Case '-[DitoRobot testRobot]' passed (198.260 seconds).
+Test Suite 'DitoRobot' passed at 2027-01-02 12:57:08.968.
+	 Executed 1 test, with 0 failures (0 unexpected) in 198.260 (198.275) seconds
+Test Suite 'Dito.xctest' passed at 2027-01-02 12:57:08.976.
+	 Executed 1 test, with 0 failures (0 unexpected) in 198.260 (198.283) seconds
+Test Suite 'All tests' passed at 2027-01-02 12:57:08.979.
+	 Executed 1 test, with 0 failures (0 unexpected) in 198.260 (198.289) seconds
+2027-01-02 12:57:14.623 xcodebuild[5727:21697] [MT] IDETestOperationsObserverDebug: 221.016 elapsed -- Testing started completed.
+2027-01-02 12:57:14.626 xcodebuild[5727:21697] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 12:57:14.626 xcodebuild[5727:21697] [MT] IDETestOperationsObserverDebug: 221.016 sec, +221.016 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/jarvis/jarvis/ddRobot/Logs/Test/Test-Dito-2027.01.02_12-53-27-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
