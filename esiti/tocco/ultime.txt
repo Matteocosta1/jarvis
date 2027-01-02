@@ -1,40 +1,40 @@
-1014.6568 E {"arrivato":true,"chieste":0,"davanti":"Diario","detti":0,"dove":"16,419 361×93","fermo":103,"foglio":"","fuori":false,"nuove":18,"ok":true,"prova":"tocca","rumori":0,"sez":"diario","tasto":"venerdì 1 gennaio, Sereno, Una giornata di prova, numero 2.","tipo":9,"tolte":14}
-1014.9030 F 103
-1014.9030 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1015.4505 F 132
-1015.4505 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezDiario n1 accDiario navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1015.5534 F 65
-1015.6729 F 50
-1015.7063 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezDiario n1 accDiario navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1015.7746 F 68
-1015.8218 F 47
-1015.9771 F 80
-1016.1006 F 124
-1016.2589 F 158
-1017.2133 F 62
-1017.9673 F 49
-1018.0672 F 48
-1018.4886 F 71
-1018.6338 F 145
-1018.7406 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66665649414062, 575.3333282470703) dentro false foglio false stato 0
-1018.7411 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 575.3333282470703) dentro false foglio false stato 0
-1018.7195 T giu 196.7 575.3 arrivato 1018.7427
-1018.7862 T su 196.7 575.3 arrivato 1018.8015
-1018.8015 M 0
-1018.9416 F 56
-1019.8224 F 54
-1019.9673 F 114
-1020.1948 E {"arrivato":true,"chieste":0,"davanti":"Diario","detti":0,"dove":"16,528 361×93","fermo":56,"foglio":"","fuori":false,"nuove":14,"ok":true,"prova":"tocca","rumori":0,"sez":"diario","tasto":"giovedì 31 dicembre, Sereno, Una giornata di prova, numero 3","tipo":9,"tolte":10}
-1020.4674 F 115
-1020.4673 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1020.9872 F 118
-1020.9872 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezDiario n1 accDiario navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1021.0354 F 48
-1021.1079 F 73
-1021.2618 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezDiario n1 accDiario navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1021.3237 F 62
-1021.3723 F 49
-1021.4575 F 55
-1021.6173 F 160
-1021.7384 F 121
-1023.1414 F 56
+1094.8788 E {"arrivato":true,"chieste":0,"davanti":"Ricordi","detti":0,"dove":"137,119 119×29","fermo":419,"foglio":"","fuori":false,"nuove":51,"ok":true,"prova":"tocca","rumori":1,"sez":"ricordi","tasto":"RICORDI","tipo":9,"tolte":33}
+1095.1278 F 92
+1095.1277 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1095.6841 F 115
+1095.6840 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezRicordi n1 accRicordi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1095.8048 F 69
+1095.9521 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezRicordi n1 accRicordi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1096.1307 F 52
+1096.2647 F 64
+1096.3951 F 130
+1097.1716 F 53
+1097.4762 F 54
+1097.8846 F 82
+1098.1019 F 66
+1098.1927 F 53
+1098.3411 F 71
+1098.4758 F 89
+1098.6839 F 132
+1098.8494 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 104.93309132177578) dito (322.0, 133.66665649414062) dentro false foglio false stato 0
+1098.8500 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (322.0, 133.66665649414062) dentro false foglio false stato 0
+1098.8358 T giu 322.0 133.7 arrivato 1098.8525
+1098.9025 T su 322.0 133.7 arrivato 1098.9193
+1098.9193 M 0
+1098.9199 P tick
+1099.2236 F 303
+1099.2521 B 300 UIKitCore`-[UIScene activationState] < UIKitCore`-[UIScene activationState] < UIKitCore`-[_UISceneLifecycleMultiplexer applicationState] < UIKitCore`-[UIApplication isSuspended] < UIAccessibility`_UIAXBroadcastMainThread < libdispatch.dylib`_dispatch_call_block_and_release < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_main_queue_drain.cold.7 < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < 0x104e9d3d4 < 0x104d72b98
+1100.0426 F 58
+1100.1173 F 71
+1100.1655 E {"arrivato":true,"chieste":0,"davanti":"Ricordi","detti":0,"dove":"262,119 119×29","fermo":302,"foglio":"","fuori":false,"nuove":48,"ok":true,"prova":"tocca","rumori":1,"sez":"ricordi","tasto":"POSTI","tipo":9,"tolte":33}
+1100.3773 F 60
+1100.3773 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1100.9069 F 88
+1100.9068 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezRicordi n1 accRicordi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,230
+1100.9751 F 68
+1101.1434 F 76
+1101.2254 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezRicordi n1 accRicordi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa104,0
+1101.2778 F 52
+1101.3233 F 46
+1101.4637 F 69
+1101.6228 F 159
