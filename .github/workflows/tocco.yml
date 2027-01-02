@@ -709,6 +709,7 @@ jobs:
             # 2 gen 2027: «altri: fluidogrande» fotografa l'avvio e la casa sullo schermo grande e prova il tasto della vista; se no i pannelli del cielo
             QUALE=$(echo "$MESSAGGIO" | head -1 | grep -oE "altri: [a-z0-9-]+" | sed 's/^altri: //' || true); TEMPO=900; [ "$QUALE" = "fluidogrande" ] || { QUALE=cielofoto; TEMPO=420; }
             for CHE in "iPhone 16 Pro Max" "iPad Pro 11"; do
+              case "$MESSAGGIO" in *"[solo-ipad]"*) [ "$CHE" = "iPad Pro 11" ] || continue;; esac
               T=$(xcrun simctl list devicetypes | grep -F "$CHE" | tail -1 | grep -oE "com\.apple\.[A-Za-z0-9.-]+" | tail -1); [ -n "$T" ] || { echo "manca $CHE"; continue; }
               N=$(echo "$CHE" | tr ' ' '-'); A=$(xcrun simctl create "$N" "$T" "com.apple.CoreSimulator.SimRuntime.$RT") || continue
               xcrun simctl boot "$A"; xcrun simctl bootstatus "$A" -b | tail -1; prepara "$A"
