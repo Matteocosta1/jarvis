@@ -1,0 +1,10 @@
+1415.4124 V voci chieste
+1423.6695 I fluidogrande, lancio 1
+1462.9093 V voci chieste
+1466.1640 I fluidogrande, lancio 2
+1482.4814 R robot muto al comando 1
+1507.8936 E {"dove":"ipad","errore":"tasto non trovato","ok":false,"prova":"vista-grande","quale":"icone","schermo":[1210,834]}
+1507.8944 E {"dove":"ipad","errore":"tasto non trovato","ok":false,"prova":"vista-grande","quale":"cerchi","schermo":[1210,834]}
+1510.6068 E {"aperta":"-","dove":"ipad","ok":false,"prova":"rullo-grande","zona":[1017.5,103,180,38]}
+1519.2322 E {"dove":"ipad-verticale","errore":"tasto non trovato","ok":false,"prova":"vista-grande","quale":"icone","schermo":[1210,834]}
+1519.2328 E {"dove":"ipad-verticale","errore":"tasto non trovato","ok":false,"prova":"vista-grande","quale":"cerchi","schermo":[1210,834]}
