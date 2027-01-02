@@ -1,40 +1,40 @@
-1244.7426 F 59
-1244.8839 F 141
-1246.8196 F 85
-1246.8196 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1247.1602 F 341
-1247.1602 B 323 libsystem_kernel.dylib`__psynch_mutexwait < libsystem_pthread.dylib`_pthread_mutex_firstfit_lock_wait < libsystem_pthread.dylib`_pthread_mutex_firstfit_lock_slow < AVFAudio`_ZN16AVAudioPlayerCpp8DoActionEjmPKv < AVFAudio`-[AVAudioPlayer stop] < AVFAudio`-[AVAudioPlayer(AVAudioPlayerPriv) finishedPlaying:] < Foundation`__NSThreadPerformPerform < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < 0x1085013d4 < 0x10829ab98
-1247.1602 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n2 accEmail navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1247.2416 F 81
-1247.3843 F 96
-1247.5093 F 125
-1247.6506 F 58
-1247.6505 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n2 accEmail navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1247.6961 F 46
-1247.7529 F 57
-1247.8558 F 103
-1248.0540 F 198
-1248.1493 E {"attesa":"app","attiva":true,"chi":"app","con":"meteo","davanti":"Email","fermo":340,"frase":"Ok Jarvis, apri la posta","ok":true,"prova":"incrocio","resta":"Email","si":"","stato":""}
-1248.2758 F 142
-1248.2758 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1248.3839 F 50
-1248.4505 F 48
-1248.4970 F 46
-1248.5424 F 45
-1248.9172 F 59
-1249.1910 F 107
-1249.3006 F 110
-1249.6147 F 314
-1249.6146 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCuore n1 accCuore navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1249.7067 F 92
-1250.2427 F 283
-1250.4172 F 174
-1250.4172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCuore n1 accCuore navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1250.8855 F 333
-1250.9172 B 312 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < libdispatch.dylib`_dispatch_mach_send_and_wait_for_reply < libdispatch.dylib`dispatch_mach_send_with_result_and_wait_for_reply < libxpc.dylib`xpc_connection_send_message_with_reply_sync < Metal`_ZN21XPCCompilerConnection20BuildRequestInternalEP18MTLCompilerRequestPKcPU27objcproto16OS_dispatch_data8NSObjectibU13block_pointerFvjPKvmS3_E < Metal`___ZN21XPCCompilerConnection12BuildRequestEP18MTLCompilerRequestPKcPU27objcproto16OS_dispatch_data8NSObjectibU13block_pointerFvjPKvmS3_E_block_invoke < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < Metal`_ZN21XPCCompilerConnection12BuildRequestEP18MTLCompilerRequestPKcPU27objcproto16OS_dispatch_data8NSObjectibU13block_pointerFvjPKvmS3_E < Metal`_ZN35MTLCompilerConnectionManagerPrivate12buildRequestEjP18MTLCompilerRequestbU13block_pointerFv16MTLCompilerErrorPU27objcproto16OS_dispatch_data8NSObjectPKcE < Metal`-[_MTLFunctionInternal newSpecializedFunctionWithDescriptor:destinationArchive:functionCache:sync:completionHandler:] < Metal`-[_MTLFunctionInternal newSpecializedFunctionWithDescriptor:destinationArchive:functionCache:error:] < Metal`-[_MTLLibrary newSpecializedFunctionWithDescriptorInternal:destinationArchive:functionCache:error:] < Metal`-[_MTLLibrary newFunctionWithDescriptor:destinationArchive:error:] < RenderBox`_ZZN2RB6Device31make_render_pipeline_descriptorENS_20FormattedRenderStateEPU21objcproto10MTLLibrary11objc_objectPU27objcproto16MTLBinaryArchive11objc_objectP27MTLRenderPipelineDescriptorPNS_16JSONPipelineDataEPNS_8objc_ptrIP25MTLFunctionConstantValuesEEENK3$_0clINS_12_GLOBAL__N_118shader_description2FnEP21MTLFunctionDescriptorEEDacRKT_T0_ < RenderBox`_ZN2RB6Device31make_render_pipeline_descriptorENS_20FormattedRenderStateEPU21objcproto10MTLLibrary11objc_objectPU27objcproto16MTLBinaryArchive11objc_objectP27MTLRenderPipelineDescriptorPNS_16JSONPipelineDataEPNS_8objc_ptrIP25MTLFunctionConstantValuesEE < RenderBox`_ZN2RB6Device21render_pipeline_stateENS_20FormattedRenderStateERKNS_13shared_vectorIPKNS_8FunctionEE8snapshotE < RenderBox`_ZN2RB11RenderQueue6encodeERNS0_12EncoderStateE < RenderBox`_ZN2RB11RenderFrame6encodeERNS0_11EncoderDataERNS_11RenderQueueE < RenderBox`_ZZN2RB11RenderFrame10flush_passERNS_10RenderPassEbEN3$_08__invokeEPv < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`_ZN2RB11RenderFrame10flush_passERNS_10RenderPassEb < RenderBox`_ZN2RB10RenderPassD2Ev < RenderBox`_ZN2RB11DisplayList11RootTexture6renderEPv < RenderBox`_ZN2RB11DisplayList11render_manyERKNS_12RenderParamsEU13block_pointerFPU21objcproto10MTLTexture11objc_objectvEmPKNS0_10RenderableE < RenderBox`_ZN2RB11DisplayList6renderERKNS0_8ContentsERKNS_12RenderParamsEU13block_pointerFPU21objcproto10MTLTexture11objc_objectvENS_6BoundsENS_10RenderPass12InitialStateEDv4_fPv < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke.25 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`-[RBLayer displayWithBounds:callback:] < RenderBox`-[RBLayer display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRun < UIKitCore`schedulerStepScheduledMainSection < UIKitCore`runloopSourceCallback < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < 0x1085013d4 < 0x10829ab98
-1251.9978 F 63
-1252.2611 F 126
-1252.2610 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1252.4172 F 156
-1252.4172 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSpesa n2 accSpesa navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1252.6514 F 234
+1308.9894 F 255
+1308.9894 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 accEmail navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1309.0937 F 104
+1309.1505 F 57
+1309.2862 F 49
+1309.4303 F 50
+1309.4965 F 66
+1309.5872 F 91
+1309.5871 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 accEmail navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1309.7066 F 119
+1311.5897 P tick
+1311.6509 F 82
+1311.7890 F 87
+1312.5045 E {"attesa":"app","attiva":true,"chi":"app","con":"email","davanti":"Email","fermo":86,"frase":"apri la cartella inviata","ok":true,"prova":"incrocio","resta":"Email","si":"","stato":"Sezione Email. cartella Inviata, ultimi 30 giorni · 8 mail a schermo (dall'alto) · 1. lui@prova.it – «Oggetto di prova 1» – oggi 08:10 – NON LETTA · 2. lui@prov"}
+1312.6343 F 145
+1312.6343 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1313.2172 F 56
+1313.2847 F 67
+1313.8283 F 143
+1313.9691 F 141
+1313.9691 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 accEmail navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1314.0172 F 48
+1314.1296 F 70
+1314.2899 F 54
+1314.4509 F 75
+1314.4946 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 accEmail navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1314.5738 F 79
+1314.6978 F 124
+1316.7021 F 200
+1316.7021 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSerata n2 accSerata navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1316.7930 F 91
+1316.9006 F 65
+1317.0580 F 106
+1317.1286 F 71
+1317.1853 F 57
+1317.3224 F 137
+1317.3224 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSerata n2 accSerata navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1317.4834 F 161
+1317.5838 F 100
+1317.6852 E {"attesa":"app","attiva":true,"chi":"app","con":"email","davanti":"Serata","fermo":199,"frase":"apri la serata di sabato","ok":true,"prova":"incrocio","resta":"Serata","si":"","stato":""}
