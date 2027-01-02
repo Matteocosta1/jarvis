@@ -1,40 +1,40 @@
-1085.7344 F 48
-1085.7840 F 50
-1085.8506 F 47
-1085.9005 F 50
-1085.9506 F 50
-1086.0339 F 83
-1086.2506 F 183
-1086.3173 F 47
-1086.4172 F 49
-1086.5007 F 48
-1086.5673 F 48
-1086.6339 F 50
-1086.8007 F 50
-1086.9673 F 50
-1087.3006 F 53
-1087.4173 F 59
-1087.8007 F 82
-1087.9012 F 82
-1088.0506 F 50
-1088.5172 F 167
-1088.7005 F 165
-1088.8333 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66666666666666, 651.3333333333333) dentro false foglio false stato 0
-1088.8334 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66666666666666, 651.3333333333333) dentro false foglio false stato 0
-1088.8116 T giu 196.7 651.3 arrivato 1088.8444
-1088.8471 F 61
-1088.8782 T su 196.7 651.3 arrivato 1088.8958
-1088.8960 M 0
-1088.8980 P tick
-1089.1643 F 297
-1089.2507 F 86
-1089.3340 F 83
-1089.4506 F 117
-1089.5006 F 50
-1089.5506 F 50
-1089.6672 F 117
-1089.7505 F 65
-1089.8673 F 117
-1090.0530 F 186
-1090.3027 F 250
-1090.4446 E {"arrivato":true,"chieste":1,"davanti":"Email","detti":0,"dove":"16,627 361×48","fermo":296,"foglio":"","fuori":false,"nuove":19,"ok":true,"prova":"tocca","rumori":2,"sez":"email","tasto":"L, lui@prova.it, ieri 16:20, Oggetto di prova 7","tipo":9,"tolte":0}
+1164.4379 E {"arrivato":true,"chieste":0,"davanti":"Messaggi","detti":0,"dove":"16,366 361×38","fermo":133,"foglio":"","fuori":false,"nuove":27,"ok":true,"prova":"tocca","rumori":1,"sez":"messaggi","tasto":"A, Anna Haro, 555-522-8243","tipo":9,"tolte":36}
+1164.7006 F 115
+1164.7006 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1164.8672 F 82
+1164.9672 F 72
+1165.0508 F 61
+1165.1312 F 47
+1165.2906 F 159
+1165.2906 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 accMessaggi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1165.4522 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 accMessaggi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1165.6507 F 62
+1165.8522 F 102
+1165.9672 F 115
+1166.0339 F 50
+1166.1006 F 46
+1166.5841 F 50
+1166.6505 F 50
+1167.4173 F 49
+1167.4842 F 49
+1167.5506 F 47
+1167.6340 F 54
+1167.7508 F 60
+1167.8506 F 83
+1167.9840 F 115
+1168.0341 F 50
+1168.1341 F 57
+1168.4783 F 276
+1168.5904 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66666666666666, 455.3333333333333) dentro false foglio false stato 0
+1168.5908 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66666666666666, 455.3333333333333) dentro false foglio false stato 0
+1168.5829 T giu 196.7 455.3 arrivato 1168.5973
+1168.6496 T su 196.7 455.3 arrivato 1168.6690
+1168.6690 M 0
+1168.6702 P tick
+1168.8172 F 146
+1168.9507 F 115
+1169.4506 F 67
+1169.6339 F 50
+1169.8174 F 115
+1169.9505 F 115
+1170.0012 E {"arrivato":true,"chieste":0,"davanti":"Messaggi","detti":0,"dove":"16,436 361×38","fermo":145,"foglio":"","fuori":false,"nuove":29,"ok":true,"prova":"tocca","rumori":1,"sez":"messaggi","tasto":"D, Daniel Higgins, 555-478-7672","tipo":9,"tolte":36}
