@@ -732,23 +732,17 @@ struct StratoPagine: View {
                         TabPagineVista(p: p, voci: visibili, icone: icone, apri: apri, chiudi: chiudi, nascosta: !p.su)
                             .frame(width: q.width, height: q.height)
                             // MARK XVI: BIOMETRICS o INTELLIGENCE aperti: diventa una riga, poi torna. La ruota in mano: sparisce, poi torna
-                            .modifier(BassaDaParte(ferma: sezioneDavanti || tastiera || p.avvio != nil || !p.su, parla: parla, icone: iconeVicine, quante: visibili.count))
-                            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { p.rett = $0 }
+                            .modifier(SeBanco(si: RegistaTocco.tieni(5), m: BassaDaParte(ferma: sezioneDavanti || tastiera || p.avvio != nil || !p.su, parla: parla, icone: iconeVicine, quante: visibili.count)))
+                            .modifier(SeBanco(si: RegistaTocco.tieni(16), m: RettBanco(p: p)))
                             // 5 dic: lo zoom a due dita, dall'angolo in alto a sinistra (come la tab alta dal suo)
-                            .brightness(lampoZoom)
-                            .scaleEffect(misura, anchor: .topLeading)
-                            .simultaneousGesture(
-                                MagnifyGesture(minimumScaleDelta: 0.01)
-                                    .updating($pizzica) { _, stato, _ in stato = true }
-                                    .onChanged { v in seguiZoom(v.magnification) }
-                                    .onEnded { _ in posaZoom() }
-                            )
+                            .modifier(SeBanco(si: RegistaTocco.tieni(1), m: LampoBanco(l: lampoZoom)))
+                            .modifier(SeBanco(si: RegistaTocco.tieni(2), m: ScalaBanco(s: misura)))
+                            .modifier(SeBanco(si: RegistaTocco.tieni(7), m: PizzicoBanco()))
                             .offset(x: q.minX - o.x, y: q.minY - o.y)
-                            .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.25), value: q)
+                            .modifier(SeBanco(si: RegistaTocco.tieni(10), m: MossaBanco(q: q)))
                             // 15.0 (5): pronta e nascosta. 2 gen 2027 (fluidità): nel mezzo secondo prima di nascere all'avvio è già disegnata, invisibile
-                            .opacity(p.su ? 1 : (p.avvio != nil ? .quasiNiente : 0))
-                            .allowsHitTesting(p.su)
-                            .accessibilityHidden(!p.su)
+                            .modifier(SeBanco(si: RegistaTocco.tieni(6), m: LuceBanco(o: p.su ? 1 : (p.avvio != nil ? .quasiNiente : 0))))
+                            .modifier(SeBanco(si: RegistaTocco.tieni(15), m: DitoBanco(si: p.su)))
                             .zIndex(1)
                     }
                     // 15.0 (3) (il signore, 11 dic 02:28: «quando faccio lo swipe da sinistra verso destra mi si apre la tab bassa… si prende
@@ -945,13 +939,19 @@ private struct TabPagineVista: View {
             // il vetro: sfocatura, fondo scuro (aperta 50 %, piccola 45 %), luce olografica, poi la cornice
             // 13.8 (4) (il signore, 12:22: «come nello swipe»): la sfocatura senza la tinta di iOS, il fondo delle pagine olografiche
             // (aperta 50 %, piccola 45 %), sopra la luce ciano, il bagliore e le righe; poi la cornice
+            if RegistaTocco.tieni(18) {
             Rectangle()
                 .fill(CaloreVetro.fondo(calore.caldo ? 1 : 0).opacity(piccola ? TintaTab.vetroPiccola : TintaTab.vetroAperta))
                 .padding(EdgeInsets(top: 24, leading: 4, bottom: 3, trailing: 4))
                 .animation(.easeOut(duration: 0.3), value: piccola)
                 .animation(.easeInOut(duration: 0.9), value: calore.caldo)       // 13.9 (18) · issue 22: si scalda con lo sfondo
+                .modifier(CuraBanco())
+            }
+            if RegistaTocco.tieni(17) {
             LuceOlografica()
                 .padding(EdgeInsets(top: 24, leading: 4, bottom: 3, trailing: 4))
+                .modifier(CuraBanco())
+            }
             TimelineView(.animation(minimumInterval: nil, paused: nascosta || quieta)) { tl in   // 15.0 (5): nascosta, ferma
                 let ora: Date = quieta ? .distantFuture : tl.date                                // quieta: tutto arrivato
                 let t = ora.timeIntervalSince(p.nataDa)
@@ -964,46 +964,26 @@ private struct TabPagineVista: View {
                 .padding(-CorniceFilo.sporge)
             }
             .allowsHitTesting(false)
+            .modifier(CuraBanco())
             VStack(spacing: 0) {
-                rigaStato
+                rigaStato.modifier(CuraBanco())
                 if !piccola {
                     LibroPagine(p: p, voci: voci, icone: icone, apri: apri, chiudi: chiudi,
                                 trascinaTab: { dx in trascinaDaCarte(dx) }, lasciaTab: { dx, vx in lasciaDaCarte(dx, vx) })
                         .padding(.top, 2)
                         .padding(.horizontal, -4)
                         .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("tabPagine")) } action: { rettLibro = $0 }
-                        .modifier(TremolioLibro(p: tremolio))
+                        .modifier(SeBanco(si: RegistaTocco.tieni(9), m: TremolioLibro(p: tremolio)))
+                        .modifier(SeBanco(si: RegistaTocco.cura == 3, m: GruppoBanco()))
                 }
-                piede
+                piede.modifier(CuraBanco())
             }
             .padding(EdgeInsets(top: 24, leading: 10, bottom: 6, trailing: 8))
         }
-        .contentShape(Rectangle())
-        .coordinateSpace(.named("tabPagine"))
-        // piccola: il dito non apre subito; se corre verso sinistra la chiude, se si alza fermo la apre (i tasti restano tasti)
-        // 26 dic: il dito si misura da «tabFerma», il posto della tab (in fondo, dopo gli spostamenti). Misurato dentro la tab, che gli va dietro,
-        // a ogni passo si annullava da sé: la tab andava avanti e indietro invece di seguirlo
-        .gesture(ditoPiccola, including: piccola ? .all : .subviews)
-        // 13.9 (22) (il signore, 06:40: «ovunque»): aperta, lo swipe deciso verso sinistra la manda via da tutta la tab (anche dai
-        // margini e dalla cornice); sulle carte decidono le carte (lento scorre, deciso chiude)
-        .simultaneousGesture(DragGesture(minimumDistance: 10, coordinateSpace: .named("tabFerma"))
-            .onChanged { v in
-                // 15.0 (5) (il signore, 12:10: «agganciarla subito in tutti i punti della tab bassa»): senza pagine il centro è vuoto e
-                // la tab si prende anche da lì (prima solo dai bordi, dalla riga in alto e dal piede)
-                guard !p.piccola, voci.isEmpty || !rettLibro.contains(v.startLocation) else { return }
-                segui(v)
-            }
-            .onEnded { v in
-                guard !p.piccola, voci.isEmpty || !rettLibro.contains(v.startLocation) else { return }
-                fineTesta(v)
-            })
-        // tenuta premuta (0,45 s, il dito fermo): si fissa ◆ / si sgancia
-        .simultaneousGesture(LongPressGesture(minimumDuration: 0.45, maximumDistance: 10).onEnded { _ in
-            guard !ZoomTab.tocchiFermi else { return }                    // 5 dic: due dita ferme prima del pizzico non fissano
-            guard !p.ditoSuCarta else { return }                          // 14.0 (29): sulla carta si aggancia la carta
-            withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.22)) { p.fissaOSgancia() }
-        })
-        .allowsHitTesting(p.avvio == nil && p.chiusura == nil)
+        .modifier(SeBanco(si: RegistaTocco.cura == 4, m: GruppoBanco()))
+        .modifier(SeBanco(si: RegistaTocco.tieni(14), m: SpazioBanco()))
+        .modifier(SeBanco(si: RegistaTocco.tieni(11), m: DitaBanco()))
+        .modifier(SeBanco(si: RegistaTocco.tieni(15), m: DitoBanco(si: p.avvio == nil && p.chiusura == nil)))
         .compitoPer(Momento(nata: p.nataDa, bersaglio: p.bersaglio, nascosta: nascosta)) {
             quieta = false
             try? await Task.sleep(for: .milliseconds(p.avvio != nil ? 250 : 1100))      // all'avvio la cornice si accende in un decimo e non cambia più
@@ -1015,11 +995,11 @@ private struct TabPagineVista: View {
                                    : (da: Self.luce(luceBersaglio, ora), a: n == 2 ? 1 : (n == 1 ? 0.45 : 0), t0: ora, dura: 0.18)
         }
         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minX } action: { RegistaTocco.posto("bassa", $0) }
-        .offset(x: p.chiusura == nil ? viaDito : viaChiusa)               // 15.0 (3): segue il dito; 15.0 (5): rientra da dove l'ha lasciata
+        .modifier(SeBanco(si: RegistaTocco.tieni(12), m: ViaBanco(x: p.chiusura == nil ? viaDito : viaChiusa)))
         // 15.0 (6) (il signore, 13:49: «sembra che si sdoppi»): segue il dito piena, come quando esce (prima sfumava col dito)
-        .modifier(NascitaPagine(fase: p.avvio == nil ? nascita : 1))
-        .modifier(TremolioAvvio(nata: p.avvio == nil ? nil : p.nataDa, spenta: p.avvioSpegne))   // MARK XVI: all'avvio nasce e muore come gli ologrammi in alto
-        .modifier(ChiusuraPagine(p: p.chiusura == nil ? 0 : 1, fuori: fuoriPagine))   // 15.0 (8): rientra dritta, intera
+        .modifier(SeBanco(si: RegistaTocco.tieni(4), m: NascitaPagine(fase: p.avvio == nil ? nascita : 1)))
+        .modifier(SeBanco(si: RegistaTocco.tieni(3), m: TremolioAvvio(nata: p.avvio == nil ? nil : p.nataDa, spenta: p.avvioSpegne)))
+        .modifier(SeBanco(si: RegistaTocco.tieni(8), m: ChiusuraPagine(p: p.chiusura == nil ? 0 : 1, fuori: fuoriPagine)))
         .coordinateSpace(.named("tabFerma"))
         .seCambia(p.chiusura == nil) { _, aperta in if aperta { viaDito = 0; viaChiusa = 0 } }   // 15.0 (3): riaperta mentre andava via
         .onAppear {
@@ -1038,8 +1018,7 @@ private struct TabPagineVista: View {
             }
             if !n { withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: TempiTab.nascita)) { nascita = 1 } }
         }
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel("PAGINE")
+        .modifier(SeBanco(si: RegistaTocco.tieni(13), m: VoceBanco()))
     }
 
     /// 15.0 (8): quanto scivola a sinistra per uscire tutta dallo schermo: fin oltre il bordo il suo lato destro (`p.rett`, dove sta
@@ -1055,10 +1034,10 @@ private struct TabPagineVista: View {
                 // 13.8 (4) (il signore, 12:40: «il bottone sborda dalla tab»): la stessa riga alla sua misura naturale, invisibile: la tab
                 // non diventa mai più stretta di così (cresce soltanto, quindi non si muove). Sull'iPhone grande non cambia niente.
                 .background(alignment: .leading) {
-                    contenutoRiga(tl.date, misura: true)
+                    if RegistaTocco.tieni(19) { contenutoRiga(tl.date, misura: true)
                         .fixedSize()
                         .hidden()
-                        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { w in p.misuraRiga(w) }
+                        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { w in p.misuraRiga(w) } }
                 }
         }
         .frame(height: 20)
@@ -1868,6 +1847,42 @@ private struct GlifoTab: View {
         }
         .shadow(color: Olo.azzurro.opacity(0.8), radius: 1.5)
         .accessibilityHidden(true)
+    }
+}
+/// Banco (solo ramo del robot): un effetto messo o tolto.
+struct SeBanco<M: ViewModifier>: ViewModifier {
+    let si: Bool
+    let m: M
+    @ViewBuilder func body(content: Content) -> some View { if si { content.modifier(m) } else { content } }
+}
+private struct GruppoBanco: ViewModifier { func body(content: Content) -> some View { content.geometryGroup() } }
+/// Una cura sui pezzi fermi: 1 geometryGroup, 2 compositingGroup, 5 drawingGroup.
+private struct CuraBanco: ViewModifier {
+    @ViewBuilder func body(content: Content) -> some View {
+        switch RegistaTocco.cura {
+        case 1: content.geometryGroup()
+        case 2: content.compositingGroup()
+        case 5: content.drawingGroup()
+        default: content
+        }
+    }
+}
+private struct LampoBanco: ViewModifier { let l: Double; func body(content: Content) -> some View { content.brightness(l) } }
+private struct ScalaBanco: ViewModifier { let s: CGFloat; func body(content: Content) -> some View { content.scaleEffect(s, anchor: .topLeading) } }
+private struct LuceBanco: ViewModifier { let o: Double; func body(content: Content) -> some View { content.opacity(o) } }
+private struct ViaBanco: ViewModifier { let x: CGFloat; func body(content: Content) -> some View { content.offset(x: x) } }
+private struct DitoBanco: ViewModifier { let si: Bool; func body(content: Content) -> some View { content.allowsHitTesting(si).accessibilityHidden(!si) } }
+private struct VoceBanco: ViewModifier { func body(content: Content) -> some View { content.accessibilityElement(children: .contain).accessibilityLabel("PAGINE") } }
+private struct MossaBanco: ViewModifier { let q: CGRect; func body(content: Content) -> some View { content.animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.25), value: q) } }
+private struct SpazioBanco: ViewModifier { func body(content: Content) -> some View { content.contentShape(Rectangle()).coordinateSpace(.named("tabPagine")) } }
+private struct RettBanco: ViewModifier { let p: Pagine; func body(content: Content) -> some View { content.onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { p.rett = $0 } } }
+private struct PizzicoBanco: ViewModifier { func body(content: Content) -> some View { content.simultaneousGesture(MagnifyGesture(minimumScaleDelta: 0.01).onEnded { _ in }) } }
+private struct DitaBanco: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .gesture(DragGesture(minimumDistance: 10).onEnded { _ in }, including: .subviews)
+            .simultaneousGesture(DragGesture(minimumDistance: 10, coordinateSpace: .named("tabFerma")).onEnded { _ in })
+            .simultaneousGesture(LongPressGesture(minimumDuration: 0.45, maximumDistance: 10).onEnded { _ in })
     }
 }
 #endif
