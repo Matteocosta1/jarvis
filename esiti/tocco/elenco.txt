@@ -1,9 +1,11 @@
-total 13744
-drwxr-xr-x  28 runner  wheel      896 Jan  2 13:41 .
+total 14216
+drwxr-xr-x  30 runner  wheel      960 Jan  2 13:42 .
 drwxrwxrwt  21 root    wheel      672 Jan  2 13:25 ..
+-rw-r--r--   1 runner  wheel     5119 Jan  2 13:42 cmd-484.json
 -rw-r--r--   1 runner  wheel   229981 Jan  2 13:40 foto-griglia-1-aperte.jpg
 -rw-r--r--   1 runner  wheel   236465 Jan  2 13:40 foto-griglia-2-accesa-0.jpg
 -rw-r--r--   1 runner  wheel   240614 Jan  2 13:40 foto-griglia-2-accesa-1.jpg
+-rw-r--r--   1 runner  wheel   229723 Jan  2 13:42 foto-griglia-3-dopo-lunga.jpg
 -rw-r--r--   1 runner  wheel   230156 Jan  2 13:40 foto-griglia-3-tornate-0.jpg
 -rw-r--r--   1 runner  wheel   230501 Jan  2 13:40 foto-griglia-3-tornate-1.jpg
 -rw-r--r--   1 runner  wheel   189700 Jan  2 13:26 foto-inizio.jpg
@@ -26,4 +28,4 @@ drwxrwxrwt  21 root    wheel      672 Jan  2 13:25 ..
 -rw-r--r--   1 runner  wheel   243460 Jan  2 13:38 foto-sordo-4.jpg
 -rw-r--r--   1 runner  wheel       38 Jan  2 13:21 prove.txt
 -rw-r--r--   1 runner  wheel      752 Jan  2 13:38 robot.log
--rw-r--r--   1 runner  wheel  1394981 Jan  2 13:41 spia.log
+-rw-r--r--   1 runner  wheel  1519602 Jan  2 13:42 spia.log

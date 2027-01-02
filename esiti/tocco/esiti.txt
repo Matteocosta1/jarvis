@@ -124,3 +124,9 @@
 1260.3303 E {"accesa":true,"accesaMs":6201,"alta":[[176,123.33333333333333,212,124.99999999999999],[176,123.33333333333333,212,124.99999999999999]],"altaVia":1,"aperta":true,"bassa":[[10,425,187.5,225],[10,425,187.5,225]],"bassaVia":1,"diversa":0,"durata":2.2000000000000002,"fotogrammi":300,"piccola":false,"piccolaMax":0,"prova":"griglia-giro","spariteMs":349,"su":true,"tornateMs":383}
 1263.4566 E {"accesa":true,"davanti":"-","k":22,"presi":"icona22","prova":"griglia-sotto","su":true,"x":161.59708137655292,"y":485.31334857686613}
 1267.1319 E {"davanti":"-","k":0,"presi":"","prova":"griglia-sopra","su":true}
+1270.3137 E {"accesa":true,"davanti":"-","k":21,"presi":"icona21","prova":"griglia-sotto","su":true,"x":166.51898966628434,"y":486.33262678325684}
+1273.9674 E {"davanti":"-","k":0,"presi":"","prova":"griglia-sopra","su":true}
+1277.0810 E {"accesa":true,"davanti":"-","k":21,"presi":"icona21","prova":"griglia-sotto","su":true,"x":166.51898966628434,"y":486.33262678325684}
+1280.7191 E {"davanti":"-","k":0,"presi":"","prova":"griglia-sopra","su":true}
+1300.6478 E {"prova":"griglia-dieci","resta":10.1,"tornataDopo":8.8000000000000007}
+1330.7691 E {"accesaMs":17532,"altaVia":1,"aperta":true,"bassaVia":1,"diversa":0,"durante":true,"fotogrammi":512,"nascostaDurante":1,"piccolaMax":0,"prima":true,"prova":"griglia-lunga","resta":10.199999999999999,"spariteMs":349,"su":true,"tornateMs":398}
