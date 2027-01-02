@@ -1,0 +1,40 @@
+1791.6176 M 0
+1792.6682 F 84
+1792.7712 F 103
+1792.8435 E {"arrivato":true,"chieste":0,"davanti":"Impostazioni","detti":0,"dove":"11,297 370×52","fermo":32,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"impostazioni","tasto":"Voce di JARVIS (cloud)","tipo":40,"tolte":0}
+1793.1635 F 80
+1793.2672 F 100
+1793.3531 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (332.3333333333333, 323.3333333333333) dentro false foglio false stato 0
+1793.3532 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (332.3333333333333, 323.3333333333333) dentro false foglio false stato 0
+1793.3353 T giu 332.3 323.3 arrivato 1793.3541
+1793.4020 T su 332.3 323.3 arrivato 1793.4176
+1793.4176 M 0
+1793.6006 F 163
+1793.7005 F 50
+1794.5700 F 153
+1794.7548 F 171
+1794.8469 E {"arrivato":true,"chieste":0,"davanti":"Impostazioni","detti":0,"dove":"300,309 63×28","fermo":163,"foglio":"","fuori":false,"nuove":40,"ok":true,"prova":"tocca","rumori":0,"sez":"impostazioni","tasto":"","tipo":40,"tolte":40}
+1795.0875 F 103
+1795.0874 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1795.1355 F 48
+1795.5932 F 91
+1795.5932 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezImpostazioni n1 accImpostazioni navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1795.9038 F 311
+1795.9841 F 80
+1795.9841 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezImpostazioni n1 accImpostazioni navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1796.0839 F 82
+1796.2007 F 83
+1796.2506 F 50
+1796.3505 F 50
+1796.5005 F 130
+1798.3609 F 110
+1798.4838 F 117
+1798.5534 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.33333333333331, 375.3333333333333) dentro false foglio false stato 0
+1798.5535 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.33333333333331, 375.3333333333333) dentro false foglio false stato 0
+1798.5452 T giu 196.3 375.3 arrivato 1798.5551
+1798.6119 T su 196.3 375.3 arrivato 1798.6343
+1798.6343 M 0
+1798.9631 F 318
+1799.8172 F 82
+1799.8838 F 67
+1799.9190 E {"arrivato":true,"chieste":0,"davanti":"Impostazioni","detti":0,"dove":"11,349 370×61","fermo":318,"foglio":"","fuori":false,"nuove":20,"ok":true,"prova":"tocca","rumori":0,"sez":"impostazioni","tasto":"","tipo":75,"tolte":70}

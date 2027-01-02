@@ -1,4 +1,18 @@
-total 8
-drwxr-xr-x   3 runner  wheel   96 Jan  2 17:44 .
-drwxrwxrwt  19 root    wheel  608 Jan  2 17:43 ..
--rw-r--r--   1 runner  wheel   13 Jan  2 17:44 prove.txt
+total 4640
+drwxr-xr-x  17 runner  wheel     544 Jan  2 17:46 .
+drwxrwxrwt  19 root    wheel     608 Jan  2 17:43 ..
+-rw-r--r--   1 runner  wheel       3 Jan  2 17:46 bloccato.txt
+-rw-r--r--   1 runner  wheel      27 Jan  2 17:46 cmd-37.json
+-rw-r--r--   1 runner  wheel    2545 Jan  2 17:46 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel  189470 Jan  2 17:45 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel  261401 Jan  2 17:46 foto-tocca-impostazioni-1.jpg
+-rw-r--r--   1 runner  wheel  261390 Jan  2 17:46 foto-tocca-impostazioni-2.jpg
+-rw-r--r--   1 runner  wheel  261325 Jan  2 17:46 foto-tocca-impostazioni-3.jpg
+-rw-r--r--   1 runner  wheel  261357 Jan  2 17:46 foto-tocca-impostazioni-4.jpg
+-rw-r--r--   1 runner  wheel  261334 Jan  2 17:46 foto-tocca-impostazioni-5.jpg
+-rw-r--r--   1 runner  wheel  261341 Jan  2 17:46 foto-tocca-impostazioni-6.jpg
+-rw-r--r--   1 runner  wheel  261361 Jan  2 17:46 foto-tocca-impostazioni.jpg
+-rw-r--r--   1 runner  wheel  188889 Jan  2 17:45 foto-voci.jpg
+-rw-r--r--   1 runner  wheel      13 Jan  2 17:44 prove.txt
+-rw-r--r--   1 runner  wheel     619 Jan  2 17:45 robot.log
+-rw-r--r--   1 runner  wheel   95281 Jan  2 17:46 spia.log
