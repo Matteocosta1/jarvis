@@ -1,14 +1,23 @@
-total 5128
-drwxr-xr-x  18 runner  wheel     576 Jan  2 14:32 .
-drwxrwxrwt  21 root    wheel     672 Jan  2 14:27 ..
--rw-r--r--   1 runner  wheel       3 Jan  2 14:31 bloccato.txt
--rw-r--r--   1 runner  wheel    1490 Jan  2 14:31 controllo-blocchi.txt
+total 7560
+drwxr-xr-x  27 runner  wheel     864 Jan  2 14:33 .
+drwxrwxrwt  23 root    wheel     736 Jan  2 14:33 ..
+-rw-r--r--   1 runner  wheel       3 Jan  2 14:33 bloccato.txt
+-rw-r--r--   1 runner  wheel      27 Jan  2 14:33 cmd-192.json
+-rw-r--r--   1 runner  wheel   10038 Jan  2 14:33 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel  189697 Jan  2 14:28 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  263646 Jan  2 14:29 foto-sordo-1.jpg
+-rw-r--r--   1 runner  wheel  113187 Jan  2 14:32 foto-tocca-allenatore-2.jpg
+-rw-r--r--   1 runner  wheel  113259 Jan  2 14:32 foto-tocca-allenatore-3.jpg
+-rw-r--r--   1 runner  wheel  117115 Jan  2 14:32 foto-tocca-allenatore-7.jpg
+-rw-r--r--   1 runner  wheel  113200 Jan  2 14:32 foto-tocca-allenatore.jpg
 -rw-r--r--   1 runner  wheel  265800 Jan  2 14:28 foto-tocca-cuore-1.jpg
 -rw-r--r--   1 runner  wheel  266298 Jan  2 14:28 foto-tocca-cuore.jpg
 -rw-r--r--   1 runner  wheel  277543 Jan  2 14:29 foto-tocca-interprete-1.jpg
 -rw-r--r--   1 runner  wheel  277981 Jan  2 14:29 foto-tocca-interprete.jpg
+-rw-r--r--   1 runner  wheel  273682 Jan  2 14:33 foto-tocca-lidar-1.jpg
+-rw-r--r--   1 runner  wheel  153432 Jan  2 14:33 foto-tocca-lidar.jpg
+-rw-r--r--   1 runner  wheel  114376 Jan  2 14:33 foto-tocca-occhi.jpg
+-rw-r--r--   1 runner  wheel  223342 Jan  2 14:32 foto-tocca-profiler.jpg
 -rw-r--r--   1 runner  wheel  177004 Jan  2 14:31 foto-tocca-scanner.jpg
 -rw-r--r--   1 runner  wheel  136449 Jan  2 14:32 foto-tocca-sentinella.jpg
 -rw-r--r--   1 runner  wheel  150023 Jan  2 14:31 foto-tocca-shazam.jpg
@@ -16,4 +25,4 @@ drwxrwxrwt  21 root    wheel     672 Jan  2 14:27 ..
 -rw-r--r--   1 runner  wheel  192241 Jan  2 14:31 foto-tocca-wiretap.jpg
 -rw-r--r--   1 runner  wheel      25 Jan  2 14:21 prove.txt
 -rw-r--r--   1 runner  wheel     695 Jan  2 14:32 robot.log
--rw-r--r--   1 runner  wheel  143868 Jan  2 14:32 spia.log
+-rw-r--r--   1 runner  wheel  194688 Jan  2 14:33 spia.log

@@ -1,40 +1,40 @@
-700.5716 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 accSentinella navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-700.6234 F 52
-700.9854 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 accSentinella navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-701.1839 F 65
-701.3262 F 142
-703.2643 F 80
-703.4005 F 98
-703.4993 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (230.66665649414062, 685.6666564941406) dentro false foglio false stato 0
-703.4995 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (230.66665649414062, 685.6666564941406) dentro false foglio false stato 0
-703.4753 T giu 230.7 685.7 arrivato 703.5031
-703.5419 T su 230.7 685.7 arrivato 703.5513
-703.5513 M 0
-703.5518 P tick
-703.5531 F 48
-703.7505 F 117
-703.7505 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-704.5723 F 55
-704.6513 F 77
-704.6892 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"210,658 41×54","fermo":116,"foglio":"","fuori":false,"nuove":13,"ok":true,"prova":"tocca","rumori":1,"sez":"sentinella","tasto":"Schermo nero","tipo":9,"tolte":18}
-704.8246 G orecchio sentinella 1888 congedato: voluto false
-704.8297 G orecchio via 1888
-704.9067 F 71
-705.4375 F 87
-705.4375 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 accSentinella navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-705.4938 F 56
-705.5672 F 73
-705.9022 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 accSentinella navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-706.0922 F 74
-706.2005 F 108
-708.0716 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"sentinella","tasti":3}
-708.2988 F 82
-708.2988 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-708.8345 F 73
-708.8345 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 accSentinella navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-709.0845 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 accSentinella navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-709.3955 G orecchio sentinella 8258 congedato: voluto false
-709.4031 G orecchio via 8258
-709.4338 F 50
-709.5064 F 73
-709.9574 F 357
+766.8841 F 83
+767.0053 F 55
+767.1339 F 98
+767.2931 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (71.0, 133.0) dentro false foglio false stato 0
+767.2935 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (71.0, 133.0) dentro false foglio false stato 0
+767.2473 T giu 71.0 133.0 arrivato 767.3043
+767.3061 F 56
+767.4237 T annullato 71.0 133.0 arrivato 767.4349
+768.4338 F 82
+768.4999 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"11,113 119×40","fermo":55,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"lidar","tasto":"INTERNO","tipo":9,"tolte":0}
+768.9197 F 101
+769.0212 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66665649414062, 133.0) dentro false foglio false stato 0
+769.0215 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 133.0) dentro false foglio false stato 0
+769.0104 T giu 196.7 133.0 arrivato 769.0236
+769.0771 T su 196.7 133.0 arrivato 769.0854
+769.0855 M 0
+769.0881 P tick
+769.1804 F 90
+770.1701 F 70
+771.2016 F 51
+771.2409 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"136,113 119×40","fermo":89,"foglio":"","fuori":false,"nuove":10,"ok":true,"prova":"tocca","rumori":1,"sez":"lidar","tasto":"ESTERNO","tipo":9,"tolte":9}
+771.4762 F 92
+771.4762 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+771.9488 F 48
+772.0465 F 98
+772.0465 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezLiDAR n1 accLiDAR navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+772.3078 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezLiDAR n1 accLiDAR navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+772.6189 F 52
+772.6673 F 48
+772.7545 F 87
+774.6848 F 51
+774.7758 F 74
+774.9071 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (322.0, 133.0) dentro false foglio false stato 0
+774.9073 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (322.0, 133.0) dentro false foglio false stato 0
+774.8926 T giu 322.0 133.0 arrivato 774.9107
+774.9592 T su 322.0 133.0 arrivato 774.9687
+774.9687 M 0
+774.9697 P tick
+775.0245 F 54
+776.1673 F 50
