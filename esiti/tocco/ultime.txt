@@ -1,40 +1,40 @@
-584.7838 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-584.8596 F 59
-584.9106 F 51
-585.0714 F 102
-585.0714 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1010 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-585.1843 F 83
-585.2505 F 49
-585.2676 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-586.3018 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (2.0, 500.0) dentro false foglio false stato 0
-586.3019 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (2.0, 500.0) dentro true foglio false stato 0
-586.2846 T giu 2.0 500.0 arrivato 586.3023
-586.3030 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-586.3511 G fascia 1 comincia? t (10.333328247070312, 0.0) translation (0.3333282470703125, 0.0) v (231.99993896505475, 0.0) lavoro false
-586.3512 G fascia 1 stato 1 t (10.333328247070312, 0.0) v (231.99993896505475, 0.0) fatto false
-586.3676 G fascia 1 stato 2 t (11.333328247070312, 0.0) v (171.99975585953143, 0.0) fatto false
-586.3676 G fascia 1 stato 2 t (11.333328247070312, 0.0) v (171.99975585953143, 0.0) fatto false
-586.3843 G fascia 1 stato 2 t (16.333328247070312, 0.0) v (108.00000000009821, 0.0) fatto false
-586.4009 G fascia 1 stato 2 t (21.666656494140625, 0.0) v (303.99993896512024, 0.0) fatto false
-586.4176 G fascia 1 stato 2 t (22.333328247070312, 0.0) v (263.99981689477136, 0.0) fatto false
-586.4178 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-586.4629 G fascia 1 stato 2 t (33.666656494140625, 0.0) v (77.33355712887351, 0.0) fatto true
-586.4630 F 45
-586.4630 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-586.4803 G fascia 1 stato 2 t (39.0, 0.0) v (245.33337402324833, 0.0) fatto true
-586.5072 G fascia 1 stato 2 t (45.0, 0.0) v (292.0004882815156, 0.0) fatto true
-586.5739 G fascia 1 stato 2 t (56.33332824707031, 0.0) v (189.33331298835037, 0.0) fatto true
-586.5846 G fascia 1 stato 2 t (61.33332824707031, 0.0) v (241.3332519529322, 0.0) fatto true
-586.5847 F 78
-586.6010 G fascia 1 stato 2 t (66.66665649414062, 0.0) v (303.99993896512024, 0.0) fatto true
-586.6180 G fascia 1 stato 2 t (67.33332824707031, 0.0) v (263.9998368949807, 0.0) fatto true
-586.6713 G fascia 1 stato 2 t (84.0, 0.0) v (82.2868468634545, 0.0) fatto true
-586.6714 F 53
-586.7011 G fascia 1 stato 2 t (89.0, 0.0) v (259.80901616348484, 0.0) fatto true
-586.7180 G fascia 1 stato 2 t (90.0, 0.0) v (246.65170110254277, 0.0) fatto true
-586.7346 T su 92.0 500.0 arrivato 586.7842
-586.7843 M 17
-586.7844 G fascia 1 stato 3 t (90.0, 0.0) v (246.65170110254277, 0.0) fatto true
-586.7851 F 67
-586.7851 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-587.1144 E {"alta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"aperta":false,"bassa":[0,385,64,230],"chi":"bassa","dopo":0.29999999999999999,"giro":1,"prova":"fasce","spenta":false,"su":false,"swipe":true}
+648.0508 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
+648.1338 F 65
+648.1850 F 51
+648.2339 F 49
+648.3051 F 53
+648.3341 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+649.5687 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (391.0, 150.0) dentro true foglio false stato 0
+649.5687 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (391.0, 150.0) dentro false foglio false stato 0
+649.5537 T giu 391.0 150.0 arrivato 649.5691
+649.5700 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+649.6177 G fascia -1 comincia? t (-10.333343505859375, 0.0) translation (-0.333343505859375, 0.0) v (-232.00012206921383, 0.0) lavoro false
+649.6178 G fascia -1 stato 1 t (-10.333343505859375, 0.0) v (-232.00012206921383, 0.0) fatto false
+649.6345 G fascia -1 stato 2 t (-11.333343505859375, 0.0) v (-172.00048828140643, 0.0) fatto false
+649.6345 G fascia -1 stato 2 t (-11.333343505859375, 0.0) v (-172.00048828140643, 0.0) fatto false
+649.6512 G fascia -1 stato 2 t (-16.333343505859375, 0.0) v (-108.00000000009821, 0.0) fatto false
+649.6675 G fascia -1 stato 2 t (-21.666671752929688, 0.0) v (-303.99993896512024, 0.0) fatto false
+649.6844 G fascia -1 stato 2 t (-22.666671752929688, 0.0) v (-267.99975585961874, 0.0) fatto false
+649.6848 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+649.7380 G fascia -1 stato 2 t (-33.66667175292969, 0.0) v (-91.99999999998363, 0.0) fatto true
+649.7380 F 53
+649.7513 G fascia -1 stato 2 t (-39.0, 0.0) v (-239.99993896466185, 0.0) fatto true
+649.7679 G fascia -1 stato 2 t (-44.0, 0.0) v (-315.9997558596624, 0.0) fatto true
+649.8205 G fascia -1 stato 2 t (-55.333343505859375, 0.0) v (-285.333374023697, 0.0) fatto true
+649.8206 F 53
+649.8846 G fascia -1 stato 2 t (-67.66667175292969, 0.0) v (-218.484243210779, 0.0) fatto true
+649.9019 G fascia -1 stato 2 t (-72.66667175292969, 0.0) v (-207.64459557981027, 0.0) fatto true
+649.9019 F 81
+649.9591 G fascia -1 stato 2 t (-84.0, 0.0) v (-281.49974143773846, 0.0) fatto true
+649.9593 F 57
+650.0357 G fascia -1 stato 2 t (-90.0, 0.0) v (-199.3332519532756, 0.0) fatto true
+650.0037 T su 301.0 150.0 arrivato 650.0364
+650.0364 M 15
+650.0367 G fascia -1 stato 3 t (-90.0, 0.0) v (-199.3332519532756, 0.0) fatto true
+650.0507 F 91
+650.0507 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+650.1064 F 56
+650.1064 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
+650.1711 F 65
+650.2853 F 50
+650.3802 E {"alta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"aperta":false,"bassa":[0,385,64,230],"chi":"alta","dopo":0.59999999999999998,"giro":2,"prova":"fasce","spenta":false,"su":false,"swipe":true}
