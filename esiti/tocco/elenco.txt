@@ -1,5 +1,5 @@
-total 4376
-drwxr-xr-x  16 runner  wheel     512 Jan  2 14:31 .
+total 5128
+drwxr-xr-x  18 runner  wheel     576 Jan  2 14:32 .
 drwxrwxrwt  21 root    wheel     672 Jan  2 14:27 ..
 -rw-r--r--   1 runner  wheel       3 Jan  2 14:31 bloccato.txt
 -rw-r--r--   1 runner  wheel    1490 Jan  2 14:31 controllo-blocchi.txt
@@ -9,9 +9,11 @@ drwxrwxrwt  21 root    wheel     672 Jan  2 14:27 ..
 -rw-r--r--   1 runner  wheel  266298 Jan  2 14:28 foto-tocca-cuore.jpg
 -rw-r--r--   1 runner  wheel  277543 Jan  2 14:29 foto-tocca-interprete-1.jpg
 -rw-r--r--   1 runner  wheel  277981 Jan  2 14:29 foto-tocca-interprete.jpg
+-rw-r--r--   1 runner  wheel  177004 Jan  2 14:31 foto-tocca-scanner.jpg
+-rw-r--r--   1 runner  wheel  136449 Jan  2 14:32 foto-tocca-sentinella.jpg
 -rw-r--r--   1 runner  wheel  150023 Jan  2 14:31 foto-tocca-shazam.jpg
 -rw-r--r--   1 runner  wheel  185214 Jan  2 14:28 foto-tocca-sonno.jpg
 -rw-r--r--   1 runner  wheel  192241 Jan  2 14:31 foto-tocca-wiretap.jpg
 -rw-r--r--   1 runner  wheel      25 Jan  2 14:21 prove.txt
--rw-r--r--   1 runner  wheel     610 Jan  2 14:28 robot.log
--rw-r--r--   1 runner  wheel  108683 Jan  2 14:31 spia.log
+-rw-r--r--   1 runner  wheel     695 Jan  2 14:32 robot.log
+-rw-r--r--   1 runner  wheel  143868 Jan  2 14:32 spia.log

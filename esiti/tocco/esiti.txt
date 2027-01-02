@@ -45,3 +45,17 @@
 633.3690 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"shazam","tasti":0}
 644.9960 E {"chieste":"archivio+cartella","davanti":"Wiretap","ok":true,"prova":"tocca-sezione","reparto":"wiretap"}
 646.4779 E {"arrivato":true,"chieste":0,"davanti":"Wiretap","detti":0,"dove":"156,432 81×81","fermo":31,"foglio":"","fuori":false,"nuove":34,"ok":true,"prova":"tocca","rumori":2,"sez":"wiretap","tasto":"Registra","tipo":9,"tolte":33}
+651.1670 E {"arrivato":true,"chieste":1,"davanti":"Wiretap","detti":0,"dove":"25,602 272×32","fermo":40,"foglio":"","fuori":false,"nuove":22,"ok":true,"prova":"tocca","rumori":1,"sez":"wiretap","tasto":"prova-0.pdf, ieri · 220 KB","tipo":9,"tolte":21}
+655.9116 E {"arrivato":true,"chieste":0,"davanti":"Wiretap","detti":0,"dove":"306,607 62×23","fermo":33,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"wiretap","tasto":"Elimina la registrazione","tipo":9,"tolte":1}
+657.2758 E {"arrivato":true,"chieste":1,"davanti":"Wiretap","detti":0,"dove":"25,657 272×32","fermo":32,"foglio":"","fuori":false,"nuove":18,"ok":true,"prova":"tocca","rumori":1,"sez":"wiretap","tasto":"prova-1.pdf, ieri · 221 KB","tipo":9,"tolte":17}
+662.0577 E {"arrivato":true,"chieste":0,"davanti":"Wiretap","detti":0,"dove":"306,661 62×23","fermo":33,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"wiretap","tasto":"Elimina la registrazione","tipo":9,"tolte":1}
+663.5907 E {"arrivato":true,"chieste":1,"davanti":"Wiretap","detti":0,"dove":"25,711 272×32","fermo":32,"foglio":"","fuori":false,"nuove":14,"ok":true,"prova":"tocca","rumori":1,"sez":"wiretap","tasto":"prova-2.pdf, ieri · 222 KB","tipo":9,"tolte":13}
+668.3166 E {"arrivato":true,"chieste":1,"davanti":"Wiretap","detti":0,"dove":"25,766 272×32","fermo":33,"foglio":"","fuori":false,"nuove":10,"ok":true,"prova":"tocca","rumori":1,"sez":"wiretap","tasto":"prova-3.pdf, ieri · 223 KB","tipo":9,"tolte":9}
+671.7128 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"wiretap","tasti":7}
+681.8693 E {"chieste":"","davanti":"Scanner","ok":true,"prova":"tocca-sezione","reparto":"scanner"}
+682.0557 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"scanner","tasti":0}
+693.4930 E {"chieste":"","davanti":"Sentinella","ok":true,"prova":"tocca-sezione","reparto":"sentinella"}
+694.8801 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"338,59 44×44","fermo":84,"foglio":"","fuori":false,"nuove":8,"ok":true,"prova":"tocca","rumori":1,"sez":"sentinella","tasto":"Disattiva la sentinella","tipo":9,"tolte":23}
+699.7277 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"140,658 43×54","fermo":132,"foglio":"","fuori":false,"nuove":10,"ok":true,"prova":"tocca","rumori":1,"sez":"sentinella","tasto":"Registro","tipo":9,"tolte":21}
+704.6892 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"210,658 41×54","fermo":116,"foglio":"","fuori":false,"nuove":13,"ok":true,"prova":"tocca","rumori":1,"sez":"sentinella","tasto":"Schermo nero","tipo":9,"tolte":18}
+708.0716 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"sentinella","tasti":3}

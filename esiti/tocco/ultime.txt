@@ -1,40 +1,40 @@
-634.7912 F 68
-637.4840 F 2693
-637.4840 B 320 libsystem_kernel.dylib`__ulock_wait2 < libsystem_platform.dylib`_os_unfair_lock_lock_slow < AudioToolbox`_ZN16AQMixEngine_Base7DevLockC2EPS_PK14AQIONodeClient < AudioToolbox`_ZN16AQMixEngine_Base24ClearScheduledParametersER14AQIONodeClient < AudioToolbox`_ZN16AudioQueueObject5ResetEb < AudioToolbox`_ZN16AudioQueueObject4StopEbbPi < AudioToolbox`_ZN20AudioQueueXPC_Server4StopEjb < AudioToolbox`___ZN20AudioQueueXPC_Bridge4StopEjb_block_invoke < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_sync_invoke_and_complete_recurse < AudioToolbox`_ZN20AudioQueueXPC_Bridge4StopEjb < AudioToolbox`_ZN2AQ3API6V2Impl14AudioQueueStopEP16OpaqueAudioQueueh < AVFAudio`_ZN16AVAudioPlayerCpp12disposeQueueEb < AVFAudio`_ZN16AVAudioPlayerCpp8DoActionEjmPKv < AVFAudio`-[AVAudioPlayer stop] < AVFAudio`-[AVAudioPlayer(AVAudioPlayerPriv) finishedPlaying:] < Foundation`__NSThreadPerformPerform < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < 0x1067c53d4 < 0x1068b6b98
-637.4840 B 720 libsystem_kernel.dylib`__ulock_wait2 < libsystem_platform.dylib`_os_unfair_lock_lock_slow < AudioToolbox`_ZN16AQMixEngine_Base7DevLockC2EPS_PK14AQIONodeClient < AudioToolbox`_ZN16AQMixEngine_Base24ClearScheduledParametersER14AQIONodeClient < AudioToolbox`_ZN16AudioQueueObject5ResetEb < AudioToolbox`_ZN16AudioQueueObject4StopEbbPi < AudioToolbox`_ZN20AudioQueueXPC_Server4StopEjb < AudioToolbox`___ZN20AudioQueueXPC_Bridge4StopEjb_block_invoke < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_sync_invoke_and_complete_recurse < AudioToolbox`_ZN20AudioQueueXPC_Bridge4StopEjb < AudioToolbox`_ZN2AQ3API6V2Impl14AudioQueueStopEP16OpaqueAudioQueueh < AVFAudio`_ZN16AVAudioPlayerCpp12disposeQueueEb < AVFAudio`_ZN16AVAudioPlayerCpp8DoActionEjmPKv < AVFAudio`-[AVAudioPlayer stop] < AVFAudio`-[AVAudioPlayer(AVAudioPlayerPriv) finishedPlaying:] < Foundation`__NSThreadPerformPerform < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < 0x1067c53d4 < 0x1068b6b98
-637.4840 B 1521 libsystem_kernel.dylib`__ulock_wait2 < libsystem_platform.dylib`_os_unfair_lock_lock_slow < AudioToolbox`_ZN16AQMixEngine_Base7DevLockC2EPS_PK14AQIONodeClient < AudioToolbox`_ZN16AQMixEngine_Base24ClearScheduledParametersER14AQIONodeClient < AudioToolbox`_ZN16AudioQueueObject5ResetEb < AudioToolbox`_ZN16AudioQueueObject4StopEbbPi < AudioToolbox`_ZN20AudioQueueXPC_Server4StopEjb < AudioToolbox`___ZN20AudioQueueXPC_Bridge4StopEjb_block_invoke < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_sync_invoke_and_complete_recurse < AudioToolbox`_ZN20AudioQueueXPC_Bridge4StopEjb < AudioToolbox`_ZN2AQ3API6V2Impl14AudioQueueStopEP16OpaqueAudioQueueh < AVFAudio`_ZN16AVAudioPlayerCpp12disposeQueueEb < AVFAudio`_ZN16AVAudioPlayerCpp8DoActionEjmPKv < AVFAudio`-[AVAudioPlayer stop] < AVFAudio`-[AVAudioPlayer(AVAudioPlayerPriv) finishedPlaying:] < Foundation`__NSThreadPerformPerform < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < 0x1067c53d4 < 0x1068b6b98
-637.7339 F 250
-637.8041 F 70
-637.8642 F 45
-637.9391 F 54
-638.0191 F 50
-638.3113 F 142
-638.3113 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-638.4175 F 66
-638.4811 F 46
-638.5809 F 69
-638.6511 F 45
-638.9580 F 107
-639.0672 F 109
-639.1879 F 121
-639.4258 F 238
-639.8959 F 212
-639.8959 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWiretap n1 accWiretap navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-639.9800 F 82
-640.1006 F 66
-640.3527 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezWiretap n1 accWiretap navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-640.5508 F 67
-640.6548 F 104
-641.2462 F 79
-641.3423 F 58
-644.9960 E {"chieste":"archivio+cartella","davanti":"Wiretap","ok":true,"prova":"tocca-sezione","reparto":"wiretap"}
-645.1005 F 71
-645.2005 F 63
-645.2740 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66665649414062, 472.6666564941406) dentro false foglio false stato 0
-645.2741 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 472.6666564941406) dentro false foglio false stato 0
-645.2621 T giu 196.7 472.7 arrivato 645.2763
-645.3285 T su 196.7 472.7 arrivato 645.3343
-645.3343 M 0
-645.3346 P tick
-646.4505 F 96
-646.4779 E {"arrivato":true,"chieste":0,"davanti":"Wiretap","detti":0,"dove":"156,432 81×81","fermo":31,"foglio":"","fuori":false,"nuove":34,"ok":true,"prova":"tocca","rumori":2,"sez":"wiretap","tasto":"Registra","tipo":9,"tolte":33}
+700.5716 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 accSentinella navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+700.6234 F 52
+700.9854 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 accSentinella navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+701.1839 F 65
+701.3262 F 142
+703.2643 F 80
+703.4005 F 98
+703.4993 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (230.66665649414062, 685.6666564941406) dentro false foglio false stato 0
+703.4995 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (230.66665649414062, 685.6666564941406) dentro false foglio false stato 0
+703.4753 T giu 230.7 685.7 arrivato 703.5031
+703.5419 T su 230.7 685.7 arrivato 703.5513
+703.5513 M 0
+703.5518 P tick
+703.5531 F 48
+703.7505 F 117
+703.7505 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+704.5723 F 55
+704.6513 F 77
+704.6892 E {"arrivato":true,"chieste":0,"davanti":"-","detti":0,"dove":"210,658 41×54","fermo":116,"foglio":"","fuori":false,"nuove":13,"ok":true,"prova":"tocca","rumori":1,"sez":"sentinella","tasto":"Schermo nero","tipo":9,"tolte":18}
+704.8246 G orecchio sentinella 1888 congedato: voluto false
+704.8297 G orecchio via 1888
+704.9067 F 71
+705.4375 F 87
+705.4375 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 accSentinella navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+705.4938 F 56
+705.5672 F 73
+705.9022 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 accSentinella navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+706.0922 F 74
+706.2005 F 108
+708.0716 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"sentinella","tasti":3}
+708.2988 F 82
+708.2988 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+708.8345 F 73
+708.8345 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 accSentinella navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+709.0845 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSentinella n1 accSentinella navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+709.3955 G orecchio sentinella 8258 congedato: voluto false
+709.4031 G orecchio via 8258
+709.4338 F 50
+709.5064 F 73
+709.9574 F 357
