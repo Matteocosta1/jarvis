@@ -515,6 +515,15 @@ final class Fotogrammi: NSObject {
         movimento(m, sezioni: 0)
     }
 
+    /// 2 gen 2027: la prima riga e il suo pacco si provano all'accensione, da dietro. Il primo pezzo dell'avvio si chiude mentre la chat si carica: la misura non deve
+    /// fermare quello che misura.
+    nonisolated static func scalda() {
+        Task.detached(priority: .utility) {
+            let prova: [[String: Any]] = [["movimento": "", "durata_ms": 0]]
+            _ = try? JSONSerialization.data(withJSONObject: ["righe": prova])
+        }
+    }
+
     /// 2 gen 2027 (il signore: «un avvio fluidissimo che non perde frame»): i pezzi dell'avvio («avvio-corona», «avvio-chat», «avvio-ologrammi»); nil: finito. Un
     /// movimento delle pagine ha la precedenza.
     func avvio(_ m: String?) {

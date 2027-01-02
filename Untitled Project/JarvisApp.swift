@@ -22,6 +22,7 @@ struct JarvisApp: App {
         CodaArchivio.condivisa.avvia()         // 13 nov: le copie per l'Archivio rimaste in coda ripartono all'avvio
         Task { _ = await RisorseReattore.carica() }   // 2 gen 2027: il reattore sulla scheda grafica si prepara subito, su un altro filo
         Glifi.scalda()                                // e i caratteri della chat che si stampa
+        Fotogrammi.scalda()
     }
 
     var body: some Scene {
