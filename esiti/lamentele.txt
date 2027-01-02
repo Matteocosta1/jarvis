@@ -1,0 +1,15 @@
+getpwuid_r did not find a match for uid 501
+Timestamp               Ty Process[PID:TID]
+2027-01-02 12:50:03.659 E  backboardd[1508:54fa] [com.apple.BackBoard:EventDelivery] cycle detected between [1487-7] -> [1487-1]
+2027-01-02 12:50:03.659 E  backboardd[1508:54fa] [com.apple.BackBoard:EventDelivery] cycle detected between [1487-7] -> [1487-1]
+2027-01-02 12:50:03.665 E  backboardd[1508:54fa] [com.apple.BackBoard:EventDelivery] cycle detected between [1487-7] -> [1487-1]
+2027-01-02 12:50:03.665 E  backboardd[1508:54fa] [com.apple.BackBoard:EventDelivery] cycle detected between [1487-7] -> [1487-1]
+2027-01-02 12:50:06.427 E  backboardd[1508:54fa] [com.apple.BackBoard:EventDelivery] cycle detected between [1487-7] -> [1487-1]
+2027-01-02 12:50:06.427 E  backboardd[1508:54fa] [com.apple.BackBoard:EventDelivery] cycle detected between [1487-7] -> [1487-1]
+2027-01-02 12:50:12.844 E  backboardd[1508:6dfd] [com.apple.BackBoard:EventDelivery] cycle detected between [1487-9] -> [1487-1]
+2027-01-02 12:50:12.844 E  backboardd[1508:6dfd] [com.apple.BackBoard:EventDelivery] cycle detected between [1487-9] -> [1487-1]
+2027-01-02 12:50:18.215 E  backboardd[1508:6bd2] [com.apple.BackBoard:EventDelivery] cycle detected between [1487-A] -> [1487-1]
+2027-01-02 12:50:18.215 E  backboardd[1508:6bd2] [com.apple.BackBoard:EventDelivery] cycle detected between [1487-A] -> [1487-1]
+2027-01-02 12:50:18.217 E  backboardd[1508:6bd2] [com.apple.BackBoard:EventDelivery] cycle detected between [1487-A] -> [1487-1]
+2027-01-02 12:50:18.226 E  backboardd[1508:6bd2] [com.apple.BackBoard:EventDelivery] cycle detected between [1487-A] -> [1487-1]
+2027-01-02 13:00:29.813 Df log[23154:0] [com.apple.log:] log run noninteractively, parent: 1481 (launchd_sim), args: 'log' 'show' '--last' '100m' '--style' 'compact' '--predicate' 'eventMessage CONTAINS[c] "times per frame" OR eventMessage CONTAINS[c] "cycle detected" OR eventMessage CONTAINS[c] "from within vi
