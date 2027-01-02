@@ -4,5 +4,5 @@ drwxrwxrwt  22 root    wheel        704 Jan  2 05:35 ..
 -rw-r--r--   1 runner  wheel     142570 Jan  2 05:34 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel          1 Jan  2 05:03 lancio.txt
 -rw-r--r--   1 runner  wheel          7 Jan  2 05:01 prove.txt
--rw-r--r--   1 runner  wheel       3668 Jan  2 06:10 robot.log
--rw-r--r--   1 runner  wheel  131710880 Jan  2 06:10 spia.log
+-rw-r--r--   1 runner  wheel       3715 Jan  2 06:11 robot.log
+-rw-r--r--   1 runner  wheel  134104913 Jan  2 06:11 spia.log
