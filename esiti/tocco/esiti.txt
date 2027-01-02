@@ -233,3 +233,15 @@
 1442.7070 E {"attesa":"app","attiva":false,"chi":"app","con":"profiler","davanti":"Meteo","fermo":200,"frase":"vai al meteo","ok":false,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
 1449.7612 E {"attesa":"app","attiva":false,"chi":"app","con":"profiler","davanti":"Foto","fermo":381,"frase":"apri le foto","ok":false,"prova":"incrocio","resta":"Foto","si":"","stato":""}
 1455.8224 E {"attesa":"cervello","attiva":false,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":88,"frase":"apri la playlist allenamento","ok":false,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1461.8035 E {"attesa":"cervello","attiva":false,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":56,"frase":"guidami passo passo","ok":false,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1465.6590 E {"attesa":"cervello","attiva":false,"chi":"cervello","con":"-","davanti":"-","fermo":127,"frase":"come vado vestito stasera","ok":false,"prova":"incrocio","resta":"-","si":"","stato":""}
+1469.4961 E {"attesa":"app","attiva":false,"chi":"app","con":"-","davanti":"Satellite","fermo":749,"frase":"come arrivo allo studio","ok":false,"prova":"incrocio","resta":"Satellite","si":"","stato":""}
+1476.5972 E {"attesa":"cervello","attiva":false,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":76,"frase":"rispondi alla mail di Marco","ok":false,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1482.9886 E {"attesa":"cervello","attiva":false,"chi":"cervello","con":"meteo","davanti":"Meteo","fermo":68,"frase":"scrivile un messaggio d'auguri","ok":false,"prova":"incrocio","resta":"Meteo","si":"","stato":""}
+1489.9992 E {"attesa":"app","attiva":false,"chi":"app","con":"meteo","davanti":"Studio","fermo":596,"frase":"apri il laboratorio","ok":false,"prova":"incrocio","resta":"Studio","si":"","stato":""}
+1496.3534 E {"attesa":"app","attiva":false,"chi":"app","con":"spesa","davanti":"Ricordi","fermo":394,"frase":"vai in traccia","ok":false,"prova":"incrocio","resta":"Ricordi","si":"","stato":""}
+1502.5092 E {"attesa":"app","attiva":false,"chi":"app","con":"-","davanti":"-","fermo":2651,"frase":"non ora","ok":false,"prova":"incrocio","resta":"-","si":"","stato":""}
+1508.1014 E {"attesa":"app","attiva":false,"chi":"app","con":"meteo","davanti":"-","fermo":83,"frase":"togli tutto","ok":false,"prova":"incrocio","resta":"-","si":"","stato":""}
+1513.7742 E {"attesa":"app","attiva":false,"chi":"app","con":"spesa","davanti":"-","fermo":253,"frase":"togli tutto","ok":false,"prova":"incrocio","resta":"-","si":"","stato":""}
+1514.8252 I finita incroci in 275.0 s, fotogrammi 38643
+1514.8255 I fine

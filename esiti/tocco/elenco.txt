@@ -1,20 +1,30 @@
-total 10232
-drwxr-xr-x  19 runner  wheel      608 Jan  2 13:49 .
-drwxrwxrwt  34 root    wheel     1088 Jan  2 13:46 ..
--rw-r--r--   1 runner  wheel   103251 Jan  2 13:46 controllo-blocchi.txt
+total 14088
+drwxr-xr-x  29 runner  wheel      928 Jan  2 13:50 .
+drwxrwxrwt  36 root    wheel     1152 Jan  2 13:50 ..
+-rw-r--r--   1 runner  wheel   106026 Jan  2 13:50 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel        4 Jan  2 13:50 fine.txt
 -rw-r--r--   1 runner  wheel   203547 Jan  2 13:48 foto-incrocio-aggiungi_il_burro.jpg
+-rw-r--r--   1 runner  wheel   186426 Jan  2 13:50 foto-incrocio-apri_il_laboratorio.jpg
 -rw-r--r--   1 runner  wheel   215529 Jan  2 13:49 foto-incrocio-apri_la_playlist_allenam.jpg
 -rw-r--r--   1 runner  wheel   258557 Jan  2 13:49 foto-incrocio-apri_la_prima.jpg
 -rw-r--r--   1 runner  wheel   182347 Jan  2 13:49 foto-incrocio-apri_le_foto.jpg
 -rw-r--r--   1 runner  wheel   215520 Jan  2 13:48 foto-incrocio-chiudi_la_sentinella.jpg
+-rw-r--r--   1 runner  wheel   184141 Jan  2 13:50 foto-incrocio-come_arrivo_allo_studio.jpg
+-rw-r--r--   1 runner  wheel   249373 Jan  2 13:49 foto-incrocio-come_vado_vestito_staser.jpg
+-rw-r--r--   1 runner  wheel   215536 Jan  2 13:49 foto-incrocio-guidami_passo_passo.jpg
 -rw-r--r--   1 runner  wheel   246729 Jan  2 13:48 foto-incrocio-indietro.jpg
 -rw-r--r--   1 runner  wheel   196097 Jan  2 13:49 foto-incrocio-metti_in_pausa_la_musica.jpg
+-rw-r--r--   1 runner  wheel   251730 Jan  2 13:50 foto-incrocio-non_ora.jpg
+-rw-r--r--   1 runner  wheel   215543 Jan  2 13:50 foto-incrocio-rispondi_alla_mail_di_Ma.jpg
+-rw-r--r--   1 runner  wheel   215521 Jan  2 13:50 foto-incrocio-scrivile_un_messaggio_d'.jpg
 -rw-r--r--   1 runner  wheel   215513 Jan  2 13:48 foto-incrocio-spegni_la_sentinella.jpg
+-rw-r--r--   1 runner  wheel   251896 Jan  2 13:50 foto-incrocio-togli_tutto.jpg
 -rw-r--r--   1 runner  wheel   277921 Jan  2 13:49 foto-incrocio-ultimi_3_giorni.jpg
 -rw-r--r--   1 runner  wheel   265698 Jan  2 13:49 foto-incrocio-ultimi_commit_di_JARVIS.jpg
 -rw-r--r--   1 runner  wheel   278049 Jan  2 13:49 foto-incrocio-ultimi_commit.jpg
 -rw-r--r--   1 runner  wheel   215915 Jan  2 13:49 foto-incrocio-vai_al_meteo.jpg
+-rw-r--r--   1 runner  wheel   187555 Jan  2 13:50 foto-incrocio-vai_in_traccia.jpg
 -rw-r--r--   1 runner  wheel   190535 Jan  2 13:32 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel       27 Jan  2 13:26 prove.txt
--rw-r--r--   1 runner  wheel     1329 Jan  2 13:48 robot.log
--rw-r--r--   1 runner  wheel  1191646 Jan  2 13:49 spia.log
+-rw-r--r--   1 runner  wheel     1382 Jan  2 13:50 robot.log
+-rw-r--r--   1 runner  wheel  1246089 Jan  2 13:50 spia.log
