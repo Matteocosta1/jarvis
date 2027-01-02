@@ -1,0 +1,13 @@
+1079.3282 V voci chieste
+1081.4341 I fluido, lancio 1
+1082.0376 V iOS: le voci sono cambiate
+1082.0482 V voci arrivate in 2720 ms
+1082.1926 V iOS: le voci sono cambiate
+1084.7826 V iOS: le voci sono cambiate
+1113.6733 V voci chieste
+1115.7400 I fluido, lancio 2
+1115.7406 I dalla partenza dell'app: primo fotogramma 4354 ms, qui 4354 ms
+1116.3057 V iOS: le voci sono cambiate
+1116.3087 V voci arrivate in 2635 ms
+1116.4150 V iOS: le voci sono cambiate
+1117.6184 V iOS: le voci sono cambiate
