@@ -1,40 +1,40 @@
-909.1847 G fascia -1 stato 2 t (-51.0, 4.0) v (-64.00012207015243, 3.999938964820103) fatto true
-909.2489 G fascia -1 stato 2 t (-60.0, 4.333343505859375) v (-154.99951171801786, 16.99978637685945) fatto true
-909.2493 F 65
-909.3093 G fascia -1 stato 2 t (-66.0, 5.0) v (-132.0000200000889, 6.6667502690659175) fatto true
-909.3185 G fascia -1 stato 2 t (-66.66667175292969, 5.0) v (-104.00012103501696, 10.666512794999122) fatto true
-909.3186 F 69
-909.3990 G fascia -1 stato 2 t (-78.0, 5.6666717529296875) v (-59.20015193321015, 1.6000122070327047) fatto true
-909.4011 F 82
-909.4009 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
-909.4563 G fascia -1 stato 2 t (-84.0, 6.333343505859375) v (-132.79995117194122, 9.066735839845933) fatto true
-909.4683 G fascia -1 stato 2 t (-84.66667175292969, 6.333343505859375) v (-104.00006103503256, 10.666748046860448) fatto true
-909.4684 F 67
-909.5279 G fascia -1 stato 2 t (-91.0, 6.6666717529296875) v (-57.33355712895839, 1.3333129882824624) fatto true
-909.5349 G fascia -1 stato 2 t (-93.33334350585938, 7.0) v (-129.33337402355514, 9.333190917977237) fatto true
-909.5350 F 67
-909.5911 G fascia -1 stato 2 t (-99.66667175292969, 7.333343505859375) v (-137.75010825045862, 17.355041462819184) fatto true
-909.6022 G fascia -1 stato 2 t (-102.33334350585938, 7.6666717529296875) v (-133.51825549465215, 9.236048877787738) fatto true
-909.6023 F 67
-909.6682 G fascia -1 stato 2 t (-109.0, 8.0) v (-142.0790719553405, 16.25961059748869) fatto true
-909.6683 F 66
-909.6928 T su 280.0 189.7 arrivato 909.7012
-909.7013 M 34
-909.7018 G fascia -1 stato 3 t (-109.0, 8.0) v (-142.0790719553405, 16.25961059748869) fatto true
-909.7027 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
-909.7532 F 51
-909.9505 F 66
-910.7523 E {"aperta":true,"davanti":"-","durata":0.69999999999999996,"dy":10,"prova":"mano-alta-richiamo","vuota":false}
-910.7846 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-910.8618 F 60
-911.2005 F 48
-911.2005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-911.3251 F 74
-911.3840 F 59
-911.5172 F 113
-911.5896 F 72
-911.6184 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
-911.6919 F 73
-911.7890 F 70
-912.2005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-912.2809 F 62
+971.2582 F 99
+971.4107 F 124
+971.4839 F 50
+971.5339 F 50
+971.6769 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (24.0, 459.0) dentro false foglio false stato 0
+971.6772 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (24.0, 459.0) dentro false foglio false stato 0
+971.6636 T giu 24.0 459.0 arrivato 971.6784
+971.7636 T su 24.0 459.0 arrivato 971.7845
+971.7846 M 0
+971.7851 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo1.00 al01 as1.00 sez- n4 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+971.9672 F 49
+972.0552 F 68
+972.7026 E {"davanti":"-","fatto":"grande","prova":"mano-piccola-tocco","x":14,"y":34}
+972.7338 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1010 bo1.00 al01 as1.00 sez- n4 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+972.9766 F 159
+972.9766 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo1.00 al01 as1.00 sez- n4 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+973.2396 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo1.00 al01 as1.00 sez- n4 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+973.4619 F 126
+973.6023 F 140
+973.8074 F 167
+973.9392 F 99
+973.9681 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1100 bo1.00 al01 as1.00 sez- n4 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+974.1339 F 166
+974.3030 F 112
+974.4389 F 99
+974.5395 F 101
+974.5624 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (50.0, 459.0) dentro false foglio false stato 0
+974.5626 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (50.0, 459.0) dentro false foglio false stato 0
+974.5562 T giu 50.0 459.0 arrivato 974.5637
+974.6562 T su 50.0 459.0 arrivato 974.6686
+974.6686 M 0
+974.6723 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo1.00 al01 as1.00 sez- n4 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+974.8461 F 96
+974.9479 F 102
+975.0291 F 81
+975.6729 E {"davanti":"-","fatto":"grande","prova":"mano-piccola-tocco","x":40,"y":34}
+975.7005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1010 bo1.00 al01 as1.00 sez- n4 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+975.8987 F 47
+975.8986 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo1.00 al01 as1.00 sez- n4 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+976.0289 F 130
