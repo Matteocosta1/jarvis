@@ -1,7 +1,8 @@
-total 8200
-drwxr-xr-x  25 runner  wheel     800 Jan  2 14:39 .
+total 8752
+drwxr-xr-x  26 runner  wheel     832 Jan  2 14:41 .
 drwxrwxrwt  25 root    wheel     800 Jan  2 14:35 ..
--rw-r--r--   1 runner  wheel   18527 Jan  2 14:34 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel   28818 Jan  2 14:42 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel  204637 Jan  2 14:41 foto-incrocio-aggiungi_il_burro.jpg
 -rw-r--r--   1 runner  wheel  189697 Jan  2 14:28 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  263646 Jan  2 14:29 foto-sordo-1.jpg
 -rw-r--r--   1 runner  wheel  113187 Jan  2 14:32 foto-tocca-allenatore-2.jpg
@@ -22,5 +23,5 @@ drwxrwxrwt  25 root    wheel     800 Jan  2 14:35 ..
 -rw-r--r--   1 runner  wheel  185214 Jan  2 14:28 foto-tocca-sonno.jpg
 -rw-r--r--   1 runner  wheel  192241 Jan  2 14:31 foto-tocca-wiretap.jpg
 -rw-r--r--   1 runner  wheel      25 Jan  2 14:21 prove.txt
--rw-r--r--   1 runner  wheel    1094 Jan  2 14:40 robot.log
--rw-r--r--   1 runner  wheel  492687 Jan  2 14:40 spia.log
+-rw-r--r--   1 runner  wheel    1190 Jan  2 14:42 robot.log
+-rw-r--r--   1 runner  wheel  561219 Jan  2 14:42 spia.log
