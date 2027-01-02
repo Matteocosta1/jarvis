@@ -1,6 +1,9 @@
 #if os(iOS)
+import Foundation
 import SwiftUI
+import UIKit
 import Combine
+import CoreText
 
 // MARK: - La chat che si carica e si svuota, come le schede
 // All'avvio, se la chat ha già dei messaggi: caricamento HUD (barra a linea unica, percentuale, voci), poi la chat
@@ -26,6 +29,27 @@ final class RegiaChat: ObservableObject {
     var nata: Date? = nil
     /// Si sta stampando: la maschera è quella della riga che scende, niente sfumature.
     var inStampa: Bool { if case .stampa = fase { return true } else { return false } }
+
+    /// 2 gen 2027 (fluidità): all'avvio si vedono solo gli ultimi messaggi. Quelli più su, scorsi via (fino a 52), si disegnano finita la stampa, uno dopo l'altro
+    /// dal più vicino, a schermo fermo: prima si disegnavano tutti nell'istante in cui la chat compariva. Per ognuno, quanto aspetta (secondi).
+    private(set) var piuSu: [UUID: Double] = [:]
+    @Published private(set) var soloUltimi = false
+    static let ultimi = 8
+
+    /// L'avvio comincia: la chat aspetta la fine delle icone. È già scritta, ma non si vede: quando tocca a lei si accende e basta.
+    func aspetta(_ messaggi: [Messaggio]) {
+        piuSu = [:]
+        for (k, m) in messaggi.dropLast(RegiaChat.ultimi).reversed().enumerated() { piuSu[m.id] = 0.012 * Double(k + 1) }
+        soloUltimi = true
+        fase = .nascosta
+    }
+    /// Ci sono tutti.
+    func tutti() { if soloUltimi { soloUltimi = false } }
+}
+
+extension Double {
+    /// Un'opacità che non si vede, ma iOS disegna lo stesso: con lo zero una vista si butta, e riaccenderla vuol dire ridisegnarla in quell'istante.
+    nonisolated static let quasiNiente = 0.0002
 }
 
 /// I numeri dell'avvio, in un posto solo (20 ott: +60%, SINCRO 110 ms, scelti dal signore sul mock).
@@ -82,13 +106,24 @@ enum TempiChat {
 
 /// I caratteri «da computer» che prendono il posto del testo mentre carica o si cancella.
 enum Glifi {
-    static let insieme = Array("ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&*+=<>/\\|▪▫░▒")
+    nonisolated static let insieme = Array("ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&*+=<>/\\|▪▫░▒")
     /// `quanto`: 0 = testo vero, 1 = tutti simboli.
     static func rimescola(_ s: String, _ quanto: Double) -> String {
         guard quanto > 0 else { return s }
         return String(s.map { c in
             (c == " " || c == "\n" || Double.random(in: 0..<1) > quanto) ? c : (insieme.randomElement() ?? c)
         })
+    }
+    /// 2 gen 2027 (fluidità): gli ultimi quattro simboli non stanno nei caratteri della chat, e la prima volta iOS li cerca fra tutti gli altri; le scritte che si
+    /// accendono lettera per lettera (SISTEMI IN LINEA) usano attributi che iOS prepara al primo uso. Erano due fermi a metà dell'avvio: si fa prima, da dietro.
+    nonisolated static func scalda() {
+        Task.detached(priority: .userInitiated) {
+            for f in [UIFont.systemFont(ofSize: 14), UIFont.monospacedSystemFont(ofSize: 9, weight: .medium)] {
+                let riga = CTLineCreateWithAttributedString(NSAttributedString(string: String(insieme), attributes: [.font: f]))
+                _ = CTLineGetBoundsWithOptions(riga, .useGlyphPathBounds)
+            }
+            _ = try? NSAttributedString(AttributedString("J"), including: \.swiftUI)
+        }
     }
 }
 
@@ -104,32 +139,48 @@ private final class CorniceRiga {
 /// passaggio (caricamento, stampa, chat ferma) si buttavano e si rifacevano tutte, fino a 60, e durante la stampa si riscrivevano tutte a ogni fotogramma,
 /// anche quelle scorse via: nel suo video lo schermo si fermava 0,33 secondi. Adesso si muovono solo quelle che si vedono; il disegno è lo stesso.
 struct RigaAnimata<Contenuto: View>: View {
-    @ObservedObject var regia: RegiaChat
-    @State private var cornice = CorniceRiga()
+    /// Non la si osserva: a ogni passaggio si rifarebbero tutte le righe, anche quelle scorse via. Chi si vede se ne accorge da sé (`fase`).
+    let regia: RegiaChat
+    let id: UUID
     let contenuto: (Double) -> Contenuto          // riceve quanto rimescolare il testo (0…1)
+    @State private var cornice = CorniceRiga()
+    /// La stampa o lo svuotamento, se la riga è (o sta per essere) sullo schermo; le altre restano come sono, non le vede nessuno.
+    @State private var fase: FaseChat = .normale
+    /// All'avvio, scorsa via: si disegna dopo la stampa (RegiaChat.piuSu).
+    @State private var spenta = false
 
-    /// La riga è (o sta per essere) sullo schermo: le altre restano come sono, non le vede nessuno.
     private var inVista: Bool { cornice.rett.maxY > -40 && cornice.rett.minY < regia.altezza + 40 }
-    private var viva: Bool {
-        switch regia.fase {
-        case .stampa, .svuota: return inVista
-        case .normale, .nascosta, .carica: return false
-        }
-    }
 
     var body: some View {
-        let viva = viva
+        let viva = fase != .normale
         TimelineView(.animation(minimumInterval: nil, paused: !viva)) { ctx in
             let m = viva ? momento(ctx.date) : (rimescola: 0, ritira: nil)
             contenuto(m.rimescola)
                 .modifier(Ritirata(quanto: m.ritira))
         }
+        .opacity(spenta ? 0 : 1)
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("chat")) } action: { cornice.rett = $0 }
+        .onReceive(regia.$fase) { f in
+            let nuova: FaseChat
+            switch f {
+            case .stampa, .svuota: nuova = inVista ? f : .normale
+            case .normale, .nascosta, .carica: nuova = .normale
+            }
+            if nuova != fase { fase = nuova }
+        }
+        .onReceive(regia.$soloUltimi) { si in
+            guard let attesa = regia.piuSu[id], spenta != si else { return }
+            if si { spenta = true; return }
+            Task { @MainActor in
+                try? await Task.sleep(for: .seconds(attesa))
+                spenta = false
+            }
+        }
     }
 
     /// Quanto è rimescolata e quanto si è ritirata, in quell'istante.
     private func momento(_ ora: Date) -> (rimescola: Double, ritira: Double?) {
-        switch regia.fase {
+        switch fase {
         case .stampa(let t0):
             let t = ora.timeIntervalSince(t0) - TempiChat.passaggioStampa(alto: cornice.rett.minY, altezza: regia.altezza)
             return (rimescola: t < 0 ? 0 : max(0, 1 - t / TempiChat.decodifica), ritira: nil)          // prima che arrivi la riga non si vede: resta ferma
@@ -190,7 +241,7 @@ struct RigaChat: View {
     let jarvis: Jarvis
 
     var body: some View {
-        RigaAnimata(regia: regia) { q in RigaMessaggio(m: m, rimescola: q) }
+        RigaAnimata(regia: regia, id: m.id) { q in RigaMessaggio(m: m, rimescola: q) }
             .modifier(ScivolaVia(attivo: { [regia] in regia.fase == .normale }) {                             // 13.9 (16): via dallo schermo
                 withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.22)) { jarvis.togliDalloSchermo(m.id) }
             })
@@ -224,8 +275,9 @@ struct EffettiChat: ViewModifier {
                     }
                 }
         }
-        .opacity(nascosta ? 0 : 1)
-        .allowsHitTesting(svuota == nil)
+        .opacity(nascosta ? .quasiNiente : 1)                                // già disegnata: quando tocca a lei si accende e basta
+        .allowsHitTesting(svuota == nil && !nascosta)
+        .accessibilityHidden(nascosta)
         .overlay { if regia.fase == .carica { CaricamentoChat().transition(.opacity).allowsHitTesting(false) } }
         .overlay(alignment: .bottom) { if let t0 = svuota { BarraSvuota(inizio: t0) } }
     }
@@ -390,14 +442,18 @@ struct SfondoChatTab: View {
     @ObservedObject private var calore = CaloreVetro.condiviso
     /// MARK XVI: aperta la scheda e fermo il colore, qui non si muove più niente: la tela smette di ridisegnarsi.
     @State private var quieta = false
+    @State private var caldoVisto = false
     private struct Momento: Equatable { let ferma: Bool, nata: Date?, caldo: Bool }
 
     var body: some View {
         vetro
             .compitoPer(Momento(ferma: regia.fase == .nascosta || regia.fase == .carica, nata: regia.nata, caldo: calore.caldo)) {
                 quieta = false
-                try? await Task.sleep(for: .milliseconds(1300))
-                if !Task.isCancelled { quieta = true }
+                let caldo = calore.caldo
+                try? await Task.sleep(for: .milliseconds(caldo == caldoVisto ? 650 : 1300))     // la scheda si apre in mezzo secondo, il colore cambia in nove decimi
+                guard !Task.isCancelled else { return }
+                caldoVisto = caldo
+                quieta = true
             }
     }
 
@@ -408,9 +464,10 @@ struct SfondoChatTab: View {
         case .normale, .stampa, .svuota:
             TimelineView(.animation(minimumInterval: nil, paused: fermo || quieta)) { tl in
                 // nata all'inizio della stampa; senza stampa è già nata (il tempo grande tiene il pulsare continuo)
-                let t = regia.nata.map { tl.date.timeIntervalSince($0) } ?? tl.date.timeIntervalSinceReferenceDate
+                let ora: Date = quieta ? .distantFuture : tl.date                                   // quieta: tutto arrivato
+                let t = regia.nata.map { ora.timeIntervalSince($0) } ?? ora.timeIntervalSinceReferenceDate
                 let u = CorniceChat.apre(t)
-                let k = CaloreVetro.condiviso.valore(tl.date)
+                let k = CaloreVetro.condiviso.valore(ora)
                 ZStack {
                     // il vetro delle tab (lo stesso di FILO e PAGINE, senza sfocatura di Apple); si apre da sinistra
                     ZStack {

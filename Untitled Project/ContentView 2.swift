@@ -158,6 +158,7 @@ struct ContentView: View {
             }
             .task {                                               // il menu SISTEMI si prepara da solo, a avvio finito: all'apertura è già fresco
                 try? await Task.sleep(for: .seconds(8))
+                while jarvis.avvioInCorso, !Task.isCancelled { try? await Task.sleep(for: .seconds(1)) }      // 2 gen 2027: dura diciassette secondi
                 await StatoSistemi.condiviso.carica()
             }
             #if DEBUG
@@ -617,7 +618,7 @@ struct ContentView: View {
         palco.avvioInizia()                                              // MARK XVI: tutto spento, ogni icona aspetta il suo click
         passi.scritta = ScrittaAvvio.avvio                                 // AVVIO, e a ogni click il nome della sua sezione
         let chatDaCaricare = !visibili.isEmpty && !UIAccessibility.isReduceMotionEnabled
-        if chatDaCaricare { regiaChat.fase = .nascosta }      // la chat aspetta la fine delle icone
+        if chatDaCaricare { regiaChat.aspetta(visibili) }      // la chat aspetta la fine delle icone
         Task { @MainActor in
             let v = Avvio.velocita
             try? await Task.sleep(for: .seconds(0.65 / v))
@@ -689,6 +690,7 @@ struct ContentView: View {
             let chatStampa: Task<Void, Never>?
             if chatDaCaricare {
                 chatStampa = Task { @MainActor in
+                    defer { regiaChat.tutti() }
                     let manca = zero + fineMusica - CACurrentMediaTime()
                     if manca > 0 { try? await Task.sleep(for: .seconds(manca)) }
                     guard preparaChat() else { return }
@@ -2792,7 +2794,7 @@ private struct Rimescolato: ViewModifier {
     let testo: String, quanto: Double
     func body(content: Content) -> some View {
         content
-            .opacity(quanto > 0 ? 0 : 1)
+            .opacity(quanto > 0 ? .quasiNiente : 1)
             .overlay(alignment: .topLeading) {
                 if quanto > 0 {
                     GeometryReader { g in
