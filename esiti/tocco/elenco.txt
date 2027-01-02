@@ -1,8 +1,8 @@
-total 13064
-drwxr-xr-x  33 runner  wheel    1056 Jan  2 18:18 .
+total 15856
+drwxr-xr-x  39 runner  wheel    1248 Jan  2 18:20 .
 drwxrwxrwt  18 root    wheel     576 Jan  2 18:12 ..
--rw-r--r--   1 runner  wheel       3 Jan  2 18:17 bloccato.txt
--rw-r--r--   1 runner  wheel   79954 Jan  2 18:18 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel       3 Jan  2 18:19 bloccato.txt
+-rw-r--r--   1 runner  wheel   88546 Jan  2 18:20 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel  189415 Jan  2 18:12 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  189589 Jan  2 18:12 foto-scimmia-1-0.jpg
 -rw-r--r--   1 runner  wheel  205017 Jan  2 18:12 foto-scimmia-1-1.jpg
@@ -29,6 +29,12 @@ drwxrwxrwt  18 root    wheel     576 Jan  2 18:12 ..
 -rw-r--r--   1 runner  wheel  217235 Jan  2 18:13 foto-scimmia-1-9.jpg
 -rw-r--r--   1 runner  wheel  237596 Jan  2 18:13 foto-sordo-1.jpg
 -rw-r--r--   1 runner  wheel  142261 Jan  2 18:17 foto-sordo-2.jpg
+-rw-r--r--   1 runner  wheel  216866 Jan  2 18:18 foto-tocca-telefono-1.jpg
+-rw-r--r--   1 runner  wheel  216119 Jan  2 18:18 foto-tocca-telefono-2.jpg
+-rw-r--r--   1 runner  wheel  239427 Jan  2 18:18 foto-tocca-telefono-3.jpg
+-rw-r--r--   1 runner  wheel  233481 Jan  2 18:20 foto-tocca-telefono-33.jpg
+-rw-r--r--   1 runner  wheel  230505 Jan  2 18:20 foto-tocca-telefono-34.jpg
+-rw-r--r--   1 runner  wheel  216757 Jan  2 18:18 foto-tocca-telefono.jpg
 -rw-r--r--   1 runner  wheel      26 Jan  2 18:11 prove.txt
 -rw-r--r--   1 runner  wheel     602 Jan  2 18:17 robot.log
--rw-r--r--   1 runner  wheel  879418 Jan  2 18:18 spia.log
+-rw-r--r--   1 runner  wheel  980541 Jan  2 18:20 spia.log
