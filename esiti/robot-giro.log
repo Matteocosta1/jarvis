@@ -1,0 +1,59 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination id=A6DBDB62-489E-4EDE-92B8-AEAD6C7C5F14 -derivedDataPath ddRobot
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:A6DBDB62-489E-4EDE-92B8-AEAD6C7C5F14, OS:18.6, name:Tocco }
+{ platform:iOS Simulator, arch:x86_64, id:A6DBDB62-489E-4EDE-92B8-AEAD6C7C5F14, OS:18.6, name:Tocco }
+2027-01-02 09:27:09.856991+0000 Dito-Runner[6966:24692] [Default] Running tests...
+2027-01-02 09:27:09.928391+0000 Dito-Runner[6966:25101] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2027-01-02 09:27:09.971401+0000 Dito-Runner[6966:25097] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2027-01-02 09:27:18.351.
+Test Suite 'Dito.xctest' started at 2027-01-02 09:27:18.356.
+Test Suite 'DitoRobot' started at 2027-01-02 09:27:18.356.
+Test Case '-[DitoRobot testRobot]' started.
+    t =     0.00s Start Test at 2027-01-02 09:27:18.357
+    t =     0.57s Set Up
+    t =     0.93s Open it.discosizer.jarvis
+    t =     0.93s     Launch it.discosizer.jarvis
+    t =     1.85s         Setting up automation session
+    t =    11.56s Waiting 1.5s for Alert (First Match) to exist
+    t =    12.65s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    12.65s         Checking existence of `Alert (First Match)`
+    t =    13.07s     Checking existence of `Alert (First Match)`
+    t =    13.16s Find the Alert (First Match)
+    t =    14.51s Waiting 0.8s for Alert (First Match) to exist
+    t =    15.33s     Checking existence of `Alert (First Match)`
+    t =    15.71s Collecting debug information to assist test failure triage
+    t =    15.71s     Requesting snapshot of accessibility hierarchy for app with pid 2160
+    t =    36.20s Waiting 1.5s for Alert (First Match) to exist
+    t =    37.30s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    37.30s         Checking existence of `Alert (First Match)`
+    t =    37.69s         Capturing element debug description
+    t =    37.72s     Checking existence of `Alert (First Match)`
+    t =    37.89s Collecting debug information to assist test failure triage
+    t =    37.90s     Requesting snapshot of accessibility hierarchy for app with pid 2160
+    t =    38.29s Terminate it.discosizer.jarvis:7232
+    t =    40.84s Open it.discosizer.jarvis
+    t =    40.84s     Launch it.discosizer.jarvis
+    t =    41.16s         Setting up automation session
+/Users/runner/work/jarvis/jarvis/tools/tocco/DitoRobot.m:190: error: -[DitoRobot testRobot] : failed - app caduta
+    t =   103.79s Tear Down
+    t =   103.94s Checking for crash reports corresponding to unexpected termination of it.discosizer.jarvis
+Test Case '-[DitoRobot testRobot]' failed (123.967 seconds).
+Test Suite 'DitoRobot' failed at 2027-01-02 09:29:22.328.
+	 Executed 1 test, with 1 failure (0 unexpected) in 123.967 (123.972) seconds
+Test Suite 'Dito.xctest' failed at 2027-01-02 09:29:22.331.
+	 Executed 1 test, with 1 failure (0 unexpected) in 123.967 (123.975) seconds
+Test Suite 'All tests' failed at 2027-01-02 09:29:22.332.
+	 Executed 1 test, with 1 failure (0 unexpected) in 123.967 (123.981) seconds
+2027-01-02 09:30:03.758 xcodebuild[5603:21233] [MT] IDETestOperationsObserverDebug: 182.501 elapsed -- Testing started completed.
+2027-01-02 09:30:03.759 xcodebuild[5603:21233] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 09:30:03.759 xcodebuild[5603:21233] [MT] IDETestOperationsObserverDebug: 182.501 sec, +182.501 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/jarvis/jarvis/ddRobot/Logs/Test/Test-Dito-2027.01.02_09-26-54-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started
