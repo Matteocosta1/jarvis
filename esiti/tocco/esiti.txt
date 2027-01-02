@@ -179,3 +179,25 @@
 621.8357 E {"aperte":0,"d":12,"prova":"dock-scivolo","su":4}
 622.1493 I finita dock in 113.1 s, fotogrammi 14371
 622.1498 I prova icone
+667.2790 E {"finita":27,"prova":"icone-mappa"}
+668.8499 E {"aperte":4,"d":3,"k":2,"prova":"icone-scivolo","ruota":0,"su":4}
+670.4472 E {"aperte":4,"d":5,"k":2,"prova":"icone-scivolo","ruota":0,"su":4}
+672.0152 E {"aperte":4,"d":6,"k":2,"prova":"icone-scivolo","ruota":0,"su":4}
+673.6636 E {"aperte":4,"d":7,"k":2,"prova":"icone-scivolo","ruota":0,"su":4}
+675.2493 E {"aperte":4,"d":8,"k":2,"prova":"icone-scivolo","ruota":0,"su":4}
+676.8281 E {"aperte":4,"d":9,"k":2,"prova":"icone-scivolo","ruota":0,"su":4}
+678.4230 E {"aperte":4,"d":10,"k":2,"prova":"icone-scivolo","ruota":0,"su":4}
+681.6459 E {"aperte":0,"d":12,"k":2,"prova":"icone-scivolo","ruota":2,"su":4}
+683.2878 E {"aperte":4,"d":3,"k":8,"prova":"icone-scivolo","ruota":0,"su":4}
+684.8589 E {"aperte":4,"d":5,"k":8,"prova":"icone-scivolo","ruota":0,"su":4}
+686.4392 E {"aperte":4,"d":6,"k":8,"prova":"icone-scivolo","ruota":0,"su":4}
+688.0379 E {"aperte":4,"d":7,"k":8,"prova":"icone-scivolo","ruota":0,"su":4}
+689.6452 E {"aperte":4,"d":8,"k":8,"prova":"icone-scivolo","ruota":0,"su":4}
+691.2132 E {"aperte":4,"d":9,"k":8,"prova":"icone-scivolo","ruota":0,"su":4}
+693.2290 E {"aperte":2,"d":10,"k":8,"prova":"icone-scivolo","ruota":2,"su":4}
+695.5626 E {"aperte":0,"d":12,"k":8,"prova":"icone-scivolo","ruota":4,"su":4}
+697.2212 E {"aperte":4,"d":3,"k":13,"prova":"icone-scivolo","ruota":0,"su":4}
+698.8044 E {"aperte":4,"d":5,"k":13,"prova":"icone-scivolo","ruota":0,"su":4}
+700.3899 E {"aperte":4,"d":6,"k":13,"prova":"icone-scivolo","ruota":0,"su":4}
+701.9878 E {"aperte":4,"d":7,"k":13,"prova":"icone-scivolo","ruota":0,"su":4}
+703.5926 E {"aperte":4,"d":8,"k":13,"prova":"icone-scivolo","ruota":0,"su":4}
