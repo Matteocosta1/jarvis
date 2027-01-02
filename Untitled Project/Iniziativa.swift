@@ -118,7 +118,8 @@ final class Iniziativa {
             try? await Task.sleep(for: .seconds(12))                   // prima l'avvio
             while !Task.isCancelled {
                 guard let self else { return }
-                if UIApplication.shared.applicationState == .active {
+                // 2 gen 2027 (fluidità): l'avvio dura diciassette secondi, e a dodici ci sono gli ologrammi: il calendario letto lì li fermava. Il primo giro è il prossimo
+                if UIApplication.shared.applicationState == .active, !Jarvis.unico().avvioInCorso {
                     self.scadenzaReazione()                                       // 14.0 (16): nessuna frase in 60 s
                     if Date().timeIntervalSince(self.ultimoControllo) >= 60 {
                         self.ultimoControllo = Date()

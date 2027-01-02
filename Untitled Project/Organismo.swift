@@ -533,10 +533,26 @@ final class OlogrammaOrganismo: ObservableObject {
 
     // MARK: Etichette (cartellini sempre davanti, che guardano la camera)
 
-    private func etichetta(_ testo: String, _ stile: EtichettaOlo.Stile, _ p: SIMD3<Float>) -> SCNNode? {
+    /// 2 gen 2027 (fluidità): le scritte già disegnate. Aprendo Vitals si ridisegnavano tutte e quattro, e di nuovo a ogni dato che arrivava, anche quelle uguali;
+    /// e lo schermo aspettava ogni volta che la scheda grafica le ridesse a SceneKit. Ora si leggono una volta e restano in memoria.
+    private static var scritte: [String: CGImage] = [:]
+    private static func scritta(_ testo: String, _ stile: EtichettaOlo.Stile) -> CGImage? {
+        let chiave = "\(stile) \(testo)"
+        if let f = scritte[chiave] { return f }
         let r = ImageRenderer(content: EtichettaOlo(testo: testo, stile: stile).padding(8))
         r.scale = 3
-        guard let img = r.cgImage else { return nil }
+        guard let g = r.cgImage else { return nil }
+        let c = CGContext(data: nil, width: g.width, height: g.height, bitsPerComponent: 8, bytesPerRow: 0, space: g.colorSpace ?? CGColorSpaceCreateDeviceRGB(),
+                          bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue)
+        c?.draw(g, in: CGRect(x: 0, y: 0, width: g.width, height: g.height))
+        let f = c?.makeImage() ?? g
+        if scritte.count > 40 { scritte = [:] }
+        scritte[chiave] = f
+        return f
+    }
+
+    private func etichetta(_ testo: String, _ stile: EtichettaOlo.Stile, _ p: SIMD3<Float>) -> SCNNode? {
+        guard let img = Self.scritta(testo, stile) else { return nil }
         let w = CGFloat(img.width) / 3 * Self.metriPerPunto, h = CGFloat(img.height) / 3 * Self.metriPerPunto
         let piano = SCNPlane(width: w, height: h)
         let m = SCNMaterial()

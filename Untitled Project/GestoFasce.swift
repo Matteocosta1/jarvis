@@ -375,6 +375,7 @@ final class GestoFascia: NSObject, UIGestureRecognizerDelegate {
         guard g === dito, accesa, let w = finestra else { return false }
         let p = tocco.location(in: w)
         guard dentro(p), PalcoIcone.attuale?.sulCerchioAperto(p) != true else { return false }   // MARK XVI: BIOMETRICS aperto arriva al bordo: lì il dito gira la sua ruota
+        if ManoRullo.prende(p) { return false }                       // 2 gen 2027: il rullo arriva al bordo destro: il dito lo gira, la 3V non esce
         if g.numberOfTouches == 0 { partenza = p }
         return true
     }
@@ -511,6 +512,22 @@ final class Fotogrammi: NSObject {
     /// Una pagina o una tab già in misura ha la precedenza.
     func palco(_ m: String?) {
         if let n = nome, !n.hasPrefix("palco") { return }
+        movimento(m, sezioni: 0)
+    }
+
+    /// 2 gen 2027: la prima riga e il suo pacco si provano all'accensione, da dietro. Il primo pezzo dell'avvio si chiude mentre la chat si carica: la misura non deve
+    /// fermare quello che misura.
+    nonisolated static func scalda() {
+        Task.detached(priority: .utility) {
+            let prova: [[String: Any]] = [["movimento": "", "durata_ms": 0]]
+            _ = try? JSONSerialization.data(withJSONObject: ["righe": prova])
+        }
+    }
+
+    /// 2 gen 2027 (il signore: «un avvio fluidissimo che non perde frame»): i pezzi dell'avvio («avvio-corona», «avvio-chat», «avvio-ologrammi»); nil: finito. Un
+    /// movimento delle pagine ha la precedenza.
+    func avvio(_ m: String?) {
+        if let n = nome, !n.hasPrefix("avvio"), !n.hasPrefix("palco") { return }
         movimento(m, sezioni: 0)
     }
 

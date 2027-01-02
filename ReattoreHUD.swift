@@ -168,98 +168,19 @@ struct Reattore: View {
 }
 
 /// Lo sfondo di JARVIS: un bagliore che respira lentamente, del colore della fase, e la griglia FINE (MARK XVI, 22 dic 15:26: «il più bello:
-/// un'evoluzione di quello di oggi»): quadri da 38 divisi in quattro, che scendono di 6 punti al secondo.
-/// Più leggero di prima: il bagliore e la griglia sono disegnati una volta e si spostano soltanto (prima tutto lo schermo si ridisegnava
-/// a ogni fotogramma, 120 volte al secondo).
+/// un'evoluzione di quello di oggi»): quadri da 38 divisi in quattro, che scendono quasi impercettibili (2 gen 2027: un quadro in 50 secondi). Lo muove la scheda
+/// grafica (SfondoVivo.swift).
 struct SfondoHUD: View {
     let fase: Fase
     @Environment(\.jarvisCoperto) private var coperto    // 26 ott sera: sotto Studio o Social si ferma
     var body: some View {
-        let caldo = fase == .elaboro || fase == .parlo
         ZStack {
             Color(red: 6 / 255, green: 7 / 255, blue: 11 / 255)
-            ZStack {
-                BaglioreHUD(tinta: Color(red: 4 / 255, green: 21 / 255, blue: 26 / 255)).opacity(caldo ? 0 : 1)
-                BaglioreHUD(tinta: Color(red: 49 / 255, green: 20 / 255, blue: 5 / 255)).opacity(caldo ? 1 : 0)
-            }
-            .modifier(RespiroHUD(fermo: coperto))
-            GrigliaFine(caldo: caldo, ferma: coperto)
+            SfondoVivo(caldo: fase == .elaboro || fase == .parlo, fermo: coperto)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
         }
-        .animation(.easeInOut(duration: 0.9), value: caldo)
         .ignoresSafeArea()
-    }
-}
-
-private struct BaglioreHUD: View {
-    let tinta: Color
-    var body: some View {
-        RadialGradient(colors: [tinta, tinta.opacity(0)], center: UnitPoint(x: 0.5, y: 0.28), startRadius: 0, endRadius: 560)
-    }
-}
-
-/// Il respiro del bagliore: la luce fra l'80 e il 100 % in 9 secondi, e un filo su e giù. Lo muove la scheda grafica.
-private struct RespiroHUD: ViewModifier {
-    let fermo: Bool
-    @State private var su = false
-    func body(content: Content) -> some View {
-        content
-            .opacity(su ? 1 : 0.8)
-            .animation(fermo ? nil : .easeInOut(duration: 4.5).repeatForever(autoreverses: true), value: su)
-            .seCambia(fermo, initial: true) { _, f in su = !f }
-    }
-}
-
-/// La griglia: ogni 38 punti una riga, ogni 9,5 una più sottile; la riga grande passa per il centro del reattore.
-private struct GrigliaFine: View {
-    let caldo: Bool
-    let ferma: Bool
-    @State private var giu = false
-    private static let quadro: CGFloat = 38
-
-    var body: some View {
-        GeometryReader { g in
-            ZStack {
-                TramaFine(colore: Color(red: 72 / 255, green: 226 / 255, blue: 232 / 255), quadro: Self.quadro).opacity(caldo ? 0 : 1)
-                TramaFine(colore: Color(red: 1, green: 159 / 255, blue: 40 / 255), quadro: Self.quadro).opacity(caldo ? 1 : 0)
-            }
-            .frame(width: g.size.width, height: g.size.height + Self.quadro)
-            .offset(y: giu ? 0 : -Self.quadro)
-            .animation(giu ? .linear(duration: Double(Self.quadro) / 6).repeatForever(autoreverses: false) : nil, value: giu)
-        }
-        .clipped()
-        // verso i bordi le righe si perdono: un velo fermo sopra, invece di una maschera da ricalcolare a ogni fotogramma
-        .overlay {
-            RadialGradient(colors: [Color(red: 6 / 255, green: 7 / 255, blue: 11 / 255).opacity(0), Color(red: 6 / 255, green: 7 / 255, blue: 11 / 255).opacity(0.55)],
-                           center: UnitPoint(x: 0.5, y: 0.3), startRadius: 251, endRadius: 597)
-        }
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
-        .seCambia(ferma, initial: true) { _, f in giu = !f }
-    }
-}
-
-private struct TramaFine: View {
-    let colore: Color
-    let quadro: CGFloat
-    var body: some View {
-        Canvas { gc, size in
-            let d = quadro / 4, x0 = (size.width / 2).truncatingRemainder(dividingBy: quadro) - quadro
-            var grandi = Path(), piccole = Path()
-            var i = 0
-            while x0 + CGFloat(i) * d < size.width {
-                let x = x0 + CGFloat(i) * d
-                if i % 4 == 0 { grandi.addRect(CGRect(x: x, y: 0, width: 0.67, height: size.height)) } else { piccole.addRect(CGRect(x: x, y: 0, width: 0.5, height: size.height)) }
-                i += 1
-            }
-            i = 0
-            while CGFloat(i) * d < size.height {
-                let y = CGFloat(i) * d
-                if i % 4 == 0 { grandi.addRect(CGRect(x: 0, y: y, width: size.width, height: 0.67)) } else { piccole.addRect(CGRect(x: 0, y: y, width: size.width, height: 0.5)) }
-                i += 1
-            }
-            gc.fill(piccole, with: .color(colore.opacity(0.032)))
-            gc.fill(grandi, with: .color(colore.opacity(0.085)))
-        }
     }
 }
 #endif

@@ -4,7 +4,7 @@ extension NSCoder {}
 @MainActor open class UIResponder: NSObject { open func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {} }
 @MainActor public class UITouch: NSObject { public func location(in v: UIView?) -> CGPoint { .zero } }
 @MainActor public class UIEvent: NSObject { public var allTouches: Set<UITouch>? { nil } }
-public class UIColor { public static let clear = UIColor() }
+public class UIColor: @unchecked Sendable { public static let clear = UIColor(); public init() {}; public init(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) {}; public var cgColor: CGColor { fatalError() }; public func withAlphaComponent(_ a: CGFloat) -> UIColor { self } }
 public class UIFont { public struct Weight: Sendable { public static let bold = Weight(), semibold = Weight() }; public class func monospacedSystemFont(ofSize: CGFloat, weight: Weight) -> UIFont { UIFont() }; public var capHeight: CGFloat { 0 } }
 @MainActor public class UITraitCollection { public var displayScale: CGFloat { 3 } }
 @MainActor public class UIWindow: UIView {}
@@ -13,7 +13,7 @@ public class UIFont { public struct Weight: Sendable { public static let bold = 
     public required init?(coder: NSCoder) { super.init() }
     open class var layerClass: AnyClass { CALayer.self }
     public var layer: CALayer { CALayer() }
-    public var isOpaque = true, backgroundColor: UIColor?, isMultipleTouchEnabled = false, isAccessibilityElement = false, accessibilityIdentifier: String?, isUserInteractionEnabled = true
+    public var isOpaque = true, backgroundColor: UIColor?, isMultipleTouchEnabled = false, isAccessibilityElement = false, accessibilityIdentifier: String?, isUserInteractionEnabled = true, clipsToBounds = false
     public var bounds = CGRect.zero
     public var window: UIWindow? { nil }
     public var traitCollection: UITraitCollection { UITraitCollection() }

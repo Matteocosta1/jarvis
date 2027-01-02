@@ -103,9 +103,9 @@ nonisolated final class Giri: @unchecked Sendable {
     private var velocita = 0.35
     private var ultimo = Date()
 
-    func avanza(_ obiettivo: Double) -> Double {
+    /// `ora`: l'istante del fotogramma (il reattore sulla scheda grafica sa quando si vedrà), se no adesso.
+    func avanza(_ obiettivo: Double, ora: Date = Date()) -> Double {
         lock.lock(); defer { lock.unlock() }
-        let ora = Date()
         let dt = min(max(ora.timeIntervalSince(ultimo), 0), 0.1)
         ultimo = ora
         velocita += (obiettivo - velocita) * (1 - exp(-dt / 0.6))

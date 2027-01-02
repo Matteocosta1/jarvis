@@ -3608,9 +3608,17 @@ final class Jarvis: NSObject, ObservableObject {
     nonisolated private struct VociLette: @unchecked Sendable { let elenco: [AVSpeechSynthesisVoice] }
     nonisolated private struct VoceLetta: @unchecked Sendable { let chiesta: String; let voce: AVSpeechSynthesisVoice? }
 
+    /// 2 gen 2027 (il robot, iOS 27): iOS 27 tiene fermo il filo che gli chiede le voci finché non gliele dà un lavoro suo, che gira sui pochi fili in comune di
+    /// Swift (un iPhone appena nato ci ha messo anche dodici minuti). Chieste da quei fili, all'avvio e a ogni apertura di Impostazioni, potevano fermarli tutti:
+    /// lo schermo si muoveva, ma JARVIS non ascoltava e non rispondeva più. Ora le voci hanno un filo loro, una domanda per volta, e chi aspetta non ferma nessuno.
+    nonisolated static let filoVoci = DispatchQueue(label: "it.discosizer.jarvis.voci", qos: .userInitiated)
+    nonisolated private static func daiVoci<T: Sendable>(_ domanda: @escaping @Sendable () -> T) async -> T {
+        await withCheckedContinuation { (c: CheckedContinuation<T, Never>) in filoVoci.async { c.resume(returning: domanda()) } }
+    }
+
     /// Le voci italiane, per Impostazioni.
     static func vociPronte() async -> [AVSpeechSynthesisVoice] {
-        await Task.detached(priority: .userInitiated) { VociLette(elenco: Jarvis.vociItaliane()) }.value.elenco
+        await daiVoci { VociLette(elenco: Jarvis.vociItaliane()) }.elenco
     }
 
     /// 1 gen 2027 (il robot, iOS 27): su un iPhone appena nato iOS ci ha messo più di un minuto a dare le voci, e JARVIS le chiedeva sul filo principale a
@@ -3622,9 +3630,9 @@ final class Jarvis: NSObject, ObservableObject {
         guard daCapo || voceInArrivo != chiesta else { return }
         voceInArrivo = chiesta
         Task {
-            let v = await Task.detached(priority: .userInitiated) {
+            let v = await daiVoci {
                 VoceLetta(chiesta: chiesta, voce: AVSpeechSynthesisVoice(identifier: chiesta) ?? Jarvis.vociItaliane().first ?? AVSpeechSynthesisVoice(language: "it-IT"))
-            }.value
+            }
             vocePronta = v
             vociLette = Date()
             if voceInArrivo == chiesta { voceInArrivo = nil }

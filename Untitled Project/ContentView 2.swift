@@ -42,19 +42,11 @@ struct ContentView: View {
     @State private var ascoltaDopoAvvio = false      // l'ascolto all'apertura parte a sequenza finita: col microfono aperto l'iPhone abbassa l'altoparlante (e il Mac registrerebbe la musica)
     @State private var acceso = false            // sequenza di avvio: le icone si accendono una dopo l'altra
     @State private var regiaChat = RegiaChat()     // la chat che si carica all'avvio e si svuota col cestino (ChatAnimata.swift)
-    @State private var sottotitolo = ""                  // AVVIO SISTEMI all'avvio, poi SISTEMI IN LINEA e la MARK (ScrittaAvvio)
-    @State private var testaArrivate = 0         // MARK X: quante icone in alto sono già arrivate (da destra, una alla volta, a tempo con l'avvio)
-    /// 20 nov · avvio SINGOLO: quando è partita la voce d'avvio (lo zero dell'avvio olografico delle icone in alto); nil = scena spenta.
-    @State private var avvioOlo: Date? = nil
-    /// Avvio SINGOLO interrotto (voce sfumata prima della fine): da qui la scena si spegne tremolando invece di sparire di colpo.
-    @State private var oloSpegni: Date? = nil
-    /// Le icone in alto entrano al posto dell'ologramma (di colpo, col lampo), anche quelle che arrivano tutte insieme a voce sfumata.
-    @State private var oloStile = false
-    @State private var bagliore = false          // MARK X: a «SISTEMI IN LINEA» il titolo prende un leggero bagliore bianco, poi resta fermo
+    /// 2 gen 2027: quello che cambia mentre l'avvio si muove (il nome a ogni click, le icone in alto che arrivano, la scritta, il bagliore). Chi lo mostra lo
+    /// guarda da sé: prima stava qui, e a ogni click si rifaceva tutta la schermata proprio mentre le animazioni correvano.
+    @State private var passi = PassiAvvio()
     @State private var iconaAttiva: Int?         // scorciatoia in corso: pulsa finché JARVIS non ha finito
     @State private var scegliLingua = false       // icona Interprete: scelta della lingua
-    @State private var nomeAvvio = ""             // NOMI (27 dic): la sezione che si è accesa con l'ultimo click, scritta accanto ad AVVIO
-    @State private var cuffieInVista = false      // le cuffie accanto alla MARK: quando la MARK è scritta
     @State private var mostraVitals = false
     @State private var mostraConfidente = false
     @State private var mostraRicordi: VistaRicordi.Scheda?
@@ -65,7 +57,6 @@ struct ContentView: View {
     @State private var mostraLidar = false            // STRUMENTI › LiDAR: la scansione della stanza
     @State private var mostraProfiler = false
     @State private var mostraSistemi = false        // il menu SISTEMI in alto: GitHub, Supabase, Archivio
-    @State private var statoSistemi: [String: String] = MemoriaSistemi.leggi()   // la riga di stato sotto ogni voce del menu: le ultime lette, subito
     @State private var scheda: SchedaApp?          // le schede delle icone: Diario, Sonno, Cuore, Meteo, Spesa…
     @State private var aiutoBea: AiutoBea?          // il Tocco d'aiuto di Bea: schermata a tutto schermo
     // build 22: la tendina PROTOCOLLI, giù col dito dalla parte alta di JARVIS (titolo e reattore), su per mandarla via
@@ -167,7 +158,8 @@ struct ContentView: View {
             }
             .task {                                               // il menu SISTEMI si prepara da solo, a avvio finito: all'apertura è già fresco
                 try? await Task.sleep(for: .seconds(8))
-                await caricaStatoSistemi()
+                while jarvis.avvioInCorso, !Task.isCancelled { try? await Task.sleep(for: .seconds(1)) }      // 2 gen 2027: dura diciassette secondi
+                await StatoSistemi.condiviso.carica()
             }
             #if DEBUG
             // 9 nov: solo nella versione di prova (mai su TestFlight, che è Release): il controllo su GitHub apre da solo la sezione
@@ -333,7 +325,13 @@ struct ContentView: View {
             ZStack {
                 SfondoHUD(fase: jarvis.fase)
                     .onChange(of: caldoVetro, initial: true) { _, c in CaloreVetro.condiviso.imposta(c) }   // 13.9 (18): i vetri seguono lo sfondo
-                if mostraSistemi { menuSistemi.zIndex(10) }
+                // SISTEMI: il reparto tecnico, dal tasto in alto, con una riga di stato viva per voce (MenuSistemi.swift)
+                StratoSistemi(aperto: mostraSistemi, scegli: { voce in
+                    sistemi(false)
+                    tastiera = false
+                    scheda = voce
+                }, chiudi: { sistemi(false) })
+                    .zIndex(10)
                 if grande {
                     ZStack(alignment: .bottom) {
                         VStack(spacing: 0) {
@@ -342,10 +340,12 @@ struct ContentView: View {
                                 .highPriorityGesture(gestoTestata)
                                 .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { Filo.condiviso.sottoIcone = $0 }   // 13.0: FILO sotto le icone
                             Spacer(minLength: 0)
-                            corona()
+                            // il tasto della vista sulla riga della fase: qui il reattore cresce con lo schermo e le scritte no
+                            corona(vista: ContentView.rigaVistaGrande(scala: scala, testi: zc))
                                 .frame(width: 430)
                                 .scaleEffect(scala, anchor: .top)                     // il reattore cresce con lo schermo
                                 .frame(width: g.size.width, height: (altezzaCorona + 12) * scala, alignment: .top)
+                                .zIndex(1)                                            // il tasto della vista sta all'altezza delle scritte, sopra di loro: se no il clic era loro
                             testiHUD
                                 .modifier(ScritteSottoCerchi(palco: palco, soloSuggerimento: false))
                                 .frame(maxWidth: max(0, min(640, (g.size.width - 32) / 1.25)))
@@ -439,8 +439,13 @@ struct ContentView: View {
                     // tornato dal layout largo (iPhone girato) a tastiera chiusa: il reattore grande al suo posto
                     .onAppear { if telefono { reattoreGrande = !tastiera } }
                 }
-                // MARK XVI: INTRECCIO, il rullo coi nomi sotto le icone in alto ingrandite (sopra JARVIS, sotto SISTEMI e tendina)
-                RulloNomi(dock: dock)
+                // MARK XVI: INTRECCIO, il rullo coi nomi sotto le icone in alto ingrandite (sopra JARVIS, sotto SISTEMI e tendina). 2 gen 2027: è un menu,
+                // si gira col dito e il tocco su un nome apre la sua sezione, come il tocco sull'icona ingrandita
+                RulloNomi(dock: dock, apri: { k in
+                    guard passi.arrivate >= ContentView.postoTesta.totale else { return }
+                    Suoni.clickDock()
+                    azioneDock(k)
+                })
                     .zIndex(8)
                 // 26 ott notte (il signore): lo swipe giù dal bordo in alto è di iOS (Centro notifiche), senza linguetta; i PROTOCOLLI
                 // scendono con lo swipe giù da metà pagina (titolo, reattore e corona, testi). Tolta la fascia dell'ora che li apriva.
@@ -611,9 +616,9 @@ struct ContentView: View {
         withAnimation(.spring(duration: 0.6 / Avvio.velocita, bounce: 0.35)) { acceso = true }   // il reattore è pieno prima della prima icona
         preparaPalco()
         palco.avvioInizia()                                              // MARK XVI: tutto spento, ogni icona aspetta il suo click
-        sottotitolo = ScrittaAvvio.avvio                                 // AVVIO, e a ogni click il nome della sua sezione
+        passi.scritta = ScrittaAvvio.avvio                                 // AVVIO, e a ogni click il nome della sua sezione
         let chatDaCaricare = !visibili.isEmpty && !UIAccessibility.isReduceMotionEnabled
-        if chatDaCaricare { regiaChat.fase = .nascosta }      // la chat aspetta la fine delle icone
+        if chatDaCaricare { regiaChat.aspetta(visibili) }      // la chat aspetta la fine delle icone
         Task { @MainActor in
             let v = Avvio.velocita
             try? await Task.sleep(for: .seconds(0.65 / v))
@@ -636,17 +641,18 @@ struct ContentView: View {
             let ritardoAudio = AVAudioSession.sharedInstance().outputLatency   // il suono arriva all'altoparlante un attimo dopo
             let zero = CACurrentMediaTime() + ritardoAudio
             Aptica.avvio(tempi: tempiAptica.map { $0 + ritardoAudio })
+            misuraAvvio(zero: zero, corona: fineMusica + 0.2)
             // 20 nov · avvio SINGOLO (scelto dal signore sul mockup): le icone in alto nascono come ologrammi grandi in alto a destra,
             // una alla volta dentro l'anello della percentuale, e sul loro suono si stringono al loro posto (AvvioOlografico.swift).
             // Con «Riduci movimento» resta l'arrivo di prima (solo dissolvenza).
             let olo = !UIAccessibility.isReduceMotionEnabled
-            if olo { oloStile = true; oloSpegni = nil; avvioOlo = Date(timeIntervalSinceNow: zero - CACurrentMediaTime()) }
+            if olo { passi.stile = true; passi.spegne = nil; passi.olo = Date(timeIntervalSinceNow: zero - CACurrentMediaTime()) }
             // 13.7 · la tab PAGINE si forma su «interface» e dentro scorrono come dischi le icone di tutte le sezioni
-            if olo, let inizio = avvioOlo {
+            if olo, let inizio = passi.olo {
                 // 23 nov (il signore: «36»; oggi 38 col Workshop e Obiettivi): le carte dell'avvio, nell'ordine del mockup (`Pagine.carteAvvio`)
                 let icone: [String: String] = Dictionary(tutteLeIcone.map { ($0.nome, $0.icona) }, uniquingKeysWith: { a, _ in a })
                 let carte: [(nome: String, icona: String)] = Pagine.carteAvvio.map { (nome: $0, icona: icone[$0] ?? Pagine.iconeAvvio[$0] ?? "square.grid.2x2") }
-                Pagine.condivisa.avvio(zero: inizio, nomi: carte.map(\.nome), icone: carte.map(\.icona), vivo: { avvioOlo != nil && oloSpegni == nil && pila.davanti == nil && !tastiera })
+                Pagine.condivisa.avvio(zero: inizio, nomi: carte.map(\.nome), icone: carte.map(\.icona), vivo: { passi.olo != nil && passi.spegne == nil && pila.davanti == nil && !tastiera })
             }
             // MARK X: le icone in alto arrivano da destra, rapide (0,2 s), una alla volta; partono 110 ms prima del loro suono.
             // 12.0 (14): non più coi colpi della corona ma coi suoni di caricamento del finale di JARVIS II (`Avvio.testaVoce`),
@@ -659,22 +665,22 @@ struct ContentView: View {
                     // SINGOLO: l'icona vera prende il posto dell'ologramma esattamente sul suo suono (di prima: arrivo da destra in 0,2 s, 110 ms prima)
                     let manca = zero + posa - (olo ? 0 : 0.110) - CACurrentMediaTime()
                     if manca > 0 { try? await Task.sleep(for: .seconds(manca)) }
-                    guard testaArrivate < nTesta else { return }               // sono già arrivate tutte (voce sfumata prima)
+                    guard passi.arrivate < nTesta else { return }               // sono già arrivate tutte (voce sfumata prima)
                     if olo {
                         var senza = Transaction()
                         senza.disablesAnimations = true                        // c'è di colpo, col lampo (ArrivoTesta)
-                        withTransaction(senza) { testaArrivate = max(testaArrivate, j + 1) }
+                        withTransaction(senza) { passi.arrivate = max(passi.arrivate, j + 1) }
                     } else {
-                        withAnimation(.timingCurve(0.2, 0.9, 0.3, 1, duration: 0.2)) { testaArrivate = max(testaArrivate, j + 1) }
+                        withAnimation(.timingCurve(0.2, 0.9, 0.3, 1, duration: 0.2)) { passi.arrivate = max(passi.arrivate, j + 1) }
                     }
                 }
                 if !olo { try? await Task.sleep(for: .milliseconds(110)) }     // l'ultima si posa sul suo bip: lì il bagliore
-                withAnimation(.easeOut(duration: 1.6)) { bagliore = true }
+                withAnimation(.easeOut(duration: 1.6)) { passi.bagliore = true }
                 guard olo else { return }
                 // la scena olografica si spegne da sola (OPERATIVI, poi il tremolio): finita, si toglie
                 let resta = zero + AvvioOlo.fine + 0.05 - CACurrentMediaTime()
                 if resta > 0 { try? await Task.sleep(for: .seconds(resta)) }
-                avvioOlo = nil
+                passi.olo = nil
             }
             // «SISTEMI IN LINEA» sulla chiusura della musica (4,35 s nel tempo di base), mai prima di 120 ms dopo l'ultima icona
             let inLinea = zero + max(Avvio.chiusuraMusica / v, fineMusica + 0.120 / v)
@@ -684,6 +690,7 @@ struct ContentView: View {
             let chatStampa: Task<Void, Never>?
             if chatDaCaricare {
                 chatStampa = Task { @MainActor in
+                    defer { regiaChat.tutti() }
                     let manca = zero + fineMusica - CACurrentMediaTime()
                     if manca > 0 { try? await Task.sleep(for: .seconds(manca)) }
                     guard preparaChat() else { return }
@@ -699,36 +706,41 @@ struct ContentView: View {
                 let manca = zero + colpi[k] - CACurrentMediaTime()
                 if manca > 0 { try? await Task.sleep(for: .seconds(manca)) }
                 palco.avvioAccese(k + 1)
-                nomeAvvio = elenco[k].nome.uppercased()
+                passi.nome = elenco[k].nome.uppercased()
                 if k > 0 { Suoni.plim(k) }
             }
             let resta = inLinea - CACurrentMediaTime()
             if resta > 0 { try? await Task.sleep(for: .seconds(resta)) }
             Suoni.inLinea()
-            sottotitolo = ScrittaAvvio.linea
+            passi.scritta = ScrittaAvvio.linea
             // 13 nov: il nome della versione (MARK X, deciso dal signore il 26 ott) arriva 2,4 s (÷ velocità) dopo «Sistemi in linea»,
             // come nel mockup. Con la voce dell'avvio (16,6 s) aspettava la fine della voce: «Sistemi in linea» restava scritto 15 s
             Task { @MainActor in
                 try? await Task.sleep(for: .seconds(2.4 / Avvio.velocita))
-                guard sottotitolo == ScrittaAvvio.linea else { return }
-                sottotitolo = ContentView.marca
+                guard passi.scritta == ScrittaAvvio.linea else { return }
+                passi.scritta = ContentView.marca
                 try? await Task.sleep(for: .seconds(PassiScritta.cuffie))
-                withAnimation(.easeOut(duration: 0.6)) { cuffieInVista = true }
+                passi.cuffie = true
             }
             if !Suoni.avvioSuona {                                        // senza la voce dell'avvio (file mancante): come prima
-                testaArrivate = ContentView.postoTesta.totale             // per sicurezza: a sistemi in linea ci sono tutte
-                avvioOlo = nil                                            // senza la voce niente scena olografica (a 2,7 s non è ancora comparsa)
-                withAnimation(.easeOut(duration: 1.6)) { bagliore = true }    // MARK X: il bagliore bianco si accende e resta fermo
+                passi.arrivate = ContentView.postoTesta.totale             // per sicurezza: a sistemi in linea ci sono tutte
+                passi.olo = nil                                           // senza la voce niente scena olografica (a 2,7 s non è ancora comparsa)
+                withAnimation(.easeOut(duration: 1.6)) { passi.bagliore = true }    // MARK X: il bagliore bianco si accende e resta fermo
             }
             await chatStampa?.value                                       // v266: la chat è partita sull'ultima icona
+            Task { @MainActor [palco] in                                  // 2 gen 2027: le figure che servono dopo. La MARK è scritta, e fino a «Importing» non si muove niente
+                let manca = zero + 6.5 - CACurrentMediaTime()
+                if manca > 0 { try? await Task.sleep(for: .seconds(manca)) }
+                await palco.disegnaIlResto()
+            }
             // 12.0 (14): la voce di JARVIS II continua dopo icone e chat (fino a 16,6 s). Il microfono aspetta che finisca: aperto
             // prima sentirebbe la voce dell'avvio. Se il signore chiede qualcosa (tasto Azione, reattore, notifica) sfuma in 0,5 s.
             if jarvis.ascoltoDaAvvio { Suoni.sfumaAvvio() }              // 13 nov: il tocco sul reattore durante le icone vale adesso
             await Suoni.attendiFineAvvio()
-            if testaArrivate < ContentView.postoTesta.totale {            // voce sfumata prima dei suoi bip: le icone arrivano adesso
+            if passi.arrivate < ContentView.postoTesta.totale {            // voce sfumata prima dei suoi bip: le icone arrivano adesso
                 spegniOlo()                                               // e la scena olografica si spegne tremolando (0,34 s)
-                withAnimation(.timingCurve(0.2, 0.9, 0.3, 1, duration: 0.2)) { testaArrivate = ContentView.postoTesta.totale }
-                withAnimation(.easeOut(duration: 1.6)) { bagliore = true }
+                withAnimation(.timingCurve(0.2, 0.9, 0.3, 1, duration: 0.2)) { passi.arrivate = ContentView.postoTesta.totale }
+                withAnimation(.easeOut(duration: 1.6)) { passi.bagliore = true }
             }
             if !Impostazioni.richiamo { await Suoni.fineAvvioAudio() }   // col «Jarvis» acceso l'audio lo prende lui, come nella 12
             jarvis.avvioInCorso = false                            // finito: ora il microfono può accendersi
@@ -744,15 +756,30 @@ struct ContentView: View {
         }
     }
 
+    /// 2 gen 2027: l'avvio si misura da solo, pezzo per pezzo (jarvis_fotogrammi): i fotogrammi persi e il fermo più lungo, sul telefono vero.
+    private func misuraAvvio(zero: Double, corona: Double) {
+        let chat: Double = corona + TempiChat.carica + TempiChat.stampa + TempiChat.decodifica
+        let pezzi: [(quando: Double, nome: String?)] = [(quando: 0, nome: "avvio-corona"), (quando: corona, nome: "avvio-chat"), (quando: chat, nome: nil),
+                                                        (quando: AvvioOlo.importing, nome: "avvio-ologrammi"), (quando: AvvioOlo.fine, nome: nil)]
+        Task { @MainActor in
+            for p in pezzi {
+                let manca = zero + p.quando - CACurrentMediaTime()
+                if manca > 0 { try? await Task.sleep(for: .seconds(manca)) }
+                if p.nome == "avvio-ologrammi", passi.olo == nil || passi.spegne != nil { return }      // voce sfumata prima: gli ologrammi non ci sono
+                Fotogrammi.condiviso.avvio(p.nome)
+            }
+        }
+    }
+
     /// Avvio SINGOLO interrotto: la scena olografica si spegne tremolando (come alla fine), poi si toglie.
     private func spegniOlo() {
-        guard avvioOlo != nil, oloSpegni == nil else { return }
-        oloSpegni = Date()
+        guard passi.olo != nil, passi.spegne == nil else { return }
+        passi.spegne = Date()
         Pagine.condivisa.interrompiAvvio()                                 // 13.7: anche la tab PAGINE dell'avvio si richiude
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(AvvioOlo.fine - AvvioOlo.spegni + 0.05))
-            avvioOlo = nil
-            oloSpegni = nil
+            passi.olo = nil
+            passi.spegne = nil
         }
     }
 
@@ -760,15 +787,7 @@ struct ContentView: View {
     /// (che li coprono se si aprono durante l'avvio). Con la tastiera aperta (testata stretta, reattore piccolo) non c'è.
     @ViewBuilder
     private func ologrammiAvvio(_ posti: [Int: Anchor<CGRect>]) -> some View {
-        if let inizio = avvioOlo, !tastiera {
-            GeometryReader { geo in
-                AvvioOlografico(inizio: inizio,
-                                spegniDa: oloSpegni,
-                                testata: posti[AvvioOlografico.testata].map { a in geo[a] },
-                                posti: (0..<ContentView.postoTesta.totale).compactMap { j in posti[j].map { a in geo[a] } },
-                                arrivate: testaArrivate)
-            }
-        }
+        if !tastiera { OlogrammiAvvio(passi: passi, posti: posti) }
     }
 
     /// La chat si carica come una scheda: caricamento HUD (`preparaChat`), poi si stampa dall'alto e i caratteri si decodificano
@@ -1006,16 +1025,15 @@ struct ContentView: View {
                 titoloJarvis(spazio: stretta ? 2 : 5, misura: stretta ? 18 : 20)
                     .foregroundStyle(.white)
                     .shadow(color: .ciano.opacity(0.5), radius: 10)
-                    .shadow(color: .white.opacity(bagliore ? 0.38 : 0), radius: 7)      // MARK X: bagliore bianco, si accende una volta e resta
-                    .shadow(color: .white.opacity(bagliore ? 0.15 : 0), radius: 16)
+                    .modifier(BagliorTitolo(passi: passi))                              // MARK X: bagliore bianco, si accende una volta e resta
                 HStack(alignment: .firstTextBaseline, spacing: 0) {
                     // NOMI (il signore, 27 dic, sul mockup «JARVIS Avvio»): AVVIO fermo e accanto il nome della sezione che si accende
-                    ScrittaAvvio(testo: sottotitolo, nome: nomeAvvio)
+                    ScrittaAvvio(passi: passi)
                         .font(.system(size: 10, weight: .medium, design: .monospaced))
                         .tracking(3)
                     // 8 nov · CUFFIE (il signore: «scritta piccola con logo cuffie, finché sono collegate, non invadente… accanto a
                     // MARK XI»): «· EARPODS» sulla stessa riga, stesso carattere e grigio, come il mockup v285; con la tastiera no
-                    if !mini && cuffieInVista { IndicatoreCuffie() }
+                    CuffieAvvio(passi: passi, mini: mini)
                 }
                 .alignmentGuide(.rigaMark) { d in d[VerticalAlignment.center] }
             }
@@ -1044,7 +1062,7 @@ struct ContentView: View {
             }
             .alignmentGuide(.rigaMark) { d in d[VerticalAlignment.center] }
             .anchorPreference(key: PostiTesta.self, value: .bounds) { [ContentView.postoTesta.app: $0] }
-            .arrivoTesta(ContentView.postoTesta.app, arrivate: testaArrivate, olo: oloStile)
+            .arrivoTesta(ContentView.postoTesta.app, passi: passi)
             .modifier(PostoDock(dock: dock, indice: ContentView.postoTesta.app))
             .accessibilityLabel("Workshop")
             // 15.0 (35): OBIETTIVI, la seconda in alto (il mirino del mockup, stesso tratto delle altre), fra Workshop e Social
@@ -1057,7 +1075,7 @@ struct ContentView: View {
             }
             .alignmentGuide(.rigaMark) { d in d[VerticalAlignment.center] }
             .anchorPreference(key: PostiTesta.self, value: .bounds) { [ContentView.postoTesta.obiettivi: $0] }
-            .arrivoTesta(ContentView.postoTesta.obiettivi, arrivate: testaArrivate, olo: oloStile)
+            .arrivoTesta(ContentView.postoTesta.obiettivi, passi: passi)
             .modifier(PostoDock(dock: dock, indice: ContentView.postoTesta.obiettivi))
             .accessibilityLabel("Obiettivi")
             // MARK X: SOCIAL (Instagram di @kingrusto, il glifo ufficiale in ciano); dalla 15.0 (10) dopo APP
@@ -1069,7 +1087,7 @@ struct ContentView: View {
             }
             .alignmentGuide(.rigaMark) { d in d[VerticalAlignment.center] }
             .anchorPreference(key: PostiTesta.self, value: .bounds) { [ContentView.postoTesta.social: $0] }   // 20 nov: qui si posa l'ologramma (sul tasto, come nella 13.6 (1))
-            .arrivoTesta(ContentView.postoTesta.social, arrivate: testaArrivate, olo: oloStile)
+            .arrivoTesta(ContentView.postoTesta.social, passi: passi)
             .modifier(PostoDock(dock: dock, indice: ContentView.postoTesta.social))
             .accessibilityLabel("Social")
             // build 23: MUSICA, prima di SISTEMI (il vinile olografico del mockup)
@@ -1083,7 +1101,7 @@ struct ContentView: View {
             }
             .alignmentGuide(.rigaMark) { d in d[VerticalAlignment.center] }
             .anchorPreference(key: PostiTesta.self, value: .bounds) { [ContentView.postoTesta.musica: $0] }   // 20 nov: qui si posa l'ologramma (sul tasto, come nella 13.6 (1))
-            .arrivoTesta(ContentView.postoTesta.musica, arrivate: testaArrivate, olo: oloStile)
+            .arrivoTesta(ContentView.postoTesta.musica, passi: passi)
             .modifier(PostoDock(dock: dock, indice: ContentView.postoTesta.musica))
             .accessibilityLabel("Musica")
             // MARK X: STUDIO, subito dopo MUSICA (ordine deciso dal signore: Social, Musica, Studio, Sistemi, Cestino, Impostazioni)
@@ -1099,7 +1117,7 @@ struct ContentView: View {
             }
             .alignmentGuide(.rigaMark) { d in d[VerticalAlignment.center] }
             .anchorPreference(key: PostiTesta.self, value: .bounds) { [ContentView.postoTesta.studio: $0] }   // 20 nov: qui si posa l'ologramma (sul tasto, come nella 13.6 (1))
-            .arrivoTesta(ContentView.postoTesta.studio, arrivate: testaArrivate, olo: oloStile)
+            .arrivoTesta(ContentView.postoTesta.studio, passi: passi)
             .modifier(PostoDock(dock: dock, indice: ContentView.postoTesta.studio))
             .accessibilityLabel("Studio")
             Button { toccaDock(ContentView.postoTesta.sistemi) } label: {
@@ -1111,7 +1129,7 @@ struct ContentView: View {
             }
             .alignmentGuide(.rigaMark) { d in d[VerticalAlignment.center] }
             .anchorPreference(key: PostiTesta.self, value: .bounds) { [ContentView.postoTesta.sistemi: $0] }   // 20 nov: qui si posa l'ologramma (sul tasto, come nella 13.6 (1))
-            .arrivoTesta(ContentView.postoTesta.sistemi, arrivate: testaArrivate, olo: oloStile)
+            .arrivoTesta(ContentView.postoTesta.sistemi, passi: passi)
             .modifier(PostoDock(dock: dock, indice: ContentView.postoTesta.sistemi))
             .accessibilityLabel("Sistemi")
             Button { toccaDock(ContentView.postoTesta.cestino) } label: {
@@ -1124,7 +1142,7 @@ struct ContentView: View {
             }
             .alignmentGuide(.rigaMark) { d in d[VerticalAlignment.center] }
             .anchorPreference(key: PostiTesta.self, value: .bounds) { [ContentView.postoTesta.cestino: $0] }   // 20 nov: qui si posa l'ologramma (sul tasto, come nella 13.6 (1))
-            .arrivoTesta(ContentView.postoTesta.cestino, arrivate: testaArrivate, olo: oloStile)
+            .arrivoTesta(ContentView.postoTesta.cestino, passi: passi)
             .modifier(PostoDock(dock: dock, indice: ContentView.postoTesta.cestino))
             .accessibilityLabel("Pulisci la conversazione")
             .confirmationDialog("Pulire la conversazione?", isPresented: $chiediPulizia, titleVisibility: .visible) {
@@ -1146,17 +1164,18 @@ struct ContentView: View {
             }
             .alignmentGuide(.rigaMark) { d in d[VerticalAlignment.center] }
             .anchorPreference(key: PostiTesta.self, value: .bounds) { [ContentView.postoTesta.impostazioni: $0] }   // 20 nov: qui si posa l'ologramma (sul tasto, come nella 13.6 (1))
-            .arrivoTesta(ContentView.postoTesta.impostazioni, arrivate: testaArrivate, olo: oloStile)
+            .arrivoTesta(ContentView.postoTesta.impostazioni, passi: passi)
             .modifier(PostoDock(dock: dock, indice: ContentView.postoTesta.impostazioni))
             .accessibilityLabel("Impostazioni")
         }
         .buttonStyle(StileStark())
         // MARK XI: sul Mac il puntatore sopra le icone le ingrandisce (senza premere), con il click per icona
         .onContinuousHover(coordinateSpace: .global) { fase in
-            guard ProcessInfo.processInfo.isiOSAppOnMac, testaArrivate >= ContentView.postoTesta.totale else { return }
+            guard ProcessInfo.processInfo.isiOSAppOnMac, passi.arrivate >= ContentView.postoTesta.totale else { return }
             switch fase {
-            case .active(let p): if sulDock(p) { dock.segui(p.x, mac: true) } else if dock.x != nil { dock.lascia() }
-            case .ended: if dock.x != nil { dock.lascia() }
+            // 2 gen 2027: dalle icone il puntatore può passare al rullo, che è un menu: per quell'attimo restano aperti
+            case .active(let p): if sulDock(p) { dock.segui(p.x, mac: true) } else { dock.esce() }
+            case .ended: dock.esce()
             }
         }
         .padding(.horizontal, 16)
@@ -1218,6 +1237,15 @@ struct ContentView: View {
     /// All'avvio ogni icona appare grande e trasparente e in pochi millisecondi si restringe e si accende, una dopo l'altra.
     private static let raggioCorona: CGFloat = 160
     private static let latoCorona: CGFloat = 372
+    /// Dal bordo di `testiHUD` al centro della riga della fase («IN ATTESA»): 8 punti e mezza riga del carattere da 12.
+    private static let mezzaFase: CGFloat = 15.2
+    /// Il tasto della vista, dal centro del reattore: la riga della fase con le icone, e quanto scende coi cerchi.
+    private static let rigaVista: (riga: CGFloat, scende: CGFloat) = (riga: raggioCorona + 40 + mezzaFase, scende: 42)
+    /// Lo stesso sullo schermo grande, nelle misure della corona: lei cresce con lo schermo (`scala`), le scritte di `testi`, 12 punti più giù.
+    private static func rigaVistaGrande(scala: CGFloat, testi: CGFloat) -> (riga: CGFloat, scende: CGFloat) {
+        let k: CGFloat = testi / scala
+        return (riga: raggioCorona + 52 + mezzaFase * k, scende: 42 * k)
+    }
 
     /// Angolo (in radianti) di ogni icona sui tre quarti di cerchio: da sinistra in basso, su per la sinistra,
     /// sopra il reattore e giù per la destra. Il quarto in basso resta libero per la chat.
@@ -1255,6 +1283,7 @@ struct ContentView: View {
         VStack(spacing: 0) {
             corona(reattoreFuori: telefono)
                 .padding(.top, 26)        // il reattore più verso il centro dello schermo
+                .zIndex(telefono ? 0 : 1)  // iPad: il tasto della vista sta all'altezza delle scritte, sopra di loro (sull'iPhone vola col reattore)
             testiHUD
                 .modifier(ScritteSottoCerchi(palco: palco, soloSuggerimento: false))         // MARK XVI: coi cerchi scendono, sotto c'è INTELLIGENCE
                 .contentShape(Rectangle())
@@ -1305,7 +1334,7 @@ struct ContentView: View {
     }
 
     /// `reattoreFuori`: il reattore lo disegna `reattoreVolante` (iPhone), qui resta il suo posto (240 × 240), misurato.
-    private func corona(reattoreFuori: Bool = false) -> some View {
+    private func corona(reattoreFuori: Bool = false, vista: (riga: CGFloat, scende: CGFloat) = ContentView.rigaVista) -> some View {
         let elenco = tutteLeIcone
         let ang = angoli
         let r = ContentView.raggioCorona
@@ -1329,7 +1358,7 @@ struct ContentView: View {
                     .accessibilityLabel("Parla con Jarvis")
                     .modifier(VeloRuota(ruota: ruota))
                 ologramma
-                scenaPalco(piccolo: false)
+                scenaPalco(piccolo: false, tasto: false)
             }
             // MARK XVI: le icone le disegna il palco, tutte insieme (prima 27 tasti ricalcolati a ogni fotogramma). Qui restano per VoiceOver e
             // per le mani di JARVIS: un tasto vero per ogni sezione, al suo posto
@@ -1353,17 +1382,23 @@ struct ContentView: View {
         .contentShape(Rectangle())
         .highPriorityGesture(gestoCorona)                                          // MARK XI: la tendina (le icone, i cerchi e la ruota sono del palco)
         .frame(maxWidth: .infinity).frame(height: altezza, alignment: .top)       // sotto resta lo spazio per la chat
+        // 2 gen 2027: il tasto della vista sta più in basso del quadrato della corona, e fuori da lì il clic non gli arrivava (sul Mac e sull'iPad)
+        .overlay(alignment: .top) {
+            if !reattoreFuori { tastoVista(piccolo: false, vista).frame(height: ContentView.latoCorona) }
+        }
     }
 
     /// MARK XVI: quello che sta attorno al reattore e sopra di lui: le icone di vetro, i cinque cerchi, il tasto VISTA. `piccolo`: si scrive,
     /// le icone volano via col reattore, rimpicciolendo con lui.
-    @ViewBuilder private func scenaPalco(piccolo: Bool) -> some View {
+    @ViewBuilder private func scenaPalco(piccolo: Bool, tasto: Bool = true) -> some View {
         VistaAnello(palco: palco)
             .scaleEffect(piccolo ? ContentView.latoMini / ContentView.latoReattore : 1)
             .opacity(piccolo ? 0 : 1)
         VistaCerchi(palco: palco)
-        TastoVista(palco: palco, nascosto: piccolo || !jarvis.parziale.isEmpty || jarvis.avviso != nil)
-            .offset(x: 160, y: 243)
+        if tasto { tastoVista(piccolo: piccolo, ContentView.rigaVista) }
+    }
+    private func tastoVista(piccolo: Bool, _ posto: (riga: CGFloat, scende: CGFloat)) -> some View {
+        TastoVista(palco: palco, nascosto: piccolo || !jarvis.parziale.isEmpty || jarvis.avviso != nil, riga: posto.riga, scende: posto.scende)
     }
 
     /// Il reattore toccato: parla (o, piccolo, chiude la tastiera e basta). Se il dito era del palco (un cerchio sopra il reattore, un
@@ -1414,8 +1449,7 @@ struct ContentView: View {
         ZStack {
             // MARK XVI (22 dic, 15:26): «quello di oggi, più grande»: 320 punti invece di 290, il cuore in proporzione (308 → 340)
             VetroReattore(caldo: caldoVetro).frame(width: ContentView.latoReattore, height: ContentView.latoReattore)
-            AnelliHUD(fase: jarvis.fase).frame(width: ContentView.latoReattore, height: ContentView.latoReattore)
-            Reattore(fase: jarvis.fase, piccolo: telefono && !reattoreGrande).frame(width: 340, height: 340)        // 7 nov sera (il signore: «140 il cuore»): era 220
+            ReattoreVivo(fase: jarvis.fase, piccolo: telefono && !reattoreGrande)        // 2 gen 2027: la ghiera (320) e il cuore (340), lo stesso disegno, sulla scheda grafica e su un filo suo
             EtichetteGhiera(fase: jarvis.fase, palco: palco).frame(width: ContentView.latoReattore, height: ContentView.latoReattore)   // le coordinate sopra il cuore, niente sopra di loro
         }
         .frame(width: 240, height: 240)
@@ -1537,7 +1571,7 @@ struct ContentView: View {
     /// Sul Mac (il puntatore le ha già ingrandite) apre; sull'iPhone apre solo se le icone sono già ingrandite (dopo il dito che
     /// scorre o un primo tocco): altrimenti le ingrandisce attorno all'icona toccata, e il tocco dopo apre quella giusta.
     private func toccaDock(_ i: Int) {
-        guard testaArrivate >= ContentView.postoTesta.totale else { return }          // durante l'arrivo delle icone non si apre niente
+        guard passi.arrivate >= ContentView.postoTesta.totale else { return }          // durante l'arrivo delle icone non si apre niente
         if ProcessInfo.processInfo.isiOSAppOnMac || dock.trattenuta || UIAccessibility.isVoiceOverRunning {   // VoiceOver: apre subito
             Suoni.clickDock()
             azioneDock(i)
@@ -1579,7 +1613,7 @@ struct ContentView: View {
         case ContentView.postoTesta.studio:
             Suoni.tocco(); if telefono { tastiera = false }; jarvis.interrompi(); alzaPagina(AperturaPagina(sezione: "Studio"))
         case ContentView.postoTesta.sistemi:
-            jarvis.interrompi(); withAnimation(.spring(duration: 0.35, bounce: 0.2)) { mostraSistemi.toggle() }
+            jarvis.interrompi(); sistemi(!mostraSistemi)
         case ContentView.postoTesta.cestino:
             chiediPulizia = true
         case ContentView.postoTesta.impostazioni:
@@ -1612,7 +1646,7 @@ struct ContentView: View {
 
     /// Il punto è sulle icone del Dock (a destra del titolo, all'altezza delle icone), finito il loro arrivo.
     private func sulDock(_ p: CGPoint) -> Bool {
-        guard testaArrivate >= ContentView.postoTesta.totale, !mostraSistemi else { return false }
+        guard passi.arrivate >= ContentView.postoTesta.totale, !mostraSistemi else { return false }
         return dock.vicino(p)
     }
 
@@ -2117,7 +2151,7 @@ struct ContentView: View {
         mostraConfidente = false
         mostraRicordi = nil
         mostraBrowser = false
-        withAnimation(.spring(duration: 0.3)) { mostraSistemi = false }
+        sistemi(false)
         mostraImpostazioni = false
         jarvis.pagina = nil
         sorgenteFoto = nil
@@ -2138,7 +2172,7 @@ struct ContentView: View {
     private func liberaSopra() {
         if tendinaAperta || tendinaTrascina != 0 { chiudiTendina() }
         if telefono { tastiera = false }
-        if mostraSistemi { withAnimation(.spring(duration: 0.3)) { mostraSistemi = false } }
+        sistemi(false)
         jarvis.pagina = nil
         sorgenteFoto = nil
         chiediPulizia = false
@@ -2293,7 +2327,7 @@ struct ContentView: View {
             case .lidar: mostraLidar = true
             case .costi: scheda = .costi
             case .edith: scheda = .edith
-            case .sistemi: withAnimation(.spring(duration: 0.35, bounce: 0.2)) { mostraSistemi = true }
+            case .sistemi: sistemi(true)
             case .impostazioni: mostraImpostazioni = true
             case .pulisci: svuotaChat()
             case .musica: scheda = .musica
@@ -2348,119 +2382,10 @@ struct ContentView: View {
         Task { try? await Task.sleep(for: .milliseconds(450)); jarvis.pagina = PaginaWeb(url: url) }
     }
 
-    /// SISTEMI: il reparto tecnico, dal tasto in alto. Un menu da HUD con GitHub, Supabase e Archivio,
-    /// ognuno con una riga di stato viva (letta dal cervello all'apertura).
-    private var menuSistemi: some View {
-        ZStack(alignment: .topTrailing) {
-            Color.black.opacity(0.001).ignoresSafeArea()
-                .onTapGesture { withAnimation(.spring(duration: 0.3)) { mostraSistemi = false } }
-            VStack(alignment: .leading, spacing: 2) {
-                Text("SISTEMI")
-                    .font(.system(size: 8, weight: .bold, design: .monospaced)).tracking(2)
-                    .foregroundStyle(Color.ciano)
-                    .padding(.horizontal, 12).padding(.top, 8).padding(.bottom, 4)
-                voceSistemi(logo: "github-logo", simbolo: nil, nome: "GitHub", stato: statoSistemi["github"] ?? "…") { scheda = .github }
-                voceSistemi(logo: "supabase-logo", simbolo: nil, nome: "Supabase", stato: statoSistemi["supabase"] ?? "…") { scheda = .supabase }
-                voceSistemi(logo: nil, simbolo: "archivio", nome: "Archivio", stato: statoSistemi["archivio"] ?? "…") { scheda = .archivio }
-                voceSistemi(logo: UIImage(named: "langfuse-logo") != nil ? "langfuse-logo" : nil, simbolo: "costi", nome: "Costi", stato: statoSistemi["costi"] ?? "…") { scheda = .costi }
-                voceSistemi(logo: nil, simbolo: "edith", nome: "EDITH", stato: "porte · fughe · link · domini") { scheda = .edith }
-            }
-            .padding(6)
-            .frame(width: 262)
-            .background(Color.fondo.opacity(0.96))
-            .clipShape(RoundedRectangle(cornerRadius: 16))
-            .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.ciano.opacity(0.35), lineWidth: 1))
-            .shadow(color: .black.opacity(0.6), radius: 20, y: 8)
-            .padding(.trailing, 16)
-            .padding(.top, 56)
-            .transition(.scale(scale: 0.9, anchor: .topTrailing).combined(with: .opacity))
-        }
-        .task { await caricaStatoSistemi() }
-    }
-
-    private func voceSistemi(logo: String?, simbolo: String?, nome: String, stato: String, azione: @escaping () -> Void) -> some View {
-        Button {
-            Suoni.tocco()
-            withAnimation(.spring(duration: 0.3)) { mostraSistemi = false }
-            tastiera = false
-            azione()
-        } label: {
-            HStack(spacing: 12) {
-                Group {
-                    if let logo {
-                        Image(logo).resizable().renderingMode(.template).scaledToFit()
-                    } else if simbolo == "costi" {
-                        Image(systemName: "gauge.with.dots.needle.33percent").resizable().scaledToFit()
-                    } else if simbolo == "edith" {
-                        Image(systemName: "eyeglasses").resizable().scaledToFit()       // gli occhiali di EDITH
-                    } else {
-                        IconaArchivio()
-                    }
-                }
-                .foregroundStyle(Color.ciano)
-                .frame(width: 22, height: 22)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(nome).font(.system(size: 15, weight: .medium)).foregroundStyle(.white)
-                    Text(stato).font(.system(size: 10, design: .monospaced)).foregroundStyle(Color.tenue).lineLimit(1)
-                }
-                Spacer(minLength: 0)
-            }
-            .padding(.horizontal, 12).padding(.vertical, 9)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(StileStark())
-    }
-
-    /// Le righe di stato del menu: chiamate leggere al cervello, tutte insieme.
-    private func caricaStatoSistemi() async {
-        // le quattro voci partono insieme e ognuna si scrive appena arriva (Archivio e Costi non aspettano Supabase).
-        // Solo letture riuscite: se una fallisce resta la riga buona di prima, e riprova una volta.
-        async let a: Void = leggiSistema("archivio")
-        async let s: Void = leggiSistema("supabase")
-        async let g: Void = leggiSistema("github")
-        async let k: Void = leggiSistema("costi")
-        _ = await (a, s, g, k)
-    }
-
-    private func leggiSistema(_ voce: String) async {
-        let corpo: [String: Any]
-        switch voce {
-        case "supabase": corpo = ["supabase": true, "ore": 24]
-        case "costi": corpo = ["consumi": true]
-        default: corpo = [voce: true]
-        }
-        for tentativo in 0..<2 {
-            if tentativo > 0 { try? await Task.sleep(for: .seconds(2)) }
-            if Task.isCancelled { return }                      // menu chiuso: niente da segnare
-            if let r = await VistaVitals.chiama(corpo, attesa: 30), let riga = Self.rigaSistema(voce, r) {
-                statoSistemi[voce] = riga
-                MemoriaSistemi.salva(statoSistemi)              // la prossima volta il menu la mostra subito
-                return
-            }
-        }
-    }
-
-    /// La riga di stato di una voce, solo se la lettura è riuscita (nil = fallita: resta quella di prima).
-    private static func rigaSistema(_ voce: String, _ r: [String: Any]) -> String? {
-        if let e = r["errore"] as? String { return e.contains("manca") ? "non collegato" : nil }
-        switch voce {
-        case "archivio":
-            let file = r["file"] as? [[String: Any]] ?? [], cartelle = r["cartelle"] as? [[String: Any]] ?? []
-            return "\(file.count) file · \(Battute.quanti(cartelle.count, "cartella", "cartelle"))"
-        case "supabase":
-            let log = r["log"] as? [String: Any]
-            let errori = ((log?["richieste"] as? [[String: Any]])?.count ?? 0) + ((log?["console"] as? [[String: Any]])?.count ?? 0)
-            let mb = (r["database_mb"] as? NSNumber)?.doubleValue ?? 0
-            return "\(errori == 0 ? "nessun errore" : Battute.quanti(errori, "errore", "errori")) · \(Int(mb)) MB"
-        case "github":
-            let repo = r["repository"] as? [[String: Any]] ?? []
-            let issue = repo.reduce(0) { $0 + (($1["issue_aperte"] as? NSNumber)?.intValue ?? 0) }
-            return "\(repo.count) repository · \(Battute.quanti(issue, "issue aperta", "issue aperte"))"
-        case "costi":
-            let oggi = (r["dollari_oggi"] as? NSNumber)?.doubleValue ?? 0, mese = (r["dollari_mese"] as? NSNumber)?.doubleValue ?? 0
-            return String(format: "oggi %.2f · mese %.2f $", oggi, mese).replacingOccurrences(of: ".", with: ",")
-        default: return nil
-        }
+    /// Il menu SISTEMI scende e risale coi tempi del mockup (2 gen 2027); con lui si fa da parte la tab alta.
+    private func sistemi(_ su: Bool) {
+        guard mostraSistemi != su else { return }
+        withAnimation(su ? StratoSistemi.apertura : StratoSistemi.chiusura) { mostraSistemi = su }
     }
 
     private var registro: some View {
@@ -2472,7 +2397,7 @@ struct ContentView: View {
                 // I messaggi sono al massimo 60 (`salva`): si disegnano sempre tutti, e il conto non si può più sbagliare.
                 VStack(alignment: .leading, spacing: 14) {
                     ForEach(visibili) { m in
-                        RigaChat(m: m, attivo: regiaChat.fase == .normale, jarvis: jarvis)
+                        RigaChat(m: m, regia: regiaChat, jarvis: jarvis)
                             .id(m.id)
                     }
                 }
@@ -2482,7 +2407,7 @@ struct ContentView: View {
                 .padding(CorniceChat.margine)                                     // 13.9 (15) · chat TAB: dentro la scheda
             }
             .scrollDismissesKeyboard(.interactively)
-            .modifier(SfumaChat(attiva: !inStampa))
+            .modifier(SfumaChat(regia: regiaChat))
             .padding(CorniceChat.scheda)                                          // le scritte scorrono dentro il vetro, lontane dagli angoli
             .onChange(of: jarvis.messaggi.count) {
                 if let ultimo = visibili.last {
@@ -2505,7 +2430,6 @@ struct ContentView: View {
         }
         .coordinateSpace(.named("chat"))
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { regiaChat.altezza = $0 }
-        .environment(\.regiaChat, regiaChat)
         .modifier(EffettiChat(regia: regiaChat))
         .background { SfondoChatTab(regia: regiaChat, fermo: pilaCopre) }        // 13.9 (15) · il vetro e la cornice delle tab
     }
@@ -2517,12 +2441,6 @@ struct ContentView: View {
     /// 13.9 (27): gli ultimi 60, quanti ne restano dopo una riapertura (`salva`): con la pila non più «pigra» una sessione lunghissima
     /// non disegna centinaia di righe.
     private var visibili: [Messaggio] { Array(jarvis.messaggi.filter { $0.tolto != true }.suffix(60)) }
-
-    /// 13.9 (15): la chat si sta stampando (la maschera è quella della riga che scende, niente sfumature).
-    private var inStampa: Bool {
-        if case .stampa = regiaChat.fase { return true }
-        return false
-    }
 
     private var barraTesto: some View {
         VStack(spacing: 6) {
@@ -2883,26 +2801,60 @@ struct VetroBarra: View {
     }
 }
 
+/// 2 gen 2027 (fluidità): mentre la chat si stampa o si svuota il testo vero tiene il suo posto, fermo, e i caratteri che girano gli stanno sopra. Prima a ogni
+/// fotogramma cambiava il testo stesso: a capo diversi, righe che si alzavano e si abbassavano, tutta la chat da rimisurare. Quanto girano lo dice la riga
+/// (`tempoRiga`); si rifanno solo loro.
+private struct Rimescolato: ViewModifier {
+    let testo: String
+    @Environment(\.tempoRiga) private var tempo
+    func body(content: Content) -> some View {
+        TimelineView(.animation(minimumInterval: nil, paused: tempo == nil)) { ctx in
+            let quanto = tempo?.momento(ctx.date).rimescola ?? 0                                    // 0 = testo vero, 1 = caratteri da computer
+            content
+                .opacity(quanto > 0 ? .quasiNiente : 1)
+                .overlay(alignment: .topLeading) {
+                    if quanto > 0 {
+                        GeometryReader { g in
+                            Text(Glifi.rimescola(testo, quanto))
+                                .fixedSize(horizontal: g.size.height < 26, vertical: true)          // una riga sola non va a capo
+                                .frame(width: g.size.width, height: g.size.height, alignment: .topLeading)
+                                .clipShape(FinoInFondo())
+                        }
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                    }
+                }
+        }
+    }
+}
+/// Taglia solo sotto: una riga in più dei caratteri che girano non finisce sul messaggio dopo.
+private struct FinoInFondo: Shape {
+    func path(in r: CGRect) -> Path { Path(CGRect(x: r.minX - 400, y: r.minY - 40, width: r.width + 800, height: r.height + 40)) }
+}
+
 struct RigaMessaggio: View {
     let m: Messaggio
-    var rimescola: Double = 0          // 0 = testo vero, 1 = caratteri da computer (chat che carica o si svuota)
     var body: some View {
         let jarvis = m.ruolo == "assistant"
+        let chi: String = "\(jarvis ? "JARVIS" : "SIGNORE") · \(m.data.formatted(date: .omitted, time: .shortened))"
+        let testo: String = m.testo.isEmpty ? "…" : (m.conFoto ? (m.fotoVideo.map { "📷 \($0) · " } ?? m.video.map { "🎞 \($0) · " } ?? m.nFoto.map { "📷 \($0) foto · " } ?? "📷 ") + m.testo : m.testo)
         HStack(alignment: .top, spacing: 10) {
             Rectangle()
                 .fill(jarvis ? Color.ciano : Color(red: 0.11, green: 0.21, blue: 0.25))
                 .frame(width: 2)
                 .shadow(color: jarvis ? Color.ciano.opacity(0.75) : .clear, radius: jarvis ? 3 : 0)   // 13.9 (15) · chat TAB: la barra di JARVIS si illumina
             VStack(alignment: .leading, spacing: 4) {
-                Text(Glifi.rimescola("\(jarvis ? "JARVIS" : "SIGNORE") · \(m.data.formatted(date: .omitted, time: .shortened))", rimescola))
+                Text(chi)
+                    .modifier(Rimescolato(testo: chi))
                     .font(.system(size: 9, weight: .medium, design: .monospaced))      // MARK XVI (il signore, 22 dic 17:19): le scritte della chat un filo più piccole
                     .tracking(2)
                     .foregroundStyle(jarvis ? Color.ciano : Color.tenue)
-                Text(Glifi.rimescola(m.testo.isEmpty ? "…" : (m.conFoto ? (m.fotoVideo.map { "📷 \($0) · " } ?? m.video.map { "🎞 \($0) · " } ?? m.nFoto.map { "📷 \($0) foto · " } ?? "📷 ") + m.testo : m.testo), rimescola))
+                Text(testo)
+                    .textSelection(.enabled)
+                    .modifier(Rimescolato(testo: testo))
                     .font(.system(size: 14)).lineSpacing(2.3)          // MARK XVI: erano 16
                     .foregroundStyle(Color(red: 0.81, green: 0.91, blue: 0.95))
                     .shadow(color: jarvis ? Color.ciano.opacity(0.2) : .clear, radius: jarvis ? 5 : 0)  // 13.9 (15) · il testo di JARVIS ha la sua luce
-                    .textSelection(.enabled)
                 if let k = m.fotoOcchi, !k.isEmpty { FotoInChat(ids: k) }   // 13.9 (22): la pila delle FOTO di Occhi, un tocco apre FOTO
                 if let k = m.fotoChat, !k.isEmpty { FotoInChat(ids: k) }    // 13.9 (28): le foto mandate dalla libreria, un tocco le rivede
                 if let f = m.allegatoFile { ChipFile(file: f) }              // 6 dic · FILE: la chat, il PDF o il testo mandati
@@ -3244,11 +3196,12 @@ extension VerticalAlignment {
 
 // MARK: - MARK X · arrivo delle icone in alto
 private struct ArrivoTesta: ViewModifier {
-    let posto: Int, arrivate: Int
-    /// 20 nov · avvio SINGOLO: l'icona non arriva da destra, prende il posto del suo ologramma con un lampo (come «icoCarica» del mockup).
-    let olo: Bool
+    let posto: Int
+    @ObservedObject var passi: PassiAvvio
     func body(content: Content) -> some View {
-        let dentro = posto < arrivate
+        let dentro = posto < passi.arrivate
+        // 20 nov · avvio SINGOLO: l'icona non arriva da destra, prende il posto del suo ologramma con un lampo (come «icoCarica» del mockup)
+        let olo = passi.stile
         let attivo = olo, alone = Color.ciano                  // copiati qui: la chiusura del lampo gira fuori dal main actor
         content
             .opacity(dentro ? 1 : 0)
@@ -3265,7 +3218,38 @@ private struct ArrivoTesta: ViewModifier {
             .allowsHitTesting(dentro)
     }
 }
+/// La scena degli ologrammi: c'è solo mentre l'avvio corre.
+private struct OlogrammiAvvio: View {
+    @ObservedObject var passi: PassiAvvio
+    let posti: [Int: Anchor<CGRect>]
+    var body: some View {
+        if let inizio = passi.olo {
+            GeometryReader { geo in
+                AvvioOlografico(inizio: inizio,
+                                spegniDa: passi.spegne,
+                                testata: posti[AvvioOlografico.testata].map { a in geo[a] },
+                                posti: (0..<ContentView.postoTesta.totale).compactMap { j in posti[j].map { a in geo[a] } },
+                                passi: passi)
+            }
+        }
+    }
+}
+/// Il titolo a sistemi in linea: un bagliore bianco, si accende una volta e resta.
+private struct BagliorTitolo: ViewModifier {
+    @ObservedObject var passi: PassiAvvio
+    func body(content: Content) -> some View {
+        content
+            .shadow(color: .white.opacity(passi.bagliore ? 0.38 : 0), radius: 7)
+            .shadow(color: .white.opacity(passi.bagliore ? 0.15 : 0), radius: 16)
+    }
+}
+/// Le cuffie accanto alla MARK: si vedono quando la MARK è scritta, il loro posto c'è da subito; con la tastiera no.
+private struct CuffieAvvio: View {
+    @ObservedObject var passi: PassiAvvio
+    let mini: Bool
+    var body: some View { if !mini { IndicatoreCuffie(attivo: passi.cuffie) } }
+}
 extension View {
     /// L'icona in alto arriva quando tocca a lei (vedi `accendi()`): da destra, o (avvio SINGOLO) al posto del suo ologramma.
-    func arrivoTesta(_ posto: Int, arrivate: Int, olo: Bool = false) -> some View { modifier(ArrivoTesta(posto: posto, arrivate: arrivate, olo: olo)) }
+    func arrivoTesta(_ posto: Int, passi: PassiAvvio) -> some View { modifier(ArrivoTesta(posto: posto, passi: passi)) }
 }

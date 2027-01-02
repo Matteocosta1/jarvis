@@ -2,6 +2,7 @@
 import SwiftUI
 import UIKit
 import Combine
+import CoreGraphics
 import Network
 import CoreTelephony
 import WatchConnectivity
@@ -367,7 +368,8 @@ final class Pagine: ObservableObject {
 
     /// Richiamata dal bordo sinistro (lo swipe verso destra): nasce come FILO, dall'angolo in alto a sinistra, col suono della tab.
     func apri(davanti: Int) {
-        guard !su, avvio == nil else { return }
+        guard !su else { return }
+        if avvio != nil { avvio = nil; liberaMiniAvvio(giroMini) }        // 2 gen 2027: quella dell'avvio era pronta ma non ancora nata: vince lui, come prima
         giro += 1
         piccola = false
         fissa = false
@@ -549,10 +551,20 @@ final class Pagine: ObservableObject {
         let nasce = AvvioOlo.importing, posate = AvvioOlo.posate, operational = AvvioOlo.operational, spegni = AvvioOlo.spegni
         let gm = preparaMiniAvvio(nomi)                       // pronte molto prima di «Importing» (10,02 s)
         Task { @MainActor in
+            // 2 gen 2027 (fluidità): poco prima di «Importing», a schermo fermo, la tab si costruisce e si disegna trasparente, ferma sulla prima carta: in
+            // quell'istante, con gli ologrammi in alto, si deve solo accendere. Prima si faceva tutto lì (cornice, carte, miniature, i programmi della scheda
+            // grafica) e i primi fotogrammi si perdevano. Finché non nasce non c'è: se lui chiama la tab, vince lui (`apri`)
+            try? await Task.sleep(for: .seconds(max(0, zero.timeIntervalSinceNow + nasce - 1.8)))
+            let carte = Avvio(nomi: nomi, icone: icone, da: zero.addingTimeInterval(nasce), durata: max(0.8, posate - nasce - 0.1))
+            if mio == self.giro, vivo(), !self.su { self.avvio = carte }
             try? await Task.sleep(for: .seconds(max(0, zero.timeIntervalSinceNow + nasce)))
-            guard mio == self.giro, vivo(), !self.su else { self.liberaMiniAvvio(gm); return }
+            guard mio == self.giro, vivo(), !self.su else {
+                if !self.su { self.avvio = nil }
+                self.liberaMiniAvvio(gm)
+                return
+            }
             self.avvioSpegne = nil
-            self.avvio = Avvio(nomi: nomi, icone: icone, da: Date(), durata: max(0.8, posate - nasce - 0.1))
+            if self.avvio == nil { self.avvio = carte }
             self.piccola = false
             self.fissa = false
             self.chiusura = nil
@@ -722,7 +734,7 @@ struct StratoPagine: View {
                 let q = p.posto()
                 ZStack(alignment: .topLeading) {
                     Color.clear
-                    if p.su || pronta {
+                    if p.su || pronta || p.avvio != nil {
                         let misura = zoomPossibile ? (viva ?? p.scala) : 1
                         TabPagineVista(p: p, voci: visibili, icone: icone, apri: apri, chiudi: chiudi, nascosta: !p.su)
                             .frame(width: q.width, height: q.height)
@@ -740,7 +752,8 @@ struct StratoPagine: View {
                             )
                             .offset(x: q.minX - o.x, y: q.minY - o.y)
                             .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.25), value: q)
-                            .opacity(p.su ? 1 : 0)                                   // 15.0 (5): pronta e nascosta
+                            // 15.0 (5): pronta e nascosta. 2 gen 2027 (fluidità): prima di nascere all'avvio è già disegnata, invisibile
+                            .opacity(p.su ? 1 : (p.avvio != nil ? .quasiNiente : 0))
                             .allowsHitTesting(p.su)
                             .accessibilityHidden(!p.su)
                             .zIndex(1)
@@ -748,7 +761,7 @@ struct StratoPagine: View {
                     // 15.0 (3) (il signore, 11 dic 02:28: «quando faccio lo swipe da sinistra verso destra mi si apre la tab bassa… si prende
                     // male Bordi», scelta «giro solo tra le sezioni»): con una sezione davanti la fascia è spenta e tutto il bordo sinistro
                     // torna indietro nel giro delle sezioni (dal 10 dic 10:47 lì apriva la tab bassa). Da JARVIS la fascia c'è come sempre
-                    if !p.su && !tendina && p.avvio == nil && !sezioneDavanti {          // 13.9 (19) · issue 24: anche con la tastiera
+                    if !p.su && !tendina && !sezioneDavanti {                            // 13.9 (19) · issue 24: anche con la tastiera
                         let f = p.fascia(p.zona())
                         FasciaPagine(totale: visibili.count, ultima: visibili.firstIndex { $0.id == ultima } ?? max(0, visibili.count - 1), rett: f)
                             .frame(width: f.width, height: f.height)
@@ -928,6 +941,10 @@ private struct TabPagineVista: View {
     private static func luce(_ l: (da: Double, a: Double, t0: Date, dura: Double), _ ora: Date) -> Double {
         l.da + (l.a - l.da) * Olo.liscia(min(1, max(0, ora.timeIntervalSince(l.t0) / l.dura)))
     }
+    /// 2 gen 2027 (fluidità): accesa la cornice non si muove più niente: smette di ridisegnarsi 120 volte al secondo, come quella della tab alta. Si sveglia quando
+    /// nasce e quando cambia la luce della carta in mano.
+    @State private var quieta = false
+    private struct Momento: Equatable { let nata: Date, bersaglio: Int, nascosta: Bool }
 
     var body: some View {
         let piccola = p.piccola
@@ -942,9 +959,11 @@ private struct TabPagineVista: View {
                 .animation(.easeInOut(duration: 0.9), value: calore.caldo)       // 13.9 (18) · issue 22: si scalda con lo sfondo
             LuceOlografica()
                 .padding(EdgeInsets(top: 24, leading: 4, bottom: 3, trailing: 4))
-            TimelineView(.animation(minimumInterval: nil, paused: nascosta)) { tl in   // 15.0 (5): nascosta, ferma
-                let t = tl.date.timeIntervalSince(p.nataDa)
-                let bersaglio = Self.luce(luceBersaglio, tl.date)
+                .modifier(PezzoFermo())
+            TimelineView(.animation(minimumInterval: nil, paused: nascosta || quieta)) { tl in   // 15.0 (5): nascosta, ferma
+                let ora: Date = quieta ? .distantFuture : tl.date                                // quieta: tutto arrivato
+                let t = ora.timeIntervalSince(p.nataDa)
+                let bersaglio = Self.luce(luceBersaglio, ora)
                 // 23 nov: la tela sporge 12 punti per lato (il bagliore del punto di luce non si taglia), come FILO
                 Canvas(rendersAsynchronously: false) { gc, size in
                     gc.translateBy(x: CorniceFilo.sporge, y: CorniceFilo.sporge)
@@ -953,8 +972,10 @@ private struct TabPagineVista: View {
                 .padding(-CorniceFilo.sporge)
             }
             .allowsHitTesting(false)
+            .modifier(PezzoFermo())
             VStack(spacing: 0) {
                 rigaStato
+                    .modifier(PezzoFermo())
                 if !piccola {
                     LibroPagine(p: p, voci: voci, icone: icone, apri: apri, chiudi: chiudi,
                                 trascinaTab: { dx in trascinaDaCarte(dx) }, lasciaTab: { dx, vx in lasciaDaCarte(dx, vx) })
@@ -964,6 +985,7 @@ private struct TabPagineVista: View {
                         .modifier(TremolioLibro(p: tremolio))
                 }
                 piede
+                    .modifier(PezzoFermo())
             }
             .padding(EdgeInsets(top: 24, leading: 10, bottom: 6, trailing: 8))
         }
@@ -993,6 +1015,11 @@ private struct TabPagineVista: View {
             withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.22)) { p.fissaOSgancia() }
         })
         .allowsHitTesting(p.avvio == nil && p.chiusura == nil)
+        .compitoPer(Momento(nata: p.nataDa, bersaglio: p.bersaglio, nascosta: nascosta)) {
+            quieta = false
+            try? await Task.sleep(for: .milliseconds(p.avvio != nil ? 250 : 1100))      // all'avvio la cornice si accende in un decimo e non cambia più
+            if !Task.isCancelled { quieta = true }
+        }
         .seCambia(p.bersaglio, initial: true) { _, n in
             let ora = Date()
             luceBersaglio = n == 3 ? (da: 1.6, a: 0, t0: ora, dura: 0.5)
@@ -1280,7 +1307,15 @@ private struct TremolioAvvio: ViewModifier {
     private func quanto(_ ora: Date) -> Double {
         guard let nata else { return 1 }
         if let spenta { return AvvioOlo.spento(AvvioOlo.spegni + ora.timeIntervalSince(spenta)) }
-        return AvvioOlo.accendi(ora.timeIntervalSince(nata) / AvvioOlo.accensioneAnello).opacita
+        return max(.quasiNiente, AvvioOlo.accendi(ora.timeIntervalSince(nata) / AvvioOlo.accensioneAnello).opacita)     // mai zero: si rifarebbe tutta
+    }
+}
+
+/// 2 gen 2027 (fluidità), solo da iOS 26 in su: all'avvio la tab non prende il dito (`allowsHitTesting(false)`), e lì SwiftUI, a ogni passo delle carte, ridisegnava
+/// anche i pezzi che stanno fermi: l'ora, i tasti, la luce, la cornice, undici a fotogramma. Ognuno in un gruppo suo resta disegnato. Su iOS 18 non succede: niente gruppo.
+private struct PezzoFermo: ViewModifier {
+    @ViewBuilder func body(content: Content) -> some View {
+        if #available(iOS 26.0, *) { content.geometryGroup() } else { content }
     }
 }
 
@@ -1328,6 +1363,14 @@ private struct LibroPagine: View {
         let da = max(0, min(n, Int((off - 3.4).rounded(.up))))
         return da..<max(da, min(n, Int((off + 3.4).rounded(.down)) + 1))
     }
+    /// Una carta che si vede (`i`) e il posto in cui sta. 2 gen 2027 (fluidità): all'avvio scorrono 38 carte in cinque secondi su otto posti fissi, e una carta
+    /// uscita di vista diventa la prossima: prima se ne buttava una e se ne costruiva un'altra ogni 70 millesimi. Con le pagine vere ogni carta resta la sua.
+    private struct InVista: Identifiable { let i: Int, id: Int }
+    private static func inVista(_ off: Double, _ n: Int, avvio: Bool) -> [InVista] {
+        var v: [InVista] = []
+        for i in visibili(off, n) { v.append(InVista(i: i, id: avvio ? i % 8 : i)) }
+        return v
+    }
 
     var body: some View {
         GeometryReader { g in
@@ -1354,29 +1397,8 @@ private struct LibroPagine: View {
                             .foregroundStyle(Olo.ciano.opacity(0.45))
                             .frame(width: W, height: H)
                     }
-                    ForEach(Self.visibili(off, n), id: \.self) { i in
-                        let d = Double(i) - off, ad = abs(d)
-                        // 23 nov: ogni carta ha la miniatura fissa della sua sezione, all'avvio e da aperta (le lontane, invisibili, no)
-                        let foto: UIImage? = {
-                            guard ad <= 3.4 else { return nil }
-                            if let a = avvio {
-                                guard a.nomi.indices.contains(i) else { return nil }
-                                return p.miniAvvio[a.nomi[i]]
-                            }
-                            return voci.indices.contains(i) ? Pagine.miniatura(voci[i]) : nil
-                        }()
-                        let icona: String = avvio.map { $0.icone[i] } ?? (icone[voci[i].nomeVisto] ?? voci[i].sezione.iconaDiRiserva)
-                        let inMano: Bool = avvio == nil && voci.indices.contains(i) && trascina.fantasma == voci[i].id   // 14.0 (29)
-                        CartaPagina(foto: foto, icona: icona, cur: ad < 0.5, lum: 1.15 - 0.45 * min(1, ad))
-                            .frame(width: CW, height: CH)
-                            .opacity(inMano ? 0.16 : 1)                    // 14.0 (29): la carta in mano resta come un'ombra
-                            .modifier(CoverFlow(d: d, cw: CW, ch: CH))
-                            .modifier(Alza(dy: cartaSu == i ? alzata : 0, ch: CH, via: vola == i))
-                            .opacity(ad > 3.2 ? 0 : min(1, 3.6 - ad))
-                            .opacity(avvio?.pronte == true ? 0 : 1)
-                            .brightness(avvio?.pronte == true ? 0.5 : 0)
-                            .offset(x: W / 2 - CW / 2, y: 3)
-                            .zIndex(200 - (ad * 10).rounded())
+                    ForEach(Self.inVista(off, n, avvio: avvio != nil)) { c in
+                        carta(c.i, off: off, avvio: avvio, W: W, CW: CW, CH: CH)
                     }
                 }
                 .frame(width: W, height: H, alignment: .topLeading)
@@ -1398,6 +1420,32 @@ private struct LibroPagine: View {
         }
         .frame(minHeight: 30)
         .mask(Rectangle().padding(.top, -90))                         // in alto la pagina tirata su esce e sfuma; ai lati e sotto resta dentro
+    }
+
+    /// La carta `i`, con la carta `off` al centro.
+    private func carta(_ i: Int, off: Double, avvio: Pagine.Avvio?, W: Double, CW: Double, CH: Double) -> some View {
+        let d = Double(i) - off, ad = abs(d)
+        // 23 nov: ogni carta ha la miniatura fissa della sua sezione, all'avvio e da aperta (le lontane, invisibili, no)
+        let foto: UIImage? = {
+            guard ad <= 3.4 else { return nil }
+            if let a = avvio {
+                guard a.nomi.indices.contains(i) else { return nil }
+                return p.miniAvvio[a.nomi[i]]
+            }
+            return voci.indices.contains(i) ? Pagine.miniatura(voci[i]) : nil
+        }()
+        let icona: String = avvio.map { $0.icone[i] } ?? (icone[voci[i].nomeVisto] ?? voci[i].sezione.iconaDiRiserva)
+        let inMano: Bool = avvio == nil && voci.indices.contains(i) && trascina.fantasma == voci[i].id   // 14.0 (29)
+        return CartaPagina(foto: foto, icona: icona, cur: ad < 0.5, lum: 1.15 - 0.45 * min(1, ad))
+            .frame(width: CW, height: CH)
+            .opacity(inMano ? 0.16 : 1)                    // 14.0 (29): la carta in mano resta come un'ombra
+            .modifier(CoverFlow(d: d, cw: CW, ch: CH))
+            .modifier(Alza(dy: cartaSu == i ? alzata : 0, ch: CH, via: vola == i))
+            .opacity(ad > 3.2 ? 0 : min(1, 3.6 - ad))
+            .opacity(avvio?.pronte == true ? 0 : 1)
+            .brightness(avvio?.pronte == true ? 0.5 : 0)
+            .offset(x: W / 2 - CW / 2, y: 3)
+            .zIndex(200 - (ad * 10).rounded())
     }
 
     /// 14.0 (29): fra 0,45 s (14.0 (30): 0,35), se il dito è ancora fermo sulla carta, la carta si aggancia.
@@ -1637,21 +1685,30 @@ private struct CartaPagina: View {
     }
 }
 
-/// Il velo della miniatura: un riflesso in diagonale (23 nov: senza più le righe di scansione).
+/// Il velo della miniatura: un riflesso in diagonale (23 nov, il signore: «senza righine orizzontali»: niente più righe di scansione, come il mockup).
+/// 2 gen 2027 (fluidità): è sempre lo stesso, quindi si disegna una volta alla misura della carta aperta e si mostra come figura. Da disegno vivo ogni carta che
+/// arrivava chiedeva una superficie nuova alla scheda grafica, e lo schermo si fermava ad aspettarla.
 private struct VeloCarta: View {
     var body: some View {
-        Canvas { gc, size in
-            let W = Double(size.width), H = Double(size.height)
-            let a = 120.0 * .pi / 180, dx = sin(a), dy = -cos(a), l = abs(W * dx) + abs(H * dy)
-            let c = CGPoint(x: W / 2, y: H / 2)
-            gc.fill(Path(CGRect(origin: .zero, size: size)), with: .linearGradient(
-                Gradient(stops: [.init(color: Olo.azzurro.opacity(0.2), location: 0), .init(color: Olo.azzurro.opacity(0), location: 0.38),
-                                 .init(color: Olo.azzurro.opacity(0), location: 0.7), .init(color: Olo.azzurro.opacity(0.12), location: 1)]),
-                startPoint: CGPoint(x: c.x - dx * l / 2, y: c.y - dy * l / 2), endPoint: CGPoint(x: c.x + dx * l / 2, y: c.y + dy * l / 2)))
-            // 23 nov (il signore: «senza righine orizzontali»): niente più righe di scansione sulle carte, come il mockup
-        }
-        .allowsHitTesting(false)
+        if let f = Self.figura { Image(decorative: f, scale: CGFloat(Self.punti)).resizable().allowsHitTesting(false) }
     }
+
+    private static let punti = 3
+    private static let figura: CGImage? = {
+        let w = 65, h = 88                                         // CW × CH della tab aperta: le altre misure hanno le stesse proporzioni
+        let (r, g, b): (CGFloat, CGFloat, CGFloat) = (72 / 255, 226 / 255, 232 / 255)                                     // Olo.azzurro
+        let luce: [CGFloat] = [r, g, b, 0.2, r, g, b, 0, r, g, b, 0, r, g, b, 0.12]
+        guard let spazio = CGColorSpace(name: CGColorSpace.sRGB),
+              let sfuma = CGGradient(colorSpace: spazio, colorComponents: luce, locations: [0, 0.38, 0.7, 1], count: 4),
+              let c = CGContext(data: nil, width: w * punti, height: h * punti, bitsPerComponent: 8, bytesPerRow: 0, space: spazio,
+                                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+        c.translateBy(x: 0, y: CGFloat(h * punti))
+        c.scaleBy(x: CGFloat(punti), y: -CGFloat(punti))                                                                  // dall'alto, come SwiftUI
+        let W = Double(w), H = Double(h), a = 120.0 * .pi / 180, dx = sin(a), dy = -cos(a), l = abs(W * dx) + abs(H * dy)
+        c.drawLinearGradient(sfuma, start: CGPoint(x: W / 2 - dx * l / 2, y: H / 2 - dy * l / 2), end: CGPoint(x: W / 2 + dx * l / 2, y: H / 2 + dy * l / 2),
+                             options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
+        return c.makeImage()
+    }()
 }
 
 /// Il Cover Flow del mockup: la carta `d` posti dal centro si sposta di lato, va indietro e gira di 62° attorno al suo asse, con la

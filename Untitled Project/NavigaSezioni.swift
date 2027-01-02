@@ -2372,7 +2372,7 @@ final class GestoLatiSezioni: NSObject, UIGestureRecognizerDelegate {
     func gestureRecognizer(_ g: UIGestureRecognizer, shouldReceive tocco: UITouch) -> Bool {
         guard g.numberOfTouches == 0, let w = finestra, w.rootViewController?.presentedViewController == nil else { return false }   // un dito solo, il primo
         let p = tocco.location(in: w), destro = p.x >= w.bounds.width - GestoLatiSezioni.largo
-        guard destro || p.x <= GestoLatiSezioni.largo, puo(p, destro ? 1 : -1) else { return false }
+        guard destro || p.x <= GestoLatiSezioni.largo, !ManoRullo.prende(p), puo(p, destro ? 1 : -1) else { return false }   // 2 gen 2027: sul rullo aperto il dito è suo
         lato = destro ? 1 : -1
         partenza = p
         return true

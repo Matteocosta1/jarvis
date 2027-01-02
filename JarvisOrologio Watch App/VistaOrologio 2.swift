@@ -1630,7 +1630,8 @@ private struct DoppioTocco: ViewModifier {
     }
 }
 
-/// La griglia FINE sul polso: scende piano, 3,7 punti al secondo.
+/// La griglia FINE sul polso: scende quasi impercettibile, un quadro in 50 secondi come sull'iPhone (2 gen 2027, il signore: «deve sembrare quasi statico»;
+/// prima 3,7 punti al secondo).
 private struct GrigliaFinePolso: View {
     let caldo: Bool
     @State private var giu = false
@@ -1644,7 +1645,7 @@ private struct GrigliaFinePolso: View {
             }
             .frame(width: g.size.width, height: g.size.height + Self.quadro)
             .offset(y: giu ? 0 : -Self.quadro)
-            .animation(giu ? .linear(duration: Double(Self.quadro) / 3.72).repeatForever(autoreverses: false) : nil, value: giu)
+            .animation(giu ? .linear(duration: 50).repeatForever(autoreverses: false) : nil, value: giu)
         }
         .clipped()
         .allowsHitTesting(false)

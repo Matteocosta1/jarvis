@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""IL GIRO DI DEBUG: diciassette ricerche automatiche dei difetti già capitati almeno una volta in JARVIS, su tutto il codice (iPhone, orologio,
+"""IL GIRO DI DEBUG: diciotto ricerche automatiche dei difetti già capitati almeno una volta in JARVIS, su tutto il codice (iPhone, orologio,
 isola, complicazione, voce, i tre file fuori dalle cartelle, le funzioni di Supabase). Gratis, un paio di secondi.
 Trovano punti DA LEGGERE, non errori certi: ognuno si guarda nel codice prima di dire che è un difetto.
   python3 tools/controlli/giro.py              → solo i punti NUOVI rispetto a visti.txt (com'era la 16.0 (1), commit ecf3c3c)
@@ -272,7 +272,16 @@ def resta():
             if re.search(r"\bself\.D = D\b", r) and "D = nil" not in T: yield b, i, r.strip()[:160]
 
 
-GIRI = [attese, chiavi, cicli, collegamenti, risorse, trappole, azioni, occupato, polso, strumenti, tu, simboli, finestra, dito, pagine, cambi, resta]
+def fili():
+    """Chi tiene fermo il filo su cui gira: le voci chieste a iOS (iOS 27 le dà da un lavoro suo sui fili in comune di Swift) e le attese con un semaforo. Da Task.detached o @concurrent, finiti quei fili, l'app non risponde più (2 gen 2027): vanno su una coda loro (Jarvis.filoVoci)."""
+    for (c, b), L in SWIFT.items():
+        for i, r in enumerate(L, 1):
+            voci = re.search(r"\bAVSpeechSynthesisVoice\((?:identifier|language)|\.speechVoices\(\)", r)
+            if voci and not any(re.search(r"\bfiloVoci\.async|\bdaiVoci \{", x) for x in L[max(0, i - 8):i]): yield b, i, "voci di iOS: " + r.strip()[:140]
+            if re.search(r"\.wait\((?:timeout:|wallTimeout:|\))", r): yield b, i, "attesa col semaforo: " + r.strip()[:140]
+
+
+GIRI = [attese, chiavi, cicli, collegamenti, risorse, trappole, azioni, occupato, polso, strumenti, tu, simboli, finestra, dito, pagine, cambi, resta, fili]
 VISTI = os.path.join(QUI, "visti.txt")
 
 
