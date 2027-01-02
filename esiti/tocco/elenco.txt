@@ -1,32 +1,4 @@
-total 43312
-drwxr-xr-x  31 runner  wheel       992 Jan  2 18:19 .
-drwxrwxrwt  22 root    wheel       704 Jan  2 18:17 ..
--rw-r--r--   1 runner  wheel         6 Jan  2 18:19 bloccato.txt
--rw-r--r--   1 runner  wheel     17277 Jan  2 18:18 controllo-blocchi.txt
--rw-r--r--   1 runner  wheel    329673 Jan  2 18:18 foto-avvio-1.jpg
--rw-r--r--   1 runner  wheel    418475 Jan  2 18:19 foto-avvio-10.jpg
--rw-r--r--   1 runner  wheel    415935 Jan  2 18:19 foto-avvio-10b.jpg
--rw-r--r--   1 runner  wheel    421614 Jan  2 18:19 foto-avvio-11.jpg
--rw-r--r--   1 runner  wheel    423053 Jan  2 18:19 foto-avvio-12.jpg
--rw-r--r--   1 runner  wheel    423309 Jan  2 18:19 foto-avvio-13.jpg
--rw-r--r--   1 runner  wheel    425123 Jan  2 18:19 foto-avvio-14.jpg
--rw-r--r--   1 runner  wheel    425706 Jan  2 18:19 foto-avvio-15.jpg
--rw-r--r--   1 runner  wheel    423583 Jan  2 18:19 foto-avvio-16.jpg
--rw-r--r--   1 runner  wheel    421915 Jan  2 18:19 foto-avvio-16b.jpg
--rw-r--r--   1 runner  wheel    426502 Jan  2 18:19 foto-avvio-18.jpg
--rw-r--r--   1 runner  wheel    383359 Jan  2 18:19 foto-avvio-2.jpg
--rw-r--r--   1 runner  wheel    410700 Jan  2 18:19 foto-avvio-3.jpg
--rw-r--r--   1 runner  wheel    410563 Jan  2 18:19 foto-avvio-3b.jpg
--rw-r--r--   1 runner  wheel    411282 Jan  2 18:19 foto-avvio-3c.jpg
--rw-r--r--   1 runner  wheel    406809 Jan  2 18:19 foto-avvio-4.jpg
--rw-r--r--   1 runner  wheel    408781 Jan  2 18:19 foto-avvio-4b.jpg
--rw-r--r--   1 runner  wheel    400275 Jan  2 18:19 foto-avvio-4c.jpg
--rw-r--r--   1 runner  wheel    410428 Jan  2 18:19 foto-avvio-5.jpg
--rw-r--r--   1 runner  wheel    417978 Jan  2 18:15 foto-fermo-0.jpg
--rw-r--r--   1 runner  wheel    419798 Jan  2 18:15 foto-fermo-1.jpg
--rw-r--r--   1 runner  wheel    420302 Jan  2 18:15 foto-fermo-2.jpg
--rw-r--r--   1 runner  wheel    419705 Jan  2 18:15 foto-fermo-3.jpg
--rw-r--r--   1 runner  wheel         1 Jan  2 18:18 lancio.txt
--rw-r--r--   1 runner  wheel         7 Jan  2 18:12 prove.txt
--rw-r--r--   1 runner  wheel       624 Jan  2 18:18 robot.log
--rw-r--r--   1 runner  wheel  11694604 Jan  2 18:19 spia.log
+total 8
+drwxr-xr-x   3 runner  wheel    96 Jan  2 18:20 .
+drwxrwxrwt  25 root    wheel   800 Jan  2 18:19 ..
+-rw-r--r--   1 runner  wheel  3756 Jan  2 18:20 spia.log
