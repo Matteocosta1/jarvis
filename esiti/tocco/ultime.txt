@@ -1,0 +1,40 @@
+602.0141 G fascia 1 stato 2 t (90.0, 0.0) v (291.20000000020593, 0.0) fatto true
+602.0048 T su 92.0 500.0 arrivato 602.0151
+602.0152 M 10
+602.0156 G fascia 1 stato 3 t (90.0, 0.0) v (291.20000000020593, 0.0) fatto true
+602.0174 F 83
+602.0174 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+602.1172 F 100
+602.2673 F 132
+602.3339 F 67
+602.4178 F 83
+602.5339 F 98
+602.5717 E {"avvio":false,"caso":"swipe","giro":0,"manca":0.40000000000000002,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+602.5841 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1010 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+602.6672 F 83
+602.7350 F 68
+602.8196 F 85
+602.8195 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+602.9007 F 67
+602.9672 F 67
+603.0173 F 50
+603.0839 F 67
+604.2005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0001 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+605.0005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+605.0508 F 50
+605.1173 F 67
+605.1852 F 68
+605.2507 F 66
+605.4506 F 182
+605.5172 F 67
+605.6508 F 116
+605.7672 F 100
+605.8346 F 50
+605.9172 F 66
+606.1354 F 67
+606.4673 E {"avvio":false,"caso":"voce","giro":0,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+606.4683 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1010 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+606.6838 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+606.7341 F 50
+606.8006 F 67
+608.0838 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0001 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
