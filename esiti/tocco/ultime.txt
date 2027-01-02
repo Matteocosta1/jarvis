@@ -1,40 +1,40 @@
-1091.2840 F 45
-1091.6340 F 332
-1091.6509 B 323 libsystem_platform.dylib`_platform_memset < libsystem_malloc.dylib`_xzm_free_tc < Foundation`-[NSConcreteNotification dealloc] < UIKitCore`-[UITextEffectsWindow updateForOrientation:forceResetTransform:] < UIKitCore`+[UITextEffectsWindow _sharedTextEffectsWindowforWindowScene:allowHosted:forViewService:matchesStatusBarOrientationOnAccess:shouldCreateIfNecessary:] < UIKitCore`+[UITextEffectsWindow activeTextEffectsWindowForWindowScene:forViewService:] < AccessibilityUIUtilities`AXUIAllKeyboardWindows < UIAccessibility`-[UIView(UIAccessibilityElementTraversal) _accessibilitySubviewsForGettingElementsWithOptions:] < UIAccessibility`-[NSObject(UIAccessibilityElementTraversal) _addAccessibilityElementsAndOrderedContainersWithOptions:toCollection:] < UIAccessibility`-[NSObject(UIAccessibilityElementTraversal) _addAccessibilityElementsAndOrderedContainersWithOptions:toCollection:] < UIAccessibility`-[NSObject(UIAccessibilityElementTraversal) _addAccessibilityElementsAndOrderedContainersWithOptions:toCollection:] < UIAccessibility`-[NSObject(UIAccessibilityElementTraversal) _addAccessibilityElementsAndOrderedContainersWithOptions:toCollection:] < UIAccessibility`-[NSObject(UIAccessibilityElementTraversal) _addAccessibilityElementsAndOrderedContainersWithOptions:toCollection:] < UIAccessibility`-[NSObject(UIAccessibilityElementTraversal) _addAccessibilityElementsAndOrderedContainersWithOptions:toCollection:] < UIAccessibility`-[NSObject(UIAccessibilityElementTraversal) _addAccessibilityElementsAndOrderedContainersWithOptions:toCollection:] < UIAccessibility`-[NSObject(UIAccessibilityElementTraversal) _addAccessibilityElementsAndOrderedContainersWithOptions:toCollection:] < UIAccessibility`-[NSObject(UIAccessibilityElementTraversal) _addAccessibilityElementsAndOrderedContainersWithOptions:toCollection:] < UIAccessibility`-[NSObject(UIAccessibilityElementTraversal) _addAccessibilityElementsAndOrderedContainersWithOptions:toCollection:] < UIAccessibility`-[NSObject(UIAccessibilityElementTraversal) _addAccessibilityElementsAndOrderedContainersWithOptions:toCollection:] < UIAccessibility`-[NSObject(UIAccessibilityElementTraversal) _addAccessibilityElementsAndOrderedContainersWithOptions:toCollection:] < UIAccessibility`-[NSObject(UIAccessibilityElementTraversal) _addAccessibilityElementsAndOrderedContainersWithOptions:toCollection:] < UIAccessibility`-[NSObject(UIAccessibilityElementTraversal) _addAccessibilityElementsAndOrderedContainersWithOptions:toCollection:] < UIAccessibility`-[NSObject(UIAccessibilityElementTraversal) _addAccessibilityElementsAndOrderedContainersWithOptions:toCollection:] < UIAccessibility`-[NSObject(UIAccessibilityElementTraversal) _addAccessibilityElementsAndOrderedContainersWithOptions:toCollection:] < UIAccessibility`-[NSObject(UIAccessibilityElementTraversal) _addAccessibilityElementsAndOrderedContainersWithOptions:toCollection:] < UIAccessibility`-[NSObject(UIAccessibilityElementTraversal) _addAccessibilityElementsAndOrderedContainersWithOptions:toCollection:] < UIAccessibility`+[UIView(UIAccessibilityElementTraversal) _accessibilityElementsAndContainersDescendingFromViews:options:sorted:] < UIAccessibility`-[UIApplication(UIAccessibilityElementTraversal) _accessibilityViewChildrenWithOptions:referenceWindow:] < UIKit`-[UIApplicationAccessibility _accessibilityResponderElement:] < UIKit`-[UIApplicationAccessibility _accessibilityResponderElement] < UIKit`__48-[UIAlertControllerAccessibility viewDidAppear:]_block_invoke < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_continuation_pop < libdispatch.dylib`_dispatch_source_invoke < libdispatch.dylib`_dispatch_main_queue_drain < libdispatch.dylib`_dispatch_main_queue_callback_4CF < CoreFoundation`__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < dyld`dyld-internal < 0x1049e5e80
-1091.9340 F 195
-1092.0173 F 48
-1092.2842 F 65
-1092.3676 F 49
-1092.6343 F 49
-1093.5172 F 49
-1093.6324 E {"arrivato":true,"chieste":0,"davanti":"Telefono","detti":0,"dove":"159,655 74×74","fermo":1933,"foglio":"PlatformAlertController","fuori":false,"nuove":18,"ok":false,"prova":"tocca","rumori":0,"sez":"telefono","tasto":"Chiama","tipo":9,"tolte":168}
-1093.6511 F 49
-1093.8843 F 200
-1093.9414 F 57
-1094.3506 F 49
-1094.4841 F 65
-1095.0341 F 66
-1095.1339 F 45
-1095.3006 F 113
-1095.8339 F 515
-1095.8339 B 306 AttributeGraph`_ZN2AG5Graph18value_set_internalENS_4data3ptrINS_4NodeEEERS3_PKvPK15AGSwiftMetadata < AttributeGraph`_ZN2AG5Graph18value_set_internalENS_4data3ptrINS_4NodeEEERS3_PKvPK15AGSwiftMetadata < AttributeGraph`_ZN2AG5Graph9value_setENS_4data3ptrINS_4NodeEEEPK15AGSwiftMetadataPKv < SwiftUICore`$s7SwiftUI9GraphHostC22startTransactionUpdate2idys6UInt32VSg_tF < SwiftUICore`$s7SwiftUI9GraphHostC17flushTransactionsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14_renderForTest8intervalySd_tFyAA9GraphHostCXEfU_ < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlFqd__AA0cD0CXEfU_TA < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE07_updatecD04bodyqd__Sgqd__AA0cD0CXE_tlF < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlF < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_ < UIKitCore`__swift_closure_destructor.95 < UIKitCore`__swift_closure_destructor.5 < UIKitCore`__swift_closure_destructor < SwiftUICore`$s7SwiftUI11UpdateGroupC19dispatchImmediately6reason_xAA16CustomEventTraceV06ActionI4TypeO6ReasonOSg_xyXEtlF < SwiftUICore`$s7SwiftUI19ViewGraphHostUpdateV19dispatchImmediatelyyxxyXElFZ < UIKitCore`__swift_closure_destructor < UIKitCore`__swift_closure_destructor.182 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < dyld`dyld-internal < 0x1049e5e80
-1095.8339 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1095.8860 F 52
-1096.0506 F 113
-1096.1361 F 86
-1096.1361 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 accTelefono navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1096.3219 F 186
-1096.3218 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTelefono n1 accTelefono navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1096.3673 F 45
-1096.4343 F 67
-1096.5441 F 87
-1096.6006 F 56
-1096.6005 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezTelefono n1 accTelefono navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1096.6840 F 62
-1096.8506 F 133
-1096.8992 F 49
-1097.0173 F 118
-1097.1006 F 83
-1097.3339 F 50
-1097.3842 F 50
-1097.5839 F 49
+1159.6506 F 100
+1159.8872 F 203
+1159.8872 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezDiario n1 accDiario navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1160.0101 F 123
+1160.0719 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezDiario n1 accDiario navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1160.2021 F 84
+1160.5005 F 244
+1160.6053 F 105
+1160.7006 F 95
+1160.8507 F 99
+1161.0285 F 78
+1161.3505 F 217
+1161.4507 F 83
+1161.5177 F 49
+1161.5840 F 46
+1161.8339 F 100
+1161.9507 F 67
+1162.3510 F 200
+1162.4490 F 82
+1162.5529 F 68
+1162.7006 F 115
+1162.8339 F 82
+1162.9011 F 67
+1163.0506 F 132
+1163.2173 F 167
+1163.3333 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (93.0, 763.6666666666666) dentro false foglio false stato 0
+1163.3338 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (93.0, 763.6666666666666) dentro false foglio false stato 0
+1163.3093 T giu 93.0 763.7 arrivato 1163.3372
+1163.3756 T su 93.0 763.7 arrivato 1163.3849
+1163.3850 M 0
+1163.6672 F 280
+1163.8529 F 183
+1164.0173 F 133
+1164.1174 F 100
+1164.5339 F 417
+1164.6672 F 133
+1164.6672 B 400 RenderBox`_ZNK2RB4Path7Storage15apply_elements_EPvPFbS2_13RBPathElementPKdPKvE < RenderBox`_ZNK2RB4Path7Storage15apply_elements_EPvPFbS2_13RBPathElementPKdPKvE < SwiftUICore`$s7SwiftUI4PathV0C3BoxCAAE15bufferCallbacks33_3591905F51357E95FA93E39751507471LLSPySo06RBPathF0VGvpZfiAJyXEfU_SbSV_SvSbSv_So0K7ElementVSPy12CoreGraphics7CGFloatVGSVSgtXCtcfU1_To < RenderBox`_Z9RBPathMap6RBPathRN2RB4Path8ConsumerEPKNS0_15AffineTransformE < RenderBox`_ZNK2RB8Coverage14StrokeablePath6boundsERKNS0_6StrokeIS1_EE < RenderBox`_ZNK2RB11DisplayList11ItemFactoryclINS_8Coverage6StrokeINS3_14StrokeablePathEEEEEvRKT_ < RenderBox`RBDrawingStateDrawShape < SwiftUICore`$s7SwiftUI15GraphicsContextV6stroke_4with5styleyAA4PathV_AC7ShadingVAA11StrokeStyleVtF < Untitled Project`$s16Untitled_Project8FasciOloV5linee_6colore8spessore5aloney7SwiftUI15GraphicsContextVz_AH5ColorVSiXESdSiXEALSgSicSgtF < Untitled Project`$s16Untitled_Project11ProveDiarioC6orbita33_14C6D22ABD40CD8D0F4C74CC8A74D580LLyy7SwiftUI15GraphicsContextVz_S3dAA7ManoOloCAA0dU0VSbtFTf4nnnnnnnd_n < Untitled Project`$s16Untitled_Project20OlogrammaDiarioProveV4bodyQrvgySi_7SwiftUI15GraphicsContextVzS3dAA7ManoOloCtcfU1_TATm < Untitled Project`$s16Untitled_Project13ProveOloVistaV4tela031_F9B1A8B3905FF2EE6DFFE8ED982DB3G0LLQrvg7SwiftUI6CanvasVyxGAF12TimelineViewV7ContextVyAF011EveryMinuteS8ScheduleVs5NeverO_GcfU_yAF08GraphicsU0Vz_So6CGSizeVtcfU_yATz_S2dtXEfU_TA < Untitled Project`$s16Untitled_Project9MotoreOloO10fotogramma____5aiuto7disegnay7SwiftUI15GraphicsContextVz_So6CGSizeVSdAA04ManoD0CSSSgyAIz_S2dtXEtFZTf4nnnnnnd_n < Untitled Project`$s16Untitled_Project13ProveOloVistaV4tela031_F9B1A8B3905FF2EE6DFFE8ED982DB3G0LLQrvg7SwiftUI6CanvasVyxGAF12TimelineViewV7ContextVyAF011EveryMinuteS8ScheduleVs5NeverO_GcfU_yAF08GraphicsU0Vz_So6CGSizeVtcfU_TA < SwiftUICore`$s7SwiftUI17CanvasDisplayList027_F41195D4CD7D6A29110580DFD3G4F891LLV11updateValueyyFyyXEfU0_yAA0C0VyxGXEfU_TA < SwiftUICore`$s14AttributeGraph0A0V7SwiftUIE20syncMainIfReferences2doqd__qd__xXE_tlFqd__yXEfU_TA < SwiftUICore`$sSo11AGAttributea7SwiftUIE20syncMainIfReferences5flags19disqualifyAttribute2doxSo19AGChangedValueFlagsV_SbxyXEtlFZyyXEfU_ < SwiftUICore`$sSo11AGAttributea7SwiftUIE20syncMainIfReferences5flags19disqualifyAttribute2doxSo19AGChangedValueFlagsV_SbxyXEtlFZ < SwiftUICore`$s14AttributeGraph0A0V7SwiftUIE20syncMainIfReferences2doqd__qd__xXE_tlF < SwiftUICore`$s7SwiftUI17CanvasDisplayList027_F41195D4CD7D6A29110580DFD3G4F891LLV11updateValueyyFyyXEfU0_ < SwiftUICore`$s7SwiftUI17CanvasDisplayList027_F41195D4CD7D6A29110580DFD3G4F891LLV11updateValueyyF < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_TA < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG5Graph9value_refENS_11AttributeIDEjPK15AGSwiftMetadataRh < AttributeGraph`AGGraphGetWeakValue < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtFyyXEfU_ < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtF < SwiftUICore`$s7SwiftUI13ViewGraphHostC16displayLinkTimer33_49A76CA1B5E4F66260081F1C9EDD4305LL9timestamp15targetTimestamp13isAsyncThreadyAA4TimeV_AJSbtF < SwiftUICore`$s7SwiftUI20ViewGraphDisplayLinkC07displayF5Timer33_49A76CA1B5E4F66260081F1C9EDD4305LLyySo09CADisplayF0CF < SwiftUICore`$s7SwiftUI20ViewGraphDisplayLinkC07displayF5Timer33_49A76CA1B5E4F66260081F1C9EDD4305LLyySo09CADisplayF0CFTo < QuartzCore`_ZN2CA7Display15DisplayLinkItem9dispatch_ERNS_8SignPost8IntervalILNS2_11CAEventCodeE835322056EEE < QuartzCore`_ZN2CA7Display11DisplayLink14dispatch_itemsEyyy < QuartzCore`_ZN2CA7Display11DisplayLink31dispatch_deferred_display_linksEj < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFMachPortPerform < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource1 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < dyld`dyld-internal < 0x1049e5e80
+1164.7206 E {"arrivato":true,"chieste":0,"davanti":"Diario","detti":0,"dove":"16,755 154×16","fermo":280,"foglio":"PlatformAlertController","fuori":false,"nuove":18,"ok":true,"prova":"tocca","rumori":0,"sez":"diario","tasto":"Cancella tutto il diario","tipo":9,"tolte":147}
+1164.8676 F 131
+1165.0006 F 133
