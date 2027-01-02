@@ -27,3 +27,31 @@
 492.3586 E {"da":5,"k":6,"ok":true,"presi":["dock6"],"prova":"rullo-accanto"}
 494.0559 E {"da":6,"k":5,"ok":true,"presi":["dock5"],"prova":"rullo-accanto"}
 495.8037 E {"da":6,"k":7,"ok":true,"presi":["dock7"],"prova":"rullo-accanto"}
+497.5234 E {"da":7,"k":6,"ok":true,"presi":["dock6"],"prova":"rullo-accanto"}
+499.8561 E {"adesso":4,"da":3,"dx":-60,"ok":true,"presi":[],"prova":"rullo-gira"}
+502.1937 E {"adesso":2,"da":3,"dx":60,"ok":true,"presi":[],"prova":"rullo-gira"}
+504.5360 E {"adesso":1,"da":0,"dx":-60,"ok":true,"presi":[],"prova":"rullo-gira"}
+506.8952 E {"adesso":6,"da":7,"dx":60,"ok":true,"presi":[],"prova":"rullo-gira"}
+509.2961 E {"adesso":4,"da":2,"dx":-120,"ok":true,"presi":[],"prova":"rullo-gira"}
+511.6358 E {"adesso":3,"da":5,"dx":120,"ok":true,"presi":[],"prova":"rullo-gira"}
+514.0545 E {"adesso":4,"da":1,"ok":true,"presi":[],"prova":"rullo-colpo"}
+516.4047 E {"adesso":3,"da":6,"ok":true,"presi":[],"prova":"rullo-colpo"}
+518.8155 E {"adesso":0,"da":0,"ok":true,"prova":"rullo-capo"}
+521.2943 E {"adesso":7,"da":7,"ok":true,"prova":"rullo-capo"}
+523.0524 E {"d":2,"ok":true,"presi":["dock4"],"prova":"rullo-trema"}
+524.8076 E {"d":4,"ok":true,"presi":["dock4"],"prova":"rullo-trema"}
+526.5368 E {"d":5,"ok":true,"presi":["dock4"],"prova":"rullo-trema"}
+528.3323 E {"ok":true,"presi":[],"prova":"rullo-scende"}
+532.2166 E {"ok":true,"presi":[],"prova":"rullo-si-chiude"}
+534.0924 E {"ok":true,"presi":[],"prova":"rullo-chiuso"}
+534.0928 I finita rullo in 74.1 s, fotogrammi 4246
+534.0928 I prova sistemi
+537.4231 E {"davanti":"GitHub","ok":true,"prova":"sistemi","voce":"GitHub","x":170}
+540.1412 E {"davanti":"GitHub","ok":true,"prova":"sistemi","voce":"GitHub","x":266}
+542.8520 E {"davanti":"GitHub","ok":true,"prova":"sistemi","voce":"GitHub","x":366}
+545.5755 E {"davanti":"Supabase","ok":true,"prova":"sistemi","voce":"Supabase","x":170}
+548.2198 E {"davanti":"Supabase","ok":true,"prova":"sistemi","voce":"Supabase","x":266}
+550.8524 E {"davanti":"Supabase","ok":true,"prova":"sistemi","voce":"Supabase","x":366}
+553.4963 E {"davanti":"Archivio","ok":true,"prova":"sistemi","voce":"Archivio","x":170}
+556.1743 E {"davanti":"Archivio","ok":true,"prova":"sistemi","voce":"Archivio","x":266}
+558.8279 E {"davanti":"Archivio","ok":true,"prova":"sistemi","voce":"Archivio","x":366}
