@@ -91,10 +91,10 @@ static int neutralizza(void) {
 /// Il puntatore (iPad col mouse, come sul Mac): da dov'era al punto nuovo in un terzo di secondo, senza premere. «hover» di XCTest sul simulatore non arriva.
 - (NSString *)puntatore:(CGPoint)b {
     Class strada = NSClassFromString(@"XCPointerEventPath"), registro = NSClassFromString(@"XCSynthesizedEventRecord");
-    SEL mouse = NSSelectorFromString(@"initForMouseAtPoint:offset:");
+    SEL mouse = NSSelectorFromString(@"initForMouseEventsAtLocation:"), muovi = NSSelectorFromString(@"moveMouseToPoint:atOffset:duration:");
     long o = 1;
     @try { o = [[_app valueForKey:@"interfaceOrientation"] longValue]; } @catch (NSException *e) { segna([NSString stringWithFormat:@"orientamento non letto: %@", e.reason]); }
-    BOOL puo = [strada instancesRespondToSelector:mouse];
+    BOOL puo = [strada instancesRespondToSelector:mouse] && [strada instancesRespondToSelector:muovi];
     if (!_mouseRaccontato) {
         _mouseRaccontato = YES;
         id ha = @"non si sa"; @try { ha = [XCUIDevice.sharedDevice valueForKey:@"supportsPointerInteraction"]; } @catch (NSException *e) { }
@@ -107,8 +107,8 @@ static int neutralizza(void) {
     }
     if (!puo) return @"errore: niente strada del mouse";
     CGPoint a = _mouse;
-    id s = ((id (*)(id, SEL, CGPoint, double))objc_msgSend)([strada alloc], mouse, a, 0.0);
-    for (int k = 1; k <= 12; k++) [s moveToPoint:CGPointMake(a.x + (b.x - a.x) * k / 12.0, a.y + (b.y - a.y) * k / 12.0) atOffset:0.03 * k];
+    id s = ((id (*)(id, SEL, CGPoint))objc_msgSend)([strada alloc], mouse, a);
+    ((void (*)(id, SEL, CGPoint, double, double))objc_msgSend)(s, muovi, b, 0.05, 0.35);
     id r = [[registro alloc] initWithName:@"puntatore" interfaceOrientation:o];
     [r addPointerEventPath:s];
     _mouse = b;
