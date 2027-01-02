@@ -130,3 +130,17 @@
 1280.7191 E {"davanti":"-","k":0,"presi":"","prova":"griglia-sopra","su":true}
 1300.6478 E {"prova":"griglia-dieci","resta":10.1,"tornataDopo":8.8000000000000007}
 1330.7691 E {"accesaMs":17532,"altaVia":1,"aperta":true,"bassaVia":1,"diversa":0,"durante":true,"fotogrammi":512,"nascostaDurante":1,"piccolaMax":0,"prima":true,"prova":"griglia-lunga","resta":10.199999999999999,"spariteMs":349,"su":true,"tornateMs":398}
+1365.7186 E {"accesaMs":22382,"altaVia":1,"aperta":true,"bassaVia":1,"diversa":0,"durante":true,"fotogrammi":968,"nascostaDurante":1,"piccolaMax":0,"prima":true,"prova":"griglia-lunga","resta":10.199999999999999,"spariteMs":333,"su":true,"tornateMs":534}
+1369.6081 E {"accesaDopo":false,"accesaPrima":true,"lato":"sinistra","nascosta":0,"prova":"griglia-bordo","uscita":true}
+1373.5208 E {"accesaDopo":false,"accesaPrima":true,"lato":"destra","nascosta":0,"prova":"griglia-bordo","uscita":true}
+1377.4283 E {"accesaDopo":false,"accesaPrima":true,"lato":"sinistra","nascosta":0,"prova":"griglia-bordo","uscita":true}
+1381.1376 E {"accesaDopo":false,"accesaPrima":true,"lato":"destra","nascosta":0,"prova":"griglia-bordo","uscita":true}
+1383.7319 E {"alta":0,"aperta":true,"aperto":1,"nome":"BIOMETRICS","piccola":1,"prova":"griglia-cerchi","su":true,"via":0}
+1387.0319 E {"alta":0,"aperta":true,"aperto":1,"nome":"OPERATIONS","piccola":0,"prova":"griglia-cerchi","su":true,"via":0}
+1389.6455 E {"alta":1,"aperta":true,"aperto":1,"nome":"PERCEPTION","piccola":0,"prova":"griglia-cerchi","su":true,"via":0}
+1393.1673 E {"alta":0,"aperta":true,"aperto":1,"nome":"ENGINEERING","piccola":0,"prova":"griglia-cerchi","su":true,"via":0}
+1395.7733 E {"alta":0,"aperta":true,"aperto":1,"nome":"INTELLIGENCE","piccola":0,"prova":"griglia-cerchi","su":false,"via":0}
+1403.5430 E {"alta":0,"aperta":true,"davanti":"Meteo","k":7,"prova":"griglia-sezione","scelta":7,"su":true,"via":0,"voluta":"Meteo"}
+1405.5101 E {"alta":0,"aperta":true,"davanti":"-","piccola":0,"prova":"griglia-casa","su":true,"via":0}
+1411.5985 E {"alta":0,"aperta":true,"davanti":"Spesa","k":10,"prova":"griglia-sezione","scelta":10,"su":true,"via":0,"voluta":"Spesa"}
+1413.4035 E {"alta":0,"aperta":true,"davanti":"-","piccola":0,"prova":"griglia-casa","su":true,"via":0}
