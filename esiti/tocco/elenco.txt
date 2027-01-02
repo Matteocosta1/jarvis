@@ -1,10 +1,11 @@
-total 4960
-drwxr-xr-x  17 runner  wheel     544 Jan  2 14:09 .
-drwxrwxrwt  22 root    wheel     704 Jan  2 14:09 ..
+total 4968
+drwxr-xr-x  18 runner  wheel     576 Jan  2 14:10 .
+drwxrwxrwt  23 root    wheel     736 Jan  2 14:10 ..
 -rw-r--r--   1 runner  wheel   13199 Jan  2 14:09 censimento-chiudi-costi.json
 -rw-r--r--   1 runner  wheel   14117 Jan  2 14:09 censimento-chiudi-meteo.json
 -rw-r--r--   1 runner  wheel    9380 Jan  2 14:06 censimento-tendina.json
 -rw-r--r--   1 runner  wheel    3431 Jan  2 14:08 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel       4 Jan  2 14:10 fine.txt
 -rw-r--r--   1 runner  wheel  223172 Jan  2 14:01 foto-chat.jpg
 -rw-r--r--   1 runner  wheel  139557 Jan  2 14:09 foto-chiudi-costi.jpg
 -rw-r--r--   1 runner  wheel  191586 Jan  2 14:09 foto-chiudi-meteo.jpg
@@ -14,5 +15,5 @@ drwxrwxrwt  22 root    wheel     704 Jan  2 14:09 ..
 -rw-r--r--   1 runner  wheel  168841 Jan  2 14:02 foto-tastiera.jpg
 -rw-r--r--   1 runner  wheel  235540 Jan  2 14:06 foto-tendina.jpg
 -rw-r--r--   1 runner  wheel      44 Jan  2 13:57 prove.txt
--rw-r--r--   1 runner  wheel     751 Jan  2 14:05 robot.log
--rw-r--r--   1 runner  wheel  777842 Jan  2 14:09 spia.log
+-rw-r--r--   1 runner  wheel     802 Jan  2 14:10 robot.log
+-rw-r--r--   1 runner  wheel  789399 Jan  2 14:10 spia.log

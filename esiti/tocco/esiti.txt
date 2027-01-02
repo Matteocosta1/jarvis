@@ -221,3 +221,14 @@
 759.7022 E {"chiude":true,"dx":0,"dy":-16,"prova":"chiudi","reparto":"meteo","testata":103,"x":355,"y":65}
 761.7833 E {"chiude":true,"dx":0,"dy":-12,"prova":"chiudi","reparto":"meteo","testata":103,"x":355,"y":69}
 763.8624 E {"chiude":true,"dx":0,"dy":-8,"prova":"chiudi","reparto":"meteo","testata":103,"x":355,"y":73}
+765.9405 E {"chiude":true,"dx":0,"dy":8,"prova":"chiudi","reparto":"meteo","testata":103,"x":355,"y":89}
+768.0228 E {"chiude":true,"dx":0,"dy":12,"prova":"chiudi","reparto":"meteo","testata":103,"x":355,"y":93}
+770.1024 E {"chiude":true,"dx":0,"dy":16,"prova":"chiudi","reparto":"meteo","testata":103,"x":355,"y":97}
+772.1591 E {"chiude":true,"dx":0,"dy":20,"prova":"chiudi","reparto":"meteo","testata":103,"x":355,"y":101}
+774.2505 E {"chiude":false,"dx":-18,"dy":0,"prova":"chiudi","reparto":"meteo","testata":103,"x":337,"y":81}
+775.1356 E {"chiude":false,"dx":-26,"dy":0,"prova":"chiudi","reparto":"meteo","testata":103,"x":329,"y":81}
+775.9816 E {"chiude":true,"dx":12,"dy":0,"prova":"chiudi","reparto":"meteo","testata":103,"x":367,"y":81}
+778.0856 E {"chiude":true,"dx":20,"dy":0,"prova":"chiudi","reparto":"meteo","testata":103,"x":375,"y":81}
+780.1718 E {"chiude":false,"dx":28,"dy":0,"prova":"chiudi","reparto":"meteo","testata":103,"x":383,"y":81}
+780.7801 I finita chiudi in 55.7 s, fotogrammi 19861
+780.7804 I fine

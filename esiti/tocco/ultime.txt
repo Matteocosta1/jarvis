@@ -1,40 +1,40 @@
-758.8859 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (355.0, 65.0) dentro false foglio false stato 0
-758.8860 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (355.0, 65.0) dentro false foglio false stato 0
-758.8683 T giu 355.0 65.0 arrivato 758.8873
-758.9350 T su 355.0 65.0 arrivato 758.9513
-758.9514 M 0
-758.9521 P tick
-758.9535 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 acc navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
-759.0218 F 68
-759.0218 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
-759.7022 E {"chiude":true,"dx":0,"dy":-16,"prova":"chiudi","reparto":"meteo","testata":103,"x":355,"y":65}
-759.7780 F 77
-759.7780 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 accMeteo navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
-760.1681 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 accMeteo navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
-760.4005 F 50
-760.4539 F 53
-760.9526 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (355.0, 69.0) dentro false foglio false stato 0
-760.9528 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (355.0, 69.0) dentro false foglio false stato 0
-760.9495 T giu 355.0 69.0 arrivato 760.9540
-761.0162 T su 355.0 69.0 arrivato 761.0343
-761.0343 M 0
-761.0346 P tick
-761.0350 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 acc navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
-761.1049 F 70
-761.1049 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
-761.7833 E {"chiude":true,"dx":0,"dy":-12,"prova":"chiudi","reparto":"meteo","testata":103,"x":355,"y":69}
-761.8723 F 103
-761.8722 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 accMeteo navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
-762.2857 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 accMeteo navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
-762.5005 F 49
-762.5627 F 62
-763.0187 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (355.0, 73.0) dentro false foglio false stato 0
-763.0187 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (355.0, 73.0) dentro false foglio false stato 0
-763.0141 T giu 355.0 73.0 arrivato 763.0193
-763.0808 T su 355.0 73.0 arrivato 763.1010
-763.1010 M 0
-763.1012 P tick
-763.1015 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 acc navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
-763.1728 F 71
-763.1728 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
-763.8624 E {"chiude":true,"dx":0,"dy":-8,"prova":"chiudi","reparto":"meteo","testata":103,"x":355,"y":73}
+775.1522 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (367.0, 81.0) dentro false foglio false stato 0
+775.1501 T giu 367.0 81.0 arrivato 775.1531
+775.2158 T su 367.0 81.0 arrivato 775.2177
+775.2177 M 0
+775.2179 P tick
+775.2182 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 acc navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
+775.2886 F 70
+775.2885 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
+775.9816 E {"chiude":true,"dx":12,"dy":0,"prova":"chiudi","reparto":"meteo","testata":103,"x":367,"y":81}
+776.0563 F 89
+776.0563 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 accMeteo navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
+776.4675 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 accMeteo navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
+776.7007 F 50
+776.7584 F 58
+777.2357 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (375.0, 81.0) dentro false foglio false stato 0
+777.2359 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (375.0, 81.0) dentro false foglio false stato 0
+777.2322 T giu 375.0 81.0 arrivato 777.2369
+777.2988 T su 375.0 81.0 arrivato 777.3176
+777.3176 M 0
+777.3180 P tick
+777.3185 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 acc navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
+777.3895 F 71
+777.3895 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
+778.0856 E {"chiude":true,"dx":20,"dy":0,"prova":"chiudi","reparto":"meteo","testata":103,"x":375,"y":81}
+778.1727 F 88
+778.1727 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 accMeteo navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
+778.6173 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n1 accMeteo navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
+778.7628 F 52
+778.8586 F 96
+779.3190 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (383.0, 81.0) dentro false foglio false stato 0
+779.3191 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (383.0, 81.0) dentro false foglio false stato 0
+779.3086 T giu 383.0 81.0 arrivato 779.3195
+779.3752 T su 383.0 81.0 arrivato 779.3843
+779.3843 M 0
+780.1718 E {"chiude":false,"dx":28,"dy":0,"prova":"chiudi","reparto":"meteo","testata":103,"x":383,"y":81}
+780.2229 F 56
+780.2229 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
+780.7801 I finita chiudi in 55.7 s, fotogrammi 19861
+780.7804 I fine
+786.8616 F 93
