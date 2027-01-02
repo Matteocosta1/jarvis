@@ -1,0 +1,40 @@
+635.7347 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1011 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+635.8172 F 82
+635.9319 F 96
+635.9318 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+637.3009 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0001 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+638.0839 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+638.1506 F 67
+638.2507 F 80
+638.3181 F 67
+638.3839 F 67
+638.4340 F 50
+638.5173 F 83
+638.6172 F 67
+638.6673 F 50
+638.7506 F 83
+639.1675 F 48
+639.2343 F 67
+639.5754 E {"avvio":false,"caso":"voce","giro":2,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+639.6006 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1010 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+639.9506 F 232
+639.9505 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+640.0174 F 67
+640.1006 F 83
+640.1506 F 50
+640.2172 F 67
+640.3007 F 83
+640.3680 F 67
+641.2172 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0001 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+643.2672 F 282
+643.2672 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+643.5453 E {"avvio":false,"caso":"interrotta","giro":2,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":false}
+646.2287 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1001 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+646.6340 F 405
+646.8068 E {"avvio":true,"caso":"viva dopo","giro":2,"manca":0,"mini":38,"ok":true,"prova":"tabavvio","su":true}
+646.9919 F 358
+646.9919 B 332 libsystem_kernel.dylib`__psynch_cvwait < libsystem_pthread.dylib`_pthread_cond_wait < Metal`-[_MTLCommandBuffer waitUntilScheduled] < RenderBox`_ZN2RB11RenderFrameD2Ev < RenderBox`_ZN2RB18SharedSurfaceGroup21render_updates_deviceERNS_6vectorINS0_13SurfaceUpdateELm4EjEE < RenderBox`_ZZN2RB18SharedSurfaceGroup14render_updatesEvEN3$_08__invokeEPv < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`_ZN2RB18SharedSurfaceGroup14render_updatesEv < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < QuartzCore`_ZN2CA11Transaction19run_commit_handlersE18CATransactionPhase < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < dyld`dyld-internal < 0x10471de80
+646.9920 B 327 libsystem_kernel.dylib`__psynch_cvwait < libsystem_pthread.dylib`_pthread_cond_wait < Metal`-[_MTLCommandBuffer waitUntilScheduled] < RenderBox`_ZN2RB11RenderFrameD2Ev < RenderBox`_ZN2RB18SharedSurfaceGroup21render_updates_deviceERNS_6vectorINS0_13SurfaceUpdateELm4EjEE < RenderBox`_ZZN2RB18SharedSurfaceGroup14render_updatesEvEN3$_08__invokeEPv < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`_ZN2RB18SharedSurfaceGroup14render_updatesEv < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_sync_invoke_and_complete_recurse < libdispatch.dylib`_dispatch_sync_f_slow < QuartzCore`_ZN2CA11Transaction19run_commit_handlersE18CATransactionPhase < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < dyld`dyld-internal < 0x10471de80
+647.5506 F 559
+647.5506 B 343 libsystem_kernel.dylib`__psynch_cvwait < libsystem_pthread.dylib`_pthread_cond_wait < Metal`-[_MTLCommandBuffer waitUntilScheduled] < RenderBox`_ZN2RB11RenderFrameD2Ev < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke.27 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`-[RBLayer displayWithBounds:callback:] < RenderBox`-[RBLayer display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFMachPortPerform < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource1 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < dyld`dyld-internal < 0x10471de80
+647.5506 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
