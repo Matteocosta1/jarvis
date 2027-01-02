@@ -1,3 +1,13 @@
 1881.7183 V voci chieste
 1888.6760 I fluido, lancio 1
 1891.3435 V voci arrivate in 9625 ms
+1932.5196 V voci chieste
+1936.4045 I fluido, lancio 2
+1937.1223 V voci arrivate in 4602 ms
+1968.8401 E {"fermi":178,"fotogrammi":16,"giro":0,"prova":"fluidotab","ridisegni":210,"strati":{"3x5":1,"4x5":1,"4x8":1,"8x5":1,"11x11":3,"17x8":1,"22x8":1,"117x121":1,"144x128":1},"variante":0}
+1974.4911 E {"fermi":231,"fotogrammi":21,"giro":0,"prova":"fluidotab","ridisegni":274,"strati":{"3x5":1,"4x5":1,"4x8":1,"8x5":1,"11x11":3,"17x8":1,"22x8":1,"117x121":1,"144x128":1},"variante":1}
+1979.7600 E {"fermi":176,"fotogrammi":16,"giro":0,"prova":"fluidotab","ridisegni":209,"strati":{"3x5":1,"4x5":1,"4x8":1,"8x5":1,"11x11":3,"17x8":1,"22x8":1,"117x121":1,"144x128":1},"variante":2}
+1984.8971 E {"fermi":253,"fotogrammi":23,"giro":0,"prova":"fluidotab","ridisegni":300,"strati":{"3x5":1,"4x5":1,"4x8":1,"8x5":1,"11x11":3,"17x8":1,"22x8":1,"117x121":1,"144x128":1},"variante":3}
+1990.0954 E {"fermi":222,"fotogrammi":20,"giro":0,"prova":"fluidotab","ridisegni":263,"strati":{"3x5":1,"4x5":1,"4x8":1,"8x5":1,"11x11":3,"17x8":1,"22x8":1,"117x121":1,"144x128":1},"variante":4}
+1995.3547 E {"fermi":199,"fotogrammi":18,"giro":0,"prova":"fluidotab","ridisegni":236,"strati":{"3x5":1,"4x5":1,"4x8":1,"8x5":1,"11x11":3,"17x8":1,"22x8":1,"117x121":1,"144x128":1},"variante":5}
+2000.5612 E {"fermi":136,"fotogrammi":26,"giro":0,"prova":"fluidotab","ridisegni":160,"strati":{"3x5":1,"4x5":1,"4x8":1,"8x5":1,"11x11":3,"17x8":1,"22x8":1,"117x121":1,"144x128":1},"variante":6}
