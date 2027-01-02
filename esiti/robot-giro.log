@@ -1,0 +1,73 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination id=BB501125-A85B-4763-B7FC-8A75AE091271 -derivedDataPath ddRobot
+
+2027-01-02 12:34:25.068 xcodebuild[42809:109050] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2027-01-02 12:34:30.929640+0000 Dito-Runner[43186:110096] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2027-01-02 12:34:47.164.
+Test Suite 'Dito.xctest' started at 2027-01-02 12:34:47.167.
+Test Suite 'DitoRobot' started at 2027-01-02 12:34:47.168.
+Test Case '-[DitoRobot testRobot]' started.
+    t =     0.01s Start Test at 2027-01-02 12:34:47.177
+objc[43186]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.p7uGgj/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x102e24310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.p7uGgj/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1029ac398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.36s Set Up
+    t =     1.59s Open it.discosizer.jarvis
+    t =     1.59s     Launch it.discosizer.jarvis
+    t =     3.65s         Setting up automation session
+    t =    16.36s Waiting 1.5s for Alert (First Match) to exist
+    t =    17.49s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    17.51s         Checking existence of `Alert (First Match)`
+    t =    18.20s             Requesting snapshot of accessibility hierarchy for app with pid 1395
+    t =    18.22s         Capturing element debug description
+    t =    18.23s     Checking existence of `Alert (First Match)`
+    t =    18.23s         Requesting snapshot of accessibility hierarchy for app with pid 1395
+    t =    18.90s Find the Alert (First Match)
+    t =    18.90s     Requesting snapshot of accessibility hierarchy for app with pid 1395
+    t =    20.41s Waiting 0.8s for Alert (First Match) to exist
+    t =    21.23s     Checking existence of `Alert (First Match)`
+    t =    21.23s         Requesting snapshot of accessibility hierarchy for app with pid 1395
+    t =    21.30s Collecting debug information to assist test failure triage
+    t =    21.31s     Requesting snapshot of accessibility hierarchy for app with pid 1395
+    t =    41.60s Waiting 1.5s for Alert (First Match) to exist
+    t =    42.70s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    42.70s         Checking existence of `Alert (First Match)`
+    t =    42.70s             Requesting snapshot of accessibility hierarchy for app with pid 1395
+    t =    42.78s         Capturing element debug description
+    t =    43.11s     Checking existence of `Alert (First Match)`
+    t =    43.11s         Requesting snapshot of accessibility hierarchy for app with pid 1395
+    t =    43.18s Collecting debug information to assist test failure triage
+    t =    43.18s     Requesting snapshot of accessibility hierarchy for app with pid 1395
+    t =    43.32s Terminate it.discosizer.jarvis:43394
+    t =    57.85s Open it.discosizer.jarvis
+    t =    57.86s     Launch it.discosizer.jarvis
+    t =    58.72s         Setting up automation session
+    t =    99.09s Waiting 1.5s for Alert (First Match) to exist
+    t =   100.18s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   100.18s         Checking existence of `Alert (First Match)`
+    t =   100.19s             Requesting snapshot of accessibility hierarchy for app with pid 1395
+    t =   100.31s         Capturing element debug description
+    t =   100.61s     Checking existence of `Alert (First Match)`
+    t =   100.61s         Requesting snapshot of accessibility hierarchy for app with pid 1395
+    t =   100.67s Collecting debug information to assist test failure triage
+    t =   100.67s     Requesting snapshot of accessibility hierarchy for app with pid 1395
+    t =   212.37s Tear Down
+Test Case '-[DitoRobot testRobot]' passed (217.760 seconds).
+Test Suite 'DitoRobot' passed at 2027-01-02 12:38:24.953.
+	 Executed 1 test, with 0 failures (0 unexpected) in 217.760 (217.785) seconds
+Test Suite 'Dito.xctest' passed at 2027-01-02 12:38:24.965.
+	 Executed 1 test, with 0 failures (0 unexpected) in 217.760 (217.797) seconds
+Test Suite 'All tests' passed at 2027-01-02 12:38:24.965.
+	 Executed 1 test, with 0 failures (0 unexpected) in 217.760 (217.801) seconds
+2027-01-02 12:38:27.262 xcodebuild[42809:109050] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2027-01-02 12:38:27.319 xcodebuild[42809:109050] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2027-01-02 12:38:27.402 xcodebuild[42809:109050] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2027-01-02 12:38:27.979 xcodebuild[42809:109050] [MT] IDETestOperationsObserverDebug: 244.997 elapsed -- Testing started completed.
+2027-01-02 12:38:27.979 xcodebuild[42809:109050] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 12:38:27.979 xcodebuild[42809:109050] [MT] IDETestOperationsObserverDebug: 244.997 sec, +244.997 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/jarvis/jarvis/ddRobot/Logs/Test/Test-Dito-2027.01.02_12-34-22-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
