@@ -1,0 +1,3 @@
+1883.1976 V voci chieste
+1890.0384 I fluido, lancio 1
+1891.6986 V voci arrivate in 8501 ms
