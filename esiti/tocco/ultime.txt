@@ -1,40 +1,40 @@
-1757.2672 F 100
-1757.3172 F 50
-1757.4172 F 100
-1757.4673 F 50
-1757.5339 F 67
-1757.6173 F 64
-1757.7672 F 120
-1758.3347 F 248
-1758.3346 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezRicordi n1 accRicordi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-1758.5386 F 204
-1758.7007 F 162
-1758.9740 F 273
-1759.1341 F 160
-1759.1341 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezRicordi n1 accRicordi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1759.2840 F 132
-1759.3340 F 50
-1759.3840 F 50
-1759.4687 F 85
-1759.5340 F 65
-1759.6006 F 67
-1759.7172 F 87
-1759.7673 F 50
-1759.8672 F 100
-1759.9839 F 117
-1760.1174 F 134
-1760.1673 F 50
-1760.2339 F 67
-1760.3506 F 117
-1760.4844 F 134
-1760.6007 F 116
-1760.6842 F 84
-1760.8014 F 117
-1760.9348 P tick
-1761.2248 F 406
-1761.2248 B 328 libsystem_blocks.dylib`_ZN10HelperBaseI13GenericInlineE12destroyBlockEP12Block_layoutbPh < libsystem_blocks.dylib`_call_dispose_helpers_excp < libsystem_blocks.dylib`_Block_release < UIKitCore`-[UICollectionView _updateVisibleCellsNow:] < UIKitCore`-[UICollectionView layoutSubviews] < SwiftUI`$s7SwiftUI30UpdateCoalescingCollectionViewC14layoutSubviewsyyF < SwiftUI`$s7SwiftUI30UpdateCoalescingCollectionViewC14layoutSubviewsyyFTo < UIKitCore`block_destroy_helper < UIKitCore`block_destroy_helper < UIKitCore`-[UIView(CALayerDelegate) layoutSublayersOfLayer:] < QuartzCore`-[CALayer layoutSublayers] < QuartzCore`_ZN2CA5Layer15perform_update_EPS0_P7CALayerjNS_17LayerUpdateReasonEPNS_11TransactionE < QuartzCore`_ZN2CA5Layer17update_if_needed_EPNS_11TransactionENS_17LayerUpdateReasonE < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < dyld`dyld-internal < 0x1049e5e80
-1761.2839 F 59
-1761.8662 E {"attesa":"app","attiva":true,"chi":"app","con":"ricordi","davanti":"Ricordi","fermo":406,"frase":"vai ai posti","ok":true,"prova":"incrocio","resta":"Ricordi","si":"","stato":"Sezione Ricordi. scheda Posti · a schermo: 1. Magazzino di prova @ Via Prova 1 – ieri alle 18; 2. Sala prove @ Via Prova 2 – ieri alle 18; 3. Casa di prova @ Vi"}
-1761.8672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezRicordi n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-1761.9672 F 100
-1761.9671 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1830.9840 F 67
+1831.1175 F 108
+1831.2341 F 91
+1831.3506 F 88
+1831.4505 F 74
+1831.5005 F 50
+1831.7217 F 221
+1831.7217 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1831.7673 F 46
+1831.9010 F 117
+1832.0339 F 97
+1832.0840 F 50
+1832.1505 F 67
+1832.2507 F 73
+1832.3173 F 47
+1832.4506 F 115
+1832.6655 E {"attesa":"app","attiva":true,"chi":"app","con":"github","davanti":"-","fermo":221,"frase":"indietro","ok":true,"prova":"incrocio","resta":"-","si":"","stato":""}
+1832.7005 F 48
+1832.8681 F 51
+1833.5229 F 160
+1833.5228 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezGitHub n1 accGitHub navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1833.6864 F 134
+1833.7911 F 72
+1833.8840 F 71
+1833.9339 F 50
+1833.9339 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezGitHub n1 accGitHub navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1834.0675 F 89
+1834.2601 F 193
+1834.3173 F 57
+1834.4173 F 100
+1834.4674 F 50
+1834.5505 F 83
+1834.7006 F 121
+1834.8006 F 78
+1834.9172 F 97
+1835.0342 F 87
+1835.1007 F 66
+1835.2006 F 100
+1835.2672 F 67
+1835.3672 F 100

@@ -1,7 +1,8 @@
-total 29496
-drwxr-xr-x  68 runner  wheel     2176 Jan  2 18:29 .
-drwxrwxrwt  21 root    wheel      672 Jan  2 18:27 ..
+total 29952
+drwxr-xr-x  69 runner  wheel     2208 Jan  2 18:32 .
+drwxrwxrwt  22 root    wheel      704 Jan  2 18:31 ..
 -rw-r--r--   1 runner  wheel   117129 Jan  2 18:29 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel   233120 Jan  2 18:32 foto-incrocio-aggiungi_il_burro.jpg
 -rw-r--r--   1 runner  wheel   189415 Jan  2 18:12 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel   189589 Jan  2 18:12 foto-scimmia-1-0.jpg
 -rw-r--r--   1 runner  wheel   205017 Jan  2 18:12 foto-scimmia-1-1.jpg
@@ -65,5 +66,5 @@ drwxrwxrwt  21 root    wheel      672 Jan  2 18:27 ..
 -rw-r--r--   1 runner  wheel   215945 Jan  2 18:20 foto-tocca-telefono-35.jpg
 -rw-r--r--   1 runner  wheel   216757 Jan  2 18:18 foto-tocca-telefono.jpg
 -rw-r--r--   1 runner  wheel       26 Jan  2 18:11 prove.txt
--rw-r--r--   1 runner  wheel      782 Jan  2 18:30 robot.log
--rw-r--r--   1 runner  wheel  1718832 Jan  2 18:31 spia.log
+-rw-r--r--   1 runner  wheel      830 Jan  2 18:31 robot.log
+-rw-r--r--   1 runner  wheel  1757817 Jan  2 18:32 spia.log
