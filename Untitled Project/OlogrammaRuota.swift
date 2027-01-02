@@ -62,7 +62,7 @@ struct OlogrammaRuota: View {
                     let simbolo = voci[k].icona
                     let pezzi = Accensione.pezzi("iphone." + simbolo, icona: OlogrammaRuota.simbolo(simbolo, lato: 26))
                     let scarto = Accensione.scarto("iphone." + simbolo)                     // 13.8: centrata sul disegno vero
-                    Canvas { gc, size in
+                    Canvas { gc, size in RegistaTocco.tela("OlogrammaRuota:65");
                         Accensione.disegna(gc, centro: CGPoint(x: size.width / 2, y: size.height / 2), T: T, t: t, forza: 0.32 + 0.68 * luce,
                                            nata: ferma, lungNome: voci[k].nome.count, pezzi: pezzi)
                     }

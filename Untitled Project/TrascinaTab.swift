@@ -1913,7 +1913,7 @@ private struct MiniLidar: View {
         // al posto dell'ologramma (66 × 46) e i dati accanto. Si gira col dito di lato; in su e in giù la lista scorre; mentre gira, lo
         // swipe che chiude l'argomento e quello che manda via la tab non valgono (GiraModello); un tocco apre LiDAR.
         HStack(alignment: .top, spacing: 8) {
-            Canvas { ctx, size in MiniLidar.disegna(stanza, angolo: giro + gira + giraOra, in: &ctx, size: size) }
+            Canvas { ctx, size in RegistaTocco.tela("TrascinaTab:1916"); MiniLidar.disegna(stanza, angolo: giro + gira + giraOra, in: &ctx, size: size) }
                 .frame(width: 66, height: 46)
                 .background(Color(red: 2 / 255, green: 9 / 255, blue: 11 / 255))
                 .clipShape(RoundedRectangle(cornerRadius: 3))

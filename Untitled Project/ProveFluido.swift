@@ -17,6 +17,7 @@ nonisolated final class Campioni: @unchecked Sendable {
     private var visti: [(t: Double, pila: [UInt])] = []
 
     func parti() {
+        guard orologio == nil else { return }
         let t = DispatchSource.makeTimerSource(queue: coda)
         t.schedule(deadline: .now(), repeating: 0.004)
         t.setEventHandler { [self] in
@@ -70,6 +71,39 @@ extension RegistaTocco {
     private static var segno: URL { cartella.appendingPathComponent("lancio.txt") }
     static var lancio: Int { Int((try? String(contentsOf: segno, encoding: .utf8)) ?? "") ?? 1 }
 
+    /// Ogni tela (Canvas) che si ridisegna, col suo nome.
+    nonisolated(unsafe) private static var tele: [(t: Double, nome: String)] = []
+    nonisolated(unsafe) private static var spiaTele = false
+    nonisolated static func tela(_ nome: String) {
+        guard spiaTele else { return }
+        chiaveLuci.lock()
+        if tele.count < 200_000 { tele.append((t: CACurrentMediaTime(), nome: nome)) }
+        chiaveLuci.unlock()
+    }
+    /// «T quante nome» per ogni decimo di secondo.
+    private func scriviTele(_ da: Double, _ a: Double) {
+        Self.chiaveLuci.lock()
+        let v = Self.tele.filter { $0.t >= da && $0.t <= a }
+        Self.chiaveLuci.unlock()
+        var per: [Int: [String: Int]] = [:]
+        for x in v { per[Int((x.t - da) * 10), default: [:]][x.nome, default: 0] += 1 }
+        for k in per.keys.sorted() { segna("T", per[k, default: [:]].sorted { $0.value > $1.value }.map { "\($0.value) \($0.key)" }.joined(separator: ", "), da + Double(k) / 10) }
+    }
+    /// Da quando iOS ha fatto partire l'app (secondi).
+    static func daPartenza() -> Double {
+        var i = kinfo_proc(), n = MemoryLayout<kinfo_proc>.stride, chi: [Int32] = [CTL_KERN, KERN_PROC, KERN_PROC_PID, getpid()]
+        guard sysctl(&chi, 4, &i, &n, nil, 0) == 0 else { return -1 }
+        let p = i.kp_proc.p_un.__p_starttime
+        return Date().timeIntervalSince1970 - Double(p.tv_sec) - Double(p.tv_usec) / 1e6
+    }
+    /// Dal primo istante dell'app, solo nel lancio che si misura.
+    static func partiSubito() {
+        guard acceso, vero, lancio == 2 else { return }
+        guardia_prepara()
+        spiaTele = true
+        Campioni.solo.parti()
+    }
+
     /// I secondi di lavoro del filo principale fin qui.
     static func lavoroFilo() -> Double {
         var i = thread_basic_info(), n = mach_msg_type_number_t(MemoryLayout<thread_basic_info>.size / MemoryLayout<integer_t>.size)
@@ -110,12 +144,19 @@ extension RegistaTocco {
         for (k, x) in altro { r[k] = x }
         esito("fluido", r)
     }
-    private func misura(_ cosa: String, _ secondi: Double, _ fai: () async -> Void = {}) async {
+    private func misura(_ cosa: String, _ secondi: Double, pile: Bool = false, _ fai: () async -> Void = {}) async {
+        if pile { Campioni.solo.parti(); await dormi(0.05) }
         let t0 = CACurrentMediaTime()
         await fai()
         let resta = t0 + secondi - CACurrentMediaTime()
         if resta > 0 { await dormi(resta) }
-        riassunto(cosa, t0, CACurrentMediaTime())
+        let t1 = CACurrentMediaTime()
+        riassunto(cosa, t0, t1)
+        guard pile else { return }
+        segna("K", cosa, t0)
+        for r in Campioni.solo.ferma() { segna(r.tipo, r.testo, r.t) }
+        scriviTele(t0, t1)
+        scarica()
     }
 
     /// Sessanta messaggi, lunghi come quelli veri.
@@ -161,12 +202,15 @@ extension RegistaTocco {
 
     private func avvioMisurato() async {
         let t0 = CACurrentMediaTime()
+        let partenza = Self.daPartenza(), primo = Self.battiti.first?.t ?? t0
+        segna("I", "dalla partenza dell'app: primo fotogramma \(Int((partenza - (t0 - primo)) * 1000)) ms, qui \(Int(partenza * 1000)) ms")
         Campioni.solo.parti()
         while CACurrentMediaTime() - t0 < 40, ganci?.jarvis.avvioInCorso != false { await dormi(0.1) }
         let fine = CACurrentMediaTime()
         await dormi(2.5)
         riassunto("avvio intero", t0, CACurrentMediaTime(), ["finito": Int((fine - t0) * 1000), "zero": t0])
         for r in Campioni.solo.ferma() { segna(r.tipo, r.testo, r.t) }
+        scriviTele(t0, t0 + 20)
         scarica()
         for (nome, da, a) in [("avvio: reattore e corona", 0.0, 3.1), ("avvio: chat che carica", 3.1, 3.8), ("avvio: chat che si stampa", 3.8, 5.2), ("avvio: voce, niente di nuovo", 5.2, 10.2),
                               ("avvio: ologrammi e tab", 10.2, 16.6), ("avvio: fine", 16.6, 21.0)] { riassunto(nome, t0 + da, t0 + a) }
@@ -215,7 +259,7 @@ extension RegistaTocco {
                 g.chiudiSezioni()
                 await dormi(1)
                 await comanda(["avvisi": 1], attesa: 60)
-                await misura("apre \(nome) \(giro)", 1.4) { if nome == "Sistemi" { g.jarvis.repartoRichiesto = .sistemi } else { _ = g.jarvis.comandoScritto(frase) } }
+                await misura("apre \(nome) \(giro)", 1.4, pile: true) { if nome == "Sistemi" { g.jarvis.repartoRichiesto = .sistemi } else { _ = g.jarvis.comandoScritto(frase) } }
                 await dormi(0.6)
                 await misura("chiude \(nome) \(giro)", 0.9) { g.chiudiSezioni() }
             }

@@ -713,7 +713,7 @@ struct RadarSentinella: View {
     var body: some View { let _ = RegistaTocco.conta("RadarSentinella");
         TimelineView(.animation(minimumInterval: nil, paused: dietro)) { ctx in
             let a = ctx.date.timeIntervalSinceReferenceDate * 1.2
-            Canvas { gc, size in
+            Canvas { gc, size in RegistaTocco.tela("Sentinella:716");
                 let c = CGPoint(x: size.width / 2, y: size.height / 2)
                 let r = max(size.width, size.height)
                 var fetta = Path()

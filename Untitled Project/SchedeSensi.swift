@@ -216,7 +216,7 @@ struct VistaShazam: View {
 
     /// Lo spettro attorno al logo: fermo e tenue a riposo, vivo mentre ascolta.
     private func spettro(t: Double, vivo: Bool) -> some View {
-        Canvas { c, size in
+        Canvas { c, size in RegistaTocco.tela("SchedeSensi:219");
             let centro = CGPoint(x: size.width / 2, y: size.height / 2), r0 = size.width * 0.36
             for i in 0..<64 {
                 let a = Double(i) / 64 * 2 * .pi

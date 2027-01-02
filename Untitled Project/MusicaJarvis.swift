@@ -1186,10 +1186,10 @@ struct DiscoMusica: View {
                 let ms = ctx.date.timeIntervalSinceReferenceDate * 1000
                 let suona = lettore.suona
                 ZStack {
-                    Canvas { gc, _ in DiscoMusica.anelli(gc, W: W, a: a, ms: ms, suona: suona) }
+                    Canvas { gc, _ in RegistaTocco.tela("MusicaJarvis:1189"); DiscoMusica.anelli(gc, W: W, a: a, ms: ms, suona: suona) }
                     CopertinaMusica(artwork: lettore.copertina, lato: W * 0.6, raggio: W * 0.3, nome: lettore.album)
                         .rotationEffect(.radians(a))
-                    Canvas { gc, _ in DiscoMusica.centro(gc, W: W) }
+                    Canvas { gc, _ in RegistaTocco.tela("MusicaJarvis:1192"); DiscoMusica.centro(gc, W: W) }
                 }
                 .frame(width: W, height: W)
             }
@@ -1246,7 +1246,7 @@ struct DiscoMusica: View {
 /// L'icona di MUSICA: il vinile olografico (ICONE.Musica del mockup). Prende il colore dal foregroundStyle.
 struct IconaVinile: View {
     var body: some View { let _ = RegistaTocco.conta("IconaVinile");
-        Canvas { gc, size in
+        Canvas { gc, size in RegistaTocco.tela("MusicaJarvis:1249");
             let k = min(size.width, size.height) / 24
             let dx = (size.width - 24 * k) / 2, dy = (size.height - 24 * k) / 2
             func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: dx + x * k, y: dy + y * k) }
@@ -1306,7 +1306,7 @@ struct IconaTastoMusica: View {
     let tipo: Tipo
 
     var body: some View { let _ = RegistaTocco.conta("Tipo");
-        Canvas { gc, size in
+        Canvas { gc, size in RegistaTocco.tela("MusicaJarvis:1309");
             let k = min(size.width, size.height) / 24
             let dx = (size.width - 24 * k) / 2, dy = (size.height - 24 * k) / 2
             func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: dx + x * k, y: dy + y * k) }

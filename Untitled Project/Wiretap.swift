@@ -792,7 +792,7 @@ struct OndaWiretap: View {
     var body: some View { let _ = RegistaTocco.conta("OndaWiretap");
         TimelineView(.animation(minimumInterval: nil, paused: !attivo || dietro)) { ctx in
             let t = ctx.date.timeIntervalSinceReferenceDate
-            Canvas { gc, size in
+            Canvas { gc, size in RegistaTocco.tela("Wiretap:795");
                 let barre = 28
                 let passo = size.width / CGFloat(barre)
                 for k in 0..<barre {

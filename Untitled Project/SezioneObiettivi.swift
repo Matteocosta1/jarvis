@@ -738,7 +738,7 @@ struct PaginaObiettivo: View {
     private func tastoDock(_ k: String, _ testo: String, _ forma: Path) -> some View {
         Button { toccaDock(k) } label: {
             VStack(spacing: 4) {
-                Canvas { gc, size in
+                Canvas { gc, size in RegistaTocco.tela("SezioneObiettivi:741");
                     let s = min(size.width, size.height) / 24
                     gc.scaleBy(x: s, y: s)
                     gc.stroke(forma, with: .color(tinta), style: StrokeStyle(lineWidth: 1.6, lineCap: .round, lineJoin: .round))

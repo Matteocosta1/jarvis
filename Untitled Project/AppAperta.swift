@@ -630,7 +630,7 @@ struct AppAperta: View {
         let forma = disegno()
         return Button { toccaDock(k) } label: {
             VStack(spacing: 4) {
-                Canvas { gc, size in
+                Canvas { gc, size in RegistaTocco.tela("AppAperta:633");
                     let s = min(size.width, size.height) / 24
                     gc.scaleBy(x: s, y: s)
                     gc.stroke(forma, with: .color(tinta), style: StrokeStyle(lineWidth: 1.6, lineCap: .round, lineJoin: .round))
@@ -1151,7 +1151,7 @@ enum IconaDock {
 
     /// Un'icona del dock disegnata a misura `lato`.
     static func vista(_ forma: Path, tinta: Color, lato: CGFloat) -> some View {
-        Canvas { gc, size in
+        Canvas { gc, size in RegistaTocco.tela("AppAperta:1154");
             let s = min(size.width, size.height) / 24
             gc.translateBy(x: (size.width - 24 * s) / 2, y: (size.height - 24 * s) / 2)
             gc.scaleBy(x: s, y: s)

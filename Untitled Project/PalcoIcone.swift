@@ -165,7 +165,7 @@ final class PalcoIcone: NSObject {
     }
 
     private static func figura(_ w: CGFloat, _ h: CGFloat, scala: CGFloat, _ disegno: @escaping (GraphicsContext) -> Void) -> Image? {
-        let r = ImageRenderer(content: Canvas { gc, _ in disegno(gc) }.frame(width: w, height: h))
+        let r = ImageRenderer(content: Canvas { gc, _ in RegistaTocco.tela("PalcoIcone:168"); disegno(gc) }.frame(width: w, height: h))
         r.scale = scala
         guard let cg = r.cgImage, !vuota(cg) else { return nil }
         return Image(decorative: cg, scale: scala)
@@ -717,7 +717,7 @@ struct VistaAnello: View {
     init(palco: PalcoIcone) { self.palco = palco; _battito = ObservedObject(wrappedValue: palco.anello) }
 
     var body: some View { let _ = RegistaTocco.conta("VistaAnello");
-        Canvas { gc, size in
+        Canvas { gc, size in RegistaTocco.tela("PalcoIcone:720");
             var g = gc
             g.translateBy(x: size.width / 2, y: size.height / 2)
             DisegnoPalco.disegnaAnello(g, palco.fisica, palco.stato, gruppi: palco.gruppi, angoli: palco.angoli, passo: palco.passo, figure: palco.figure)
@@ -735,7 +735,7 @@ struct VistaCerchi: View {
     init(palco: PalcoIcone) { self.palco = palco; _battito = ObservedObject(wrappedValue: palco.cerchi) }
 
     var body: some View { let _ = RegistaTocco.conta("VistaCerchi");
-        Canvas { gc, size in
+        Canvas { gc, size in RegistaTocco.tela("PalcoIcone:738");
             guard palco.fisica.attiva else { return }
             var g = gc
             g.translateBy(x: size.width / 2, y: size.height / 2)
@@ -791,7 +791,7 @@ private struct SegnoVista: View {
     let v: Double
 
     var body: some View {
-        Canvas { gc, size in
+        Canvas { gc, size in RegistaTocco.tela("PalcoIcone:794");
             let c = CGPoint(x: size.width / 2, y: size.height / 2)
             gc.fill(Path(ellipseIn: CGRect(x: c.x - 15, y: c.y - 15, width: 30, height: 30)),
                     with: .radialGradient(Gradient(stops: [

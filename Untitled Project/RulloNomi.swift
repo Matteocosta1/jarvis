@@ -198,7 +198,7 @@ struct RulloNomi: View {
                 let cima = posto.minY + 1.5 * (posto.height - 8) - 2 - o.y           // le icone ingrandite scendono di metà della loro altezza: il rullo comincia lì sotto
                 ZStack(alignment: .topLeading) {
                     if let u = motore.u {
-                        Canvas { gc, _ in
+                        Canvas { gc, _ in RegistaTocco.tela("RulloNomi:201");
                             DisegnoRullo.disegna(gc, nomi: Self.nomi, fila: motore.fila, u: u, al: motore.al, xc: Double(centro), lettere: LettereRullo.pronte,
                                                  premuto: motore.premuto, accende: motore.accende)
                         }

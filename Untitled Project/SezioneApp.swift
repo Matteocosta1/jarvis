@@ -463,7 +463,7 @@ private enum FormatoDollariApp {
 struct SegnoApp: View {
     let tipo: String
     var body: some View { let _ = RegistaTocco.conta("SegnoApp");
-        Canvas { gc, size in
+        Canvas { gc, size in RegistaTocco.tela("SezioneApp:466");
             let k = min(size.width, size.height) / 24
             gc.stroke(SegnoApp.percorso(tipo, k: k, dx: (size.width - 24 * k) / 2, dy: (size.height - 24 * k) / 2), with: .foreground,
                       style: StrokeStyle(lineWidth: 1.6 * k, lineCap: .round, lineJoin: .round))
@@ -1702,7 +1702,7 @@ struct VistaApp: View {
 private struct StaffeHUD: View {
     let tinta: Color
     var body: some View { let _ = RegistaTocco.conta("StaffeHUD");
-        Canvas { gc, size in
+        Canvas { gc, size in RegistaTocco.tela("SezioneApp:1705");
             var p = Path()
             let w = size.width, h = size.height, l: CGFloat = 8
             p.move(to: CGPoint(x: w - 5 - l, y: 4.75)); p.addLine(to: CGPoint(x: w - 4.75, y: 4.75)); p.addLine(to: CGPoint(x: w - 4.75, y: 5 + l))
@@ -1750,7 +1750,7 @@ private struct IconaStatoHUD: View {
                 .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.45), value: pct)
             if lavora {
                 TimelineView(.animation(minimumInterval: nil, paused: ferma)) { t in
-                    Canvas { gc, size in
+                    Canvas { gc, size in RegistaTocco.tela("SezioneApp:1753");
                         let k = size.width / 24
                         var p = Path()
                         p.move(to: CGPoint(x: 12 * k, y: 1.6 * k)); p.addLine(to: CGPoint(x: 12 * k, y: 4.2 * k))
@@ -1771,7 +1771,7 @@ private struct IconaIdeeHUD: View {
     var body: some View { let _ = RegistaTocco.conta("IconaIdeeHUD");
         TimelineView(.animation(minimumInterval: nil, paused: ferma)) { t in
             let f = (1 - cos(t.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 2.4) / 2.4 * 2 * .pi)) / 2
-            Canvas { gc, size in
+            Canvas { gc, size in RegistaTocco.tela("SezioneApp:1774");
                 let k = size.width / 24
                 func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x * k, y: y * k) }
                 func stella(_ v: [(CGFloat, CGFloat)]) -> Path {
@@ -1794,7 +1794,7 @@ private struct IconaIdeeHUD: View {
 /// COSTI: la base e quattro barre.
 private struct IconaCostiHUD: View {
     var body: some View { let _ = RegistaTocco.conta("IconaCostiHUD");
-        Canvas { gc, size in
+        Canvas { gc, size in RegistaTocco.tela("SezioneApp:1797");
             let k = size.width / 24
             let stile = StrokeStyle(lineWidth: 1.6 * k, lineCap: .round)
             var base = Path(); base.move(to: CGPoint(x: 4 * k, y: 19.5 * k)); base.addLine(to: CGPoint(x: 20 * k, y: 19.5 * k))

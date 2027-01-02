@@ -335,7 +335,7 @@ struct PelleLuce: View {
 /// Gli angoli da mirino: L di 16 punti, spesse 1,5, a 12 dai lati; in alto a 52 (sotto la riga di «Chiudi»), in basso sopra i tasti.
 private struct AngoliLuce: View {
     var body: some View { let _ = RegistaTocco.conta("AngoliLuce");
-        Canvas { gc, size in
+        Canvas { gc, size in RegistaTocco.tela("ProiezioneMail:338");
             let W = size.width, H = size.height, l: CGFloat = 16, s: CGFloat = 1.5
             var p = Path()
             p.addRect(CGRect(x: 12, y: 52, width: l, height: s)); p.addRect(CGRect(x: 12, y: 52, width: s, height: l))

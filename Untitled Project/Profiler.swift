@@ -329,7 +329,7 @@ struct MirinoProfiler: View {
     var body: some View { let _ = RegistaTocco.conta("MirinoProfiler");
         TimelineView(.animation(minimumInterval: nil, paused: dietro)) { ctx in
             let t = ctx.date.timeIntervalSinceReferenceDate
-            Canvas { gc, size in
+            Canvas { gc, size in RegistaTocco.tela("Profiler:332");
                 let ambra = VistaProfiler.ambra
                 let w = Double(size.width), h = Double(size.height)
                 let larg = min(w * 0.62, 300.0), alt = larg * 1.3

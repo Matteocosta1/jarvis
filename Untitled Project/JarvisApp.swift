@@ -7,6 +7,9 @@ struct JarvisApp: App {
     @Environment(\.scenePhase) private var fase
 
     init() {
+        #if DEBUG && os(iOS)
+        RegistaTocco.partiSubito()                                             // banco: la spia dal primo istante (solo ramo claude/tocco)
+        #endif
         // difetto 7 (controllo del 25 ott): «risponde a qualsiasi frase» parte acceso anche sul Mac, perché il Mac rispondeva già a
         // qualsiasi frase (l'interruttore non contava). Una volta sola, sul Mac, si torna al valore di partenza: un «spento» rimasto
         // da quando l'interruttore non faceva niente non deve cambiare all'improvviso come risponde il Mac. Da qui in poi conta davvero.
@@ -26,6 +29,7 @@ struct JarvisApp: App {
         IsolaJarvis.prepara()                  // 26 ott sera: i tasti della Dynamic Island e l'isola della PIOGGIA ad app chiusa
         CodaArchivio.condivisa.avvia()         // 13 nov: le copie per l'Archivio rimaste in coda ripartono all'avvio
         Task { _ = await RisorseReattore.carica() }   // 2 gen 2027: il reattore sulla scheda grafica si prepara subito, su un altro filo
+        Glifi.scalda()                                // e i caratteri della chat che si stampa
     }
 
     var body: some Scene {

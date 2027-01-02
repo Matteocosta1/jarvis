@@ -226,7 +226,7 @@ struct TendinaProtocolli: View {
 /// della scheda (raggio 18): 10 punti, 1,5 di spessore, con la luce ciano.
 private struct AngoliScheda: View {
     var body: some View { let _ = RegistaTocco.conta("AngoliScheda");
-        Canvas { gc, size in
+        Canvas { gc, size in RegistaTocco.tela("Protocolli:229");
             let r = 18.0, w = Double(size.width), h = Double(size.height), k = 10.0
             var p = Path()
             // in alto a sinistra: dal lato sinistro, giro dell'angolo, fino al lato alto

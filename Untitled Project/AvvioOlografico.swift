@@ -313,7 +313,7 @@ private struct ArcoAnello: Shape {
 
 private struct TaccheAnello: View {
     var body: some View {
-        Canvas { c, size in
+        Canvas { c, size in RegistaTocco.tela("AvvioOlografico:316");
             let centro = CGPoint(x: size.width / 2, y: size.height / 2), r = AvvioOlo.raggio
             let cerchio = Path(ellipseIn: CGRect(x: centro.x - r, y: centro.y - r, width: 2 * r, height: 2 * r))
             c.stroke(cerchio, with: .color(Color.ciano.opacity(0.18)), lineWidth: 1.5)
@@ -331,7 +331,7 @@ private struct TaccheAnello: View {
 /// Le righe di scansione di un ologramma, come il mockup: ogni 3 punti una riga di 1 punto che resta al 45 % (dal basso).
 private struct RigheScansione: View {
     var body: some View { let _ = RegistaTocco.conta("RigheScansione");
-        Canvas { c, size in
+        Canvas { c, size in RegistaTocco.tela("AvvioOlografico:334");
             var y: CGFloat = size.height
             while y > 0 {
                 c.fill(Path(CGRect(x: 0, y: y - 1, width: size.width, height: 1)), with: .color(.black.opacity(0.45)))

@@ -203,7 +203,7 @@ struct ScheletroHUD: View {
     var body: some View { let _ = RegistaTocco.conta("ScheletroHUD");
         TimelineView(.animation(minimumInterval: nil, paused: dietro)) { ctx in
             let t = ctx.date.timeIntervalSinceReferenceDate
-            Canvas { gc, size in
+            Canvas { gc, size in RegistaTocco.tela("Allenatore:206");
                 guard let posa else { return }
                 let colore = allarme ? Color.orange : Color.ciano
                 func p(_ g: VNHumanBodyPoseObservation.JointName) -> CGPoint? {
@@ -291,7 +291,7 @@ struct OlogrammaHUD: View {
 
     var body: some View { let _ = RegistaTocco.conta("OlogrammaHUD");
         TimelineView(.animation(minimumInterval: nil, paused: dietro)) { ctx in    // 4 nov: a 120 Hz come tutta l'app (prima 60)
-            Canvas { gc, size in
+            Canvas { gc, size in RegistaTocco.tela("Allenatore:294");
                 DisegnoOlo.vignetta(gc, W: size.width, H: size.height, interno: 0.35, alfa: 0.55)
                 guard let scena, !scena.persone.isEmpty else { return }
                 let t = ctx.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 10_000)

@@ -174,7 +174,7 @@ struct OlogrammaAnalisi: View {
         let finita = !analisi.attivo && !analisi.rilettura, avanti = analisi.totale > 0 ? min(1, Double(analisi.fatte) / Double(analisi.totale)) : 0
         TimelineView(.animation(minimumInterval: nil, paused: riduci || dietro)) { ctx in
             let adesso = ctx.date, giro = foto
-            Canvas { gc, size in
+            Canvas { gc, size in RegistaTocco.tela("OlogrammaFoto:177");
                 _ = giro
                 DisegnoAnalisi.disegna(&gc, size, adesso: adesso, regia: regia, avanti: avanti, finita: finita, fermo: riduci)
             }

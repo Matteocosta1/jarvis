@@ -1615,7 +1615,7 @@ struct LuceAggancio: View {
         let tau = orologio.tau
         GeometryReader { g in
             let o = g.frame(in: .global).origin
-            Canvas { gc, _ in
+            Canvas { gc, _ in RegistaTocco.tela("NavigaSezioni:1618");
                 gc.translateBy(x: -o.x, y: -o.y)                       // si disegna in coordinate globali, come reattore e pagina
                 disegna(&gc, tau: tau)
             }
@@ -1909,7 +1909,7 @@ struct FondoOlo: View {
         ZStack {
             EllipticalGradient(colors: [Color(red: 6 / 255, green: 27 / 255, blue: 34 / 255), Color(red: 1 / 255, green: 5 / 255, blue: 7 / 255)],
                                center: UnitPoint(x: 0.5, y: 0.46), startRadiusFraction: 0, endRadiusFraction: 1)
-            Canvas { gc, size in
+            Canvas { gc, size in RegistaTocco.tela("NavigaSezioni:1912");
                 var griglia = Path()
                 var x: CGFloat = 0
                 while x < size.width { griglia.addRect(CGRect(x: x, y: 0, width: 1, height: size.height)); x += 22 }

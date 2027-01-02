@@ -350,7 +350,7 @@ struct StratoPagina: View {
 /// «si vede e non si vede», dà profondità. Ferma (non scorre come quella dell'avvio).
 struct GrigliaSfumata: View {
     var body: some View { let _ = RegistaTocco.conta("GrigliaSfumata");
-        Canvas { gc, size in
+        Canvas { gc, size in RegistaTocco.tela("PaginaPiena:353");
             let passo: CGFloat = 22                       // come il mockup approvato (.foglio::after): 22 pt, linea 1, 0,03
             var g = Path()
             var x: CGFloat = 0
@@ -423,7 +423,7 @@ struct SfondoFoglio: View {
 
     var body: some View { let _ = RegistaTocco.conta("SfondoFoglio");
         let luce = tinta
-        Canvas { gc, size in
+        Canvas { gc, size in RegistaTocco.tela("PaginaPiena:426");
             let tutto = CGRect(origin: .zero, size: size)
             gc.fill(Path(tutto), with: .color(Color(red: 5 / 255, green: 8 / 255, blue: 9 / 255)))
             // la quadrettatura, sfumata dal cerchio

@@ -497,7 +497,7 @@ private struct SchedaFilo: View {
                     let bersaglio = Self.luce(luceBersaglio, tl.date)
                     // 23 nov (il signore: «il cerchio che le lancia è tagliato da 2 spigoli, come fosse un quadrato»): il bagliore del
                     // punto di luce (6 punti dall'angolo, largo 10) usciva dalla tela; la tela sporge 12 punti per lato
-                    Canvas(rendersAsynchronously: false) { gc, size in
+                    Canvas(rendersAsynchronously: false) { gc, size in RegistaTocco.tela("FiloWidget:500");
                         gc.translateBy(x: CorniceFilo.sporge, y: CorniceFilo.sporge)
                         CorniceFilo.disegna(&gc, CorniceFilo.dentro(size), t: t, fondo: fondo, caldo: caldo, bersaglio: bersaglio)
                     }
@@ -929,7 +929,7 @@ struct TastiTab: View {
         // dita pizzicano, e mezzo secondo dopo, i tre tasti delle tab non fanno niente
         Button(action: { if !ZoomTab.tocchiFermi { azione() } }) {
             let k = lato * 10 / 16 / 12                                   // il disegno (12 unità) è 10 punti nel tasto da 16
-            Canvas { gc, size in
+            Canvas { gc, size in RegistaTocco.tela("FiloWidget:932");
                 var p = Path()
                 segno(&p)
                 let t = CGAffineTransform(translationX: (size.width - 12 * k) / 2, y: (size.height - 12 * k) / 2).scaledBy(x: k, y: k)
@@ -1137,7 +1137,7 @@ struct LuceOlografica<Forma: InsettableShape>: View {
         let ciano = Color(red: 72 / 255, green: 226 / 255, blue: 232 / 255)
         ZStack {
             forma.fill(s.luce(forza))
-            Canvas { gc, size in
+            Canvas { gc, size in RegistaTocco.tela("FiloWidget:1140");
                 let w = size.width, h = size.height, b = min(s.aloneRaggio, w / 2, h / 2)
                 let bordi: [(CGRect, CGPoint, CGPoint)] = [
                     (CGRect(x: 0, y: 0, width: w, height: b), CGPoint(x: 0, y: 0), CGPoint(x: 0, y: b)),

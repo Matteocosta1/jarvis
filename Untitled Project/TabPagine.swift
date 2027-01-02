@@ -951,10 +951,11 @@ private struct TabPagineVista: View {
             LuceOlografica()
                 .padding(EdgeInsets(top: 24, leading: 4, bottom: 3, trailing: 4))
             TimelineView(.animation(minimumInterval: nil, paused: nascosta || quieta)) { tl in   // 15.0 (5): nascosta, ferma
-                let t = tl.date.timeIntervalSince(p.nataDa)
-                let bersaglio = Self.luce(luceBersaglio, tl.date)
+                let ora: Date = quieta ? .distantFuture : tl.date                                // quieta: tutto arrivato
+                let t = ora.timeIntervalSince(p.nataDa)
+                let bersaglio = Self.luce(luceBersaglio, ora)
                 // 23 nov: la tela sporge 12 punti per lato (il bagliore del punto di luce non si taglia), come FILO
-                Canvas(rendersAsynchronously: false) { gc, size in
+                Canvas(rendersAsynchronously: false) { gc, size in RegistaTocco.tela("TabPagine:958");
                     gc.translateBy(x: CorniceFilo.sporge, y: CorniceFilo.sporge)
                     CorniceFilo.disegna(&gc, CorniceFilo.dentro(size), t: t, fondo: 0, specchio: true, bersaglio: bersaglio)
                 }
@@ -1003,7 +1004,7 @@ private struct TabPagineVista: View {
         .allowsHitTesting(p.avvio == nil && p.chiusura == nil)
         .compitoPer(Momento(nata: p.nataDa, bersaglio: p.bersaglio, nascosta: nascosta)) {
             quieta = false
-            try? await Task.sleep(for: .milliseconds(1100))
+            try? await Task.sleep(for: .milliseconds(p.avvio != nil ? 250 : 1100))      // all'avvio la cornice si accende in un decimo e non cambia più
             if !Task.isCancelled { quieta = true }
         }
         .seCambia(p.bersaglio, initial: true) { _, n in
@@ -1669,7 +1670,7 @@ private struct CartaPagina: View {
 /// Il velo della miniatura: un riflesso in diagonale (23 nov: senza più le righe di scansione).
 private struct VeloCarta: View {
     var body: some View { let _ = RegistaTocco.conta("VeloCarta");
-        Canvas { gc, size in
+        Canvas { gc, size in RegistaTocco.tela("TabPagine:1673");
             let W = Double(size.width), H = Double(size.height)
             let a = 120.0 * .pi / 180, dx = sin(a), dy = -cos(a), l = abs(W * dx) + abs(H * dy)
             let c = CGPoint(x: W / 2, y: H / 2)
@@ -1825,7 +1826,7 @@ private struct GlifoTab: View {
     enum Disegno { case telefono, orologio, onde }
     let disegno: Disegno
     var body: some View { let _ = RegistaTocco.conta("Disegno");
-        Canvas { gc, size in
+        Canvas { gc, size in RegistaTocco.tela("TabPagine:1829");
             let (vw, vh): (Double, Double) = disegno == .telefono ? (8, 14) : (disegno == .orologio ? (10, 14) : (14, 10))
             let k = min(Double(size.width) / vw, Double(size.height) / vh)
             var g = gc
