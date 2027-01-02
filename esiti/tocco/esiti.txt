@@ -48,3 +48,5 @@
 553.3481 E {"accese":"Workshop","attesa":0.080000000000000002,"blocco":0.12,"chiusa":true,"davanti":"Workshop","dinuovo":true,"frasi":"- · Workshop","modo":"chiudi-apri","ok":true,"prova":"raffica","voluta":"Workshop"}
 555.1649 I finita raffica in 143.7 s, fotogrammi 2900
 555.1649 I prova volo
+651.8208 E {"davanti":"Trainer","microfono":true,"ok":true,"prova":"volo-prima","sez":"Trainer"}
+664.0733 E {"davanti":"Scanner","microfono":true,"ok":true,"prova":"volo-prima","sez":"Scanner"}
