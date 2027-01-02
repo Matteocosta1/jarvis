@@ -1,40 +1,40 @@
-619.4776 T giu 170.0 261.0 arrivato 619.4874
-619.5442 T su 170.0 261.0 arrivato 619.5677
-619.5677 M 0
-619.5682 P tick
-619.5690 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 accArchivio navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-619.9506 F 382
-619.9506 B 301 libsystem_kernel.dylib`_kernelrpc_mach_port_deallocate_trap < libsystem_kernel.dylib`mach_port_deallocate < QuartzCore`_ZN2CA6Render5CoderD2Ev < QuartzCore`_ZN18CAImageQueueCommitD2Ev < QuartzCore`_ZN12_GLOBAL__N_115register_bufferEP13_CAImageQueuePN2CA6Render7TextureE < RenderBox`_ZN2RB7Surface8queue_idEP13_CAImageQueue < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke.25 < RenderBox`_ZN2RB6Device27dispatch_frame_continuationEjPU27objcproto16MTLCommandBuffer11objc_objectNS0_16ContinuationTypeEP11objc_object < RenderBox`_ZN2RB11RenderFrameD2Ev < RenderBox`__38-[RBLayer displayWithBounds:callback:]_block_invoke.27 < libdispatch.dylib`_dispatch_client_callout < libdispatch.dylib`_dispatch_lane_barrier_sync_invoke_and_complete < RenderBox`-[RBLayer displayWithBounds:callback:] < RenderBox`-[RBLayer display] < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFMachPortPerform < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE1_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource1 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < dyld`dyld-internal < 0x10810de80
-619.9506 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezArchivio n1 accArchivio navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-620.0339 F 64
-620.1507 F 65
-620.4172 F 178
-620.4405 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezArchivio n1 accArchivio navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-620.5673 F 80
-620.8496 E {"davanti":"Archivio","ok":true,"prova":"sistemi","voce":"Archivio","x":170}
-620.9006 F 65
-620.9006 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-621.4506 F 50
-621.6120 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si1 fa105,230
-621.7673 F 99
-622.0006 F 48
-622.0838 F 49
-622.2916 G fascia -1 riceve? accesa false spenta true rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (266.0, 261.0) dentro false foglio false stato 0
-622.2917 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (266.0, 261.0) dentro false foglio false stato 0
-622.2818 T giu 266.0 261.0 arrivato 622.2922
-622.3485 T su 266.0 261.0 arrivato 622.4340
-622.4340 M 0
-622.4346 P tick
-622.4357 F 84
-622.4357 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 accArchivio navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-622.5507 F 115
-622.5507 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezArchivio n1 accArchivio navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-622.6172 F 49
-622.7340 F 50
-622.9173 F 50
-622.9352 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezArchivio n1 accArchivio navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-623.0279 F 76
-623.3506 F 48
-623.5077 E {"davanti":"Archivio","ok":true,"prova":"sistemi","voce":"Archivio","x":266}
-623.5507 F 49
-623.5507 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+685.7853 S lib1 dita0 prem-1 att1 v0.02 m0.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+685.8338 S lib1 dita0 prem-1 att1 v0.01 m0.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+685.9240 S lib1 dita0 prem-1 att1 v0.00 m0.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+685.9839 F 45
+686.0173 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+686.3696 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (356.66666666666663, 544.3333333333333) dentro false foglio false stato 0
+686.3697 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (356.66666666666663, 544.3333333333333) dentro false foglio false stato 0
+686.3558 T giu 356.7 544.3 arrivato 686.3709
+686.3718 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+686.4725 T su 363.0 539.7 arrivato 686.4850
+686.4851 M 7
+686.4867 S lib1 dita0 prem-1 att1 v0.00 m1.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+686.5172 S lib1 dita0 prem-1 att1 v0.04 m1.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+686.5673 F 50
+686.5672 S lib1 dita0 prem-1 att1 v0.30 m1.00 fu1 pr0.85 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+686.5876 S lib1 dita0 prem-1 att1 v0.55 m1.00 fu1 pr0.70 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+686.6339 F 46
+686.6339 S lib1 dita0 prem-1 att1 v0.65 m1.00 fu1 pr0.62 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+686.6567 S lib1 dita0 prem-1 att1 v0.79 m1.00 fu1 pr0.47 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+686.7506 F 94
+686.7505 S lib1 dita0 prem-1 att1 v0.83 m1.00 fu1 pr0.40 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+686.7805 S lib1 dita0 prem-1 att1 v0.91 m1.00 fu1 pr0.10 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+686.8301 E {"cambia":true,"d":8,"prova":"vista-scivolo"}
+686.8312 P tick
+686.8390 F 59
+686.8390 S lib1 dita0 prem-1 att1 v0.93 m0.00 fu1 pr0.01 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+686.9006 F 62
+686.9005 S lib1 dita0 prem-1 att1 v0.75 m0.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+686.9348 S lib1 dita0 prem-1 att1 v0.48 m0.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+686.9522 S lib1 dita0 prem-1 att1 v0.32 m0.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+686.9838 S lib1 dita0 prem-1 att1 v0.24 m0.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+687.0062 S lib1 dita0 prem-1 att1 v0.17 m0.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+687.0250 S lib1 dita0 prem-1 att1 v0.14 m0.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+687.0841 F 59
+687.0839 S lib1 dita0 prem-1 att1 v0.11 m0.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+687.1015 S lib1 dita0 prem-1 att1 v0.06 m0.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+687.1179 S lib1 dita0 prem-1 att1 v0.05 m0.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+687.1356 S lib1 dita0 prem-1 att1 v0.04 m0.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+687.1530 S lib1 dita0 prem-1 att1 v0.03 m0.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+687.1854 S lib1 dita0 prem-1 att1 v0.02 m0.00 fu1 pr0.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
