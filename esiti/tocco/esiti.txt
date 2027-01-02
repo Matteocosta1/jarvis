@@ -42,3 +42,31 @@
 381.3926 E {"da":6,"k":5,"ok":true,"presi":["dock5"],"prova":"rullo-accanto"}
 383.2043 E {"da":6,"k":7,"ok":true,"presi":["dock7"],"prova":"rullo-accanto"}
 384.9586 E {"da":7,"k":6,"ok":true,"presi":["dock6"],"prova":"rullo-accanto"}
+387.3117 E {"adesso":4,"da":3,"dx":-60,"ok":true,"presi":[],"prova":"rullo-gira"}
+389.6309 E {"adesso":2,"da":3,"dx":60,"ok":true,"presi":[],"prova":"rullo-gira"}
+391.9933 E {"adesso":1,"da":0,"dx":-60,"ok":true,"presi":[],"prova":"rullo-gira"}
+394.3564 E {"adesso":6,"da":7,"dx":60,"ok":true,"presi":[],"prova":"rullo-gira"}
+396.7111 E {"adesso":4,"da":2,"dx":-120,"ok":true,"presi":[],"prova":"rullo-gira"}
+399.0727 E {"adesso":3,"da":5,"dx":120,"ok":true,"presi":[],"prova":"rullo-gira"}
+401.4327 E {"adesso":4,"da":1,"ok":true,"presi":[],"prova":"rullo-colpo"}
+403.7915 E {"adesso":3,"da":6,"ok":true,"presi":[],"prova":"rullo-colpo"}
+406.3162 E {"adesso":0,"da":0,"ok":true,"prova":"rullo-capo"}
+408.7442 E {"adesso":7,"da":7,"ok":true,"prova":"rullo-capo"}
+410.5027 E {"d":2,"ok":true,"presi":["dock4"],"prova":"rullo-trema"}
+412.2727 E {"d":4,"ok":true,"presi":["dock4"],"prova":"rullo-trema"}
+413.9762 E {"d":5,"ok":true,"presi":["dock4"],"prova":"rullo-trema"}
+415.7452 E {"ok":true,"presi":[],"prova":"rullo-scende"}
+419.6725 E {"ok":true,"presi":[],"prova":"rullo-si-chiude"}
+421.3524 E {"ok":true,"presi":[],"prova":"rullo-chiuso"}
+421.3529 I finita rullo in 74.2 s, fotogrammi 4927
+421.3530 I prova sistemi
+424.5429 E {"davanti":"GitHub","ok":true,"prova":"sistemi","voce":"GitHub","x":170}
+427.3852 E {"davanti":"GitHub","ok":true,"prova":"sistemi","voce":"GitHub","x":266}
+430.1532 E {"davanti":"GitHub","ok":true,"prova":"sistemi","voce":"GitHub","x":366}
+432.7910 E {"davanti":"Supabase","ok":true,"prova":"sistemi","voce":"Supabase","x":170}
+435.4711 E {"davanti":"Supabase","ok":true,"prova":"sistemi","voce":"Supabase","x":266}
+438.1440 E {"davanti":"Supabase","ok":true,"prova":"sistemi","voce":"Supabase","x":366}
+440.8097 E {"davanti":"Archivio","ok":true,"prova":"sistemi","voce":"Archivio","x":170}
+443.4328 E {"davanti":"Archivio","ok":true,"prova":"sistemi","voce":"Archivio","x":266}
+446.0720 E {"davanti":"Archivio","ok":true,"prova":"sistemi","voce":"Archivio","x":366}
+448.7753 E {"davanti":"Costi","ok":true,"prova":"sistemi","voce":"Costi","x":170}
