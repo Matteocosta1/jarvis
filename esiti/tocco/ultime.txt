@@ -1,40 +1,40 @@
-2119.1505 F 65
-2119.2513 F 48
-2119.3340 F 83
-2119.4340 F 70
-2119.6172 F 165
-2120.7339 F 46
-2121.0672 F 62
-2121.1692 F 52
-2121.5174 F 50
-2122.0005 F 167
-2122.1672 F 148
-2122.3826 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (319.0, 510.66666666666663) dentro false foglio false stato 0
-2122.3832 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (319.0, 510.66666666666663) dentro false foglio false stato 0
-2122.3675 T giu 319.0 510.7 arrivato 2122.3851
-2122.3990 F 48
-2122.4342 T su 319.0 510.7 arrivato 2122.4518
-2122.4519 M 0
-2122.4552 P tick
-2122.5339 F 78
-2122.6673 F 115
-2122.7340 F 50
-2122.8008 F 49
-2122.8854 F 60
-2123.1839 F 50
-2123.6352 F 135
-2123.8005 F 150
-2123.8840 E {"arrivato":true,"chieste":1,"davanti":"Email","detti":0,"dove":"260,496 116×28","fermo":115,"foglio":"","fuori":false,"nuove":79,"ok":true,"prova":"tocca","rumori":1,"sez":"email","tasto":"ARCHIVIO","tipo":9,"tolte":86}
-2124.1349 F 100
-2124.1348 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2124.2506 F 48
-2124.3339 F 62
-2124.7041 F 116
-2124.7041 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 accEmail navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-2124.8517 F 148
-2124.9922 F 57
-2125.0137 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 accEmail navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-2125.1339 F 67
-2125.2507 F 82
-2125.3612 F 77
-2125.4505 F 89
+2199.5341 F 67
+2199.6006 F 67
+2199.8097 F 182
+2201.1174 F 48
+2201.6173 F 50
+2201.6839 F 48
+2202.0173 F 116
+2202.1714 F 136
+2202.2956 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66666666666666, 496.3333333333333) dentro false foglio false stato 0
+2202.2956 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66666666666666, 496.3333333333333) dentro false foglio false stato 0
+2202.2792 T giu 196.7 496.3 arrivato 2202.2965
+2202.3175 F 50
+2202.3459 T su 196.7 496.3 arrivato 2202.3520
+2202.3520 M 0
+2202.3527 P tick
+2202.4925 F 139
+2202.6673 F 83
+2202.7173 F 50
+2202.8006 F 83
+2202.9506 F 127
+2203.0839 F 100
+2203.1339 F 50
+2203.2005 F 67
+2203.3006 F 73
+2203.4838 F 167
+2203.6672 F 165
+2203.7303 E {"arrivato":true,"chieste":1,"davanti":"Email","detti":0,"dove":"16,472 361×48","fermo":139,"foglio":"","fuori":false,"nuove":19,"ok":true,"prova":"tocca","rumori":2,"sez":"email","tasto":"L, lui@prova.it, ieri 13:20, Oggetto di prova 4","tipo":9,"tolte":0}
+2203.9495 F 104
+2203.9495 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2204.1506 F 150
+2204.2839 F 117
+2204.5883 F 203
+2204.5882 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 accEmail navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+2204.6558 F 68
+2204.7672 F 111
+2204.7838 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 accEmail navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+2205.0506 F 83
+2205.1006 F 50
+2205.1673 F 67
+2205.3172 F 150
