@@ -1,40 +1,40 @@
-968.0270 F 93
-968.0270 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo2.00 al11 as1.00 sez- n4 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
-968.0247 T su 324.0 167.3 arrivato 968.0850
-968.0851 M 0
-968.0873 F 60
-968.0872 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo2.00 al01 as1.00 sez- n4 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
-968.1673 F 80
-968.1672 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo2.00 al01 as1.00 sez- n4 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-968.2340 F 67
-968.2838 F 50
-968.3508 F 67
-968.4341 F 67
-968.4839 F 50
-968.5338 F 50
-968.5835 E {"davanti":"-","dx":0,"dy":10,"fatto":"chiudi","prova":"tab-alta-tasti","tasto":"chiudi"}
-968.7173 F 148
-968.7172 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo2.00 al11 as1.00 sez- n4 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-968.7673 F 50
-968.8172 F 50
-968.8673 F 50
-968.9172 F 50
-969.0006 F 83
-969.1339 F 115
-969.2074 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (324.0, 171.33333333333331) dentro false foglio false stato 0
-969.2075 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (324.0, 171.33333333333331) dentro false foglio false stato 0
-969.1789 T giu 324.0 171.3 arrivato 969.2082
-969.2177 F 84
-969.2176 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo2.00 al11 as1.00 sez- n4 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
-969.2456 T su 324.0 171.3 arrivato 969.2778
-969.2779 M 0
-969.3182 F 101
-969.3182 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo2.00 al01 as1.00 sez- n4 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-969.3839 F 66
-969.4339 F 50
-969.4838 F 50
-969.5672 F 65
-969.6173 F 50
-969.6673 F 50
-969.7173 F 50
-969.9584 E {"davanti":"-","dx":0,"dy":14,"fatto":"chiudi","prova":"tab-alta-tasti","tasto":"chiudi"}
+1092.9005 F 50
+1092.9505 F 50
+1093.0339 F 83
+1093.0339 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1093.1340 F 67
+1093.2006 F 67
+1093.2672 F 67
+1093.3339 F 67
+1093.4006 F 67
+1093.4005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
+1093.4672 F 67
+1093.5172 F 50
+1093.5840 F 67
+1093.6340 F 50
+1093.7005 F 67
+1093.7672 F 48
+1094.0356 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al11 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,0
+1094.1173 F 82
+1094.1839 F 67
+1094.2672 F 83
+1094.3172 F 50
+1094.3672 F 50
+1094.4839 F 83
+1094.6006 F 100
+1094.6674 F 67
+1094.7339 F 50
+1094.8173 F 49
+1095.1459 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (298.0, 196.33333333333331) dentro false foglio false stato 0
+1095.1460 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (298.0, 196.33333333333331) dentro false foglio false stato 0
+1095.1468 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (266.0, 196.33333333333331) dentro false foglio false stato 0
+1095.1469 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (266.0, 196.33333333333331) dentro false foglio false stato 0
+1095.1242 T giu 298.0 196.3 arrivato 1095.1504
+1095.1242 T giu 266.0 196.3 arrivato 1095.1505
+1095.1681 F 49
+1095.4845 F 49
+1095.5852 F 67
+1096.0742 T su 358.0 202.3 arrivato 1096.0855
+1096.0742 T su 206.0 190.3 arrivato 1096.0856
+1096.0856 M 53
+1096.1011 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo0.00 al11 as1.50 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,0
