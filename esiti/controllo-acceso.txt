@@ -1,0 +1,4 @@
+ls: dd/Build/Products/Debug-iphonesimulator/Untitled Project.app/Frameworks: No such file or directory
+nessuna libreria di controllo
+richiami: 0
+0
