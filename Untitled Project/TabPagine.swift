@@ -745,7 +745,8 @@ struct StratoPagine: View {
                             )
                             .offset(x: q.minX - o.x, y: q.minY - o.y)
                             .animation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.25), value: q)
-                            .opacity(p.su ? 1 : 0)                                   // 15.0 (5): pronta e nascosta
+                            // 15.0 (5): pronta e nascosta. 2 gen 2027 (fluidità): nel mezzo secondo prima di nascere all'avvio è già disegnata, invisibile
+                            .opacity(p.su ? 1 : (p.avvio != nil ? .quasiNiente : 0))
                             .allowsHitTesting(p.su)
                             .accessibilityHidden(!p.su)
                             .zIndex(1)
@@ -1298,7 +1299,7 @@ private struct TremolioAvvio: ViewModifier {
     private func quanto(_ ora: Date) -> Double {
         guard let nata else { return 1 }
         if let spenta { return AvvioOlo.spento(AvvioOlo.spegni + ora.timeIntervalSince(spenta)) }
-        return AvvioOlo.accendi(ora.timeIntervalSince(nata) / AvvioOlo.accensioneAnello).opacita
+        return max(.quasiNiente, AvvioOlo.accendi(ora.timeIntervalSince(nata) / AvvioOlo.accensioneAnello).opacita)     // mai zero: si rifarebbe tutta
     }
 }
 
