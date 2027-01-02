@@ -103,33 +103,6 @@ extension RegistaTocco {
     }
     /// Ogni strato che iOS fa ridisegnare alla scheda grafica (RBLayer) o a mano (CGDrawingLayer): misura, dove sta, dentro chi. Le tele hanno un nome, questi no.
     nonisolated(unsafe) private static var strati: [(t: Double, nome: String)] = []
-    /// Quale effetto della tab è tolto (0: nessuno), e la prova che li toglie uno per volta.
-    nonisolated(unsafe) static var variante = 0
-    private static let soloTab: Bool = ((try? String(contentsOf: cartella.appendingPathComponent("prove.txt"), encoding: .utf8)) ?? "").contains("fluidotab")
-    /// Chi chiede di ridisegnare uno strato: le prime pile per ogni misura, e quali strati sono (se cambiano a ogni fotogramma, si stanno rifacendo).
-    nonisolated(unsafe) private static var spiaPile = false
-    nonisolated(unsafe) private static var bisogni: [String: [[UInt]]] = [:]
-    nonisolated(unsafe) private static var chiSono: [String: Set<UInt>] = [:]
-    nonisolated private static func contaPile(_ si: Bool) {
-        chiaveLuci.lock()
-        defer { chiaveLuci.unlock() }
-        if si { bisogni = [:]; chiSono = [:] }
-        spiaPile = si
-    }
-    nonisolated private static func pileFra(_ a: Double, _ b: Double) -> (strati: [(t: Double, nome: String)], pile: [String: [[UInt]]], chi: [String: Set<UInt>]) {
-        chiaveLuci.lock()
-        defer { chiaveLuci.unlock() }
-        return (strati: strati.filter { $0.t >= a && $0.t <= b }, pile: bisogni, chi: chiSono)
-    }
-    nonisolated static func bisogno(_ l: CALayer) {
-        guard spiaPile else { return }
-        let m = "\(Int(l.bounds.width.rounded()))x\(Int(l.bounds.height.rounded()))"
-        let pila: [UInt] = Thread.callStackReturnAddresses.map { $0.uintValue }
-        chiaveLuci.lock()
-        if bisogni[m, default: []].count < 4 { bisogni[m, default: []].append(pila) }
-        chiSono[m, default: []].insert(UInt(bitPattern: ObjectIdentifier(l).hashValue))
-        chiaveLuci.unlock()
-    }
     nonisolated static func strato(_ tipo: String, _ l: CALayer) {
         guard spiaTele else { return }
         func m(_ x: CALayer) -> String { "\(Int(x.bounds.width.rounded()))x\(Int(x.bounds.height.rounded()))" }
@@ -144,15 +117,6 @@ extension RegistaTocco {
     nonisolated private static func spiaStrati() {
         typealias Mostra = @convention(c) (CALayer, Selector) -> Void
         typealias Disegna = @convention(c) (CALayer, Selector, CGContext) -> Void
-        func chiede(_ c: AnyClass) {
-            let quale = #selector(CALayer.setNeedsDisplay as (CALayer) -> () -> Void)
-            guard let m = class_getInstanceMethod(c, quale) else { return }
-            let prima = unsafeBitCast(method_getImplementation(m), to: Mostra.self)
-            let fai: @convention(block) (CALayer) -> Void = { l in RegistaTocco.bisogno(l); prima(l, quale) }
-            let nuova = imp_implementationWithBlock(fai)
-            if !class_addMethod(c, quale, nuova, method_getTypeEncoding(m)) { method_setImplementation(m, nuova) }
-        }
-        if let c: AnyClass = NSClassFromString("RBLayer") { chiede(c) }
         if let c: AnyClass = NSClassFromString("RBLayer"), let m = class_getInstanceMethod(c, #selector(CALayer.display)) {
             let prima = unsafeBitCast(method_getImplementation(m), to: Mostra.self)
             let fai: @convention(block) (CALayer) -> Void = { l in RegistaTocco.strato("RB", l); prima(l, #selector(CALayer.display)) }
@@ -166,7 +130,6 @@ extension RegistaTocco {
         for i in 0..<Int(n) {
             let c: AnyClass = unsafeBitCast(nude[i], to: AnyClass.self)
             guard String(cString: class_getName(c)).contains("CGDrawingLayer"), let m = class_getInstanceMethod(c, #selector(CALayer.draw(in:))) else { continue }
-            chiede(c)
             let prima = unsafeBitCast(method_getImplementation(m), to: Disegna.self)
             let fai: @convention(block) (CALayer, CGContext) -> Void = { l, g in RegistaTocco.strato("CG", l); prima(l, #selector(CALayer.draw(in:)), g) }
             method_setImplementation(m, imp_implementationWithBlock(fai))
@@ -284,11 +247,6 @@ extension RegistaTocco {
             await comanda(["avvisi": 1], attesa: 60)
             semina()
             await rilancia(2)
-        case 2 where Self.soloTab:
-            await tabSpiegata()
-            segna("I", "fine")
-            scarica()
-            try? Data("fine".utf8).write(to: Self.cartella.appendingPathComponent("fine.txt"))
         case 2:
             await avvioMisurato()
             await filoFermo()
@@ -302,48 +260,6 @@ extension RegistaTocco {
             scarica()
             try? Data("fine".utf8).write(to: Self.cartella.appendingPathComponent("fine.txt"))
         }
-    }
-
-    /// Su iOS 27 i pezzi fermi della tab dell'avvio (l'ora, le icone, la cornice) si ridisegnano a ogni fotogramma: la stessa tab, togliendo un effetto per volta, e chi
-    /// lo chiede.
-    private func tabSpiegata() async {
-        let t = CACurrentMediaTime()
-        while CACurrentMediaTime() - t < 40, ganci?.jarvis.avvioInCorso != false { await dormi(0.1) }
-        await dormi(3)
-        await comanda(["avvisi": 1], attesa: 60)
-        _ = Campioni.solo.ferma()
-        let carte = Pagine.carteAvvio, icone: [String] = carte.map { Pagine.iconeAvvio[$0] ?? "square.grid.2x2" }
-        let fermi: Set<String> = ["11x11", "3x5", "4x5", "8x5", "144x128", "117x121", "22x8", "4x8", "17x8"]
-        for giro in 0..<2 {
-            for v in 0...9 {
-                Self.variante = v
-                await dormi(0.2)
-                Pagine.condivisa.avvio(zero: Date().addingTimeInterval(1.2 - AvvioOlo.importing), nomi: carte, icone: icone, vivo: { true })
-                await dormi(2.2)
-                Self.contaPile(true)
-                let a = CACurrentMediaTime()
-                await dormi(1.5)
-                let b = CACurrentMediaTime()
-                Self.contaPile(false)
-                let (w, pile, chi) = Self.pileFra(a, b)
-                let quali: [String] = w.map { String($0.nome.split(separator: " ").dropFirst().first ?? "") }
-                let foto = Self.battiti.filter { $0.t >= a && $0.t <= b }.count
-                esito("fluidotab", ["variante": v, "giro": giro, "fotogrammi": foto, "ridisegni": w.count, "fermi": quali.filter { fermi.contains($0) }.count,
-                                    "strati": chi.filter { fermi.contains($0.key) }.mapValues { $0.count }])
-                if giro == 0, v == 0 {
-                    for (m, p) in pile.sorted(by: { $0.key < $1.key }) {
-                        for q in p.prefix(3) {
-                            let nomi: [String] = q.prefix(34).map { x in var n = [CChar](repeating: 0, count: 400); guardia_nome(x, &n, 400); return String(cString: n) }
-                            segna("S", m + " " + nomi.joined(separator: " < "))
-                        }
-                    }
-                }
-                Pagine.condivisa.interrompiAvvio()
-                await dormi(1.2)
-                scarica()
-            }
-        }
-        Self.variante = 0
     }
 
     private func avvioMisurato() async {
