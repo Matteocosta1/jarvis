@@ -33,3 +33,14 @@
 330.8856 E {"avvio":true,"caso":"pronta","giro":2,"manca":0,"mini":38,"ok":true,"prova":"tabavvio","su":false}
 331.9679 E {"avvio":true,"caso":"non ancora","giro":2,"manca":0,"mini":38,"ok":true,"prova":"tabavvio","su":false}
 332.4102 E {"avvio":true,"caso":"nata","giro":2,"manca":0,"mini":38,"ok":true,"prova":"tabavvio","su":true}
+333.6463 E {"avvio":false,"caso":"finita","giro":2,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":false}
+337.1674 E {"avvio":false,"caso":"swipe","giro":2,"manca":1.5,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+341.0076 E {"avvio":false,"caso":"swipe","giro":2,"manca":1,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+344.8712 E {"avvio":false,"caso":"swipe","giro":2,"manca":0.59999999999999998,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+348.7491 E {"avvio":false,"caso":"swipe","giro":2,"manca":0.40000000000000002,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+352.6064 E {"avvio":false,"caso":"voce","giro":2,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+356.4711 E {"avvio":false,"caso":"interrotta","giro":2,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":false}
+359.4881 E {"avvio":true,"caso":"viva dopo","giro":2,"manca":0,"mini":38,"ok":true,"prova":"tabavvio","su":true}
+363.7674 E {"avvio":false,"caso":"viva prima","giro":2,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":false}
+363.7677 I finita tabavvio in 104.0 s, fotogrammi 6267
+363.7677 I fine
