@@ -92,6 +92,43 @@ nonisolated final class BattitoPrincipale: @unchecked Sendable {
     }
 }
 
+/// 2 gen 2027: i fili in comune di Swift sono pochi. Se restano tutti fermi ad aspettare qualcosa lo schermo si muove, ma l'app non fa più niente (due volte, su
+/// iOS 27, con le voci). Qui c'è un battito che gira proprio lì, uno per priorità: il filo dello schermo guarda da quanto tace, e il Mac fotografa i fili.
+nonisolated final class BattitoComune: @unchecked Sendable {
+    static let solo = BattitoComune()
+    private let serratura = NSLock()
+    private var ultimi: [String: Double] = [:], detti: Set<String> = [], partito = false
+
+    func parti() {
+        serratura.lock()
+        let gia = partito
+        partito = true
+        serratura.unlock()
+        guard !gia else { return }
+        let tutti: [(String, TaskPriority)] = [("alta", .userInitiated), ("media", .medium), ("bassa", .utility)]
+        for (nome, quanto) in tutti {
+            Task.detached(priority: quanto) { [self] in
+                while true { batte(nome); try? await Task.sleep(for: .milliseconds(500)) }
+            }
+        }
+    }
+    private func batte(_ nome: String) {
+        serratura.lock()
+        ultimi[nome] = CACurrentMediaTime()
+        serratura.unlock()
+    }
+    /// Chi tace da più di otto secondi, una volta per silenzio.
+    func guarda(_ ora: Double) -> [(String, Int)] {
+        serratura.lock()
+        defer { serratura.unlock() }
+        var v: [(String, Int)] = []
+        for (nome, t) in ultimi {
+            if ora - t > 8 { if detti.insert(nome).inserted { v.append((nome, Int(ora - t))) } } else { detti.remove(nome) }
+        }
+        return v
+    }
+}
+
 final class RegistaTocco: NSObject, ObservableObject {
     static let condiviso = RegistaTocco()
     static let acceso: Bool = UserDefaults.standard.bool(forKey: "bancoTocco")
@@ -200,6 +237,10 @@ final class RegistaTocco: NSObject, ObservableObject {
         ultimoFotogramma = ora
         if Self.vero { Self.battito(ora) }
         for r in BattitoPrincipale.solo.batte() { segna("B", r) }
+        for (nome, quanto) in BattitoComune.solo.guarda(ora) {
+            segna("C", "i fili in comune (\(nome)) tacciono da \(quanto) s")
+            try? Data("comune".utf8).write(to: Self.cartella.appendingPathComponent("bloccato.txt"))
+        }
         if ora - ultimoScarico > 3 { ultimoScarico = ora; scarica() }                      // se si ferma tutto, la spia dice dove (29 dic, sull'iPad non lo diceva)
         if Self.guardaTab, let g = ganci {
             let q = TabDaParte.condivise
@@ -440,6 +481,7 @@ final class RegistaTocco: NSObject, ObservableObject {
         l.add(to: .main, forMode: .common)
         collegamento = l
         BattitoPrincipale.solo.parti(Self.cartella)
+        BattitoComune.solo.parti()
         w.addGestureRecognizer(SpiaDita())
         Task { if Self.vero { await giroFluido() } else { await giro() } }
     }
@@ -529,6 +571,7 @@ final class RegistaTocco: NSObject, ObservableObject {
             case "detta": await provaDetta()
             case "riposo": await provaRiposo()
             case let q where q.hasPrefix("scimmia-"): await provaScimmia(Int(q.dropFirst(8)) ?? 1)
+            case "voci": await provaVoci()
             case "workshop": await provaWorkshop("")
             case let q where q.hasPrefix("workshop-"): await provaWorkshop(String(q.dropFirst(9)))
             default: segna("I", "prova sconosciuta " + p)
