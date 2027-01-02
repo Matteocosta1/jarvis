@@ -12,3 +12,21 @@
 479.8637 E {"arrivato":true,"chieste":0,"davanti":"Sonno","detti":0,"dove":"257,403 109×26","fermo":56,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"sonno","tasto":"NOTTI","tipo":9,"tolte":1}
 481.4007 E {"arrivato":true,"chieste":1,"davanti":"-","detti":2,"dove":"16,538 361×48","fermo":307,"foglio":"","fuori":false,"nuove":13,"ok":true,"prova":"tocca","rumori":1,"sez":"sonno","tasto":"Com'ho dormito? Chieda a JARVIS","tipo":9,"tolte":29}
 488.8049 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"sonno","tasti":4}
+499.5251 E {"chieste":"","davanti":"Cuore","ok":true,"prova":"tocca-sezione","reparto":"cuore"}
+501.6291 E {"arrivato":true,"chieste":0,"davanti":"Cuore","detti":0,"dove":"26,383 109×26","fermo":55,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"cuore","tasto":"BATTITO","tipo":9,"tolte":0}
+503.8276 E {"arrivato":true,"chieste":0,"davanti":"Cuore","detti":0,"dove":"141,383 109×26","fermo":111,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"cuore","tasto":"PETTO","tipo":9,"tolte":1}
+505.5009 E {"arrivato":true,"chieste":0,"davanti":"Cuore","detti":0,"dove":"257,383 109×26","fermo":44,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"cuore","tasto":"ECG","tipo":9,"tolte":1}
+507.1803 E {"arrivato":true,"chieste":1,"davanti":"-","detti":2,"dove":"16,534 361×48","fermo":411,"foglio":"","fuori":false,"nuove":11,"ok":true,"prova":"tocca","rumori":1,"sez":"cuore","tasto":"Come sta il cuore? Chieda a JARVIS","tipo":9,"tolte":36}
+516.5545 E {"arrivato":true,"chieste":0,"davanti":"Cuore","detti":0,"dove":"16,598 361×70","fermo":413,"foglio":"PlatformAlertController","fuori":false,"nuove":21,"ok":true,"prova":"tocca","rumori":0,"sez":"cuore","tasto":"SOS · CHIEDI AIUTO, SMS, WhatsApp e chiamata al contatto di ","tipo":9,"tolte":122}
+519.9549 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"cuore","tasti":5}
+530.8468 E {"chieste":"","davanti":"Interprete","ok":true,"prova":"tocca-sezione","reparto":"interprete"}
+533.0890 E {"arrivato":true,"chieste":0,"davanti":"Interprete","detti":0,"dove":"26,373 109×26","fermo":70,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"interprete","tasto":"PONTE","tipo":9,"tolte":0}
+535.1358 E {"arrivato":true,"chieste":0,"davanti":"Interprete","detti":0,"dove":"142,373 109×26","fermo":83,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"interprete","tasto":"GLOBO","tipo":9,"tolte":1}
+536.7428 E {"arrivato":true,"chieste":0,"davanti":"Interprete","detti":0,"dove":"257,373 109×26","fermo":40,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"interprete","tasto":"VOCI","tipo":9,"tolte":1}
+539.5090 E {"arrivato":true,"chieste":0,"davanti":"Interprete","detti":0,"dove":"29,460 163×39","fermo":375,"foglio":"","fuori":true,"nuove":15,"ok":true,"prova":"tocca","rumori":1,"sez":"interprete","tasto":"🇬🇧 Inglese","tipo":9,"tolte":22}
+544.3022 R dita mai arrivate (1)
+549.2661 E {"arrivato":true,"chieste":0,"davanti":"Interprete","detti":0,"dove":"200,460 163×39","fermo":190,"foglio":"","fuori":false,"nuove":15,"ok":true,"prova":"tocca","rumori":1,"sez":"interprete","tasto":"🇪🇸 Spagnolo","tipo":9,"tolte":22}
+554.1654 E {"arrivato":true,"chieste":0,"davanti":"Interprete","detti":0,"dove":"29,506 163×39","fermo":121,"foglio":"","fuori":false,"nuove":23,"ok":true,"prova":"tocca","rumori":1,"sez":"interprete","tasto":"🇫🇷 Francese","tipo":9,"tolte":22}
+559.0675 E {"arrivato":true,"chieste":0,"davanti":"Interprete","detti":0,"dove":"200,506 163×39","fermo":107,"foglio":"","fuori":false,"nuove":20,"ok":true,"prova":"tocca","rumori":1,"sez":"interprete","tasto":"🇩🇪 Tedesco","tipo":9,"tolte":25}
+564.0495 E {"arrivato":true,"chieste":0,"davanti":"Interprete","detti":0,"dove":"29,552 163×39","fermo":101,"foglio":"","fuori":false,"nuove":20,"ok":true,"prova":"tocca","rumori":1,"sez":"interprete","tasto":"🇧🇷 Portoghese","tipo":9,"tolte":25}
+569.0995 E {"arrivato":true,"chieste":0,"davanti":"Interprete","detti":0,"dove":"200,552 163×39","fermo":134,"foglio":"","fuori":false,"nuove":20,"ok":true,"prova":"tocca","rumori":1,"sez":"interprete","tasto":"🇨🇳 Cinese","tipo":9,"tolte":25}

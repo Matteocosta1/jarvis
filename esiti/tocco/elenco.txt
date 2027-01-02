@@ -1,8 +1,13 @@
-total 832
-drwxr-xr-x   7 runner  wheel     224 Jan  2 14:28 .
+total 3688
+drwxr-xr-x  12 runner  wheel     384 Jan  2 14:30 .
 drwxrwxrwt  21 root    wheel     672 Jan  2 14:27 ..
 -rw-r--r--   1 runner  wheel  189697 Jan  2 14:28 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel  263646 Jan  2 14:29 foto-sordo-1.jpg
+-rw-r--r--   1 runner  wheel  265800 Jan  2 14:28 foto-tocca-cuore-1.jpg
+-rw-r--r--   1 runner  wheel  266298 Jan  2 14:28 foto-tocca-cuore.jpg
+-rw-r--r--   1 runner  wheel  277543 Jan  2 14:29 foto-tocca-interprete-1.jpg
+-rw-r--r--   1 runner  wheel  277981 Jan  2 14:29 foto-tocca-interprete.jpg
 -rw-r--r--   1 runner  wheel  185214 Jan  2 14:28 foto-tocca-sonno.jpg
 -rw-r--r--   1 runner  wheel      25 Jan  2 14:21 prove.txt
 -rw-r--r--   1 runner  wheel     610 Jan  2 14:28 robot.log
--rw-r--r--   1 runner  wheel   35300 Jan  2 14:28 spia.log
+-rw-r--r--   1 runner  wheel   80756 Jan  2 14:30 spia.log

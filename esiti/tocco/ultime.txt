@@ -1,40 +1,40 @@
-480.6163 F 63
-480.7339 F 118
-481.2078 F 89
-481.2607 F 53
-481.3706 F 110
-481.4007 E {"arrivato":true,"chieste":1,"davanti":"-","detti":2,"dove":"16,538 361×48","fermo":307,"foglio":"","fuori":false,"nuove":13,"ok":true,"prova":"tocca","rumori":1,"sez":"sonno","tasto":"Com'ho dormito? Chieda a JARVIS","tipo":9,"tolte":29}
-481.4797 F 45
-481.7308 F 62
-483.7672 F 47
-485.6112 F 61
-485.7387 F 127
-486.1247 F 58
-486.2653 F 141
-486.2653 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSonno n1 accSonno navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-486.5007 F 83
-486.5810 F 80
-486.7138 F 58
-486.7839 F 70
-486.7839 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSonno n1 accSonno navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-486.9266 F 143
-487.0397 F 113
-488.4171 F 65
-488.8049 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"sonno","tasti":4}
-489.1697 F 219
-489.1697 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-489.7252 F 240
-489.7252 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSonno n1 accSonno navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-489.7894 F 64
-489.9175 F 47
-489.9173 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezSonno n1 accSonno navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-490.0610 F 119
-490.1713 F 46
-490.2173 F 46
-490.4203 F 166
-490.5506 F 130
-492.0214 F 71
-492.1692 F 50
-492.4627 F 244
-492.4626 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-492.6862 F 46
+565.4370 G orecchio via 6227
+565.4748 F 74
+565.6103 F 136
+565.7196 F 45
+566.6353 F 68
+566.7740 F 72
+566.9017 F 61
+567.1035 F 52
+567.5530 F 118
+567.7006 F 115
+567.8249 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (282.0, 572.0) dentro false foglio false stato 0
+567.8251 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (282.0, 572.0) dentro false foglio false stato 0
+567.8101 T giu 282.0 572.0 arrivato 567.8260
+567.8768 T su 282.0 572.0 arrivato 567.8851
+567.8851 M 0
+567.8859 P tick
+568.0225 F 135
+568.1282 F 77
+568.4230 G orecchio interprete 6718 chiesto: voluto false dietro false chiusa false
+568.9310 F 63
+569.0172 F 86
+569.0995 E {"arrivato":true,"chieste":0,"davanti":"Interprete","detti":0,"dove":"200,552 163×39","fermo":134,"foglio":"","fuori":false,"nuove":20,"ok":true,"prova":"tocca","rumori":1,"sez":"interprete","tasto":"🇨🇳 Cinese","tipo":9,"tolte":25}
+569.3505 F 98
+569.3505 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+569.5920 F 56
+569.8605 F 93
+569.8605 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezInterprete n1 accInterprete navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+569.9260 F 66
+570.1789 F 60
+570.1789 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezInterprete n1 accInterprete navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+570.2239 F 45
+570.3026 F 47
+570.3779 F 75
+570.4339 F 56
+570.4563 G orecchio interprete 6718 congedato: voluto true
+570.4881 G orecchio via 6718
+570.5349 F 101
+570.6839 F 149
+571.1312 F 47
+571.2456 F 77
