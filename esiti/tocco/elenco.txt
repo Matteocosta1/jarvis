@@ -1,17 +1,17 @@
-total 13544
-drwxr-xr-x  16 runner  wheel      512 Jan  2 11:54 .
-drwxrwxrwt  21 root    wheel      672 Jan  2 11:51 ..
--rw-r--r--   1 runner  wheel        3 Jan  2 11:53 bloccato.txt
--rw-r--r--   1 runner  wheel    12357 Jan  2 11:53 controllo-blocchi.txt
--rw-r--r--   1 runner  wheel   423653 Jan  2 11:53 foto-fermo-0.jpg
--rw-r--r--   1 runner  wheel   424049 Jan  2 11:53 foto-fermo-1.jpg
--rw-r--r--   1 runner  wheel   423237 Jan  2 11:53 foto-fermo-2.jpg
--rw-r--r--   1 runner  wheel   423332 Jan  2 11:53 foto-fermo-3.jpg
--rw-r--r--   1 runner  wheel        1 Jan  2 11:52 lancio.txt
--rw-r--r--@  1 runner  wheel        6 Jan  2 11:53 ok-1.txt
--rw-r--r--@  1 runner  wheel        6 Jan  2 11:53 ok-2.txt
--rw-r--r--@  1 runner  wheel        6 Jan  2 11:53 ok-3.txt
--rw-r--r--@  1 runner  wheel        6 Jan  2 11:53 ok-4.txt
--rw-r--r--   1 runner  wheel        7 Jan  2 11:45 prove.txt
--rw-r--r--   1 runner  wheel      701 Jan  2 11:53 robot.log
--rw-r--r--   1 runner  wheel  4488912 Jan  2 11:54 spia.log
+total 25832
+drwxr-xr-x  16 runner  wheel       512 Jan  2 11:56 .
+drwxrwxrwt  21 root    wheel       672 Jan  2 11:51 ..
+-rw-r--r--   1 runner  wheel         3 Jan  2 11:55 bloccato.txt
+-rw-r--r--   1 runner  wheel     15254 Jan  2 11:55 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel    423653 Jan  2 11:53 foto-fermo-0.jpg
+-rw-r--r--   1 runner  wheel    424049 Jan  2 11:53 foto-fermo-1.jpg
+-rw-r--r--   1 runner  wheel    423237 Jan  2 11:53 foto-fermo-2.jpg
+-rw-r--r--   1 runner  wheel    423332 Jan  2 11:53 foto-fermo-3.jpg
+-rw-r--r--   1 runner  wheel         1 Jan  2 11:52 lancio.txt
+-rw-r--r--@  1 runner  wheel         6 Jan  2 11:53 ok-1.txt
+-rw-r--r--@  1 runner  wheel         6 Jan  2 11:53 ok-2.txt
+-rw-r--r--@  1 runner  wheel         6 Jan  2 11:53 ok-3.txt
+-rw-r--r--@  1 runner  wheel         6 Jan  2 11:53 ok-4.txt
+-rw-r--r--   1 runner  wheel         7 Jan  2 11:45 prove.txt
+-rw-r--r--   1 runner  wheel       842 Jan  2 11:54 robot.log
+-rw-r--r--   1 runner  wheel  11280913 Jan  2 11:56 spia.log
