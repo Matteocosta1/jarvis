@@ -1,7 +1,11 @@
-total 3768
-drwxr-xr-x  12 runner  wheel     384 Jan  2 13:33 .
+total 5552
+drwxr-xr-x  16 runner  wheel     512 Jan  2 13:34 .
 drwxrwxrwt  21 root    wheel     672 Jan  2 13:24 ..
 -rw-r--r--   1 runner  wheel  189732 Jan  2 13:25 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel  220612 Jan  2 13:33 foto-mano-zoom-bassa.jpg
+-rw-r--r--   1 runner  wheel  208569 Jan  2 13:33 foto-mano-zoom-casa.jpg
+-rw-r--r--   1 runner  wheel  208569 Jan  2 13:33 foto-mano-zoom-fuori.jpg
+-rw-r--r--   1 runner  wheel  207910 Jan  2 13:33 foto-mano-zoom-sezione.jpg
 -rw-r--r--   1 runner  wheel  225497 Jan  2 13:30 foto-sordo-1.jpg
 -rw-r--r--   1 runner  wheel  189818 Jan  2 13:31 foto-tab-alta.jpg
 -rw-r--r--   1 runner  wheel  212281 Jan  2 13:30 foto-tab-bassa.jpg
@@ -10,4 +14,4 @@ drwxrwxrwt  21 root    wheel     672 Jan  2 13:24 ..
 -rw-r--r--   1 runner  wheel  201835 Jan  2 13:25 foto-tabavvio-sua.jpg
 -rw-r--r--   1 runner  wheel      30 Jan  2 13:20 prove.txt
 -rw-r--r--   1 runner  wheel     610 Jan  2 13:25 robot.log
--rw-r--r--   1 runner  wheel  455295 Jan  2 13:33 spia.log
+-rw-r--r--   1 runner  wheel  500591 Jan  2 13:34 spia.log

@@ -209,3 +209,15 @@
 838.1582 E {"davanti":"Meteo","durata":0.14000000000000001,"presi":"tick","prova":"mano-alta-tocco","scivola":2}
 842.5877 E {"davanti":"Meteo","durata":0.20000000000000001,"presi":"tick","prova":"mano-alta-tocco","scivola":3}
 846.7926 E {"davanti":"-","fisso":true,"prova":"mano-alta-pressione"}
+849.5046 E {"aperta":true,"davanti":"-","durata":0.20000000000000001,"fisso":false,"prova":"mano-alta-lista","punti":175}
+852.6270 E {"aperta":true,"davanti":"-","durata":0.5,"fisso":false,"prova":"mano-alta-lista","punti":110}
+856.2326 E {"aperta":true,"davanti":"-","durata":0.90000000000000002,"fisso":false,"prova":"mano-alta-lista","punti":110}
+863.5927 E {"aperta":true,"argomenti":1,"caso":"casa","davanti":"-","dopo":[70,123.33333333333333,318,219],"grande":1.5,"piccola":1,"presi":"","prima":[176,123.33333333333333,212,146],"prova":"mano-alta-zoom","ruota":[0,0,0,0],"tendina":0}
+870.8326 E {"aperta":true,"argomenti":1,"caso":"fuori","davanti":"-","dopo":[70,123.33333333333333,318,219],"grande":1.5,"piccola":1,"presi":"","prima":[176,123.33333333333333,212,146],"prova":"mano-alta-zoom","ruota":[0,0,0,0],"tendina":0}
+879.3128 E {"aperta":true,"argomenti":1,"caso":"bassa","davanti":"-","dopo":[70,123.33333333333333,318,219],"grande":1.5,"piccola":1,"presi":"","prima":[176,123.33333333333333,212,146],"prova":"mano-alta-zoom","ruota":[0,0,0,0],"tendina":0}
+889.8715 E {"aperta":true,"argomenti":1,"caso":"sezione","davanti":"Meteo","dopo":[70,123.33333333333333,318,219],"grande":1.5,"piccola":1,"presi":"","prima":[176,123.33333333333333,212,146],"prova":"mano-alta-zoom","ruota":[0,0,0,0],"tendina":0}
+894.5633 E {"aperta":true,"davanti":"-","durata":0.20000000000000001,"dy":0,"prova":"mano-alta-richiamo","vuota":false}
+898.5475 E {"aperta":true,"davanti":"-","durata":0.45000000000000001,"dy":0,"prova":"mano-alta-richiamo","vuota":false}
+902.5509 E {"aperta":true,"davanti":"-","durata":0.45000000000000001,"dy":24,"prova":"mano-alta-richiamo","vuota":false}
+906.4737 E {"aperta":true,"davanti":"-","durata":0.45000000000000001,"dy":-30,"prova":"mano-alta-richiamo","vuota":false}
+910.7523 E {"aperta":true,"davanti":"-","durata":0.69999999999999996,"dy":10,"prova":"mano-alta-richiamo","vuota":false}
