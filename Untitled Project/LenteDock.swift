@@ -13,7 +13,12 @@ import UIKit
 /// per 2,5 s e il tocco sull'icona ingrandita la apre. Sul Mac il puntatore ingrandisce e il click apre, come prima.
 final class LenteDock: ObservableObject {
     /// Dov'è il dito (o il puntatore), in coordinate globali; nil: nessuno.
-    @Published private(set) var x: CGFloat?
+    @Published private(set) var x: CGFloat? {
+        didSet { if x != oldValue, !dalRullo { seguito?(x) } }
+    }
+    /// 2 gen 2027: il rullo dei nomi sa subito dove si è, senza passare da un ridisegno della schermata.
+    var seguito: ((CGFloat?) -> Void)?
+    private var dalRullo = false
     /// Le icone sono ingrandite e aspettano il tocco (dito alzato, o primo tocco su un'icona): il tocco apre.
     @Published private(set) var trattenuta = false
     /// Quanto restano grandi dopo il dito, se non si tocca niente.
@@ -88,6 +93,25 @@ final class LenteDock: ObservableObject {
         return s
     }
 
+    // MARK: 2 gen 2027 · il rullo in mano
+
+    /// Un dito è sul rullo (o il puntatore, sul Mac): finché c'è, le icone non tornano piccole da sole.
+    func prendi() { giro += 1 }
+    /// Il rullo gira: le icone si ingrandiscono dove è arrivato lui, col click a ogni nome.
+    func girato(_ nuovo: CGFloat) {
+        dalRullo = true
+        segui(nuovo)
+        dalRullo = false
+    }
+    /// Sul Mac il puntatore è uscito dalle icone o dal rullo: se entro un attimo non arriva sull'altro, tornano normali.
+    func esce() {
+        guard x != nil, giroUscita != giro else { return }
+        trattenuta = true
+        aspetta(0.15)
+        giroUscita = giro
+    }
+    private var giroUscita = -1
+
     /// iPhone, dito alzato dopo aver scorso: le icone restano grandi dove erano e aspettano il tocco (2,5 s).
     func trattieni() {
         guard x != nil else { return }
@@ -108,11 +132,11 @@ final class LenteDock: ObservableObject {
     }
 
     /// Passati 2,5 s senza toccare niente, le icone tornano piccole.
-    private func aspetta() {
+    private func aspetta(_ quanto: Double? = nil) {
         giro += 1
-        let mio = giro
+        let mio = giro, quanto = quanto ?? LenteDock.attesa
         Task { @MainActor [weak self] in
-            try? await Task.sleep(for: .seconds(LenteDock.attesa))
+            try? await Task.sleep(for: .seconds(quanto))
             guard let self, self.giro == mio, self.trattenuta else { return }
             self.lascia()
         }

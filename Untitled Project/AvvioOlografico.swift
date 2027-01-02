@@ -1,4 +1,5 @@
 #if os(iOS)
+import Combine
 import Foundation
 import CoreGraphics
 import SwiftUI
@@ -110,8 +111,8 @@ struct AvvioOlografico: View {
     let testata: CGRect?
     /// I disegni delle 6 icone in alto, nello spazio di questa vista: lì si posa l'ologramma.
     let posti: [CGRect]
-    /// Quante icone vere sono già al loro posto: l'ologramma resta finché la sua icona non c'è (nessun fotogramma vuoto).
-    let arrivate: Int
+    /// Quante icone vere sono già al loro posto: l'ologramma resta finché la sua icona non c'è (nessun fotogramma vuoto). Si legge a ogni fotogramma.
+    let passi: PassiAvvio
 
     // 20 nov, 06:06 (il signore: «deve essere quel ciano chiaro che non è bianco»): tutto nel ciano chiaro degli ologrammi di JARVIS
     // (#8FF0FF, lo stesso dell'ologramma della ruota), con gli aloni nel ciano pieno; prima era quasi bianco (#B4F7FF)
@@ -120,17 +121,31 @@ struct AvvioOlografico: View {
     /// Il riquadro dell'anello (raggio 58 + le tacche), come `S` del mockup.
     private static let latoAnello: CGFloat = AvvioOlo.raggio * 2 + 8
 
+    /// 2 gen 2027 (fluidità): la scena si monta mentre la voce parla e non si muove niente, trasparente, e il suo tempo parte solo un attimo prima di
+    /// «Importing». Prima ogni ologramma si costruiva nell'istante in cui nasceva (lo scatto che si vedeva) e per dieci secondi si contava a vuoto.
+    @State private var montata = false
+    @State private var viva = false
+    private static let montaggio = 6.0
+
     var body: some View {
-        TimelineView(.animation) { ctx in
-            scena(ctx.date.timeIntervalSince(inizio), spento: spegniDa.map { ctx.date.timeIntervalSince($0) })
+        TimelineView(.animation(minimumInterval: nil, paused: !viva)) { ctx in
+            if montata { scena(viva ? ctx.date.timeIntervalSince(inizio) : 0, spento: spegniDa.map { ctx.date.timeIntervalSince($0) }) }
         }
         .allowsHitTesting(false)
         .accessibilityHidden(true)
+        .compitoPer(inizio) {
+            for (quando, fai) in [(Self.montaggio, { montata = true }), (AvvioOlo.importing - 0.05, { viva = true })] {
+                let manca = quando - Date().timeIntervalSince(inizio)
+                if manca > 0 { try? await Task.sleep(for: .seconds(manca)) }
+                guard !Task.isCancelled else { return }
+                fai()
+            }
+        }
     }
 
     @ViewBuilder
     private func scena(_ t: Double, spento: Double?) -> some View {
-        if t >= AvvioOlo.importing, t < AvvioOlo.fine, let testata, posti.count == ContentView.postoTesta.totale {
+        if t < AvvioOlo.fine, let testata, posti.count == ContentView.postoTesta.totale {
             // come il mockup: il centro della zona dove nasce la tab (a 10 punti dal bordo, larga 212: W − 116) e 86 punti sotto
             // l'inizio della tab (6 punti sotto la testata, come FiloWidget)
             let cx: CGFloat = testata.maxX - 116
@@ -141,7 +156,7 @@ struct AvvioOlografico: View {
             let lampo = t > AvvioOlo.operational
                 ? AvvioOlo.spezzata(min(1, (t - AvvioOlo.operational) / 0.56), [(0, 0), (0.3, 1), (1, 0)]) : 0
             // lo spegnimento: alla fine (14,78 s) o, se l'avvio è stato interrotto, da quel momento (stesso tremolio, 0,34 s)
-            let visibile = min(AvvioOlo.spento(t), spento.map { AvvioOlo.spento(AvvioOlo.spegni + $0) } ?? 1)
+            let visibile = t < AvvioOlo.importing ? 0 : min(AvvioOlo.spento(t), spento.map { AvvioOlo.spento(AvvioOlo.spegni + $0) } ?? 1)
             ZStack {
                 // il campo di proiezione: un buio morbido senza bordi, perché la luce si legga sopra la corona (06:06: più trasparente,
                 // la corona si intravede). Nel mockup è un cerchio da 250 col gradiente «circle» (che arriva all'angolo del riquadro:
@@ -190,13 +205,14 @@ struct AvvioOlografico: View {
         }
     }
 
-    @ViewBuilder
-    private func ologramma(_ j: Int, t: Double, cx: CGFloat, cy: CGFloat) -> some View {
+    private func ologramma(_ j: Int, t ora: Double, cx: CGFloat, cy: CGFloat) -> some View {
         let posa = Avvio.testaVoce[min(j, Avvio.testaVoce.count - 1)]
         let nasce = AvvioOlo.nascita(j)
         let parte = posa - AvvioOlo.volo
-        // finché la sua icona vera non è al suo posto (sul suo suono) l'ologramma c'è: fermo in fondo al volo, mai un fotogramma vuoto
-        if t >= nasce, arrivate <= j {
+        // finché la sua icona vera non è al suo posto (sul suo suono) l'ologramma c'è: fermo in fondo al volo, mai un fotogramma vuoto. Prima e dopo è già
+        // (ancora) costruito, trasparente e fermo: non costa niente
+        let si = ora >= nasce && passi.arrivate <= j, t = si ? ora : nasce
+        return Group {
             let m: CGFloat = AvvioOlo.lato / 18                               // l'icona vera è in un riquadro da 18 punti
             let acceso = AvvioOlo.accendi((t - nasce) / AvvioOlo.accensione)
             // il volo: si stringe fino alla misura dell'icona vera e arriva al suo posto esattamente sul suo suono (come il mockup:
@@ -219,7 +235,7 @@ struct AvvioOlografico: View {
                 .shadow(color: Color.ciano.opacity(0.3), radius: 11)
                 .brightness(0.3 * (luce - 1))
                 .mask { Rectangle().scaleEffect(x: 1, y: CGFloat(acceso.rivela), anchor: .top) }   // si rivela dall'alto
-                .opacity(acceso.opacita)
+                .opacity(si ? acceso.opacita : 0)
                 .blendMode(.screen)                                            // luce: si somma a quello che c'è sotto
                 .scaleEffect(sx)
                 .offset(x: ox, y: oy)
@@ -293,13 +309,34 @@ private struct RigheScansione: View {
 // giravano due lettere a caso). AVVIO sta fermo e accanto si accende il nome della sezione di quel click; poi SISTEMI IN LINEA e la
 // MARK si scrivono da sinistra. Niente lettere a caso. Tutto è una funzione del tempo: i numeri, gli stessi del mockup, stanno in PassiScritta.swift.
 
+/// 2 gen 2027 · quello che cambia mentre l'avvio si muove, in un posto solo. Ogni pezzo della testata guarda il suo; la schermata grande non lo guarda, così
+/// un click dell'avvio non la fa rifare tutta (era uno scatto a ogni click: il filo dello schermo si fermava proprio mentre le icone si accendevano).
+final class PassiAvvio: ObservableObject {
+    /// AVVIO SISTEMI, poi SISTEMI IN LINEA e la MARK.
+    @Published var scritta = ""
+    /// NOMI (27 dic): la sezione che si è accesa con l'ultimo click (vuoto: nessuna ancora).
+    @Published var nome = ""
+    /// Quante icone in alto sono già arrivate, una alla volta, sui loro suoni.
+    @Published var arrivate = 0
+    /// A sistemi in linea il titolo prende un leggero bagliore bianco, poi resta fermo.
+    @Published var bagliore = false
+    /// Le cuffie accanto alla MARK: quando la MARK è scritta.
+    @Published var cuffie = false
+    /// 20 nov · avvio SINGOLO: quando è partita la voce d'avvio (lo zero dell'avvio olografico delle icone in alto); nil = scena spenta.
+    @Published var olo: Date?
+    /// Avvio SINGOLO interrotto (voce sfumata prima della fine): da qui la scena si spegne tremolando invece di sparire di colpo.
+    @Published var spegne: Date?
+    /// Le icone in alto entrano al posto dell'ologramma (di colpo, col lampo), anche quelle che arrivano tutte insieme a voce sfumata.
+    @Published var stile = false
+}
+
 /// La scritta: AVVIO SISTEMI (coi nomi delle sezioni), SISTEMI IN LINEA, la MARK. Il carattere e la spaziatura li dà chi la usa.
 struct ScrittaAvvio: View {
     static let avvio = "AVVIO SISTEMI", linea = "SISTEMI IN LINEA"
 
-    let testo: String
-    /// Il nome della sezione che si è accesa con l'ultimo click (vuoto: nessuna ancora).
-    let nome: String
+    @ObservedObject var passi: PassiAvvio
+    private var testo: String { passi.scritta }
+    private var nome: String { passi.nome }
     @State private var ferma = ""                 // l'ultima scritta arrivata: finché `testo` è diverso, si disegna il passaggio
     @State private var cambio = Date()            // quando è cominciato il passaggio verso `verso`
     @State private var verso = ""

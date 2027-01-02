@@ -1,6 +1,6 @@
 import Foundation
 @MainActor var DIARIO: [String] = []
-@MainActor enum Suoni { static func scattoRuota() { DIARIO.append("scatto") }; static func tocco() { DIARIO.append("tocco") }; static func tonoOlo() { DIARIO.append("olo") }; static func icone(fuori: Bool) { DIARIO.append(fuori ? "fuori" : "dentro") }; static func cerchio(aperto: Bool) { DIARIO.append(aperto ? "apre" : "chiude") } }
+@MainActor enum Suoni { static func clickDock() { DIARIO.append("click") }; static func clickDockSopra() {}; static func scattoRuota() { DIARIO.append("scatto") }; static func tocco() { DIARIO.append("tocco") }; static func tonoOlo() { DIARIO.append("olo") }; static func icone(fuori: Bool) { DIARIO.append(fuori ? "fuori" : "dentro") }; static func cerchio(aperto: Bool) { DIARIO.append(aperto ? "apre" : "chiude") } }
 enum Aptica {
     enum Peso { case light, medium, heavy, soft, rigid }
     static func permettiColMicrofono() {}

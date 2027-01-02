@@ -1,0 +1,27 @@
+// Quel poco di Metal che serve ai programmi del reattore, in C++ (vedi luce.sh)
+#pragma once
+#include <cmath>
+#define vertex
+#define fragment
+#define constant const
+#define device
+#define M_PI_F 3.14159265f
+#define M_PI_2_F 1.57079633f
+typedef unsigned int uint;
+typedef float float2 __attribute__((ext_vector_type(2)));
+typedef float float4 __attribute__((ext_vector_type(4)));
+typedef int int4 __attribute__((ext_vector_type(4)));
+static inline float2 f2(float x, float y) { float2 v; v.x = x; v.y = y; return v; }
+static inline float4 f4(float x, float y, float z, float w) { float4 v; v.x = x; v.y = y; v.z = z; v.w = w; return v; }
+namespace metal {
+static inline float dot(float2 a, float2 b) { return a.x * b.x + a.y * b.y; }
+static inline float length(float2 a) { return std::sqrt(dot(a, a)); }
+static inline float clamp(float x, float a, float b) { return x < a ? a : x > b ? b : x; }
+static inline float min(float a, float b) { return a < b ? a : b; }
+static inline float max(float a, float b) { return a > b ? a : b; }
+static inline float4 mix(float4 a, float4 b, float t) { return a + (b - a) * t; }
+static inline float fract(float x) { return x - std::floor(x); }
+static inline float2 floor(float2 v) { return f2(std::floor(v.x), std::floor(v.y)); }
+static inline float cos(float x) { return std::cos(x); }
+static inline float sin(float x) { return std::sin(x); }
+}

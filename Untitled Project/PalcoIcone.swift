@@ -617,6 +617,7 @@ private final class DitaPalco: UIGestureRecognizer, UIGestureRecognizerDelegate 
         // un menu di iOS aperto (la fotocamera) sta fuori dalla schermata: toccare fuori lo chiude e basta
         if let mia = w.rootViewController?.view, let v = tocco.view, !v.isDescendant(of: mia) { return false }
         let p = tocco.location(in: nil)
+        if ManoRullo.prende(p) { return false }                                           // 2 gen 2027: il rullo aperto sta sopra le icone di PERCEPTION
         palco.guardaTab()
         // sopra una tab aperta il dito è della tab (sparita con la ruota in mano, no)
         if let r = palco.tabAlta, TabDaParte.condivise.alta < 0.5, r.contains(p) { return false }
@@ -744,15 +745,26 @@ struct VistaCerchi: View {
 
 /// VISTA: a destra sotto il reattore, dove arriva il pollice. Mostra dove porta: i cinque cerchi, oppure l'anello di icone. Sparisce mentre
 /// si parla e se un cerchio aperto ci arriva sopra.
+/// 2 gen 2027 (il signore: «vorrei che tu abbassassi anche l'icona della view così che sia sulla stessa linea di "in attesa"… ma rimanere a destra»): sta
+/// alla stessa altezza della scritta della fase in tutte e due le viste. Coi cerchi la scritta scende (ScritteSottoCerchi) e lui scende con lei.
 struct TastoVista: View {
     let palco: PalcoIcone
     let nascosto: Bool
+    /// Dal centro del reattore: l'altezza della scritta con le icone, e di quanto scende coi cerchi.
+    let riga: CGFloat, scende: CGFloat
     @ObservedObject private var battito: BattitoPalco
-    init(palco: PalcoIcone, nascosto: Bool) { self.palco = palco; self.nascosto = nascosto; _battito = ObservedObject(wrappedValue: palco.intorno) }
+    init(palco: PalcoIcone, nascosto: Bool, riga: CGFloat, scende: CGFloat) {
+        self.palco = palco
+        self.nascosto = nascosto
+        self.riga = riga
+        self.scende = scende
+        _battito = ObservedObject(wrappedValue: palco.intorno)
+    }
 
     var body: some View {
         let f = palco.fisica, v = f.disegnoVista
-        let coperto = f.attiva && f.cerchi.contains { hypot($0.x - 160, $0.y - 243) < $0.r + 16 }
+        let y = riga + scende * CGFloat((f.attiva ? FisicaCerchi.liscia(f.vista) : 0) * (1 - f.ritiro))
+        let coperto = f.attiva && f.cerchi.contains { hypot($0.x - 160, $0.y - Double(y)) < $0.r + 16 }
         let via = nascosto || coperto || !f.avviata
         Button { palco.vista() } label: {
             Canvas { gc, size in
@@ -807,6 +819,7 @@ struct TastoVista: View {
         .allowsHitTesting(!via)
         .accessibilityHidden(via)
         .accessibilityLabel(v > 0.5 ? "Vista a icone" : "Vista a cerchi")
+        .offset(x: 160, y: y)
     }
 }
 

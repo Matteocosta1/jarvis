@@ -375,6 +375,7 @@ final class GestoFascia: NSObject, UIGestureRecognizerDelegate {
         guard g === dito, accesa, let w = finestra else { return false }
         let p = tocco.location(in: w)
         guard dentro(p), PalcoIcone.attuale?.sulCerchioAperto(p) != true else { return false }   // MARK XVI: BIOMETRICS aperto arriva al bordo: lì il dito gira la sua ruota
+        if ManoRullo.prende(p) { return false }                       // 2 gen 2027: il rullo arriva al bordo destro: il dito lo gira, la 3V non esce
         if g.numberOfTouches == 0 { partenza = p }
         return true
     }

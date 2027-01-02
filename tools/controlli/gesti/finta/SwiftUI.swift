@@ -10,9 +10,9 @@ public struct Gradient: Sendable { public struct Stop: Sendable { public var col
   var js: String { "[" + s.map { "[\(n(max(0,min(1,$0.location)))),\($0.color.js)]" }.joined(separator: ",") + "]" } }
 public enum CGLineCap: String, Sendable { case butt, round, square }
 public enum CGLineJoin: String, Sendable { case miter, round, bevel }
-public struct StrokeStyle: Sendable { var w: CGFloat, c: CGLineCap, j: CGLineJoin; var d: [CGFloat]; public init(lineWidth: CGFloat = 1, lineCap: CGLineCap = .butt, lineJoin: CGLineJoin = .miter, miterLimit: CGFloat = 10, dash: [CGFloat] = [], dashPhase: CGFloat = 0) { w = lineWidth; c = lineCap; j = lineJoin; d = dash } }
+public struct StrokeStyle: Sendable { var w: CGFloat, c: CGLineCap, j: CGLineJoin; var d: [CGFloat], fase: CGFloat; public var lineWidth: CGFloat { get { w } set { w = newValue } }; public init(lineWidth: CGFloat = 1, lineCap: CGLineCap = .butt, lineJoin: CGLineJoin = .miter, miterLimit: CGFloat = 10, dash: [CGFloat] = [], dashPhase: CGFloat = 0) { w = lineWidth; c = lineCap; j = lineJoin; d = dash; fase = dashPhase } }
 public struct FillStyle: Sendable { var eo: Bool; public init(eoFill: Bool = false, antialiased: Bool = true) { eo = eoFill } }
-public struct Path: Equatable, Sendable { var v: [String] = []; public init() {}
+public struct Path: Equatable, Sendable { var v: [String] = []; public var isEmpty: Bool { v.isEmpty }; public init() {}
   public init(_ r: CGRect) { addRect(r) }; public init(ellipseIn r: CGRect) { addEllipse(in: r) }; public init(roundedRect r: CGRect, cornerRadius q: CGFloat) { v.append("[\"Q\",\(n(r.minX)),\(n(r.minY)),\(n(r.width)),\(n(r.height)),\(n(q))]") }
   public mutating func move(to p: CGPoint) { v.append("[\"M\",\(n(p.x)),\(n(p.y))]") }; public mutating func addLine(to p: CGPoint) { v.append("[\"L\",\(n(p.x)),\(n(p.y))]") }
   public mutating func addCurve(to p: CGPoint, control1 a: CGPoint, control2 b: CGPoint) { v.append("[\"C\",\(n(a.x)),\(n(a.y)),\(n(b.x)),\(n(b.y)),\(n(p.x)),\(n(p.y))]") }; public mutating func addQuadCurve(to p: CGPoint, control a: CGPoint) { v.append("[\"U\",\(n(a.x)),\(n(a.y)),\(n(p.x)),\(n(p.y))]") }
@@ -48,7 +48,7 @@ public struct GraphicsContext { let reg: Registro; public init(_ r: Registro) { 
   public mutating func clip(to p: Path, style: FillStyle = FillStyle(), options: ClipOptions = ClipOptions()) { tagli.append("{\"p\":\(p.js),\"e\":\(style.eo),\"m\":\(mj)}") }
   public mutating func addFilter(_ f: Filter, options: FilterOptions = FilterOptions()) { ombre.append(f.js) }
   public func fill(_ p: Path, with s: Shading, style: FillStyle = FillStyle()) { reg.v.append("{\"k\":\"f\",\(stato),\"p\":\(p.js),\"s\":\(s.js),\"e\":\(style.eo)}") }
-  public func stroke(_ p: Path, with s: Shading, style: StrokeStyle) { reg.v.append("{\"k\":\"s\",\(stato),\"p\":\(p.js),\"s\":\(s.js),\"lw\":\(n(style.w)),\"lc\":\"\(style.c.rawValue)\",\"lj\":\"\(style.j.rawValue)\"}") }
+  public func stroke(_ p: Path, with s: Shading, style: StrokeStyle) { reg.v.append("{\"k\":\"s\",\(stato),\"p\":\(p.js),\"s\":\(s.js),\"lw\":\(n(style.w)),\"lc\":\"\(style.c.rawValue)\",\"lj\":\"\(style.j.rawValue)\",\"da\":[\(style.d.map { n($0) }.joined(separator: ","))],\"df\":\(n(style.fase.truncatingRemainder(dividingBy: max(0.001, style.d.reduce(0, +)))))}") }
   public func stroke(_ p: Path, with s: Shading, lineWidth: CGFloat = 1) { stroke(p, with: s, style: StrokeStyle(lineWidth: lineWidth)) }
   public func drawLayer(content: (inout GraphicsContext) throws -> Void) rethrows { let r = Registro(); var g = GraphicsContext(r); g.m = m; try content(&g); reg.v.append("{\"k\":\"y\",\(stato),\"v\":\(r.js)}") }
   public func resolve(_ t: Text) -> ResolvedText { ResolvedText(t: t) }; public func resolve(_ i: Image) -> ResolvedImage { ResolvedImage(i: i.i) }
