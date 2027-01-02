@@ -1,40 +1,40 @@
-1427.3726 F 189
-1427.4673 F 63
-1427.6507 F 97
-1427.7673 F 81
-1427.8506 F 47
-1427.9506 F 46
-1428.0673 F 82
-1428.2008 F 67
-1428.2841 F 50
-1428.3674 F 50
-1428.5341 F 49
-1428.7340 F 83
-1428.7839 F 50
-1428.9339 F 48
-1429.2007 F 177
-1429.2840 F 56
-1429.3840 F 50
-1429.9508 F 473
-1429.9508 B 310 SwiftUI`objc_msgSend$zOffset < SwiftUI`$s7SwiftUI17AccessibilityNodeC9linkRotorAA05UIKitc4LinkF6BridgeCSgvg < SwiftUI`$s7SwiftUI17AccessibilityNodeC25supplementaryLinkElementsSayAA08PlatformC15ElementProtocol_So8NSObjectCXcGvg < SwiftUI`$s7SwiftUI17AccessibilityNodeC18automationElementsSayypGSgvg < SwiftUI`$s7SwiftUI17AccessibilityNodeC28accessibilityUserInputLabelsSaySSGSgvgToTm < SwiftUI`-[AccessibilityNodeAccessibility automationElements] < UIAccessibility`-[NSObject(AXPrivCategory) _iosAccessibilityAttributeValue:] < UIAccessibility`-[NSObject(UIAccessibilityAutomation) _accessibilityUserTestingSnapshotDescendantsWithAttributes:maxDepth:maxChildren:maxArrayCount:honorsModalViews:] < UIAccessibility`-[NSObject(UIAccessibilityAutomation) _accessibilityUserTestingSnapshotWithOptions:] < UIAccessibility`-[NSObject(AXPrivCategory) _iosAccessibilityAttributeValue:forParameter:] < UIKit`-[UIApplicationAccessibility _iosAccessibilityAttributeValue:forParameter:] < UIAccessibility`_copyParameterizedAttributeValueCallback < AXRuntime`___AXXMIGCopyParameterizedAttributeValue_block_invoke < AXRuntime`_handleNonMainThreadCallback < AXRuntime`_AXXMIGCopyParameterizedAttributeValue < AXRuntime`AXUIElementCopyParameterizedAttributeValueRecursive < AXRuntime`AXUIElementCopyParameterizedAttributeValue < XCTAutomationSupport`-[XCTAccessibilityFramework userTestingSnapshotForElement:options:error:] < XCTAutomationSupport`-[XCTElementSnapshotRequest(PlatformImplementation) accessibilitySnapshotOrError:] < XCTAutomationSupport`__56-[XCTElementSnapshotRequest loadSnapshotAndReturnError:]_block_invoke_2 < XCTAutomationSupport`__XCTPerformOnMainRunLoop_block_invoke < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_BLOCK__ < CoreFoundation`__CFRunLoopDoBlocks < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < dyld`dyld-internal < 0x1049e5e80
-1430.0339 F 49
-1430.3178 F 250
-1430.5008 F 50
-1430.5680 F 49
-1430.5962 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.33333333333331, 514.0) dentro false foglio false stato 0
-1430.5963 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.33333333333331, 514.0) dentro false foglio false stato 0
-1430.5751 T giu 196.3 514.0 arrivato 1430.5988
-1430.6418 T su 196.3 514.0 arrivato 1430.6577
-1430.6578 M 0
-1430.7841 F 82
-1430.8839 F 67
-1431.1174 F 48
-1431.2840 F 48
-1431.3839 F 82
-1431.5340 F 49
-1431.7340 F 50
-1432.0006 F 267
-1432.2007 F 200
-1432.3506 F 49
-1432.4174 F 49
-1432.4597 E {"arrivato":true,"chieste":0,"davanti":"Bea","detti":0,"dove":"11,488 370×52","fermo":81,"foglio":"","fuori":false,"nuove":5,"ok":true,"prova":"tocca","rumori":0,"sez":"bea","tasto":"Come le sto vicino oggi?","tipo":9,"tolte":5}
+1534.0839 F 56
+1534.0839 B 318 libswiftCore.dylib`_swift_stdlib_getBinaryProperties < libswiftCore.dylib`$sSJ8isLetterSbvg < Untitled Project`$s16Untitled_Project5RegiaC12destinazioneyAC12DestinazioneVSgSSFZTf4nd_n < Untitled Project`$s16Untitled_Project5RegiaC5metti_4nome5stato6azioni7davantiy10Foundation4UUIDV_S2SSayAA06AzioneC0VGSbtF < Untitled Project`$s16Untitled_Project13PresentaRegia33_AF8973160BD3723B025532E864DCEA0ELLV4body7contentQr7SwiftUI21_ViewModifier_ContentVyADG_tFySS_SStcfU0_ < Untitled Project`$s16Untitled_Project11ValoreDettoC5dillo_5primo_yx_Sbyx_xtXEtF < Untitled Project`$s16Untitled_Project8SeCambia33_D39F519903D496675659FC482C49C8D8LLV4body7contentQr7SwiftUI21_ViewModifier_ContentVyADyxGG_tFyx_xtcfU_TA < SwiftUICore`$s7SwiftUI21_ValueActionModifier2V04sendD03oldyACyxGSg_tF < SwiftUICore`$s7SwiftUI21ValueActionDispatcherV06updateC0yyFyycfU0_TA < SwiftUICore`$s7SwiftUI11UpdateGroupC6Action33_6733BA79212FB37D3E5D979DE425452BLLV14callAsFunctionyyF < SwiftUICore`$s7SwiftUI11UpdateGroupC15dispatchActionsyyF0E0L_yyF < SwiftUICore`$s7SwiftUI11UpdateGroupC15dispatchActionsyyF < SwiftUICore`$s7SwiftUI11UpdateGroupC3endyyF < SwiftUICore`$sSo9NSRunLoopC7SwiftUIE14flushObserversyyFZTf4d_n < SwiftUICore`$sSo9NSRunLoopC7SwiftUIE11addObserveryyyycFZySo05CFRunbF3RefaSg_So0gB8ActivityVSvSgtcfU_To < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__ < CoreFoundation`__CFRunLoopDoObservers < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < dyld`dyld-internal < 0x1049e5e80
+1534.1507 F 67
+1534.1506 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezBea n1 accBea navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1534.2840 F 133
+1534.3509 F 67
+1534.4506 F 100
+1534.5173 F 67
+1534.7339 F 217
+1534.8184 F 85
+1534.8841 F 66
+1535.0673 F 50
+1535.1340 F 67
+1535.1839 F 50
+1535.2672 F 50
+1535.4196 F 133
+1535.4672 F 48
+1535.7174 F 84
+1535.8024 F 51
+1535.8675 F 65
+1535.9339 F 67
+1536.1006 F 114
+1536.2172 F 66
+1536.2673 F 50
+1536.7840 F 400
+1536.7840 B 322 libswiftCore.dylib`$ss6HasherV5_hash4seed_S2i_s6UInt64VtFZ < UIKitCore`__swift_closure_destructor.53 < UIKitCore`block_destroy_helper.19 < UIKitCore`__swift_closure_destructor.22 < UIKitCore`__swift_closure_destructor.22 < UIKitCore`-[UITraitCollection _setValue:forTraitWithMetadata:acquireLock:] < UIKitCore`-[UITraitCollection _setNSIntegerValue:forTraitToken:] < UIKitCore`__78-[UIWindowScene _screenTraitCollectionWithOverridesAppliedFromSceneUISettings]_block_invoke_2 < UIKitCore`-[UITraitCollection _traitCollectionByModifyingTraitsCopyOnWrite:] < UIKitCore`-[UIWindowScene _screenTraitCollectionWithOverridesAppliedFromSceneUISettings] < UIKitCore`-[UIWindowScene _systemUserInterfaceStyle] < SwiftUI`$s7SwiftUI14_UIHostingViewC24baseDidUpdateEnvironmentyyAA0H6ValuesVzF < UIKitCore`__swift_closure_destructor.55 < SwiftUI`$s7SwiftUI14_UIHostingViewC17updateEnvironmentyyF < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE06updateD0yyFyyXEfU_ < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE06updateD0yyF < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE07_updatecD04bodyqd__Sgqd__AA0cD0CXE_tlF < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlF < SwiftUICore`$s7SwiftUI9GraphHostC11instantiateyyF < SwiftUICore`$s7SwiftUI9GraphHostC19instantiateIfNeededyyF < SwiftUICore`$s7SwiftUI9GraphHostC17flushTransactionsyyF < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtFyyXEfU_ < SwiftUICore`$s7SwiftUI25ViewGraphRootValueUpdaterPAAE6render8interval17updateDisplayList15targetTimestampySd_SbAA4TimeVSgtF < UIKitCore`__swift_closure_destructor.55 < SwiftUI`$s7SwiftUI14_UIHostingViewC14layoutSubviewsyyFTm < SwiftUI`$s7SwiftUI14_UIHostingViewC14layoutSubviewsyyFTo < UIKitCore`block_destroy_helper < UIKitCore`block_destroy_helper < UIKitCore`-[UIView(CALayerDelegate) layoutSublayersOfLayer:] < QuartzCore`-[CALayer layoutSublayers] < QuartzCore`_ZN2CA5Layer15perform_update_EPS0_P7CALayerjNS_17LayerUpdateReasonEPNS_11TransactionE < QuartzCore`_ZN2CA5Layer17update_if_needed_EPNS_11TransactionENS_17LayerUpdateReasonE < QuartzCore`_ZN2CA5Layer28layout_and_display_if_neededEPNS_11TransactionE < QuartzCore`_ZN2CA7Context18commit_transactionEPNS_11TransactionEdPd < QuartzCore`_ZN2CA11Transaction6commitEv < QuartzCore`_ZN2CA11Transaction5flushEv < QuartzCore`_ZN2CA11Transaction25flush_as_runloop_observerEb < UIKitCore`_UIApplicationFlushCATransaction < UIKitCore`__setupUpdateSequence_block_invoke_2 < UIKitCore`_UIUpdateSequenceRunNext < UIKitCore`schedulerStepScheduledMainSectionContinue < UpdateCycle`_ZN2UC10DriverCore18continueProcessingEv < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__ < CoreFoundation`__CFRunLoopDoSource0 < CoreFoundation`__CFRunLoopDoSources0 < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < dyld`dyld-internal < 0x1049e5e80
+1537.0450 F 244
+1537.2425 F 197
+1537.4239 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.33333333333331, 697.6666666666666) dentro false foglio false stato 0
+1537.4241 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.33333333333331, 697.6666666666666) dentro false foglio false stato 0
+1537.3780 T giu 196.3 697.7 arrivato 1537.4306
+1537.4447 T su 196.3 697.7 arrivato 1537.4571
+1537.4572 M 0
+1537.4596 F 92
+1537.8174 F 49
+1537.9005 F 66
+1538.0840 F 66
+1538.5838 F 165
+1538.7672 F 183
+1538.8990 E {"arrivato":true,"chieste":0,"davanti":"Bea","detti":0,"dove":"11,671 370×52","fermo":91,"foglio":"","fuori":false,"nuove":6,"ok":true,"prova":"tocca","rumori":0,"sez":"bea","tasto":"","tipo":75,"tolte":5}
