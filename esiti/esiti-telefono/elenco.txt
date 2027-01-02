@@ -1,6 +1,6 @@
 total 11152
 drwxr-xr-x  22 runner  wheel      704 Jan  2 15:28 .
-drwxrwxrwt  24 root    wheel      768 Jan  2 15:33 ..
+drwxrwxrwt  25 root    wheel      800 Jan  2 15:37 ..
 -rw-r--r--   1 runner  wheel    66508 Jan  2 14:24 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel   189412 Jan  2 14:15 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel   189589 Jan  2 14:15 foto-scimmia-1-0.jpg
