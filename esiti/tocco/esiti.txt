@@ -25,3 +25,31 @@
 546.6741 E {"da":6,"k":7,"ok":true,"presi":["dock7"],"prova":"rullo-accanto"}
 548.5074 E {"da":7,"k":6,"ok":true,"presi":["dock6"],"prova":"rullo-accanto"}
 551.1778 E {"adesso":4,"da":3,"dx":-60,"ok":true,"presi":[],"prova":"rullo-gira"}
+553.5518 E {"adesso":2,"da":3,"dx":60,"ok":true,"presi":[],"prova":"rullo-gira"}
+555.9528 E {"adesso":1,"da":0,"dx":-60,"ok":true,"presi":[],"prova":"rullo-gira"}
+558.3356 E {"adesso":6,"da":7,"dx":60,"ok":true,"presi":[],"prova":"rullo-gira"}
+560.6839 E {"adesso":4,"da":2,"dx":-120,"ok":true,"presi":[],"prova":"rullo-gira"}
+563.1390 E {"adesso":3,"da":5,"dx":120,"ok":true,"presi":[],"prova":"rullo-gira"}
+565.7129 E {"adesso":4,"da":1,"ok":true,"presi":[],"prova":"rullo-colpo"}
+568.2330 E {"adesso":3,"da":6,"ok":true,"presi":[],"prova":"rullo-colpo"}
+570.8225 E {"adesso":0,"da":0,"ok":true,"prova":"rullo-capo"}
+573.3529 E {"adesso":7,"da":7,"ok":true,"prova":"rullo-capo"}
+575.0691 E {"d":2,"ok":true,"presi":["dock4"],"prova":"rullo-trema"}
+576.8522 E {"d":4,"ok":true,"presi":["dock4"],"prova":"rullo-trema"}
+578.6987 E {"d":5,"ok":true,"presi":["dock4"],"prova":"rullo-trema"}
+580.9741 E {"ok":true,"presi":[],"prova":"rullo-scende"}
+584.8492 E {"ok":true,"presi":[],"prova":"rullo-si-chiude"}
+586.5483 E {"ok":true,"presi":[],"prova":"rullo-chiuso"}
+586.5542 I finita rullo in 78.2 s, fotogrammi 3707
+586.5547 I prova sistemi
+590.4824 E {"davanti":"GitHub","ok":true,"prova":"sistemi","voce":"GitHub","x":170}
+593.1134 E {"davanti":"GitHub","ok":true,"prova":"sistemi","voce":"GitHub","x":266}
+595.7942 E {"davanti":"GitHub","ok":true,"prova":"sistemi","voce":"GitHub","x":366}
+598.5489 E {"davanti":"Supabase","ok":true,"prova":"sistemi","voce":"Supabase","x":170}
+601.2712 E {"davanti":"Supabase","ok":true,"prova":"sistemi","voce":"Supabase","x":266}
+604.0525 E {"davanti":"Supabase","ok":true,"prova":"sistemi","voce":"Supabase","x":366}
+606.9464 E {"davanti":"Archivio","ok":true,"prova":"sistemi","voce":"Archivio","x":170}
+609.5926 E {"davanti":"Archivio","ok":true,"prova":"sistemi","voce":"Archivio","x":266}
+612.2905 E {"davanti":"Archivio","ok":true,"prova":"sistemi","voce":"Archivio","x":366}
+614.9116 E {"davanti":"Costi","ok":true,"prova":"sistemi","voce":"Costi","x":170}
+617.5886 E {"davanti":"Costi","ok":true,"prova":"sistemi","voce":"Costi","x":266}
