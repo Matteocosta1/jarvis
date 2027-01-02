@@ -1,18 +1,18 @@
-total 18936
-drwxr-xr-x  17 runner  wheel      544 Jan  2 10:07 .
-drwxrwxrwt  19 root    wheel      608 Jan  2 10:02 ..
--rw-r--r--   1 runner  wheel        3 Jan  2 10:05 bloccato.txt
--rw-r--r--   1 runner  wheel       12 Jan  2 10:07 cmd-16.json
--rw-r--r--   1 runner  wheel    17628 Jan  2 10:06 controllo-blocchi.txt
--rw-r--r--   1 runner  wheel   420257 Jan  2 10:05 foto-fermo-0.jpg
--rw-r--r--   1 runner  wheel   419897 Jan  2 10:05 foto-fermo-1.jpg
--rw-r--r--   1 runner  wheel   422756 Jan  2 10:05 foto-fermo-2.jpg
--rw-r--r--   1 runner  wheel   421070 Jan  2 10:05 foto-fermo-3.jpg
--rw-r--r--   1 runner  wheel        1 Jan  2 10:04 lancio.txt
--rw-r--r--@  1 runner  wheel        6 Jan  2 10:05 ok-1.txt
--rw-r--r--@  1 runner  wheel        6 Jan  2 10:05 ok-2.txt
--rw-r--r--@  1 runner  wheel        6 Jan  2 10:05 ok-3.txt
--rw-r--r--@  1 runner  wheel        6 Jan  2 10:05 ok-4.txt
--rw-r--r--   1 runner  wheel        7 Jan  2 10:03 prove.txt
--rw-r--r--   1 runner  wheel      799 Jan  2 10:06 robot.log
--rw-r--r--   1 runner  wheel  7918409 Jan  2 10:06 spia.log
+total 27128
+drwxr-xr-x  17 runner  wheel       544 Jan  2 10:08 .
+drwxrwxrwt  19 root    wheel       608 Jan  2 10:02 ..
+-rw-r--r--   1 runner  wheel         3 Jan  2 10:07 bloccato.txt
+-rw-r--r--   1 runner  wheel        14 Jan  2 10:08 cmd-26.json
+-rw-r--r--   1 runner  wheel     19019 Jan  2 10:07 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel    420257 Jan  2 10:05 foto-fermo-0.jpg
+-rw-r--r--   1 runner  wheel    419897 Jan  2 10:05 foto-fermo-1.jpg
+-rw-r--r--   1 runner  wheel    422756 Jan  2 10:05 foto-fermo-2.jpg
+-rw-r--r--   1 runner  wheel    421070 Jan  2 10:05 foto-fermo-3.jpg
+-rw-r--r--   1 runner  wheel         1 Jan  2 10:08 lancio.txt
+-rw-r--r--@  1 runner  wheel         6 Jan  2 10:05 ok-1.txt
+-rw-r--r--@  1 runner  wheel         6 Jan  2 10:05 ok-2.txt
+-rw-r--r--@  1 runner  wheel         6 Jan  2 10:05 ok-3.txt
+-rw-r--r--@  1 runner  wheel         6 Jan  2 10:05 ok-4.txt
+-rw-r--r--   1 runner  wheel         7 Jan  2 10:03 prove.txt
+-rw-r--r--   1 runner  wheel       823 Jan  2 10:08 robot.log
+-rw-r--r--   1 runner  wheel  11696661 Jan  2 10:08 spia.log
