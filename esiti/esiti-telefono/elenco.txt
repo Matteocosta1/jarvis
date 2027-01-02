@@ -1,6 +1,6 @@
 total 1080
 drwxr-xr-x   6 runner  wheel     192 Jan  2 09:12 .
-drwxrwxrwt  21 root    wheel     672 Jan  2 09:12 ..
+drwxrwxrwt  22 root    wheel     704 Jan  2 09:17 ..
 -rw-r--r--   1 runner  wheel       1 Jan  2 09:07 lancio.txt
 -rw-r--r--   1 runner  wheel       7 Jan  2 09:06 prove.txt
 -rw-r--r--   1 runner  wheel     790 Jan  2 09:08 robot.log
