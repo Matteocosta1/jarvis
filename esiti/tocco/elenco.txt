@@ -11,4 +11,4 @@ drwxrwxrwt  23 root    wheel       736 Jan  2 11:56 ..
 -rw-r--r--   1 runner  wheel         1 Jan  2 11:54 lancio.txt
 -rw-r--r--   1 runner  wheel         7 Jan  2 11:44 prove.txt
 -rw-r--r--   1 runner  wheel       820 Jan  2 11:54 robot.log
--rw-r--r--   1 runner  wheel  12543850 Jan  2 11:59 spia.log
+-rw-r--r--   1 runner  wheel  12570638 Jan  2 12:00 spia.log
