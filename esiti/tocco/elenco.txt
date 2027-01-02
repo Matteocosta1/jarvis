@@ -1,7 +1,8 @@
-total 40648
-drwxr-xr-x  30 runner  wheel       960 Jan  2 12:06 .
-drwxrwxrwt  24 root    wheel       768 Jan  2 12:03 ..
+total 48872
+drwxr-xr-x  39 runner  wheel      1248 Jan  2 12:06 .
+drwxrwxrwt  25 root    wheel       800 Jan  2 12:07 ..
 -rw-r--r--   1 runner  wheel      2031 Jan  2 12:03 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel         4 Jan  2 12:06 fine.txt
 -rw-r--r--   1 runner  wheel    328762 Jan  2 12:06 foto-avvio-1.jpg
 -rw-r--r--   1 runner  wheel    407386 Jan  2 12:06 foto-avvio-10.jpg
 -rw-r--r--   1 runner  wheel    402671 Jan  2 12:06 foto-avvio-10b.jpg
@@ -21,11 +22,19 @@ drwxrwxrwt  24 root    wheel       768 Jan  2 12:03 ..
 -rw-r--r--   1 runner  wheel    412333 Jan  2 12:06 foto-avvio-4b.jpg
 -rw-r--r--   1 runner  wheel    410623 Jan  2 12:06 foto-avvio-4c.jpg
 -rw-r--r--   1 runner  wheel    410439 Jan  2 12:06 foto-avvio-5.jpg
+-rw-r--r--   1 runner  wheel    416128 Jan  2 12:06 foto-casa-ascolto.jpg
+-rw-r--r--   1 runner  wheel    419320 Jan  2 12:06 foto-casa-attesa.jpg
+-rw-r--r--   1 runner  wheel    409568 Jan  2 12:06 foto-casa-elaboro.jpg
+-rw-r--r--   1 runner  wheel    416867 Jan  2 12:06 foto-casa-parlo.jpg
 -rw-r--r--   1 runner  wheel    423229 Jan  2 12:03 foto-fermo-0.jpg
 -rw-r--r--   1 runner  wheel    425051 Jan  2 12:03 foto-fermo-1.jpg
 -rw-r--r--   1 runner  wheel    421004 Jan  2 12:03 foto-fermo-2.jpg
 -rw-r--r--   1 runner  wheel    423444 Jan  2 12:03 foto-fermo-3.jpg
+-rw-r--r--   1 runner  wheel    406373 Jan  2 12:06 foto-fine.jpg
+-rw-r--r--   1 runner  wheel    424548 Jan  2 12:06 foto-rullo.jpg
+-rw-r--r--   1 runner  wheel    386226 Jan  2 12:06 foto-sistemi.jpg
+-rw-r--r--   1 runner  wheel    263198 Jan  2 12:06 foto-tastiera.jpg
 -rw-r--r--   1 runner  wheel         1 Jan  2 12:05 lancio.txt
 -rw-r--r--   1 runner  wheel         7 Jan  2 12:00 prove.txt
--rw-r--r--   1 runner  wheel       624 Jan  2 12:06 robot.log
--rw-r--r--   1 runner  wheel  11210273 Jan  2 12:06 spia.log
+-rw-r--r--   1 runner  wheel       676 Jan  2 12:06 robot.log
+-rw-r--r--   1 runner  wheel  11514251 Jan  2 12:07 spia.log
