@@ -1180,7 +1180,7 @@ struct ContentView: View {
         .buttonStyle(StileStark())
         // MARK XI: sul Mac il puntatore sopra le icone le ingrandisce (senza premere), con il click per icona
         .onContinuousHover(coordinateSpace: .global) { fase in
-            guard ProcessInfo.processInfo.isiOSAppOnMac, passi.arrivate >= ContentView.postoTesta.totale else { return }
+            guard ProcessInfo.processInfo.isiOSAppOnMac || RegistaTocco.fintoMac, passi.arrivate >= ContentView.postoTesta.totale else { return }
             switch fase {
             // 2 gen 2027: dalle icone il puntatore può passare al rullo, che è un menu: per quell'attimo restano aperti
             case .active(let p): if sulDock(p) { dock.segui(p.x, mac: true) } else { dock.esce() }
@@ -1588,7 +1588,7 @@ struct ContentView: View {
     /// scorre o un primo tocco): altrimenti le ingrandisce attorno all'icona toccata, e il tocco dopo apre quella giusta.
     private func toccaDock(_ i: Int) {
         guard passi.arrivate >= ContentView.postoTesta.totale else { return }          // durante l'arrivo delle icone non si apre niente
-        if ProcessInfo.processInfo.isiOSAppOnMac || dock.trattenuta || UIAccessibility.isVoiceOverRunning {   // VoiceOver: apre subito
+        if ProcessInfo.processInfo.isiOSAppOnMac || RegistaTocco.fintoMac || dock.trattenuta || UIAccessibility.isVoiceOverRunning {   // VoiceOver: apre subito
             Suoni.clickDock()
             azioneDock(i)
         } else {

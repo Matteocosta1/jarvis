@@ -274,7 +274,7 @@ final class ManoRullo: UIView {
         isAccessibilityElement = false
         backgroundColor = .clear
         ManoRullo.attuale = self
-        if ProcessInfo.processInfo.isiOSAppOnMac { addGestureRecognizer(UIHoverGestureRecognizer(target: self, action: #selector(passa(_:)))) }
+        if ProcessInfo.processInfo.isiOSAppOnMac || RegistaTocco.fintoMac { addGestureRecognizer(UIHoverGestureRecognizer(target: self, action: #selector(passa(_:)))) }
     }
     required init?(coder: NSCoder) { return nil }
 

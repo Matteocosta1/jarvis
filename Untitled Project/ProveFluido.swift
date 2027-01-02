@@ -349,6 +349,7 @@ extension RegistaTocco {
             while ganci?.jarvis.avvioInCorso != false { await dormi(0.2) }
             await dormi(2)
             await vistaGrande("mac")
+            await puntatore()
             await rulloGrande("mac")
         } else {
             await fotografie()
@@ -366,6 +367,30 @@ extension RegistaTocco {
         segna("I", "fine")
         scarica()
         try? Data("fine".utf8).write(to: Self.cartella.appendingPathComponent("fine.txt"))
+    }
+    /// Il puntatore del Mac: sulle icone in alto si apre tutto, passa sul rullo e resta aperto, va via e si chiude; un clic su un'icona la apre subito.
+    private func puntatore() async {
+        guard let g = ganci, let posto = g.dock.posto, g.dock.fila.count > 3 else { esito("puntatore", ["ok": false, "errore": "icone non trovate"]); return }
+        func passa(_ x: CGFloat, _ y: CGFloat) async { await comanda(["passa": [Double(x), Double(y)]], attesa: 30) }
+        func zona() -> CGRect { ManoRullo.attuale.map { $0.convert($0.bounds, to: nil) } ?? .zero }
+        let w = FasciaAlta.finestra?.bounds ?? .zero
+        for giro in 0..<2 {
+            await passa(w.midX, w.midY)
+            await dormi(0.8)
+            let prima = g.dock.x != nil
+            await passa(g.dock.fila[2], posto.midY)
+            await dormi(0.7)
+            let sopra = g.dock.x != nil, z = zona()
+            if giro == 0 { await comanda(["foto": "puntatore-icone"]) }
+            await passa(z.midX, z.midY)
+            await dormi(1.5)
+            let sulRullo = g.dock.x != nil
+            if giro == 0 { await comanda(["foto": "puntatore-rullo"]) }
+            await passa(w.midX, w.midY)
+            await dormi(1)
+            let dopo = g.dock.x != nil
+            esito("puntatore", ["ok": !prima && sopra && sulRullo && !dopo, "giro": giro, "prima": prima, "sopra": sopra, "sulRullo": sulRullo, "dopo": dopo, "zona": Self.quadro(z), "icona": Double(g.dock.fila[2])])
+        }
     }
     /// Le icone in alto ingrandite, il rullo sotto, un tocco su un nome: la sezione si apre. Poi SISTEMI, e un tocco fuori che lo chiude.
     private func rulloGrande(_ dove: String) async {

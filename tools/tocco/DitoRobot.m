@@ -285,6 +285,11 @@ static void scorri(id<XCUIElementSnapshot> n, int livello, NSMutableArray *righe
                 [_app activate];
                 esito = @"fatto";
             }
+            else if (c[@"passa"]) {                 // il puntatore (iPad col mouse, come sul Mac): si sposta lì sopra senza premere
+                NSArray *q = c[@"passa"]; SEL via = NSSelectorFromString(@"hover");
+                id punto = [[_app coordinateWithNormalizedOffset:CGVectorMake(0, 0)] coordinateWithOffset:CGVectorMake([q[0] doubleValue], [q[1] doubleValue])];
+                if ([punto respondsToSelector:via]) { ((void (*)(id, SEL))objc_msgSend)(punto, via); esito = @"fatto"; } else esito = @"errore: niente puntatore";
+            }
             else if (c[@"gira"]) {                  // l'iPad in verticale o in orizzontale
                 XCUIDevice.sharedDevice.orientation = [c[@"gira"] isEqual:@"verticale"] ? UIDeviceOrientationPortrait : UIDeviceOrientationLandscapeLeft;
                 [NSThread sleepForTimeInterval:1.5]; esito = @"fatto";
