@@ -1,0 +1,6 @@
+368.4007 V voci chieste
+372.9806 I fluido, lancio 1
+373.2167 V iOS: le voci sono cambiate
+375.2924 V voci arrivate in 6891 ms
+375.3147 V iOS: le voci sono cambiate
+376.5866 V iOS: le voci sono cambiate
