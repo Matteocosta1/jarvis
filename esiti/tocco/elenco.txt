@@ -1,8 +1,10 @@
-total 2736
-drwxr-xr-x   7 runner  wheel      224 Jan  2 13:46 .
+total 5608
+drwxr-xr-x   9 runner  wheel      288 Jan  2 13:48 .
 drwxrwxrwt  34 root    wheel     1088 Jan  2 13:46 ..
 -rw-r--r--   1 runner  wheel   103251 Jan  2 13:46 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel   203547 Jan  2 13:48 foto-incrocio-aggiungi_il_burro.jpg
+-rw-r--r--   1 runner  wheel   215513 Jan  2 13:48 foto-incrocio-spegni_la_sentinella.jpg
 -rw-r--r--   1 runner  wheel   190535 Jan  2 13:32 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel       27 Jan  2 13:26 prove.txt
--rw-r--r--   1 runner  wheel     1282 Jan  2 13:47 robot.log
--rw-r--r--   1 runner  wheel  1011764 Jan  2 13:47 spia.log
+-rw-r--r--   1 runner  wheel     1329 Jan  2 13:48 robot.log
+-rw-r--r--   1 runner  wheel  1106964 Jan  2 13:48 spia.log
