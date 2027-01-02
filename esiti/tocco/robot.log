@@ -10,3 +10,15 @@
 1572.858 avviso «“Jarvis” Would Like to Send You Notifications» → Allow in 362,679
 1594.322 rilancio l'app
 1604.577 app rilanciata
+1719.021 rilancio l'app
+1764.497 app rilanciata
+1794.152 puntatore: il dispositivo lo ha? 1 · strada del mouse 0 · orientamento 3
+1794.153 strade: .cxx_destruct _addPointerEvent: containsMoveEvent description deviceID dragWithButton:toPoint:atOffset:duration: encodeWithCoder: eventStream firstEventAfterOffset: firstEventAtOffset: gestureSwipeWithDeltaVector:atOffset:duration: hash immutable index initForEventStream:frame:speed: initForMouseEvents initForMouseEventsAtLocation: initForMouseEventsWithDeviceID:atLocation: initForTextInput initForTouchAtPoint:offset: initForTouchBarAtPoint:offset: initWithCoder: initialMouseLocation isEqual: lastEventBeforeOffset: liftUpAtOffset: maximumOffset moveMouseToPoint:atOffset:duration: moveToPoint:atOffset: pathType pointerEvents pressButton:atOffset:clickCount: pressDownAtOffset: pressDownWithPressure:atOffset: pressDownWithPressure:stage:phase:atOffset: releaseButton:atOffset:clickCount: scrollAtPoint:byLines:atOffset: scrollWithDeltaVector:atOffset:duration: setDeviceID: setImmutable: setIndex: setModifiers:mergeWithCurrentModifierFlags:atOffset: speedFactor targetFrame typeKey:modifiers:atOffset: typeText:atOffset:typingSpeed:shouldRedact:
+1794.153 comando 9: errore: niente strada del mouse
+1801.654 comando 10: errore: niente strada del mouse
+1809.710 comando 12: errore: niente strada del mouse
+1818.990 comando 14: errore: niente strada del mouse
+1827.318 comando 15: errore: niente strada del mouse
+1835.499 comando 16: errore: niente strada del mouse
+1842.890 comando 17: errore: niente strada del mouse
+1851.107 comando 18: errore: niente strada del mouse
