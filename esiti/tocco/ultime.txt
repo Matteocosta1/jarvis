@@ -1,0 +1,40 @@
+442.6549 F 88
+442.9036 F 249
+443.2551 F 153
+443.3341 F 79
+444.0098 F 193
+444.0098 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+444.0387 E {"accese":"Spesa","attesa":0.012,"blocco":0,"chiusa":true,"davanti":"Spesa","dinuovo":true,"frasi":"Ricordi · Spesa","modo":"due","ok":true,"prova":"raffica","voluta":"Spesa"}
+444.1007 F 91
+444.1006 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+444.3802 F 118
+444.3802 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n1 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+444.6611 F 281
+444.6611 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n2 accGitHub navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+444.7126 F 51
+444.7439 G ronda Array<Sezione>: da Optional([]) a [Untitled_Project.Sezione.scheda(Untitled_Project.SchedaApp.
+444.7442 G ronda Optional<Reparto>: da Optional(nil) a Optional(Untitled_Project.Reparto.github)
+444.7442 G ronda Bool: da Optional(false) a true
+444.7442 G ronda Bool: da Optional(false) a true
+444.8070 F 71
+444.8070 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezGitHub n3 accGitHub navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+444.9073 F 100
+445.0006 F 93
+445.0509 F 50
+445.2130 F 162
+445.3471 F 134
+445.3471 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezGitHub n3 accGitHub navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+445.4672 F 120
+445.5738 F 107
+445.6277 F 54
+445.7672 F 100
+445.8691 F 71
+446.2006 F 47
+446.3218 F 121
+446.4596 F 138
+446.6051 F 87
+446.7414 F 48
+446.8262 F 57
+447.1274 F 271
+447.1274 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n2 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+447.1642 E {"accese":"GitHub","attesa":0.012,"blocco":0,"chiusa":true,"davanti":"GitHub","dinuovo":true,"frasi":"Meteo · Workshop · GitHub","modo":"tre","ok":true,"prova":"raffica","voluta":"GitHub"}
