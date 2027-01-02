@@ -325,3 +325,15 @@
 896.3118 E {"icone":0,"preso":4,"prova":"reattore","raggio":100,"su":4}
 897.6789 E {"icone":0,"preso":4,"prova":"reattore","raggio":112,"su":4}
 899.0943 E {"icone":0,"preso":4,"prova":"reattore","raggio":118,"su":4}
+900.4784 E {"icone":0,"preso":0,"prova":"reattore","raggio":124,"su":4}
+901.8431 E {"icone":0,"preso":0,"prova":"reattore","raggio":130,"su":4}
+903.2671 E {"icone":0,"preso":0,"prova":"reattore","raggio":136,"su":4}
+904.7383 E {"d":6,"di":2,"giu":1,"prova":"reattore-scivolo","su-e-lato":2}
+906.1589 E {"d":10,"di":2,"giu":1,"prova":"reattore-scivolo","su-e-lato":2}
+907.5645 E {"d":11,"di":2,"giu":1,"prova":"reattore-scivolo","su-e-lato":2}
+909.0252 E {"d":12,"di":2,"giu":0,"prova":"reattore-scivolo","su-e-lato":1}
+910.4440 E {"d":14,"di":2,"giu":0,"prova":"reattore-scivolo","su-e-lato":0}
+911.8604 E {"d":20,"di":2,"giu":0,"prova":"reattore-scivolo","su-e-lato":0}
+913.3311 E {"d":30,"di":2,"giu":0,"prova":"reattore-scivolo","su-e-lato":0}
+913.3315 I finita reattore in 21.2 s, fotogrammi 28442
+913.3333 I fine
