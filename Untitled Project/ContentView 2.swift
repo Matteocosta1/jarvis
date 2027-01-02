@@ -185,7 +185,7 @@ struct ContentView: View {
             .overlay {                                          // -provaBanco costi: il banco degli ologrammi coi dati del mockup
                 if let b = UserDefaults.standard.string(forKey: "provaBanco") { BancoProveOlo(sezione: b) }
             }
-            .overlay { if RegistaTocco.acceso { BancoCampioni() } }
+            .overlay { if RegistaTocco.acceso, !RegistaTocco.vero { BancoCampioni() } }
             #endif
             .seCambia(jarvis.chiudiChiesto) { _, _ in        // «Jarvis, chiudi» / «torna»: si torna alla schermata principale
                 if tendinaAperta { chiudiTendina() }               // decisione 15: «Jarvis, chiudi» manda su anche la tendina PROTOCOLLI
@@ -335,7 +335,7 @@ struct ContentView: View {
             // la corona tiene tutto il suo spazio (anche il nome INTELLIGENCE in basso) più un respiro: niente scritte sopra
             let scala = max(0.3, min(3, (g.size.width - 32) / 430, max(0.7, (alto - 70 - altezzaTesti - altezzaChat - 60 - 10) / (altezzaCorona + 12))))   // anche la larghezza conta
             ZStack {
-                Group { if RegistaTocco.acceso { Color.fondo.ignoresSafeArea() } else { SfondoHUD(fase: jarvis.fase) } }      // banco: il Mac di GitHub disegna piano
+                Group { if RegistaTocco.acceso, !RegistaTocco.vero { Color.fondo.ignoresSafeArea() } else { SfondoHUD(fase: jarvis.fase) } }      // banco: il Mac di GitHub disegna piano
                     .onChange(of: caldoVetro, initial: true) { _, c in CaloreVetro.condiviso.imposta(c) }   // 13.9 (18): i vetri seguono lo sfondo
                 if mostraSistemi { menuSistemi.zIndex(10) }
                 if grande {
@@ -1282,7 +1282,7 @@ struct ContentView: View {
                 .animation(.easeOut(duration: 0.3), value: jarvis.fase)
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { if !palco.fisica.attiva { Pagine.condivisa.fase = $0 } }   // 13.7: la tab PAGINE si ferma prima
                 .padding(.top, 8)
-            Group { if RegistaTocco.acceso { Text("BANCO DEL TOCCO").font(.system(size: 10, design: .monospaced)).foregroundStyle(Color.tenue) } else { TelemetriaHUD(fase: jarvis.fase) } }
+            Group { if RegistaTocco.acceso, !RegistaTocco.vero { Text("BANCO DEL TOCCO").font(.system(size: 10, design: .monospaced)).foregroundStyle(Color.tenue) } else { TelemetriaHUD(fase: jarvis.fase) } }
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { if !palco.fisica.attiva { Pagine.condivisa.tele = $0 } }
                 .padding(.top, 4)
                 .opacity(acceso ? 1 : 0)
@@ -1425,7 +1425,7 @@ struct ContentView: View {
     private var reattore: some View {
         ZStack {
             // MARK XVI (22 dic, 15:26): «quello di oggi, più grande»: 320 punti invece di 290, il cuore in proporzione (308 → 340)
-            if RegistaTocco.acceso {                                                            // banco: il cuore fermo, il Mac di GitHub disegna piano
+            if RegistaTocco.acceso, !RegistaTocco.vero {                                                            // banco: il cuore fermo, il Mac di GitHub disegna piano
                 Circle().fill(Color.ciano.opacity(0.12)).overlay(Circle().stroke(Color.ciano.opacity(0.5), lineWidth: 2)).frame(width: ContentView.latoReattore, height: ContentView.latoReattore)
             } else {
             VetroReattore(caldo: caldoVetro).frame(width: ContentView.latoReattore, height: ContentView.latoReattore)
@@ -1584,7 +1584,7 @@ struct ContentView: View {
         // sezione la copriva: l'icona restava ingrandita (anche dopo lo swipe veloce); ora le icone tornano sempre allineate.
         if dock.x != nil { dock.lascia() }
         #if DEBUG && os(iOS)
-        if RegistaTocco.acceso { RegistaTocco.condiviso.dockPreso(i); return }
+        if RegistaTocco.acceso, !RegistaTocco.vero { RegistaTocco.condiviso.dockPreso(i); return }
         #endif
         switch i {
         case ContentView.postoTesta.app:

@@ -1,0 +1,184 @@
+#if DEBUG && os(iOS)
+import Foundation
+import QuartzCore
+import SwiftUI
+import UIKit
+
+// MARK: - 2 gen 2027 · LA FLUIDITÀ, MISURATA
+// Il signore: «massima fluidità dell'animazione… dando l'impressione di maggiore velocità nonostante la stessa durata». Qui si disegna tutto com'è sul telefono (le altre
+// prove tengono fermi reattore e sfondo) e si conta, a ogni fotogramma, quanto ha lavorato il filo dello schermo e quanto è rimasto fermo.
+//  · primo lancio: permessi di iOS e 60 messaggi in chat; secondo lancio: l'avvio vero, misurato; poi casa, fasi, rullo, menu e sezioni; terzo lancio: le fotografie.
+
+extension RegistaTocco {
+    /// Disegna tutto com'è sul telefono.
+    static let vero: Bool = ((try? String(contentsOf: cartella.appendingPathComponent("prove.txt"), encoding: .utf8)) ?? "").contains("fluido")
+    nonisolated(unsafe) static var battiti: [(t: Double, filo: Double, tutto: Double)] = []
+    private static var segno: URL { cartella.appendingPathComponent("lancio.txt") }
+    static var lancio: Int { Int((try? String(contentsOf: segno, encoding: .utf8)) ?? "") ?? 1 }
+
+    /// I secondi di lavoro del filo principale fin qui.
+    static func lavoroFilo() -> Double {
+        var i = thread_basic_info(), n = mach_msg_type_number_t(MemoryLayout<thread_basic_info>.size / MemoryLayout<integer_t>.size)
+        let quale = pthread_mach_thread_np(pthread_self())
+        let k = withUnsafeMutablePointer(to: &i) { p in
+            p.withMemoryRebound(to: integer_t.self, capacity: Int(n)) { thread_info(quale, thread_flavor_t(THREAD_BASIC_INFO), $0, &n) }
+        }
+        guard k == KERN_SUCCESS else { return 0 }
+        return Double(i.user_time.seconds + i.system_time.seconds) + Double(i.user_time.microseconds + i.system_time.microseconds) / 1e6
+    }
+    /// E di tutta l'app.
+    static func lavoroTutto() -> Double {
+        var u = rusage()
+        guard getrusage(RUSAGE_SELF, &u) == 0 else { return 0 }
+        return Double(u.ru_utime.tv_sec + u.ru_stime.tv_sec) + Double(u.ru_utime.tv_usec + u.ru_stime.tv_usec) / 1e6
+    }
+    static func battito(_ ora: Double) { battiti.append((t: ora, filo: lavoroFilo(), tutto: lavoroTutto())) }
+
+    /// Le righe di un pezzo: fotogrammi, buchi (quando e quanto), lavoro del filo per secondo e per fotogramma.
+    func riassunto(_ cosa: String, _ da: Double, _ a: Double, _ altro: [String: Any] = [:]) {
+        let v = Self.battiti.filter { $0.t >= da && $0.t <= a }
+        guard v.count > 2, let primo = v.first, let ultimo = v.last else { esito("fluido", ["ok": false, "cosa": cosa, "fotogrammi": v.count]); return }
+        var buchi: [[Int]] = [], lavori: [Double] = [], persi = 0.0, massimo = 0.0
+        for i in 1..<v.count {
+            let d = v[i].t - v[i - 1].t
+            lavori.append((v[i].filo - v[i - 1].filo) * 1000)
+            massimo = max(massimo, d)
+            if d > 0.0255 { persi += d - 1.0 / 60; buchi.append([Int((v[i - 1].t - da) * 1000), Int(d * 1000)]) }
+        }
+        let s = lavori.sorted(), durata = ultimo.t - primo.t
+        var r: [String: Any] = ["ok": true, "cosa": cosa, "durata": Int(durata * 1000), "fotogrammi": v.count, "persi_ms": Int(persi * 1000), "buco": Int(massimo * 1000),
+                                "buchi": Array(buchi.sorted { $0[1] > $1[1] }.prefix(12).sorted { $0[0] < $1[0] }),
+                                "filo_ms_s": Int((ultimo.filo - primo.filo) / max(0.001, durata) * 1000), "tutto_ms_s": Int((ultimo.tutto - primo.tutto) / max(0.001, durata) * 1000),
+                                "medio": (s.reduce(0, +) / Double(s.count) * 100).rounded() / 100, "p95": (s[min(s.count - 1, Int(Double(s.count) * 0.95))] * 100).rounded() / 100, "max": (s[s.count - 1] * 100).rounded() / 100]
+        for (k, x) in altro { r[k] = x }
+        esito("fluido", r)
+    }
+    private func misura(_ cosa: String, _ secondi: Double, _ fai: () async -> Void = {}) async {
+        let t0 = CACurrentMediaTime()
+        await fai()
+        let resta = t0 + secondi - CACurrentMediaTime()
+        if resta > 0 { await dormi(resta) }
+        riassunto(cosa, t0, CACurrentMediaTime())
+    }
+
+    /// Sessanta messaggi, lunghi come quelli veri.
+    private func semina() {
+        let frasi = ["Che impegni ho domani?", "Domani ha due impegni, Sir: alle dieci il fornitore e alle diciassette la palestra. Nel mezzo c'è tempo per passare in ferramenta, che chiude alle sedici.",
+                     "Ricordami di chiamare l'idraulico", "Fatto, Sir. Glielo ricordo alle nove.", "Che tempo fa stasera?",
+                     "Sereno fino alle ventidue, poi qualche nuvola da ovest. Undici gradi, vento debole: una giacca leggera basta. Se resta fuori fino a tardi la temperatura scende a sette."]
+        let m: [Messaggio] = (0..<60).map { i in Messaggio(ruolo: i % 2 == 0 ? "user" : "assistant", testo: frasi[i % frasi.count], data: Date(timeIntervalSinceNow: Double(i - 60) * 300)) }
+        if let d = try? JSONEncoder().encode(m) { UserDefaults.standard.set(d, forKey: "messaggi"); UserDefaults.standard.synchronize() }
+    }
+    private func rilancia(_ n: Int) async {
+        try? Data("\(n)".utf8).write(to: Self.segno)
+        scarica()
+        try? Data("{\"rilancia\":1}".utf8).write(to: Self.cartella.appendingPathComponent("cmd-\(prossimo()).json"), options: .atomic)
+        await dormi(60)
+    }
+
+    /// Tutto il giro: al posto di `giro()`.
+    func giroFluido() async {
+        segna("I", "fluido, lancio \(Self.lancio)")
+        switch Self.lancio {
+        case 1:
+            await dormi(3)
+            await comanda(["avvisi": 1], attesa: 60)
+            await dormi(20)
+            await comanda(["avvisi": 1], attesa: 60)
+            semina()
+            await rilancia(2)
+        case 2:
+            await avvioMisurato()
+            await casaMisurata()
+            await sezioniMisurate()
+            segna("I", "misure finite")
+            await rilancia(3)
+        default:
+            await fotografie()
+            segna("I", "fine")
+            scarica()
+            try? Data("fine".utf8).write(to: Self.cartella.appendingPathComponent("fine.txt"))
+        }
+    }
+
+    private func avvioMisurato() async {
+        let t0 = CACurrentMediaTime()
+        while CACurrentMediaTime() - t0 < 40, ganci?.jarvis.avvioInCorso != false { await dormi(0.1) }
+        let fine = CACurrentMediaTime()
+        await dormi(2.5)
+        riassunto("avvio intero", t0, CACurrentMediaTime(), ["finito": Int((fine - t0) * 1000)])
+        for (nome, da, a) in [("avvio: reattore e corona", 0.0, 3.1), ("avvio: chat che carica", 3.1, 3.8), ("avvio: chat che si stampa", 3.8, 5.2), ("avvio: voce, niente di nuovo", 5.2, 10.2),
+                              ("avvio: ologrammi e tab", 10.2, 16.6), ("avvio: fine", 16.6, 21.0)] { riassunto(nome, t0 + da, t0 + a) }
+    }
+
+    private func casaMisurata() async {
+        guard let g = ganci else { return }
+        await comanda(["avvisi": 1], attesa: 60)
+        await dormi(2)
+        await misura("casa ferma", 5)
+        for (n, f) in [("ascolto", Fase.ascolto), ("elaboro", .elaboro), ("parlo", .parlo), ("attesa", .attesa)] {
+            g.jarvis.fase = f
+            await dormi(0.1)
+            await misura("casa in \(n)", 3)
+        }
+        // il rullo: si apre, scorre da un capo all'altro e torna, si chiude
+        for k in 0..<3 {
+            await misura("rullo si apre \(k)", 0.6) { g.dock.mostra(3) }
+            let c = g.dock.fila
+            await misura("rullo scorre \(k)", 2.4) {
+                for i in 0...130 { let p = Double(i) / 130, q = p < 0.5 ? p * 2 : 2 - p * 2; g.dock.segui(c[0] + (c[c.count - 1] - c[0]) * CGFloat(q)); await dormi(0.016) }
+            }
+            await misura("rullo si chiude \(k)", 0.8) { g.dock.lascia() }
+        }
+    }
+
+    private func sezioniMisurate() async {
+        guard let g = ganci else { return }
+        FintoCervello.parti()
+        FintoWorkshop.parti()
+        let frasi: [(String, String)] = [("Sistemi", "apri sistemi"), ("Workshop", "apri il workshop"), ("Obiettivi", "apri gli obiettivi"), ("Musica", "apri la musica"), ("Meteo", "apri il meteo"), ("Spesa", "apri la spesa"),
+                                         ("Posta", "apri la posta"), ("Impostazioni", "apri le impostazioni"), ("Diario", "apri il diario"), ("Vitals", "apri i vitals")]
+        for giro in 0..<2 {
+            for (nome, frase) in frasi {
+                g.chiudiSezioni()
+                await dormi(1)
+                await comanda(["avvisi": 1], attesa: 60)
+                await misura("apre \(nome) \(giro)", 1.4) { if nome == "Sistemi" { g.jarvis.repartoRichiesto = .sistemi } else { _ = g.jarvis.comandoScritto(frase) } }
+                await dormi(0.6)
+                await misura("chiude \(nome) \(giro)", 0.9) { g.chiudiSezioni() }
+            }
+        }
+    }
+
+    private func fotografie() async {
+        guard let g = ganci else { return }
+        let t0 = CACurrentMediaTime()
+        for (n, q) in [("avvio-1", 1.2), ("avvio-3", 3.0), ("avvio-4", 4.3), ("avvio-5", 5.6), ("avvio-11", 11.4), ("avvio-13", 13.3), ("avvio-15", 15.7), ("avvio-18", 18.5)] {
+            let manca = t0 + q - CACurrentMediaTime()
+            if manca > 0 { await dormi(manca) }
+            await comanda(["foto": n])
+        }
+        await dormi(3)
+        await comanda(["avvisi": 1], attesa: 60)
+        for (n, f) in [("attesa", Fase.attesa), ("ascolto", .ascolto), ("elaboro", .elaboro), ("parlo", .parlo)] { g.jarvis.fase = f; await dormi(2); await comanda(["foto": "casa-" + n]) }
+        g.jarvis.fase = .attesa
+        await dormi(1)
+        g.dock.mostra(3)
+        await dormi(0.7)
+        await comanda(["foto": "rullo"])
+        g.dock.lascia()
+        await dormi(1)
+        g.jarvis.repartoRichiesto = .sistemi
+        await dormi(1.5)
+        await comanda(["foto": "sistemi"])
+        g.chiudiSezioni()
+        await dormi(1)
+        g.scrivi(true)
+        await dormi(1.5)
+        await comanda(["foto": "tastiera"])
+        g.scrivi(false)
+        await dormi(1.5)
+        await comanda(["foto": "fine"])
+    }
+}
+#endif

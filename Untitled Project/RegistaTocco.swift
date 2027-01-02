@@ -37,7 +37,7 @@ nonisolated final class BattitoPrincipale: @unchecked Sendable {
     private var orologio: (any DispatchSourceTimer)?
     /// Dov'era il filo principale mentre l'app era ferma: guardato a 0,3, 0,7 e 1,5 secondi. Lo scrive nella spia lui stesso quando riparte.
     private var passo = 0, pile: [String] = []
-    private static let soglie: [Double] = [0.3, 0.7, 1.5, 5, 20]
+    private static let soglie: [Double] = RegistaTocco.vero ? [0.03, 0.07, 0.15, 0.3, 0.7, 1.5, 5, 20] : [0.3, 0.7, 1.5, 5, 20]
     /// Se non riparte più, la spia non lo può raccontare: dal secondo e mezzo in su lo scrive da sola la guardia.
     private var diretto: URL?
     private static let quanti = 64
@@ -77,7 +77,7 @@ nonisolated final class BattitoPrincipale: @unchecked Sendable {
         diretto = cartella.appendingPathComponent("controllo-blocchi.txt")
         let segno = cartella.appendingPathComponent("bloccato.txt")
         let t = DispatchSource.makeTimerSource(queue: DispatchQueue(label: "banco.guardia", qos: .userInteractive))
-        t.schedule(deadline: .now() + 2, repeating: 0.04)
+        t.schedule(deadline: .now() + (RegistaTocco.vero ? 0.2 : 2), repeating: RegistaTocco.vero ? 0.005 : 0.04)
         t.setEventHandler { [self] in
             serratura.lock()
             let fermo = CACurrentMediaTime() - ultimo, nuovo = fermo > 2 && !segnato, ora = passo < Self.soglie.count && fermo > Self.soglie[passo]
@@ -198,12 +198,14 @@ final class RegistaTocco: NSObject, ObservableObject {
             if ora - ultimoFotogramma > 0.045 { Self.fermoTot += ora - ultimoFotogramma }
         }
         ultimoFotogramma = ora
+        if Self.vero { Self.battito(ora) }
         for r in BattitoPrincipale.solo.batte() { segna("B", r) }
         if ora - ultimoScarico > 3 { ultimoScarico = ora; scarica() }                      // se si ferma tutto, la spia dice dove (29 dic, sull'iPad non lo diceva)
         if Self.guardaTab, let g = ganci {
             let q = TabDaParte.condivise
             Self.strisce.append((t: ora, alta: q.alta, bassa: q.bassa, via: q.viaBassa, viva: g.palco.ruota.vivo))
         }
+        if Self.vero { return }                                               // la spia stessa non deve pesare sulla misura
         let s = stato()
         guard s != ultimo else { return }
         ultimo = s
@@ -439,8 +441,9 @@ final class RegistaTocco: NSObject, ObservableObject {
         collegamento = l
         BattitoPrincipale.solo.parti(Self.cartella)
         w.addGestureRecognizer(SpiaDita())
-        Task { await giro() }
+        Task { if Self.vero { await giroFluido() } else { await giro() } }
     }
+    func prossimo() -> Int { numero += 1; return numero }
 
     private func quali() -> [String] {
         let t = (try? String(contentsOf: Self.cartella.appendingPathComponent("prove.txt"), encoding: .utf8)) ?? ""

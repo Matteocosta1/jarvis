@@ -167,7 +167,7 @@ static void scorri(id<XCUIElementSnapshot> n, int livello, NSMutableArray *righe
     // le pagine dentro Impostazioni si provano in silenzio: EDITH si annuncia a voce, e mentre JARVIS parla un comando scritto è un messaggio
     NSString *prove = [NSString stringWithContentsOfFile:[kCartella stringByAppendingPathComponent:@"prove.txt"] encoding:NSUTF8StringEncoding error:nil] ?: @"";
     NSString *quali = [prove stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
-    if ([quali isEqualToString:@"strade"] || [quali hasPrefix:@"workshop"] || [quali hasPrefix:@"tocca-"] || [quali hasPrefix:@"scimmia-"] || [quali isEqualToString:@"incroci"] || [quali isEqualToString:@"aperture"] || [quali isEqualToString:@"volo"] || [quali isEqualToString:@"riposo"])
+    if ([quali hasPrefix:@"fluido"] || [quali isEqualToString:@"strade"] || [quali hasPrefix:@"workshop"] || [quali hasPrefix:@"tocca-"] || [quali hasPrefix:@"scimmia-"] || [quali isEqualToString:@"incroci"] || [quali isEqualToString:@"aperture"] || [quali isEqualToString:@"volo"] || [quali isEqualToString:@"riposo"])
         _app.launchArguments = [_app.launchArguments arrayByAddingObjectsFromArray:@[@"-muto", @"YES", @"-AppleLanguages", @"(it)", @"-AppleLocale", @"it_IT"]];   // in italiano, come il suo telefono
     // gli orari come a Milano (i Mac di GitHub sono a Londra); con l'app compilata per trovare fili e memoria gli errori finiscono qui, e l'app va avanti
     _app.launchEnvironment = @{@"TZ": @"Europe/Rome", @"TSAN_OPTIONS": @"log_path=/tmp/tocco/controllo-fili:verbosity=1:halt_on_error=0:report_signal_unsafe=0",
@@ -201,6 +201,13 @@ static void scorri(id<XCUIElementSnapshot> n, int livello, NSMutableArray *righe
         }
         ultimo = CACurrentMediaTime(); comandato = ultimo;
         NSDictionary *c = [NSJSONSerialization JSONObjectWithData:d options:0 error:nil];
+        if (c[@"rilancia"]) {                   // 2 gen 2027: l'app si chiude e riparte, per misurare un avvio vero: i comandi ricominciano da 1
+            segna(@"rilancio l'app");
+            [_app terminate]; [NSThread sleepForTimeInterval:1.5];
+            for (long k = 1; k <= n + 3; k++) { [fm removeItemAtPath:[kCartella stringByAppendingPathComponent:[NSString stringWithFormat:@"cmd-%ld.json", k]] error:nil]; [fm removeItemAtPath:[kCartella stringByAppendingPathComponent:[NSString stringWithFormat:@"ok-%ld.txt", k]] error:nil]; }
+            [_app launch]; n = 1; comandato = CACurrentMediaTime(); segna(@"app rilanciata");
+            continue;
+        }
         NSString *esito = @"errore: comando sconosciuto";
         @try {
             if (c[@"dita"]) esito = [self gesto:c[@"dita"]];
