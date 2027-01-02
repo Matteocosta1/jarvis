@@ -11,3 +11,25 @@
 262.6760 E {"avvio":true,"caso":"nata","giro":0,"manca":0,"mini":38,"ok":true,"prova":"tabavvio","su":true}
 265.0857 E {"avvio":false,"caso":"finita","giro":0,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":false}
 268.6144 E {"avvio":false,"caso":"swipe","giro":0,"manca":1.5,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+272.4856 E {"avvio":false,"caso":"swipe","giro":0,"manca":1,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+276.4692 E {"avvio":false,"caso":"swipe","giro":0,"manca":0.59999999999999998,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+280.3476 E {"avvio":false,"caso":"swipe","giro":0,"manca":0.40000000000000002,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+284.2465 E {"avvio":false,"caso":"voce","giro":0,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+288.0845 E {"avvio":false,"caso":"interrotta","giro":0,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":false}
+291.0865 E {"avvio":true,"caso":"viva dopo","giro":0,"manca":0,"mini":38,"ok":true,"prova":"tabavvio","su":true}
+295.3359 E {"avvio":false,"caso":"viva prima","giro":0,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":false}
+296.7543 E {"avvio":true,"caso":"pronta","giro":1,"manca":0,"mini":38,"ok":true,"prova":"tabavvio","su":false}
+297.8465 E {"avvio":true,"caso":"non ancora","giro":1,"manca":0,"mini":38,"ok":true,"prova":"tabavvio","su":false}
+298.2376 E {"avvio":true,"caso":"nata","giro":1,"manca":0,"mini":38,"ok":true,"prova":"tabavvio","su":true}
+299.4459 E {"avvio":false,"caso":"finita","giro":1,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":false}
+302.9643 E {"avvio":false,"caso":"swipe","giro":1,"manca":1.5,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+306.7949 E {"avvio":false,"caso":"swipe","giro":1,"manca":1,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+310.6454 E {"avvio":false,"caso":"swipe","giro":1,"manca":0.59999999999999998,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+314.5275 E {"avvio":false,"caso":"swipe","giro":1,"manca":0.40000000000000002,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+318.3877 E {"avvio":false,"caso":"voce","giro":1,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+322.2343 E {"avvio":false,"caso":"interrotta","giro":1,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":false}
+325.2395 E {"avvio":true,"caso":"viva dopo","giro":1,"manca":0,"mini":38,"ok":true,"prova":"tabavvio","su":true}
+329.4859 E {"avvio":false,"caso":"viva prima","giro":1,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":false}
+330.8856 E {"avvio":true,"caso":"pronta","giro":2,"manca":0,"mini":38,"ok":true,"prova":"tabavvio","su":false}
+331.9679 E {"avvio":true,"caso":"non ancora","giro":2,"manca":0,"mini":38,"ok":true,"prova":"tabavvio","su":false}
+332.4102 E {"avvio":true,"caso":"nata","giro":2,"manca":0,"mini":38,"ok":true,"prova":"tabavvio","su":true}
