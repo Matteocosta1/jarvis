@@ -65,3 +65,9 @@
 2156.3844 E {"buchi":[[229,83],[363,48],[433,119],[574,37],[612,118],[730,380],[1111,34],[1145,49],[1195,100],[1295,50]],"buco":380,"cosa":"apre Diario 1","durata":1128,"filo_ms_s":434,"fotogrammi":17,"max":128.55000000000001,"medio":30.670000000000002,"ok":true,"p95":128.55000000000001,"persi_ms":855,"prova":"fluido","reattore":17,"reattore_buco":94,"tutto_ms_s":659}
 2157.9450 E {"buchi":[[93,50],[144,66],[210,66],[277,83],[360,83],[444,66],[510,99],[610,49],[660,83],[743,50],[793,49]],"buco":99,"cosa":"chiude Diario 1","durata":801,"filo_ms_s":262,"fotogrammi":15,"max":44.859999999999999,"medio":15.050000000000001,"ok":true,"p95":44.859999999999999,"persi_ms":566,"prova":"fluido","reattore":18,"reattore_buco":94,"tutto_ms_s":496}
 2162.1521 E {"buchi":[[42,503],[546,395],[941,105],[1046,169],[1216,63],[1280,50]],"buco":503,"cosa":"apre Vitals 1","durata":1288,"filo_ms_s":486,"fotogrammi":7,"max":227.88999999999999,"medio":104.52,"ok":true,"p95":227.88999999999999,"persi_ms":1188,"prova":"fluido","reattore":21,"reattore_buco":204,"tutto_ms_s":854}
+2163.7307 E {"buchi":[[130,99],[230,49],[280,83],[364,81],[445,85],[530,50],[601,49],[651,63],[714,49],[764,33],[797,66]],"buco":99,"cosa":"chiude Vitals 1","durata":733,"filo_ms_s":249,"fotogrammi":13,"max":38.109999999999999,"medio":15.23,"ok":true,"p95":38.109999999999999,"persi_ms":529,"prova":"fluido","reattore":20,"reattore_buco":69,"tutto_ms_s":457}
+2163.7311 I misure finite
+2175.1772 V voci chieste
+2179.0241 I fluido, lancio 3
+2179.5248 V voci arrivate in 4347 ms
+2231.3824 I fine
