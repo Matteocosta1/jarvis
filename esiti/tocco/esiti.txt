@@ -1,0 +1,4 @@
+1561.7171 V voci chieste
+1567.8286 I fluidogrande, lancio 1
+1603.6945 V voci chieste
+1606.9674 I fluidogrande, lancio 2
