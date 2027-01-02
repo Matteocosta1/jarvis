@@ -311,3 +311,25 @@
 1093.2715 E {"aperte":0,"dentro":true,"dopo":0.29999999999999999,"prova":"pizzico-ritardo","ruota":false,"scivola":9}
 1094.0972 E {"aperte":0,"dentro":true,"dopo":0.29999999999999999,"prova":"pizzico-ritardo","ruota":false,"scivola":16}
 1095.2872 E {"aperte":0,"dentro":true,"dopo":0.45000000000000001,"prova":"pizzico-ritardo","ruota":false,"scivola":0}
+1096.0237 E {"aperte":0,"dentro":true,"dopo":0.45000000000000001,"prova":"pizzico-ritardo","ruota":false,"scivola":5}
+1096.6973 E {"aperte":0,"dentro":true,"dopo":0.45000000000000001,"prova":"pizzico-ritardo","ruota":false,"scivola":9}
+1097.5924 E {"aperte":0,"dentro":true,"dopo":0.45000000000000001,"prova":"pizzico-ritardo","ruota":false,"scivola":16}
+1097.5931 I finita pizzico in 35.6 s, fotogrammi 23656
+1097.5934 I prova reattore
+1099.1321 E {"icone":0,"preso":4,"prova":"reattore","raggio":0,"su":4}
+1100.5511 E {"icone":0,"preso":4,"prova":"reattore","raggio":60,"su":4}
+1101.9641 E {"icone":0,"preso":4,"prova":"reattore","raggio":100,"su":4}
+1103.3855 E {"icone":0,"preso":4,"prova":"reattore","raggio":112,"su":4}
+1104.8130 E {"icone":0,"preso":4,"prova":"reattore","raggio":118,"su":4}
+1106.2242 E {"icone":0,"preso":0,"prova":"reattore","raggio":124,"su":4}
+1107.6245 E {"icone":0,"preso":0,"prova":"reattore","raggio":130,"su":4}
+1109.0509 E {"icone":0,"preso":0,"prova":"reattore","raggio":136,"su":4}
+1110.4964 E {"d":6,"di":2,"giu":1,"prova":"reattore-scivolo","su-e-lato":2}
+1111.9407 E {"d":10,"di":2,"giu":1,"prova":"reattore-scivolo","su-e-lato":2}
+1113.3755 E {"d":11,"di":2,"giu":1,"prova":"reattore-scivolo","su-e-lato":2}
+1115.0445 E {"d":12,"di":2,"giu":0,"prova":"reattore-scivolo","su-e-lato":0}
+1116.6055 E {"d":14,"di":2,"giu":0,"prova":"reattore-scivolo","su-e-lato":0}
+1118.0536 E {"d":20,"di":2,"giu":0,"prova":"reattore-scivolo","su-e-lato":0}
+1119.5734 E {"d":30,"di":2,"giu":0,"prova":"reattore-scivolo","su-e-lato":0}
+1119.5740 I finita reattore in 22.0 s, fotogrammi 24845
+1119.5743 I fine
