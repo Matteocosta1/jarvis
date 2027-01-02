@@ -1,0 +1,40 @@
+1195.8006 F 49
+1195.9673 F 61
+1196.0840 F 49
+1196.2673 F 58
+1196.4339 F 48
+1196.5339 F 50
+1196.6506 F 50
+1196.7174 F 48
+1196.8340 F 50
+1197.0006 F 83
+1197.1007 F 67
+1197.2594 E {"ok":true,"prova":"tocca-finita","schermate":2,"sez":"messaggi","tasti":18}
+1197.5173 F 116
+1197.5172 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1197.6673 F 83
+1198.0878 F 170
+1198.0878 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 accMessaggi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1198.1339 F 46
+1198.3172 F 50
+1198.3515 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 accMessaggi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1198.4839 F 58
+1198.5354 F 52
+1198.6093 F 74
+1198.8016 F 166
+1198.9006 F 48
+1199.0173 F 57
+1199.2674 F 65
+1199.6172 F 50
+1199.6840 F 50
+1200.7839 F 133
+1200.7838 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1200.8340 F 50
+1200.8840 F 50
+1200.9506 F 50
+1201.0339 F 57
+1201.1006 F 50
+1201.4396 I finita tocca-1 in 624.2 s, fotogrammi 20416
+1201.4406 I fine
+1201.4506 F 115
+1209.0207 F 53
