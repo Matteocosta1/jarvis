@@ -4,3 +4,11 @@
 465.7837 V voci arrivate in 7042 ms
 465.8036 V iOS: le voci sono cambiate
 467.2782 V iOS: le voci sono cambiate
+532.6695 V voci chieste
+535.1470 I fluido, lancio 2
+535.1472 I dalla partenza dell'app: primo fotogramma 5254 ms, qui 5254 ms
+535.7726 V iOS: le voci sono cambiate
+535.7868 V voci arrivate in 3117 ms
+535.9106 V iOS: le voci sono cambiate
+537.1333 V iOS: le voci sono cambiate
+555.1372 E {"buchi":[[765,307],[1072,108],[1303,140],[1490,113],[1697,142],[3011,105],[3588,207],[3796,107],[10236,244],[10628,627],[11353,110],[11589,113]],"buco":627,"cosa":"avvio intero","durata":19221,"filo_ms_s":267,"finito":17486,"fotogrammi":818,"max":213.03999999999999,"medio":6.29,"ok":true,"p95":20.390000000000001,"persi_ms":5551,"prova":"fluido","reattore":499,"reattore_buco":399,"tutto_ms_s":828,"zero":535.14705512500007}
