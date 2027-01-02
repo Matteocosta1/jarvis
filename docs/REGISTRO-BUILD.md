@@ -5848,3 +5848,86 @@ Le risposte sono quelle vere del server coi loro tempi (`racconta.mjs`), le dita
 - **Controllo di GitHub:** giro 53194822927, commit `571e1731`, verde alle 21:45, 20 minuti, 0 errori, 0 avvisi del codice.
 - **Costo:** 0 $ (repository pubblico), crediti API: niente.
 - **Due proposte, coi numeri, da decidere lui** (dossier, sezione 11): la risposta anticipata anche nelle pause a metà frase, e la misura delle aperture delle sezioni sul suo telefono.
+
+## 2 gen 2027, 03:44–20:45 · 16.0 (2) · L'AVVIO IDENTICO MA SENZA SCATTI, LO SFONDO QUASI FERMO, IL RULLO CHE È UN MENU, SISTEMI IN VETRO (il signore, 03:44: «la fluidità e la velocità di caricamento dell'interfaccia: animazione a 120hz sfruttata a pieno sempre… nn deve essere perdita di frame»; «lo sfondo a quadratini… deve sembrare quasi statico»; «Rullo… deve essere un menu a tutti gli effetti»; «il menu di sistemi… deve essere in vetro oscurato olografico come il resto della app»)
+
+Il 2 gennaio ha installato la 16.0 (1) e ha mandato un video dell'avvio. Misurato fotogramma per fotogramma: lo schermo si fermava 1,22 secondi a fine avvio (iOS che accende il microfono), 0,78 all'apertura del Workshop (il richiamo che si spegne), 0,33 quando la chat si stampa,
+0,13 a fine stampa, 0,067 quando si scrive MARK XVI, 0,03–0,05 a ogni ologramma che nasce. Nel primo giro avevo messo nel mockup un avvio più corto: **non l'aveva chiesto**. Le sue parole (04:50–05:06) valgono da qui in poi:
+«deve essere uguale ad oggi l avvio», «tutto identico ad adesso», «microfono compreso», «deve solo essere tutto piu fluido», «nn cambi niente di tuo iniziativa senza chiedere». Quindi: **stessi tempi, stessi disegni, stessi suoni, microfono non toccato**; si toglie solo il lavoro che faceva perdere fotogrammi.
+
+**A · Cosa faceva perdere fotogrammi, e cosa è cambiato sotto** (a vedersi è tutto uguale)
+1. **Il reattore e la sua ghiera li disegnava il filo dello schermo**, a ogni fotogramma. Ora li disegna la scheda grafica, su un filo suo e con un orologio suo a 120 Hz (`ScenaReattore.swift` i conti, `LuceReattore.swift` lo schermo): quando iOS accende il microfono e lo schermo aspetta, lui gira lo stesso. Il disegno è quello di prima, confrontato punto per punto (`tools/controlli/disegno/reattore.sh`).
+2. **Lo sfondo a quadratini** era una tela rifatta sempre. Ora sono strati di iOS (`SfondoVivo.swift`): l'app non fa più niente.
+3. **A ogni click dell'avvio si rifaceva tutta la schermata**, 27 volte mentre le icone si accendono. Quello che cambia sta in `PassiAvvio`, e lo guarda solo chi lo mostra.
+4. **Gli ologrammi in alto si costruivano nell'istante in cui nascevano.** Ora la scena si monta a sei secondi, quando non si muove niente, e resta invisibile fino a «Importing»; campo, anello e scritte sono già disegnati. Lo stesso la tab PAGINE dell'avvio: pronta 1,8 secondi prima, a schermo fermo, e trasparente. La prima volta che si disegna, iOS compila i programmi della scheda grafica (0,6 secondi sul virtuale): adesso lo fa lì. Se in quel tempo lui chiama la tab col dito o a voce vince lui, come prima, e l'avvio interrotto la toglie (provato, prova `tabavvio` del robot).
+5. **La chat che si stampa** rimisurava a ogni fotogramma tutte le sessanta righe, e a ogni passaggio le buttava e le rifaceva. Ora si muovono solo i caratteri che girano (`TempoRiga`), sulle righe che si vedono; quelle scorse via si disegnano dopo. Il testo vero tiene il posto: le righe non vanno più su e giù mentre i caratteri girano.
+6. **A cinque secondi tutta la casa scendeva di un punto**, rifatta a ogni fotogramma per sei decimi: l'indicatore delle cuffie, arrivando, alzava la sua riga. Il posto adesso c'è da subito.
+7. **Al lancio** si preparavano tutte le figure del palco prima di far vedere qualcosa. Ora solo quelle che servono subito; il resto a sei secondi e mezzo, una alla volta.
+8. **A dodici secondi**, in mezzo agli ologrammi, partiva il primo giro degli impegni (il calendario letto sul filo dello schermo). Ora aspetta la fine dell'avvio. Anche SISTEMI legge i suoi stati dopo.
+9. **Il velo delle carte** della tab PAGINE era un disegno vivo per ogni carta che passava: è una figura sola.
+10. **Vitals** ridisegnava le quattro scritte a ogni apertura e a ogni dato: ora si disegnano una volta e restano in memoria.
+11. **La nostra misura pesava su quello che misurava:** la prima riga del contafotogrammi costava un quarto di secondo proprio mentre la chat si carica. Ora si prova all'accensione, da dietro (`Fotogrammi.scalda`).
+12. **Solo su iOS 27** (il suo iPhone è sul 18, serve al Mac e a quando passa al 16 Pro Max): con gli ologrammi in alto i pezzi fermi della tab (l'ora, i tasti, la cornice) si ridisegnavano tutti a ogni passo delle carte, undici a fotogramma, e l'iPhone virtuale scendeva a 13 al secondo.
+    Trovato togliendo un effetto per volta (19 effetti, due passate, 53290506947): è `allowsHitTesting(false)`, che la tab ha durante l'avvio. Ogni pezzo fermo ora sta in un gruppo suo (`PezzoFermo`, solo da iOS 26 in su). Misurato sull'app della build (53299913711): durante gli ologrammi quei pezzi si ridisegnano due volte in tutto, prima sessantasei ciascuno.
+
+**B · Lo sfondo** scende di un quadro in 50 secondi: 0,76 punti al secondo, prima 6. Uguale sull'iPhone, al polso e nel mockup.
+
+**C · Il rullo è un menu** (`RulloMano.swift`, `MotoreRullo`). Aperte le icone in alto, il rullo sotto si prende e si gira col dito: la superficie resta sotto il dito, le icone si ingrandiscono insieme a lui, un click per nome; lasciato prosegue col suo slancio e si ferma su un nome; ai due capi tira come un elastico.
+Il tocco su un nome lo porta davanti e apre la sua sezione. Le icone ingrandite restano toccabili come prima. Sul Mac il puntatore passa dalle icone al rullo e tutto resta aperto. Chiuso il rullo, il dito va a quello che c'è sotto.
+
+**D · SISTEMI in vetro olografico** (`MenuSistemi.swift`): il vetro scuro delle tab, i quattro angoli, la linea di luce, le voci che entrano una dopo l'altra (GitHub, Supabase, Archivio, Costi, EDITH), con la loro riga di stato. Il tocco fuori lo chiude. Toccato sul titolo apriva GitHub (iOS dà il dito al tasto più vicino): corretto.
+
+**E · Il tasto della vista** sta sulla riga di «IN ATTESA», a destra (05:00, «solo un vezzo estetico per un layout piu logico»). Coi cerchi scende insieme alla scritta.
+Sullo schermo grande (Mac, iPad) il robot ha trovato alle 15:48 che il clic non gli arrivava: il tasto sta più in basso del quadrato della corona, e il `contentShape` di quel quadrato decide il dito di tutto quello che c'è dentro. Ora sta sopra, fuori dal quadrato (`tastoVista`). Sull'iPhone era giusto e non è cambiato niente.
+
+**F · Le voci di iOS potevano fermare l'app, su iOS 27** (trovato dal robot alle 16:30; errore mio del 1 gennaio, è nella 16.0 (1)). Dal 1 gennaio JARVIS chiede le voci a iOS da dietro, all'avvio e a ogni apertura di Impostazioni. iOS 27 tiene fermo il filo che gliele chiede finché non risponde un lavoro suo, e quel lavoro gira sui pochi fili in comune di Swift: gli stessi da cui le chiedevamo.
+Con iOS lento a rispondere (sull'iPhone virtuale appena nato da 5 secondi a 12 minuti, a volte mai) l'avvio e due aperture di Impostazioni li tenevano fermi tutti e tre: **lo schermo si muove, e l'app non ascolta e non risponde più**, finché non la si chiude. Visto tre volte su una trentina di giri: 53245237112, alle 05:07, coi fili fotografati, 53306949937 e 53319118290. Su un iPhone vero i fili sono sei, e ne servivano cinque, di aperture.
+Su iOS 18.6, il suo, non è mai successo: le voci arrivano in 2–13 secondi e nessun giro si è fermato. Ora hanno un filo loro (`Jarvis.filoVoci`), una domanda per volta; lo stesso filo scrive la voce delle notifiche quando manca quella del cloud (`AvvisiVoce`). Provato nel caso vero: in due giri su iOS 27 le voci non sono mai arrivate (53335530505, 53335574254), Impostazioni si è aperta più volte e l'app è andata avanti fino in fondo, dove prima si fermava. La prova nuova `voci` (dieci aperture di fila, e la voce scritta in un file come per le notifiche) passa su iOS 27 e 18.6 (53330109811, 53333625403).
+
+**G · Le misure**, sull'iPhone 15 Pro virtuale con iOS 18.6, il suo (un Mac di GitHub: circa tre volte più lento del telefono, e al massimo 60 fotogrammi al secondo; valgono per il confronto)
+
+| Pezzo | 16.0 (1) | 16.0 (2) |
+|---|---|---|
+| avvio intero, fotogrammi al secondo | 14 | 37–51 |
+| avvio intero, tempo perso | 15,1 s | 2,9–7,5 s |
+| la chat che si stampa | due fotogrammi in 1,4 secondi | 31–45 al secondo |
+| ologrammi in alto e tab PAGINE | 14, fermo più lungo 174 millesimi | **43–57**, fermo più lungo 88–114 |
+| fine dell'avvio | 18 | 54–58 |
+| casa ferma | 25 | 49–59 |
+| casa: in attesa · in ascolto · elabora · parla | 16 · 23 · 23 · 25 | 43–58 · 56–60 · 42–58 · 56–59 |
+| rullo: si apre · scorre · si chiude | 10–14 · 11–16 · 10–24 | 12–57 · 13–49 · 33–58 |
+| lavoro del filo dello schermo per fotogramma, a casa ferma | 9,6 millesimi | 0,4–0,8 |
+| Vitals, seconda apertura | fermo di 790 millesimi | 224–546 |
+
+Su iOS 27 (53299913711 e 53335530505 contro la 16.0 (1), stesso iPhone virtuale): avvio intero da 2 a 36–43 fotogrammi al secondo, ologrammi da 3 a 36–53, casa ferma da 6 a 55–59, rullo che scorre da 4 a 12–18. Quel Mac virtuale con iOS 27 è molto più lento: valgono i rapporti, non i numeri.
+
+Due numeri nella stessa casella: sette misure su Mac diversi, che non vanno tutti uguale; l'ultima (53333661292) è sul codice esatto della build, su un Mac lento: avvio 37, ologrammi 43, casa ferma 59. Per gli ologrammi valgono le tre fatte dopo l'ultima correzione (nelle prove di prima 40–52). Quello che resta fermo è l'accensione (fra mezzo secondo e uno, prima che si muova qualcosa: iOS che compila i programmi della scheda grafica), la tab che si costruisce a 8,8 secondi a schermo fermo, e le attese del Mac virtuale.
+
+Nell'app si misurano da soli, sul telefono vero, anche l'avvio e il reattore (`avvio-corona`, `avvio-chat`, `avvio-ologrammi`, `reattore`): per salvarli serve una riga nell'elenco della funzione `jarvis-fotogrammi`. **Non pubblicata, aspetta il suo sì** (0 $).
+
+**H · Visto e lasciato così**
+- **Il microfono.** I due fermi più lunghi del suo video (1,22 secondi a fine avvio, 0,78 all'apertura del Workshop) sono iOS che accende e spegne il microfono sul filo dello schermo. Non si tocca, per sua scelta. Ora però reattore e sfondo non si fermano più con lui.
+- **`TimelineView` va già a 120** sull'iPhone Pro con la chiave `CADisableMinimumFrameDurationOnPhone`, che nell'app c'è da sempre (documenti di Apple, e una misura pubblica su un iPhone 17 Pro Max). Nel codice sembrava il contrario: avevo già scritto un orologio nostro, ed è rimasto fuori.
+- **Le prime aperture delle sezioni** costano il montaggio di SwiftUI, sparso: nessun punto solo nostro, a parte Vitals.
+- **Le attese di 50–140 millesimi che restano sul virtuale** quando lo schermo manda i fotogrammi sono di iOS: il motore di SwiftUI chiede conferma al server grafico (`RenderBox`, `CA::Context::ping`), e sul Mac di GitHub è lento. Guardato filo per filo: non è il reattore.
+- **Il tasto della vista** si vede per un attimo all'inizio dell'avvio, prima delle icone, poi sparisce e torna con loro. C'era già nella 16.0 (1), e c'è nel suo video; nelle fotografie si vede in alcuni giri e in altri no, secondo l'istante (53245237112, 53333661292). L'avvio deve restare identico: non toccato, glielo si chiede.
+
+**I · Le prove (0 $: repository pubblico)**
+- **Sul codice, senza telefono:** `tutto.sh` tutto verde alle 19:49 sul codice esatto della build: gesti 14.721 (655 nuove sul rullo, e 20.000 passi a caso), il reattore della scheda grafica contro quello di prima punto per punto, i 27 punti nuovi del giro dei difetti letti uno per uno (le ricerche ora sono diciotto: `fili`, chi tiene fermo il filo su cui gira, è nata oggi dalle voci).
+- **Mockup:** `prova_mockup.py` 296 su 296.
+- **Il robot, otto gruppi di gesti** (rullo, SISTEMI, vista, icone in alto, icone, cerchi, pizzico, reattore), 316 prove contro quelle della mattina. iOS 27: 53305507189 e 53316979431, tutte uguali. iOS 18.6: 53305938182, tutte uguali tranne un pizzico arrivato un dito dopo l'altro (rifatto tre volte in 53309746294, 144 prove, sempre giusto); rifatte tutte e 316 in 53323302340 e, sull'app del codice definitivo, in 53333625403: tutte uguali. Aveva trovato lui il titolo di SISTEMI che apriva GitHub.
+- **La tab dell'avvio che nasce** (`tabavvio`): da sola al suo istante, chiamata con lo swipe a 1,5 · 1 · 0,6 · 0,4 secondi dalla nascita, chiamata a voce, avvio interrotto, una sezione davanti che va e viene. iOS 27 (53305453710) e iOS 18.6 (53316121712): 36 su 36.
+- **Tutto il resto dell'app, che non doveva cambiare**, su iOS 18.6: le fasce, le tab col dito, tutti i tasti (53302975772), chat, tastiera, ologrammi, tendina, pila, bordi, chiusure (53306559977), 338 tocchi in 21 sezioni (53303035184) e il quarto gruppo coi suoi (53309240727), 34 aperture su 34, 49 frasi su 50 (l'altra chiede un dato che il finto non ha, come il 1 gennaio), raffica 40 su 40, sezioni chiuse al volo 60 su 60 (53303147014), dita e voce a caso (53303089667, 53316121712): app sempre giusta, i «no» sono solo lentezza del Mac virtuale. Su iOS 27 fasce, mani, tab e tasti (53305453710, 53311999474) uguali a prima; sul codice definitivo 255 tocchi in 15 sezioni, dita e voce a caso, 50 frasi (53330109811, 53335574254): ogni frase a chi spetta, app sempre viva; i «no» sono un avviso di iOS davanti, la lentezza del Mac e lo stesso dato finto.
+- **Lo schermo grande**, mai provato fin qui: iPhone 16 Pro Max (53307249075) giusto; iPad in orizzontale, in verticale e con le misure del Mac (53313970150): il clic sul tasto della vista cambia nei due versi, il tasto sta sulla riga, rullo e SISTEMI al loro posto. Il puntatore del mouse no: sul simulatore non arriva all'app (provate tre strade, 53329608226). Il passaggio dalle icone al rullo lo provano i conti di `gesti`; sul Mac vero va guardato.
+- **L'avvio è identico?** Fotografato a istanti fissi nella 16.0 (1) e in questa, e messo fianco a fianco: stessi disegni, stessa sequenza, stessi tempi nel codice (le costanti non sono cambiate). Di diverso solo quello che ha chiesto lui: tasto della vista, sfondo, SISTEMI.
+- **Orologio** (53287681297): compila, e le schermate si aprono su watchOS 27. La parte su watchOS 11.5 GitHub non l'ha fatta partire (nessun Mac libero); al polso è cambiata solo la velocità dello sfondo.
+- **Due volte l'app sul virtuale è rimasta ferma venti secondi e più** (53295532115, su tutti e due gli iOS): letta la pila, aspettava il servizio che compila i programmi della scheda grafica sul Mac di GitHub. È successo anche il 1 gennaio (53138286570), col codice di prima. Dopo è ripartita da sola.
+- **Un ultimo dubbio, chiuso.** Su iOS 27 il robot segnava ogni tanto che i lavori a bassa priorità tacevano da più di otto secondi. Fotografati i fili quattro volte in quel momento (53341035093): quelli di riserva erano tutti liberi, in attesa di lavoro, nessuno fermo nel nostro codice. È il Mac di GitHub, carico, che non dà loro il turno. Nello stesso giro le voci sono arrivate dopo undici minuti, e intanto l'app ha risposto a 132 tocchi in 5 sezioni, uguali uno per uno al giro di prima.
+- **Non provato qui:** i 120 Hz veri, il dito vero, il Mac vero. Si vedono solo sui suoi dispositivi.
+
+**Il resto della consegna**
+- **Mockup** «JARVIS Avvio»: aggiornato alle 05:04, versione `1798873039-d2e5` (sfondo, rullo, SISTEMI, tasto della vista). L'avvio è quello di sempre.
+- **Orologio:** lo sfondo più lento. Rullo, SISTEMI e tasto della vista al polso non ci sono.
+- **Server:** niente pubblicato. Database solo letto.
+- **Controllo di GitHub:** giro 53345104084, commit `58c64f1b`, verde alle 20:37, 21 minuti, 0 errori, 0 avvisi del codice.
+- **Costo:** 0 $ (repository pubblico), crediti API: niente.
