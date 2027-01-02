@@ -19,5 +19,5 @@ drwxrwxrwt  21 root    wheel      672 Jan  2 14:25 ..
 -rw-r--r--   1 runner  wheel   241244 Jan  2 14:16 foto-sordo-1.jpg
 -rw-r--r--   1 runner  wheel   146447 Jan  2 14:20 foto-sordo-2.jpg
 -rw-r--r--   1 runner  wheel       34 Jan  2 14:14 prove.txt
--rw-r--r--   1 runner  wheel     1025 Jan  2 14:28 robot.log
--rw-r--r--   1 runner  wheel  1010341 Jan  2 14:29 spia.log
+-rw-r--r--   1 runner  wheel     1073 Jan  2 14:29 robot.log
+-rw-r--r--   1 runner  wheel  1021594 Jan  2 14:30 spia.log
