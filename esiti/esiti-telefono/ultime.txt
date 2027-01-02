@@ -1,0 +1,40 @@
+1960.0340 F 50
+1960.1173 F 83
+1960.2339 F 83
+1960.3507 F 83
+1960.4006 F 50
+1960.4674 F 67
+1960.5172 F 50
+1960.6173 F 100
+1960.7674 F 122
+1960.8339 F 50
+1960.9340 F 100
+1960.9840 F 50
+1961.0672 F 83
+1961.2006 F 100
+1961.3010 F 70
+1961.3673 F 66
+1961.4345 F 67
+1961.7018 F 267
+1961.7018 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1961.8507 F 122
+1961.9840 F 83
+1962.0344 F 50
+1962.1342 F 100
+1962.2672 F 100
+1962.3839 F 83
+1962.4839 F 67
+1962.5862 E {"attesa":"app","attiva":false,"chi":"app","con":"spesa","davanti":"-","fermo":267,"frase":"togli tutto","ok":false,"prova":"incrocio","resta":"-","si":"","stato":""}
+1963.8617 I finita incroci in 288.6 s, fotogrammi 27797
+1963.8620 I fine
+1963.9507 F 50
+1967.3615 F 77
+1967.4677 F 77
+1967.9672 F 48
+1969.0011 F 83
+1975.4448 F 1028
+1975.4671 B 1028 libsystem_kernel.dylib`mach_msg2_trap < libsystem_kernel.dylib`mach_msg2_internal < libsystem_kernel.dylib`mach_msg_overwrite < libsystem_kernel.dylib`mach_msg < CoreFoundation`__CFRunLoopServiceMachPort < CoreFoundation`__CFRunLoopRun < CoreFoundation`_CFRunLoopRunSpecificWithOptions < GraphicsServices`GSEventRunModal < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < dyld`dyld-internal < 0x1049e5e80
+1975.9866 F 219
+1976.2339 F 247
+1976.3506 F 50
+1976.8173 F 116
