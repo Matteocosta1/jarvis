@@ -285,6 +285,10 @@ static void scorri(id<XCUIElementSnapshot> n, int livello, NSMutableArray *righe
                 [_app activate];
                 esito = @"fatto";
             }
+            else if (c[@"gira"]) {                  // l'iPad in verticale o in orizzontale
+                XCUIDevice.sharedDevice.orientation = [c[@"gira"] isEqual:@"verticale"] ? UIDeviceOrientationPortrait : UIDeviceOrientationLandscapeLeft;
+                [NSThread sleepForTimeInterval:1.5]; esito = @"fatto";
+            }
             else if (c[@"tappa"]) {                 // un tocco in un punto dell'app, anche in orizzontale
                 NSArray *q = c[@"tappa"];
                 [[[_app coordinateWithNormalizedOffset:CGVectorMake(0, 0)] coordinateWithOffset:CGVectorMake([q[0] doubleValue], [q[1] doubleValue])] tap];

@@ -344,12 +344,53 @@ extension RegistaTocco {
             semina()
             await rilancia(2)
         }
-        await fotografie(Self.fintoMac ? "mac-" : "")
-        await vistaGrande(Self.fintoMac ? "mac" : (pad ? "ipad" : "telefono"))
-        if Self.lancio == 2, pad { await rilancia(3) }
+        if Self.fintoMac {                                                      // il robot può metterci mezzo minuto a tornare: la prima domanda aspetta
+            await comanda(["avvisi": 1], attesa: 150)
+            while ganci?.jarvis.avvioInCorso != false { await dormi(0.2) }
+            await dormi(2)
+            await vistaGrande("mac")
+            await rulloGrande("mac")
+        } else {
+            await fotografie()
+            await vistaGrande(pad ? "ipad" : "telefono")
+            await rulloGrande(pad ? "ipad" : "telefono")
+            if pad {
+                await comanda(["gira": "verticale"], attesa: 30)
+                await dormi(3)
+                await vistaGrande("ipad-verticale")
+                await comanda(["gira": "orizzontale"], attesa: 30)
+                await dormi(2)
+                await rilancia(3)
+            }
+        }
         segna("I", "fine")
         scarica()
         try? Data("fine".utf8).write(to: Self.cartella.appendingPathComponent("fine.txt"))
+    }
+    /// Le icone in alto ingrandite, il rullo sotto, un tocco su un nome: la sezione si apre. Poi SISTEMI, e un tocco fuori che lo chiude.
+    private func rulloGrande(_ dove: String) async {
+        guard let g = ganci else { return }
+        FintoCervello.parti()
+        g.dock.mostra(2)
+        await dormi(0.5)
+        g.dock.prendi()                                                        // resta aperto finché non si tocca
+        let z = ManoRullo.attuale.map { $0.convert($0.bounds, to: nil) } ?? .zero
+        await comanda(["foto": "rullo-\(dove)"])
+        await comanda(["tappa": [Double(z.midX), Double(z.midY)]], attesa: 30)
+        await dormi(1.2)
+        let aperta = g.pila.voceDavanti?.sezione.nome ?? "-"
+        esito("rullo-grande", ["ok": aperta != "-", "dove": dove, "zona": Self.quadro(z), "aperta": aperta])
+        g.chiudiSezioni()
+        await dormi(1.2)
+        g.jarvis.repartoRichiesto = .sistemi
+        await dormi(1.5)
+        await comanda(["foto": "sistemi-\(dove)"])
+        let w = FasciaAlta.finestra?.bounds ?? .zero
+        await comanda(["tappa": [Double(w.midX), Double(w.height) * 0.72]], attesa: 30)      // fuori dal menu: si chiude
+        await dormi(0.8)
+        await comanda(["foto": "sistemi-\(dove)-dopo"])
+        g.chiudiSezioni()
+        await dormi(0.8)
     }
     private func vistaGrande(_ dove: String) async {
         guard let g = ganci else { return }
@@ -375,7 +416,9 @@ extension RegistaTocco {
             await dormi(0.25)
             let cambiata = g.palco.fisica.metaVista == meta
             await dormi(1.4)
-            esito("vista-grande", ["ok": abs(Double(t.midY - riga.midY)) < 2 && cambiata, "dove": dove, "quale": quale, "tasto": Self.quadro(t), "scritta": Self.quadro(riga),
+            // coi cerchi la misura della scritta resta quella di prima: lei e il tasto scendono di 42 punti (sul Mac le scritte sono più grandi)
+            let atteso: Double = quale == "cerchi" ? 42 * (Self.fintoMac ? 1.25 : 1) : 0
+            esito("vista-grande", ["ok": abs(Double(t.midY - riga.midY) - atteso) < 2 && cambiata, "dove": dove, "quale": quale, "tasto": Self.quadro(t), "scritta": Self.quadro(riga),
                                    "scarto": Double(t.midY - riga.midY), "cambia": cambiata, "schermo": [Double(schermo.width), Double(schermo.height)]])
         }
         _ = g.palco.comando(.icone)
