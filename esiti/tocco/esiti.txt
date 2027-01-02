@@ -23,3 +23,31 @@
 601.6144 E {"da":5,"k":6,"ok":true,"presi":["dock6"],"prova":"rullo-accanto"}
 603.3940 E {"da":6,"k":5,"ok":true,"presi":["dock5"],"prova":"rullo-accanto"}
 605.1644 E {"da":6,"k":7,"ok":true,"presi":["dock7"],"prova":"rullo-accanto"}
+606.9227 E {"da":7,"k":6,"ok":true,"presi":["dock6"],"prova":"rullo-accanto"}
+609.2820 E {"adesso":4,"da":3,"dx":-60,"ok":true,"presi":[],"prova":"rullo-gira"}
+611.6305 E {"adesso":2,"da":3,"dx":60,"ok":true,"presi":[],"prova":"rullo-gira"}
+614.0023 E {"adesso":1,"da":0,"dx":-60,"ok":true,"presi":[],"prova":"rullo-gira"}
+616.3641 E {"adesso":6,"da":7,"dx":60,"ok":true,"presi":[],"prova":"rullo-gira"}
+618.7022 E {"adesso":4,"da":2,"dx":-120,"ok":true,"presi":[],"prova":"rullo-gira"}
+621.0913 E {"adesso":3,"da":5,"dx":120,"ok":true,"presi":[],"prova":"rullo-gira"}
+623.4434 E {"adesso":4,"da":1,"ok":true,"presi":[],"prova":"rullo-colpo"}
+625.8402 E {"adesso":3,"da":6,"ok":true,"presi":[],"prova":"rullo-colpo"}
+628.3219 E {"adesso":0,"da":0,"ok":true,"prova":"rullo-capo"}
+630.8421 E {"adesso":7,"da":7,"ok":true,"prova":"rullo-capo"}
+632.5881 E {"d":2,"ok":true,"presi":["dock4"],"prova":"rullo-trema"}
+634.3239 E {"d":4,"ok":true,"presi":["dock4"],"prova":"rullo-trema"}
+636.0296 E {"d":5,"ok":true,"presi":["dock4"],"prova":"rullo-trema"}
+637.8402 E {"ok":true,"presi":[],"prova":"rullo-scende"}
+641.7101 E {"ok":true,"presi":[],"prova":"rullo-si-chiude"}
+643.4260 E {"ok":true,"presi":[],"prova":"rullo-chiuso"}
+643.4346 I finita rullo in 74.8 s, fotogrammi 3614
+643.4351 I prova sistemi
+646.5627 E {"davanti":"GitHub","ok":true,"prova":"sistemi","voce":"GitHub","x":170}
+649.2422 E {"davanti":"GitHub","ok":true,"prova":"sistemi","voce":"GitHub","x":266}
+651.8863 E {"davanti":"GitHub","ok":true,"prova":"sistemi","voce":"GitHub","x":366}
+654.8049 E {"davanti":"Supabase","ok":true,"prova":"sistemi","voce":"Supabase","x":170}
+657.5239 E {"davanti":"Supabase","ok":true,"prova":"sistemi","voce":"Supabase","x":266}
+660.1945 E {"davanti":"Supabase","ok":true,"prova":"sistemi","voce":"Supabase","x":366}
+662.8825 E {"davanti":"Archivio","ok":true,"prova":"sistemi","voce":"Archivio","x":170}
+665.6440 E {"davanti":"Archivio","ok":true,"prova":"sistemi","voce":"Archivio","x":266}
+668.3502 E {"davanti":"Archivio","ok":true,"prova":"sistemi","voce":"Archivio","x":366}
