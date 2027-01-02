@@ -1,5 +1,5 @@
-total 1672
-drwxr-xr-x   9 runner  wheel     288 Jan  2 13:56 .
+total 1736
+drwxr-xr-x   9 runner  wheel     288 Jan  2 13:57 .
 drwxrwxrwt  18 root    wheel     576 Jan  2 13:54 ..
 -rw-r--r--   1 runner  wheel  189406 Jan  2 13:55 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  211248 Jan  2 13:55 foto-tabavvio-corre.jpg
@@ -7,4 +7,4 @@ drwxrwxrwt  18 root    wheel     576 Jan  2 13:54 ..
 -rw-r--r--   1 runner  wheel  200888 Jan  2 13:56 foto-tabavvio-sua.jpg
 -rw-r--r--   1 runner  wheel      30 Jan  2 13:54 prove.txt
 -rw-r--r--   1 runner  wheel     520 Jan  2 13:55 robot.log
--rw-r--r--   1 runner  wheel   27898 Jan  2 13:56 spia.log
+-rw-r--r--   1 runner  wheel   59360 Jan  2 13:57 spia.log
