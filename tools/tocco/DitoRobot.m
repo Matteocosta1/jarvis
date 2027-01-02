@@ -31,6 +31,8 @@ static void segna(NSString *s) {
     XCUIApplication *_app;
     XCUIApplication *_molla;                 // SpringBoard: gli avvisi di iOS
     int _strada;                             // 0: synthesizeWithError, 1: eventSynthesizer
+    CGPoint _mouse;                          // dov'è rimasto il puntatore
+    BOOL _mouseRaccontato;
 }
 
 /// XCTest aspetta che l'app stia ferma prima e dopo ogni gesto: qui l'app si muove sempre, e non si aspetta mai.
@@ -83,6 +85,37 @@ static int neutralizza(void) {
         [s liftUpAtOffset:t];
         [r addPointerEventPath:s];
     }
+    return [self manda:r];
+}
+
+/// Il puntatore (iPad col mouse, come sul Mac): da dov'era al punto nuovo in un terzo di secondo, senza premere. «hover» di XCTest sul simulatore non arriva.
+- (NSString *)puntatore:(CGPoint)b {
+    Class strada = NSClassFromString(@"XCPointerEventPath"), registro = NSClassFromString(@"XCSynthesizedEventRecord");
+    SEL mouse = NSSelectorFromString(@"initForMouseAtPoint:offset:");
+    long o = 1;
+    @try { o = [[_app valueForKey:@"interfaceOrientation"] longValue]; } @catch (NSException *e) { segna([NSString stringWithFormat:@"orientamento non letto: %@", e.reason]); }
+    BOOL puo = [strada instancesRespondToSelector:mouse];
+    if (!_mouseRaccontato) {
+        _mouseRaccontato = YES;
+        id ha = @"non si sa"; @try { ha = [XCUIDevice.sharedDevice valueForKey:@"supportsPointerInteraction"]; } @catch (NSException *e) { }
+        segna([NSString stringWithFormat:@"puntatore: il dispositivo lo ha? %@ · strada del mouse %d · orientamento %ld", ha, puo, o]);
+        unsigned m = 0; Method *v = class_copyMethodList(strada, &m);
+        NSMutableArray *nomi = NSMutableArray.array;
+        for (unsigned i = 0; i < m; i++) [nomi addObject:NSStringFromSelector(method_getName(v[i]))];
+        free(v);
+        segna([@"strade: " stringByAppendingString:[[nomi sortedArrayUsingSelector:@selector(compare:)] componentsJoinedByString:@" "]]);
+    }
+    if (!puo) return @"errore: niente strada del mouse";
+    CGPoint a = _mouse;
+    id s = ((id (*)(id, SEL, CGPoint, double))objc_msgSend)([strada alloc], mouse, a, 0.0);
+    for (int k = 1; k <= 12; k++) [s moveToPoint:CGPointMake(a.x + (b.x - a.x) * k / 12.0, a.y + (b.y - a.y) * k / 12.0) atOffset:0.03 * k];
+    id r = [[registro alloc] initWithName:@"puntatore" interfaceOrientation:o];
+    [r addPointerEventPath:s];
+    _mouse = b;
+    return [self manda:r];
+}
+
+- (NSString *)manda:(id)r {
     __block NSError *errore = nil;
     __block BOOL ok = NO;
     if (_strada == 0) {
@@ -286,9 +319,10 @@ static void scorri(id<XCUIElementSnapshot> n, int livello, NSMutableArray *righe
                 esito = @"fatto";
             }
             else if (c[@"passa"]) {                 // il puntatore (iPad col mouse, come sul Mac): si sposta lì sopra senza premere
-                NSArray *q = c[@"passa"]; SEL via = NSSelectorFromString(@"hover");
-                id punto = [[_app coordinateWithNormalizedOffset:CGVectorMake(0, 0)] coordinateWithOffset:CGVectorMake([q[0] doubleValue], [q[1] doubleValue])];
-                if ([punto respondsToSelector:via]) { ((void (*)(id, SEL))objc_msgSend)(punto, via); esito = @"fatto"; } else esito = @"errore: niente puntatore";
+                NSArray *q = c[@"passa"]; CGPoint dove = CGPointMake([q[0] doubleValue], [q[1] doubleValue]); SEL via = NSSelectorFromString(@"hover");
+                id punto = [[_app coordinateWithNormalizedOffset:CGVectorMake(0, 0)] coordinateWithOffset:CGVectorMake(dove.x, dove.y)];
+                if ([punto respondsToSelector:via]) { @try { ((void (*)(id, SEL))objc_msgSend)(punto, via); } @catch (NSException *e) { segna([NSString stringWithFormat:@"hover: %@", e.reason]); } }
+                esito = [self puntatore:dove];
             }
             else if (c[@"gira"]) {                  // l'iPad in verticale o in orizzontale
                 XCUIDevice.sharedDevice.orientation = [c[@"gira"] isEqual:@"verticale"] ? UIDeviceOrientationPortrait : UIDeviceOrientationLandscapeLeft;
