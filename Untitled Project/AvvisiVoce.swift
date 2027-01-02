@@ -170,11 +170,15 @@ nonisolated final class ScritturaVoce: @unchecked Sendable {
     func scrivi(_ testo: String, voce: String?) async -> Bool {
         await withCheckedContinuation { (c: CheckedContinuation<Bool, Never>) in
             lock.withLock { fine = c }
-            let s = AVSpeechSynthesizer()
-            let u = AVSpeechUtterance(string: testo)
-            u.voice = voce.flatMap { AVSpeechSynthesisVoice(identifier: $0) } ?? AVSpeechSynthesisVoice(language: "it-IT")
-            lock.withLock { sintesi = s }
-            s.write(u) { [self] buffer in self.ricevi(buffer) }
+            // 2 gen 2027: dal filo delle voci (Jarvis.filoVoci): iOS 27 tiene fermo chi gliene chiede una, e da un filo in comune si fermava anche il resto
+            Jarvis.filoVoci.async { [self] in
+                guard lock.withLock({ fine != nil }) else { return }
+                let s = AVSpeechSynthesizer()
+                let u = AVSpeechUtterance(string: testo)
+                u.voice = voce.flatMap { AVSpeechSynthesisVoice(identifier: $0) } ?? AVSpeechSynthesisVoice(language: "it-IT")
+                lock.withLock { sintesi = s }
+                s.write(u) { [self] buffer in self.ricevi(buffer) }
+            }
             // rete di sicurezza: se iOS non chiude mai la scrittura, dopo 20 secondi si va avanti col suono di iOS
             Task { [self] in
                 try? await Task.sleep(for: .seconds(20))
