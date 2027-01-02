@@ -1,40 +1,40 @@
-644.7730 F 93
-644.9340 F 161
-646.1634 F 46
-647.1009 F 49
-647.2426 F 107
-647.3839 F 141
-647.5447 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (74.33332824707031, 510.6666564941406) dentro false foglio false stato 0
-647.5450 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (74.33332824707031, 510.6666564941406) dentro false foglio false stato 0
-647.5275 T giu 74.3 510.7 arrivato 647.5460
-647.5942 T su 74.3 510.7 arrivato 647.6017
-647.6017 M 0
-647.6029 P tick
-647.6580 F 54
-647.8043 F 86
-648.7276 F 142
-648.8174 E {"arrivato":true,"chieste":1,"davanti":"Email","detti":0,"dove":"16,496 116×28","fermo":85,"foglio":"","fuori":false,"nuove":79,"ok":true,"prova":"tocca","rumori":1,"sez":"email","tasto":"BOZZE","tipo":9,"tolte":86}
-649.0839 F 115
-649.0839 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-649.6346 F 150
-649.6346 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 accEmail navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-649.7971 F 163
-649.8444 F 47
-649.8684 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 accEmail navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-649.9617 F 68
-650.0778 F 53
-650.1420 F 64
-650.2736 F 132
-650.4280 F 154
-652.6265 F 58
-652.7178 F 91
-652.8238 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66665649414062, 510.6666564941406) dentro false foglio false stato 0
-652.8240 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 510.6666564941406) dentro false foglio false stato 0
-652.8049 T giu 196.7 510.7 arrivato 652.8273
-652.8716 T su 196.7 510.7 arrivato 652.8850
-652.8850 M 0
-652.8859 P tick
-653.0192 F 50
-653.3058 F 55
-654.0169 F 163
-654.1131 E {"arrivato":true,"chieste":1,"davanti":"Email","detti":0,"dove":"138,496 116×28","fermo":55,"foglio":"","fuori":false,"nuove":79,"ok":true,"prova":"tocca","rumori":1,"sez":"email","tasto":"CESTINO","tipo":9,"tolte":86}
+718.5896 F 119
+718.6625 F 73
+718.7363 F 74
+718.7363 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 accEmail navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+718.8273 F 48
+718.9006 F 73
+719.0522 F 152
+719.2006 F 148
+719.8935 F 76
+719.9672 F 74
+720.0604 F 57
+720.5211 F 87
+721.3173 F 82
+721.4840 F 115
+721.6713 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66665649414062, 338.6666564941406) dentro false foglio false stato 0
+721.6716 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 338.6666564941406) dentro false foglio false stato 0
+721.6442 T giu 196.7 338.7 arrivato 721.6744
+721.6846 F 49
+721.7109 T su 196.7 338.7 arrivato 721.7182
+721.7183 M 0
+721.7191 P tick
+721.8999 F 180
+721.9963 F 96
+722.0856 F 49
+722.1345 F 49
+722.2478 F 113
+722.3566 F 88
+722.4465 F 62
+722.5839 F 59
+722.6540 F 70
+722.7448 F 69
+722.8172 F 49
+722.9339 F 117
+723.1338 F 157
+723.2212 E {"arrivato":true,"chieste":1,"davanti":"Email","detti":0,"dove":"16,314 361×48","fermo":179,"foglio":"","fuori":false,"nuove":19,"ok":true,"prova":"tocca","rumori":2,"sez":"email","tasto":"L, lui@prova.it, oggi 07:11, Oggetto di prova 2","tipo":9,"tolte":0}
+723.4844 F 116
+723.4843 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+723.5339 F 49
+723.6625 F 111
+723.8194 F 115
