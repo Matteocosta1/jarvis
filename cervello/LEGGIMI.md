@@ -659,3 +659,25 @@ volte i ricordi +7 −0, +7 −0, +6 −0. **Non è una prova**: è stato scelto
 Fino ad allora la memoria nuova si intende senza appunti: nelle 327 frasi vere mette davanti una cosa delicata fuori posto in 65 (JARVIS 109), con 24 ms di
 processore del database a turno (JARVIS 13).
 
+## Portarla in JARVIS, un pezzo alla volta (2 gennaio 2027, piano scritto, niente ancora fatto)
+
+Quanto rende ogni pezzo, messo sopra quelli prima (`peso/passi.py`, 487 domande; «una ricerca» = gli strumenti di JARVIS con la frase com'è detta):
+
+| pezzo | davanti | davanti o con una ricerca |
+|---|---|---|
+| JARVIS 347 | 280 | 331 |
+| 1 · la ricerca nuova al posto di `conversazioni_cerca` (senza indice) | 280 | 471 |
+| 2 · i ricordi che tornano da soli (`banco, tempo, sapere, continuita, cancello`) | 404 | 477 |
+| 3 · l'indice delle frasi (`indice`) | 434 | 479 |
+
+Lo strumento da solo trova la risposta 91 volte (JARVIS), 355 (nuovo). Nella prova vera JARVIS ha sbagliato 14 domande su 38 e in 7 aveva cercato fra le conversazioni: con le parole della domanda
+la ricerca nuova la trova in 6 di quelle 7, quella di oggi in 2 (`peso/ricerca40.py`). Sulle 80 dell'esame, che non ho scritto mentre costruivo la memoria, il vantaggio è piccolo: 71 → 77 davanti.
+
+- **Vettori** (`peso/vettori_frase.py`): 1,67 testi a frase invece di 1. Giorno medio 125 frasi, massimo 543: con la quota di 1.000 al giorno, oltre 300 frasi si torna a un testo solo.
+- **Google fermo**: 413 su 487 con le sole parole (JARVIS 75 senza il suo motore di riserva, che in laboratorio non c'è).
+- **Tempi sul server**, a copia calda, 24 frasi: 139 ms JARVIS, 143 la memoria nuova senza appunti.
+- **Nel codice**: pezzo 1, un aggancio e una funzione SQL di sola lettura; pezzo 2, quattro agganci (conversazioni, fatti vicini, fatti recenti, riga della memoria), un ruolo di sola lettura, tre indici per
+  le parole, la tabella dei centri (tre righe); pezzo 3, la tabella delle frasi e il lavoro di notte. Il nucleo resta com'è: 126 fatti, il tetto di JARVIS è 400.
+- **Interruttori**: una riga di `jarvis_cache`, letta a ogni frase. Se la memoria nuova sbaglia o passa il secondo, quella frase usa la memoria di oggi.
+- **Pubblicare JARVIS costa**: la prova generale fa domande vere a Claude, 0,445 $ l'ultima volta. Quindi una pubblicazione sola, tutto spento, poi si accende.
+
