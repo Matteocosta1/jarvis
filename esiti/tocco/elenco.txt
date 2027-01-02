@@ -1,8 +1,16 @@
-total 29952
-drwxr-xr-x  69 runner  wheel     2208 Jan  2 18:32 .
-drwxrwxrwt  22 root    wheel      704 Jan  2 18:31 ..
+total 33584
+drwxr-xr-x  77 runner  wheel     2464 Jan  2 18:33 .
+drwxrwxrwt  22 root    wheel      704 Jan  2 18:33 ..
 -rw-r--r--   1 runner  wheel   117129 Jan  2 18:29 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel   233120 Jan  2 18:32 foto-incrocio-aggiungi_il_burro.jpg
+-rw-r--r--   1 runner  wheel   226878 Jan  2 18:33 foto-incrocio-apri_la_playlist_allenam.jpg
+-rw-r--r--   1 runner  wheel   213036 Jan  2 18:33 foto-incrocio-apri_le_foto.jpg
+-rw-r--r--   1 runner  wheel   260349 Jan  2 18:33 foto-incrocio-come_arrivo_allo_studio.jpg
+-rw-r--r--   1 runner  wheel   242805 Jan  2 18:33 foto-incrocio-come_vado_vestito_staser.jpg
+-rw-r--r--   1 runner  wheel   226813 Jan  2 18:33 foto-incrocio-guidami_passo_passo.jpg
+-rw-r--r--   1 runner  wheel   215235 Jan  2 18:33 foto-incrocio-metti_in_pausa_la_musica.jpg
+-rw-r--r--   1 runner  wheel   226923 Jan  2 18:33 foto-incrocio-rispondi_alla_mail_di_Ma.jpg
+-rw-r--r--   1 runner  wheel   226876 Jan  2 18:33 foto-incrocio-vai_al_meteo.jpg
 -rw-r--r--   1 runner  wheel   189415 Jan  2 18:12 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel   189589 Jan  2 18:12 foto-scimmia-1-0.jpg
 -rw-r--r--   1 runner  wheel   205017 Jan  2 18:12 foto-scimmia-1-1.jpg
@@ -67,4 +75,4 @@ drwxrwxrwt  22 root    wheel      704 Jan  2 18:31 ..
 -rw-r--r--   1 runner  wheel   216757 Jan  2 18:18 foto-tocca-telefono.jpg
 -rw-r--r--   1 runner  wheel       26 Jan  2 18:11 prove.txt
 -rw-r--r--   1 runner  wheel      830 Jan  2 18:31 robot.log
--rw-r--r--   1 runner  wheel  1757817 Jan  2 18:32 spia.log
+-rw-r--r--   1 runner  wheel  1801886 Jan  2 18:33 spia.log
