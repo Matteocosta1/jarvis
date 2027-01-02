@@ -1,7 +1,9 @@
-total 12456
-drwxr-xr-x   6 runner  wheel      192 Jan  2 12:39 .
-drwxrwxrwt  21 root    wheel      672 Jan  2 12:38 ..
+total 18616
+drwxr-xr-x   8 runner  wheel      256 Jan  2 12:42 .
+drwxrwxrwt  22 root    wheel      704 Jan  2 12:43 ..
 -rw-r--r--   1 runner  wheel        3 Jan  2 12:41 bloccato.txt
 -rw-r--r--   1 runner  wheel       12 Jan  2 12:39 cmd-6.json
+-rw-r--r--   1 runner  wheel       14 Jan  2 12:42 cmd-7.json
 -rw-r--r--   1 runner  wheel    14751 Jan  2 12:41 controllo-blocchi.txt
--rw-r--r--   1 runner  wheel  6221579 Jan  2 12:41 spia.log
+-rw-r--r--   1 runner  wheel        1 Jan  2 12:42 lancio.txt
+-rw-r--r--   1 runner  wheel  9054965 Jan  2 12:43 spia.log
