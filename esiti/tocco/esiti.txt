@@ -50,3 +50,26 @@
 517.5181 E {"avvio":false,"caso":"voce","giro":0,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":true}
 521.3525 E {"avvio":false,"caso":"interrotta","giro":0,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":false}
 524.3577 E {"avvio":true,"caso":"viva dopo","giro":0,"manca":0,"mini":38,"ok":true,"prova":"tabavvio","su":true}
+528.5984 E {"avvio":false,"caso":"viva prima","giro":0,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":false}
+529.9984 E {"avvio":true,"caso":"pronta","giro":1,"manca":0,"mini":38,"ok":true,"prova":"tabavvio","su":false}
+531.1160 E {"avvio":true,"caso":"non ancora","giro":1,"manca":0,"mini":38,"ok":true,"prova":"tabavvio","su":false}
+531.5464 E {"avvio":true,"caso":"nata","giro":1,"manca":0,"mini":38,"ok":true,"prova":"tabavvio","su":true}
+532.7585 E {"avvio":false,"caso":"finita","giro":1,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":false}
+536.2786 E {"avvio":false,"caso":"swipe","giro":1,"manca":1.5,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+540.1530 E {"avvio":false,"caso":"swipe","giro":1,"manca":1,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+544.1537 E {"avvio":false,"caso":"swipe","giro":1,"manca":0.59999999999999998,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+548.0224 E {"avvio":false,"caso":"swipe","giro":1,"manca":0.40000000000000002,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+551.8386 E {"avvio":false,"caso":"voce","giro":1,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+555.6785 E {"avvio":false,"caso":"interrotta","giro":1,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":false}
+558.6818 E {"avvio":true,"caso":"viva dopo","giro":1,"manca":0,"mini":38,"ok":true,"prova":"tabavvio","su":true}
+562.9182 E {"avvio":false,"caso":"viva prima","giro":1,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":false}
+564.3584 E {"avvio":true,"caso":"pronta","giro":2,"manca":0,"mini":38,"ok":true,"prova":"tabavvio","su":false}
+565.4258 E {"avvio":true,"caso":"non ancora","giro":2,"manca":0,"mini":38,"ok":true,"prova":"tabavvio","su":false}
+565.8747 E {"avvio":true,"caso":"nata","giro":2,"manca":0,"mini":38,"ok":true,"prova":"tabavvio","su":true}
+567.1175 E {"avvio":false,"caso":"finita","giro":2,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":false}
+570.6375 E {"avvio":false,"caso":"swipe","giro":2,"manca":1.5,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+574.5191 E {"avvio":false,"caso":"swipe","giro":2,"manca":1,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+578.3412 E {"avvio":false,"caso":"swipe","giro":2,"manca":0.59999999999999998,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+582.1707 E {"avvio":false,"caso":"swipe","giro":2,"manca":0.40000000000000002,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+586.0184 E {"avvio":false,"caso":"voce","giro":2,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":true}
+589.8787 E {"avvio":false,"caso":"interrotta","giro":2,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":false}
