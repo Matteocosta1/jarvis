@@ -165,3 +165,32 @@
 605.8236 E {"aperte":0,"d":12,"prova":"dock-scivolo","su":4}
 606.1291 I finita dock in 113.5 s, fotogrammi 13731
 606.1305 I prova icone
+651.7849 E {"finita":27,"prova":"icone-mappa"}
+653.3756 E {"aperte":4,"d":3,"k":2,"prova":"icone-scivolo","ruota":0,"su":4}
+654.9597 E {"aperte":4,"d":5,"k":2,"prova":"icone-scivolo","ruota":0,"su":4}
+656.5259 E {"aperte":4,"d":6,"k":2,"prova":"icone-scivolo","ruota":0,"su":4}
+658.1019 E {"aperte":4,"d":7,"k":2,"prova":"icone-scivolo","ruota":0,"su":4}
+659.6927 E {"aperte":4,"d":8,"k":2,"prova":"icone-scivolo","ruota":0,"su":4}
+661.2834 E {"aperte":4,"d":9,"k":2,"prova":"icone-scivolo","ruota":0,"su":4}
+662.8920 E {"aperte":4,"d":10,"k":2,"prova":"icone-scivolo","ruota":0,"su":4}
+666.3368 E {"aperte":0,"d":12,"k":2,"prova":"icone-scivolo","ruota":2,"su":4}
+667.9465 E {"aperte":4,"d":3,"k":8,"prova":"icone-scivolo","ruota":0,"su":4}
+669.5424 E {"aperte":4,"d":5,"k":8,"prova":"icone-scivolo","ruota":0,"su":4}
+671.1436 E {"aperte":4,"d":6,"k":8,"prova":"icone-scivolo","ruota":0,"su":4}
+672.7429 E {"aperte":4,"d":7,"k":8,"prova":"icone-scivolo","ruota":0,"su":4}
+674.3248 E {"aperte":4,"d":8,"k":8,"prova":"icone-scivolo","ruota":0,"su":4}
+675.9279 E {"aperte":4,"d":9,"k":8,"prova":"icone-scivolo","ruota":0,"su":4}
+677.9278 E {"aperte":2,"d":10,"k":8,"prova":"icone-scivolo","ruota":2,"su":4}
+680.2877 E {"aperte":0,"d":12,"k":8,"prova":"icone-scivolo","ruota":4,"su":4}
+681.8829 E {"aperte":4,"d":3,"k":13,"prova":"icone-scivolo","ruota":0,"su":4}
+683.4786 E {"aperte":4,"d":5,"k":13,"prova":"icone-scivolo","ruota":0,"su":4}
+685.0647 E {"aperte":4,"d":6,"k":13,"prova":"icone-scivolo","ruota":0,"su":4}
+686.6436 E {"aperte":4,"d":7,"k":13,"prova":"icone-scivolo","ruota":0,"su":4}
+688.2465 E {"aperte":4,"d":8,"k":13,"prova":"icone-scivolo","ruota":0,"su":4}
+689.8380 E {"aperte":4,"d":9,"k":13,"prova":"icone-scivolo","ruota":0,"su":4}
+692.0000 E {"aperte":1,"d":10,"k":13,"prova":"icone-scivolo","ruota":3,"su":4}
+694.3398 E {"aperte":0,"d":12,"k":13,"prova":"icone-scivolo","ruota":4,"su":4}
+695.9257 E {"aperte":4,"d":3,"k":19,"prova":"icone-scivolo","ruota":0,"su":4}
+697.5072 E {"aperte":4,"d":5,"k":19,"prova":"icone-scivolo","ruota":0,"su":4}
+699.0766 E {"aperte":4,"d":6,"k":19,"prova":"icone-scivolo","ruota":0,"su":4}
+700.6604 E {"aperte":4,"d":7,"k":19,"prova":"icone-scivolo","ruota":0,"su":4}
