@@ -5,4 +5,4 @@ drwxrwxrwt  23 root    wheel      736 Jan  2 12:44 ..
 -rw-r--r--   1 runner  wheel       14 Jan  2 12:42 cmd-7.json
 -rw-r--r--   1 runner  wheel    17533 Jan  2 12:44 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel        1 Jan  2 12:42 lancio.txt
--rw-r--r--   1 runner  wheel  9222170 Jan  2 12:44 spia.log
+-rw-r--r--   1 runner  wheel  9229137 Jan  2 12:45 spia.log
