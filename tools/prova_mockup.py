@@ -27,10 +27,10 @@ Controlla:
      e dice cosa non va; CORREGGI, METTI, PUBBLICA che chiede; la modifica che rompe lascia la versione di prima; GitHub fermo; le
      automazioni col giro di prova e gli orari nuovi; le leve degli avvisi; l'isola e la telefonata fuori da JARVIS; la voce; il polso;
      niente esce dai bordi su telefono, iPad e computer.
-  11. lo sfondo quasi fermo, il RULLO che è un menù, SISTEMI in vetro e l'avvio svelto (2 gen 2027): il rullo si prende, gira sotto il
+  11. lo sfondo quasi fermo, il RULLO che è un menù, SISTEMI in vetro e l'avvio di sempre (2 gen 2027): il rullo si prende, gira sotto il
      dito, prosegue con lo slancio, ai capi tira e torna; preso al volo si ferma e basta; il dito che scende non apre niente; un nome
-     toccato apre la sua sezione; non chiama mai fuori la tab del bordo; col mouse resta aperto finché c'è sopra. L'avvio 5 S: ogni
-     pezzo al suo posto in meno di 6 secondi, ologrammi e tab si spengono insieme.
+     toccato apre la sua sezione; non chiama mai fuori la tab del bordo; col mouse resta aperto finché c'è sopra. L'avvio ha gli
+     stessi tempi di sempre (il signore: «deve essere uguale ad oggi») e nessuna versione corta.
   python3 tools/prova_mockup.py <index.html> laboratorio   → solo quelle (o il nome di un'altra funzione)
 Esce con 1 se una prova non passa. Gli errori delle risorse da internet (font di Google) e dei file audio aperti da disco non
 contano: nell'artifact vero ci sono."""
@@ -930,7 +930,7 @@ async def main():
         await laboratorio(pw)               # 30 dic
         await xray(pw)                      # da sola: WebGL e il modello 3D pesano
         await avvio_olo(pw)                 # da sola: misura tempi veri, con gli altri browser insieme sballano (2 processori)
-        await gennaio(pw)                   # 2 gen 2027: sfondo, rullo, SISTEMI e avvio svelto (tempi veri anche qui)
+        await gennaio(pw)                   # 2 gen 2027: sfondo, rullo, SISTEMI e avvio di sempre (tempi veri anche qui)
     sbagliate = esiti.count(False)
     print(f"\n{len(esiti) - sbagliate} prove su {len(esiti)} superate." if sbagliate else f"\nTutte le {len(esiti)} prove del mockup superate.")
     sys.exit(1 if sbagliate else 0)
