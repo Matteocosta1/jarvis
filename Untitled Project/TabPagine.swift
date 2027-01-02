@@ -732,11 +732,11 @@ struct StratoPagine: View {
                         TabPagineVista(p: p, voci: visibili, icone: icone, apri: apri, chiudi: chiudi, nascosta: !p.su)
                             .frame(width: q.width, height: q.height)
                             // MARK XVI: BIOMETRICS o INTELLIGENCE aperti: diventa una riga, poi torna. La ruota in mano: sparisce, poi torna
-                            .modifier(BassaDaParte(ferma: sezioneDavanti || tastiera || p.avvio != nil || !p.su, parla: parla, icone: iconeVicine, quante: visibili.count))
+                            .modifier(SeBanco(si: RegistaTocco.variante != 5, m: BassaDaParte(ferma: sezioneDavanti || tastiera || p.avvio != nil || !p.su, parla: parla, icone: iconeVicine, quante: visibili.count)))
                             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { p.rett = $0 }
                             // 5 dic: lo zoom a due dita, dall'angolo in alto a sinistra (come la tab alta dal suo)
-                            .brightness(lampoZoom)
-                            .scaleEffect(misura, anchor: .topLeading)
+                            .modifier(SeBanco(si: RegistaTocco.variante != 1, m: LampoBanco(l: lampoZoom)))
+                            .modifier(SeBanco(si: RegistaTocco.variante != 2, m: ScalaBanco(s: misura)))
                             .simultaneousGesture(
                                 MagnifyGesture(minimumScaleDelta: 0.01)
                                     .updating($pizzica) { _, stato, _ in stato = true }
@@ -967,14 +967,16 @@ private struct TabPagineVista: View {
             VStack(spacing: 0) {
                 rigaStato
                 if !piccola {
+                    if RegistaTocco.variante != 6 {
                     LibroPagine(p: p, voci: voci, icone: icone, apri: apri, chiudi: chiudi,
                                 trascinaTab: { dx in trascinaDaCarte(dx) }, lasciaTab: { dx, vx in lasciaDaCarte(dx, vx) })
                         .padding(.top, 2)
                         .padding(.horizontal, -4)
                         .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("tabPagine")) } action: { rettLibro = $0 }
-                        .modifier(TremolioLibro(p: tremolio))
+                        .modifier(SeBanco(si: RegistaTocco.variante != 9, m: TremolioLibro(p: tremolio)))
+                    } else { Color.clear }
                 }
-                piede
+                if RegistaTocco.variante != 7 { piede } else { Color.clear.frame(height: 14) }
             }
             .padding(EdgeInsets(top: 24, leading: 10, bottom: 6, trailing: 8))
         }
@@ -1017,9 +1019,9 @@ private struct TabPagineVista: View {
         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minX } action: { RegistaTocco.posto("bassa", $0) }
         .offset(x: p.chiusura == nil ? viaDito : viaChiusa)               // 15.0 (3): segue il dito; 15.0 (5): rientra da dove l'ha lasciata
         // 15.0 (6) (il signore, 13:49: «sembra che si sdoppi»): segue il dito piena, come quando esce (prima sfumava col dito)
-        .modifier(NascitaPagine(fase: p.avvio == nil ? nascita : 1))
-        .modifier(TremolioAvvio(nata: p.avvio == nil ? nil : p.nataDa, spenta: p.avvioSpegne))   // MARK XVI: all'avvio nasce e muore come gli ologrammi in alto
-        .modifier(ChiusuraPagine(p: p.chiusura == nil ? 0 : 1, fuori: fuoriPagine))   // 15.0 (8): rientra dritta, intera
+        .modifier(SeBanco(si: RegistaTocco.variante != 4, m: NascitaPagine(fase: p.avvio == nil ? nascita : 1)))
+        .modifier(SeBanco(si: RegistaTocco.variante != 3, m: TremolioAvvio(nata: p.avvio == nil ? nil : p.nataDa, spenta: p.avvioSpegne)))
+        .modifier(SeBanco(si: RegistaTocco.variante != 8, m: ChiusuraPagine(p: p.chiusura == nil ? 0 : 1, fuori: fuoriPagine)))
         .coordinateSpace(.named("tabFerma"))
         .seCambia(p.chiusura == nil) { _, aperta in if aperta { viaDito = 0; viaChiusa = 0 } }   // 15.0 (3): riaperta mentre andava via
         .onAppear {
@@ -1870,4 +1872,12 @@ private struct GlifoTab: View {
         .accessibilityHidden(true)
     }
 }
+/// Banco (solo ramo del robot): un effetto messo o tolto.
+struct SeBanco<M: ViewModifier>: ViewModifier {
+    let si: Bool
+    let m: M
+    @ViewBuilder func body(content: Content) -> some View { if si { content.modifier(m) } else { content } }
+}
+private struct LampoBanco: ViewModifier { let l: Double; func body(content: Content) -> some View { content.brightness(l) } }
+private struct ScalaBanco: ViewModifier { let s: CGFloat; func body(content: Content) -> some View { content.scaleEffect(s, anchor: .topLeading) } }
 #endif
