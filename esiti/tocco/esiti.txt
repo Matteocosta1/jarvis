@@ -52,3 +52,12 @@
 417.6950 E {"davanti":"Obiettivi","gesti":"app","gira":"90:113 -120:-231 70:77","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"","sezione":"obiettivi","tocchi":""}
 427.0625 E {"davanti":"Cuore","gesti":"app","gira":"90:117 -120:-209 70:79","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"","sezione":"cuore","tocchi":""}
 437.1573 E {"davanti":"Sonno","gesti":"app","gira":"90:115 -120:-228 70:74","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,280],"resta":true,"scorre":"","sezione":"sonno","tocchi":""}
+452.4592 E {"davanti":"Vitals","gesti":"app","gira":"90:122 -120:-251 70:69","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[11,119,370.66666666666663,260],"resta":true,"scorre":"1900:485 700:290 2600:475","sezione":"vitals","tocchi":"0→0 0→0 0→0"}
+456.4865 E {"davanti":"GitHub","ok":true,"ologramma":false,"prova":"olo","sezione":"github"}
+460.5645 E {"davanti":"Supabase","ok":true,"ologramma":false,"prova":"olo","sezione":"supabase"}
+464.6524 E {"davanti":"Archivio","ok":true,"ologramma":false,"prova":"olo","sezione":"archivio"}
+480.5250 E {"davanti":"EDITH","gesti":"app","gira":"90:129 -120:-206 70:74","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:538 700:280 2600:807","sezione":"edith","tocchi":"1→1 1→1 1→1"}
+484.8590 E {"davanti":"Diario","ok":true,"ologramma":false,"prova":"olo","sezione":"diario"}
+488.9332 E {"davanti":"Serata","ok":true,"ologramma":false,"prova":"olo","sezione":"serata"}
+505.2029 E {"davanti":"Musica","gesti":"app","gira":"90:90 -120:-194 70:77","male":0,"ok":true,"pagina":false,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"","sezione":"musica","tocchi":""}
+523.2192 E {"davanti":"Telefono","gesti":"app","gira":"90:110 -120:-703 70:79","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:248 700:246 2600:247","sezione":"telefono","tocchi":"0→0 0→0 0→0"}
