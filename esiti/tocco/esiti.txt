@@ -62,3 +62,23 @@
 506.5661 E {"arrivato":true,"chieste":0,"davanti":"Spesa","detti":0,"dove":"11,505 370×44","fermo":781,"foglio":"","fuori":false,"nuove":65,"ok":false,"prova":"tocca","rumori":0,"sez":"spesa","tasto":"","tipo":75,"tolte":45}
 512.8368 E {"arrivato":true,"chieste":0,"davanti":"Spesa","detti":0,"dove":"11,566 370×35","fermo":48,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"spesa","tasto":"","tipo":75,"tolte":0}
 515.2051 E {"arrivato":true,"chieste":1,"davanti":"Spesa","detti":0,"dove":"11,602 370×44","fermo":128,"foglio":"","fuori":false,"nuove":23,"ok":true,"prova":"tocca","rumori":1,"sez":"spesa","tasto":"","tipo":75,"tolte":25}
+520.4471 E {"arrivato":true,"chieste":0,"davanti":"Spesa","detti":0,"dove":"11,646 370×44","fermo":35,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"spesa","tasto":"","tipo":75,"tolte":0}
+522.6480 E {"arrivato":true,"chieste":1,"davanti":"Spesa","detti":0,"dove":"11,646 370×44","fermo":97,"foglio":"","fuori":false,"nuove":26,"ok":true,"prova":"tocca","rumori":1,"sez":"spesa","tasto":"Uova","tipo":9,"tolte":25}
+527.8007 E {"arrivato":true,"chieste":1,"davanti":"Spesa","detti":0,"dove":"11,708 370×37","fermo":87,"foglio":"","fuori":false,"nuove":29,"ok":true,"prova":"tocca","rumori":1,"sez":"spesa","tasto":"","tipo":75,"tolte":26}
+532.8328 E {"arrivato":true,"chieste":2,"davanti":"Spesa","detti":0,"dove":"11,745 370×44","fermo":30,"foglio":"","fuori":false,"nuove":0,"ok":true,"prova":"tocca","rumori":1,"sez":"spesa","tasto":"","tipo":75,"tolte":0}
+534.5378 E {"arrivato":true,"chieste":1,"davanti":"Spesa","detti":0,"dove":"11,745 370×44","fermo":99,"foglio":"","fuori":false,"nuove":29,"ok":true,"prova":"tocca","rumori":1,"sez":"spesa","tasto":"Pane","tipo":9,"tolte":33}
+540.9266 E {"arrivato":true,"chieste":0,"davanti":"Spesa","detti":0,"dove":"11,789 370×44","fermo":831,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"spesa","tasto":"","tipo":75,"tolte":0}
+544.8652 R dita mai arrivate (1)
+547.8365 E {"arrivato":true,"chieste":1,"davanti":"Spesa","detti":0,"dove":"342,404 43×44","fermo":137,"foglio":"","fuori":false,"nuove":148,"ok":true,"prova":"tocca","rumori":1,"sez":"spesa","tasto":"close","tipo":9,"tolte":32}
+553.1999 E {"arrivato":true,"chieste":0,"davanti":"Spesa","detti":0,"dove":"16,602 361×50","fermo":31,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"spesa","tasto":"","tipo":75,"tolte":0}
+555.2627 E {"arrivato":true,"chieste":2,"davanti":"Spesa","detti":0,"dove":"16,663 361×50","fermo":33,"foglio":"","fuori":false,"nuove":0,"ok":true,"prova":"tocca","rumori":1,"sez":"spesa","tasto":"","tipo":75,"tolte":0}
+555.5340 E {"ok":true,"prova":"tocca-finita","schermate":2,"sez":"spesa","tasti":22}
+567.3340 E {"chieste":"consumi","davanti":"Costi","ok":true,"prova":"tocca-sezione","reparto":"costi"}
+569.2986 E {"arrivato":true,"chieste":0,"davanti":"Costi","detti":0,"dove":"26,383 109×26","fermo":45,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"costi","tasto":"PALLADIO","tipo":9,"tolte":0}
+571.4475 E {"arrivato":true,"chieste":0,"davanti":"Costi","detti":0,"dove":"141,383 109×26","fermo":49,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"costi","tasto":"TORRI","tipo":9,"tolte":1}
+573.0334 E {"arrivato":true,"chieste":0,"davanti":"Costi","detti":0,"dove":"257,383 109×26","fermo":33,"foglio":"","fuori":false,"nuove":1,"ok":true,"prova":"tocca","rumori":1,"sez":"costi","tasto":"CLESSIDRA","tipo":9,"tolte":1}
+575.2310 E {"arrivato":true,"chieste":0,"davanti":"Costi","detti":0,"dove":"26,83 109×26","fermo":33,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"costi","tasto":"PALLADIO","tipo":9,"tolte":0}
+577.1519 E {"arrivato":true,"chieste":0,"davanti":"Costi","detti":0,"dove":"141,83 109×26","fermo":50,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"costi","tasto":"TORRI","tipo":9,"tolte":0}
+579.0496 E {"arrivato":true,"chieste":0,"davanti":"Costi","detti":0,"dove":"257,83 109×26","fermo":202,"foglio":"","fuori":false,"nuove":2,"ok":true,"prova":"tocca","rumori":1,"sez":"costi","tasto":"CLESSIDRA","tipo":9,"tolte":2}
+580.9528 E {"arrivato":true,"chieste":1,"davanti":"-","detti":2,"dove":"16,686 175×48","fermo":330,"foglio":"","fuori":false,"nuove":15,"ok":true,"prova":"tocca","rumori":1,"sez":"costi","tasto":"Stamattina?","tipo":9,"tolte":57}
+590.2618 E {"arrivato":true,"chieste":1,"davanti":"-","detti":2,"dove":"201,686 175×48","fermo":142,"foglio":"","fuori":false,"nuove":12,"ok":true,"prova":"tocca","rumori":1,"sez":"costi","tasto":"Dove spendo?","tipo":9,"tolte":57}

@@ -1,8 +1,13 @@
-total 20040
-drwxr-xr-x  42 runner  wheel    1344 Jan  2 13:28 .
+total 24000
+drwxr-xr-x  50 runner  wheel    1600 Jan  2 13:29 .
 drwxrwxrwt  21 root    wheel     672 Jan  2 13:24 ..
 -rw-r--r--   1 runner  wheel    2027 Jan  2 13:25 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel  189675 Jan  2 13:25 foto-inizio.jpg
+-rw-r--r--   1 runner  wheel  233832 Jan  2 13:28 foto-sordo-1.jpg
+-rw-r--r--   1 runner  wheel  301380 Jan  2 13:29 foto-tocca-costi-1.jpg
+-rw-r--r--   1 runner  wheel  256806 Jan  2 13:29 foto-tocca-costi-4.jpg
+-rw-r--r--   1 runner  wheel  256769 Jan  2 13:29 foto-tocca-costi-5.jpg
+-rw-r--r--   1 runner  wheel  301342 Jan  2 13:29 foto-tocca-costi.jpg
 -rw-r--r--   1 runner  wheel  277042 Jan  2 13:26 foto-tocca-impostazioni-12.jpg
 -rw-r--r--   1 runner  wheel  277005 Jan  2 13:26 foto-tocca-impostazioni-13.jpg
 -rw-r--r--   1 runner  wheel  276127 Jan  2 13:26 foto-tocca-impostazioni-14.jpg
@@ -33,11 +38,14 @@ drwxrwxrwt  21 root    wheel     672 Jan  2 13:24 ..
 -rw-r--r--   1 runner  wheel  277110 Jan  2 13:25 foto-tocca-impostazioni.jpg
 -rw-r--r--   1 runner  wheel  191614 Jan  2 13:27 foto-tocca-meteo.jpg
 -rw-r--r--   1 runner  wheel  199560 Jan  2 13:27 foto-tocca-spesa-1.jpg
+-rw-r--r--   1 runner  wheel  218130 Jan  2 13:28 foto-tocca-spesa-10.jpg
+-rw-r--r--   1 runner  wheel  234075 Jan  2 13:28 foto-tocca-spesa-15.jpg
 -rw-r--r--   1 runner  wheel  200464 Jan  2 13:27 foto-tocca-spesa-2.jpg
+-rw-r--r--   1 runner  wheel  204926 Jan  2 13:28 foto-tocca-spesa-20.jpg
 -rw-r--r--   1 runner  wheel  222943 Jan  2 13:27 foto-tocca-spesa-5.jpg
 -rw-r--r--   1 runner  wheel  235808 Jan  2 13:28 foto-tocca-spesa-6.jpg
 -rw-r--r--   1 runner  wheel  221344 Jan  2 13:28 foto-tocca-spesa-7.jpg
 -rw-r--r--   1 runner  wheel  204493 Jan  2 13:27 foto-tocca-spesa.jpg
 -rw-r--r--   1 runner  wheel      32 Jan  2 13:20 prove.txt
 -rw-r--r--   1 runner  wheel     610 Jan  2 13:25 robot.log
--rw-r--r--   1 runner  wheel  156173 Jan  2 13:28 spia.log
+-rw-r--r--   1 runner  wheel  184860 Jan  2 13:29 spia.log
