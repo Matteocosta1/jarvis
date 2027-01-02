@@ -1,40 +1,40 @@
-1040.4172 F 80
-1040.4839 F 67
-1040.5514 F 67
-1040.7525 F 201
-1040.7839 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sezMeteo n1 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,0
-1040.8505 F 50
-1042.3114 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (298.0, 196.33333333333331) dentro false foglio false stato 0
-1042.3116 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (298.0, 196.33333333333331) dentro false foglio false stato 0
-1042.3118 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (266.0, 196.33333333333331) dentro false foglio false stato 0
-1042.3119 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (266.0, 196.33333333333331) dentro false foglio false stato 0
-1042.2873 T giu 266.0 196.3 arrivato 1042.3159
-1042.2873 T giu 298.0 196.3 arrivato 1042.3160
-1043.2373 T su 206.0 190.3 arrivato 1043.2516
-1043.2373 T su 358.0 202.3 arrivato 1043.2517
-1043.2517 M 55
-1043.2672 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.50 sezMeteo n1 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,0
-1044.6201 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (88.0, 330.3333333333333) dentro false foglio false stato 0
-1044.6202 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (88.0, 330.3333333333333) dentro false foglio false stato 0
-1044.6096 T giu 88.0 330.3 arrivato 1044.6207
-1045.1596 T su 92.0 280.3 arrivato 1045.1675
-1045.1675 M 31
-1046.0364 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (319.0, 193.33333333333331) dentro false foglio false stato 0
-1046.0365 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (319.0, 193.33333333333331) dentro false foglio false stato 0
-1046.0365 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (139.0, 193.33333333333331) dentro false foglio false stato 0
-1046.0365 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (139.0, 193.33333333333331) dentro false foglio false stato 0
-1046.0306 T giu 139.0 193.3 arrivato 1046.0372
-1046.0306 T giu 319.0 193.3 arrivato 1046.0372
-1046.9806 T su 213.0 193.3 arrivato 1046.9847
-1046.9806 T su 245.0 193.3 arrivato 1046.9847
-1046.9847 M 43
-1047.0005 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sezMeteo n1 accMeteo navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,0
-1048.1084 E {"aperta":true,"argomenti":1,"caso":"sezione","davanti":"Meteo","dopo":[70,123.33333333333333,318,219],"grande":1.5,"piccola":1,"presi":"","prima":[176,123.33333333333333,212,146],"prova":"mano-alta-zoom","ruota":[0,0,0,0],"tendina":0}
-1048.1647 F 64
-1048.1647 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
-1048.2172 F 52
-1048.2839 F 67
-1048.3340 F 50
-1048.4339 F 100
-1048.4838 F 50
-1048.5506 F 67
+1109.3411 F 56
+1109.9672 T su 48.7 513.0 arrivato 1109.9850
+1109.9851 M 33
+1110.9031 E {"davanti":"-","dito":{"cambi":0,"indietro":0,"passi":28,"valori":[-6.7000000000000002,-8,-9.6999999999999993,-10,-13,-15,-16.300000000000001,-16.699999999999999,-19.699999999999999,-21.699999999999999,-23.699999999999999,-25,-26.699999999999999,-27,-28.300000000000001,-30,-30.300000000000001,-31.699999999999999,-33.299999999999997,-33.700000000000003,-35.299999999999997,-36.700000000000003,-37,-38.700000000000003,-40,-40.299999999999997]},"dove":"carte finite","durata":0.5,"off":3,"prova":"mano-bassa-via","quanto":44,"segue":{"cambi":1,"indietro":43.700000000000003,"passi":29,"valori":[3.2999999999999998,2,0.29999999999999999,0,-3,-5,-6.2999999999999998,-6.7000000000000002,-9.6999999999999993,-11.699999999999999,-13.699999999999999,-15,-16.699999999999999,-17,-18.300000000000001,-20,-20.300000000000001,-21.699999999999999,-23.300000000000001,-23.699999999999999,-25.300000000000001,-26.699999999999999,-27,-28.699999999999999,-30,-30.300000000000001]},"su":true,"voci":4}
+1110.9172 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1010 bo3.00 al01 as1.00 sez- n4 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1111.0839 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo3.00 al01 as1.00 sez- n4 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1111.4505 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo3.00 al01 as1.00 sez- n4 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1111.6173 F 66
+1111.6839 F 67
+1111.7341 F 50
+1111.7839 F 50
+1111.8505 F 67
+1111.9006 F 50
+1111.9673 F 67
+1112.0173 F 50
+1112.1998 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (92.33333333333333, 510.0) dentro false foglio false stato 0
+1112.1999 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (92.33333333333333, 510.0) dentro false foglio false stato 0
+1112.1738 T giu 92.3 510.0 arrivato 1112.2012
+1112.4372 F 59
+1112.5904 T su 48.7 513.0 arrivato 1112.6017
+1112.6017 M 13
+1113.5064 E {"davanti":"-","dito":{"cambi":0,"indietro":0,"passi":12,"valori":[-6,-7.2999999999999998,-10,-13.300000000000001,-14.300000000000001,-20.699999999999999,-24.699999999999999,-28,-35.299999999999997,-36.700000000000003,-39.299999999999997,-43.700000000000003]},"dove":"carte finite","durata":0.25,"off":3,"prova":"mano-bassa-via","quanto":44,"segue":{"cambi":1,"indietro":43.700000000000003,"passi":10,"valori":[-3.2999999999999998,-4.2999999999999998,-10.699999999999999,-14.699999999999999,-18,-25.300000000000001,-26.699999999999999,-29.300000000000001,-33.700000000000003,10]},"su":true,"voci":4}
+1113.5172 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1010 bo3.00 al01 as1.00 sez- n4 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1113.7005 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo3.00 al01 as1.00 sez- n4 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1114.0505 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1000 bo3.00 al01 as1.00 sez- n4 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1114.1673 F 50
+1114.2172 F 50
+1114.3172 F 82
+1114.3672 F 50
+1114.4339 F 67
+1114.5505 F 83
+1114.6006 F 50
+1114.7945 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (92.33333333333333, 510.0) dentro false foglio false stato 0
+1114.7948 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (92.33333333333333, 510.0) dentro false foglio false stato 0
+1114.7783 T giu 92.3 510.0 arrivato 1114.7958
+1115.1693 F 51
+1115.1692 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba1010 bo3.00 al01 as1.00 sez- n4 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+1115.3562 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo3.00 al01 as1.00 sez- n4 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1115.5450 T su 0.0 513.0 arrivato 1115.5514
+1115.5514 M 32
