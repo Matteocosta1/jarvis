@@ -322,7 +322,9 @@ nonisolated final class MotoreReattore: NSObject, @unchecked Sendable {
         giro = (giro + 1) % fogli.count
         let foglio = fogli[giro], p = posti
         scena.prepara(su: foglio.contents().assumingMemoryBound(to: SIMD4<Float>.self), m)
+        let q0 = CACurrentMediaTime()
         guard let morbidi, let stampi, let b = r.coda.makeCommandBuffer(), let tela = strato.nextDrawable() else { p.signal(); return }
+        let q1 = CACurrentMediaTime(); if q1 - q0 > 0.003 { RegistaTocco.tela("nextDrawable aspetta \(Int((q1 - q0) * 250) * 4) ms") }
         let d = MTLRenderPassDescriptor()
         if let a = d.colorAttachments[0] {
             a.texture = morbidi

@@ -2,6 +2,7 @@
 import SwiftUI
 import UIKit
 import Combine
+import CoreGraphics
 import Network
 import CoreTelephony
 import WatchConnectivity
@@ -1667,21 +1668,30 @@ private struct CartaPagina: View {
     }
 }
 
-/// Il velo della miniatura: un riflesso in diagonale (23 nov: senza più le righe di scansione).
+/// Il velo della miniatura: un riflesso in diagonale (23 nov, il signore: «senza righine orizzontali»: niente più righe di scansione, come il mockup).
+/// 2 gen 2027 (fluidità): è sempre lo stesso, quindi si disegna una volta alla misura della carta aperta e si mostra come figura. Da disegno vivo ogni carta che
+/// arrivava chiedeva una superficie nuova alla scheda grafica, e lo schermo si fermava ad aspettarla.
 private struct VeloCarta: View {
     var body: some View { let _ = RegistaTocco.conta("VeloCarta");
-        Canvas { gc, size in RegistaTocco.tela("TabPagine:1673");
-            let W = Double(size.width), H = Double(size.height)
-            let a = 120.0 * .pi / 180, dx = sin(a), dy = -cos(a), l = abs(W * dx) + abs(H * dy)
-            let c = CGPoint(x: W / 2, y: H / 2)
-            gc.fill(Path(CGRect(origin: .zero, size: size)), with: .linearGradient(
-                Gradient(stops: [.init(color: Olo.azzurro.opacity(0.2), location: 0), .init(color: Olo.azzurro.opacity(0), location: 0.38),
-                                 .init(color: Olo.azzurro.opacity(0), location: 0.7), .init(color: Olo.azzurro.opacity(0.12), location: 1)]),
-                startPoint: CGPoint(x: c.x - dx * l / 2, y: c.y - dy * l / 2), endPoint: CGPoint(x: c.x + dx * l / 2, y: c.y + dy * l / 2)))
-            // 23 nov (il signore: «senza righine orizzontali»): niente più righe di scansione sulle carte, come il mockup
-        }
-        .allowsHitTesting(false)
+        if let f = Self.figura { Image(decorative: f, scale: CGFloat(Self.punti)).resizable().allowsHitTesting(false) }
     }
+
+    private static let punti = 3
+    private static let figura: CGImage? = {
+        let w = 65, h = 88                                         // CW × CH della tab aperta: le altre misure hanno le stesse proporzioni
+        let (r, g, b): (CGFloat, CGFloat, CGFloat) = (72 / 255, 226 / 255, 232 / 255)                                     // Olo.azzurro
+        let luce: [CGFloat] = [r, g, b, 0.2, r, g, b, 0, r, g, b, 0, r, g, b, 0.12]
+        guard let spazio = CGColorSpace(name: CGColorSpace.sRGB),
+              let sfuma = CGGradient(colorSpace: spazio, colorComponents: luce, locations: [0, 0.38, 0.7, 1], count: 4),
+              let c = CGContext(data: nil, width: w * punti, height: h * punti, bitsPerComponent: 8, bytesPerRow: 0, space: spazio,
+                                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+        c.translateBy(x: 0, y: CGFloat(h * punti))
+        c.scaleBy(x: CGFloat(punti), y: -CGFloat(punti))                                                                  // dall'alto, come SwiftUI
+        let W = Double(w), H = Double(h), a = 120.0 * .pi / 180, dx = sin(a), dy = -cos(a), l = abs(W * dx) + abs(H * dy)
+        c.drawLinearGradient(sfuma, start: CGPoint(x: W / 2 - dx * l / 2, y: H / 2 - dy * l / 2), end: CGPoint(x: W / 2 + dx * l / 2, y: H / 2 + dy * l / 2),
+                             options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
+        return c.makeImage()
+    }()
 }
 
 /// Il Cover Flow del mockup: la carta `d` posti dal centro si sposta di lato, va indietro e gira di 62° attorno al suo asse, con la

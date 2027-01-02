@@ -130,8 +130,37 @@ enum Glifi {
 /// 15.0 (22) (debug della fluidità): dove sta una riga della chat. Una scatola, non uno stato (come PosizioniRighe della posta):
 /// scorrendo la chat la posizione di ogni riga cambia a ogni fotogramma e, da stato, ridisegnava tutte le righe (fino a 60) a ogni
 /// fotogramma. La leggono solo la stampa e lo svuotamento, che si ridisegnano da soli a ogni fotogramma (TimelineView).
-private final class CorniceRiga {
-    var rett: CGRect = .zero
+/// 2 gen 2027 (fluidità): qui c'è anche il tempo della riga mentre si stampa o si svuota. Lo guardano solo i caratteri che girano (Rimescolato) e il taglio
+/// (Ritirata): prima a ogni fotogramma si rifacevano le righe in vista, e con loro si rimisurava tutta la chat.
+final class TempoRiga {
+    fileprivate var rett: CGRect = .zero
+    fileprivate var fase: FaseChat = .normale
+    fileprivate weak var regia: RegiaChat?
+    private var altezza: CGFloat { regia?.altezza ?? 1 }
+
+    fileprivate var inVista: Bool { rett.maxY > -40 && rett.minY < altezza + 40 }
+
+    /// Quanto è rimescolata e quanto si è ritirata, in quell'istante.
+    func momento(_ ora: Date) -> (rimescola: Double, ritira: Double?) {
+        switch fase {
+        case .stampa(let t0):
+            let t = ora.timeIntervalSince(t0) - TempiChat.passaggioStampa(alto: rett.minY, altezza: altezza)
+            return (rimescola: t < 0 ? 0 : max(0, 1 - t / TempiChat.decodifica), ritira: nil)          // prima che arrivi la riga non si vede: resta ferma
+        case .svuota(let t0):
+            let p = min(1, max(0, (ora.timeIntervalSince(t0) - TempiChat.avvioSvuota(fondo: rett.maxY, altezza: altezza)) / TempiChat.svuotaRiga))
+            return (rimescola: min(1, p * 2.2), ritira: p)
+        case .normale, .nascosta, .carica:
+            return (rimescola: 0, ritira: nil)
+        }
+    }
+}
+private struct ChiaveTempoRiga: EnvironmentKey { static let defaultValue: TempoRiga? = nil }
+extension EnvironmentValues {
+    /// La riga della chat si sta stampando o svuotando: i suoi caratteri girano. nil: il testo vero, fermo.
+    var tempoRiga: TempoRiga? {
+        get { self[ChiaveTempoRiga.self] }
+        set { self[ChiaveTempoRiga.self] = newValue }
+    }
 }
 
 /// Avvolge una riga della chat: decide quanto è «rimescolata» e, nello svuotamento, quanto si è ritirata verso sinistra.
@@ -142,74 +171,70 @@ struct RigaAnimata<Contenuto: View>: View {
     /// Non la si osserva: a ogni passaggio si rifarebbero tutte le righe, anche quelle scorse via. Chi si vede se ne accorge da sé (`fase`).
     let regia: RegiaChat
     let id: UUID
-    let contenuto: (Double) -> Contenuto          // riceve quanto rimescolare il testo (0…1)
-    @State private var cornice = CorniceRiga()
+    let contenuto: Contenuto
+    @State private var tempo = TempoRiga()
     /// La stampa o lo svuotamento, se la riga è (o sta per essere) sullo schermo; le altre restano come sono, non le vede nessuno.
     @State private var fase: FaseChat = .normale
-    /// All'avvio, scorsa via: si disegna dopo la stampa (RegiaChat.piuSu).
-    @State private var spenta = false
-
-    private var inVista: Bool { cornice.rett.maxY > -40 && cornice.rett.minY < regia.altezza + 40 }
+    private var siRitira: Bool { if case .svuota = fase { return true } else { return false } }
 
     var body: some View { let _ = RegistaTocco.conta("RigaAnimata");
-        let viva = fase != .normale
-        TimelineView(.animation(minimumInterval: nil, paused: !viva)) { ctx in
-            let m = viva ? momento(ctx.date) : (rimescola: 0, ritira: nil)
-            contenuto(m.rimescola)
-                .modifier(Ritirata(quanto: m.ritira))
-        }
-        .opacity(spenta ? 0 : 1)
-        .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("chat")) } action: { cornice.rett = $0 }
-        .onReceive(regia.$fase) { f in
-            let nuova: FaseChat
-            switch f {
-            case .stampa, .svuota: nuova = inVista ? f : .normale
-            case .normale, .nascosta, .carica: nuova = .normale
+        contenuto
+            .environment(\.tempoRiga, fase == .normale ? nil : tempo)
+            .modifier(Ritirata(tempo: siRitira ? tempo : nil))
+            .modifier(ScorsaVia(regia: regia, id: id))
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("chat")) } action: { tempo.rett = $0 }
+            .onReceive(regia.$fase) { f in
+                tempo.regia = regia
+                let nuova: FaseChat
+                switch f {
+                case .stampa, .svuota: nuova = tempo.inVista ? f : .normale
+                case .normale, .nascosta, .carica: nuova = .normale
+                }
+                tempo.fase = nuova
+                if nuova != fase { fase = nuova }
             }
-            if nuova != fase { fase = nuova }
-        }
-        .onReceive(regia.$soloUltimi) { si in
-            guard let attesa = regia.piuSu[id], spenta != si else { return }
-            if si { spenta = true; return }
-            Task { @MainActor in
-                try? await Task.sleep(for: .seconds(attesa))
-                spenta = false
-            }
-        }
-    }
-
-    /// Quanto è rimescolata e quanto si è ritirata, in quell'istante.
-    private func momento(_ ora: Date) -> (rimescola: Double, ritira: Double?) {
-        switch fase {
-        case .stampa(let t0):
-            let t = ora.timeIntervalSince(t0) - TempiChat.passaggioStampa(alto: cornice.rett.minY, altezza: regia.altezza)
-            return (rimescola: t < 0 ? 0 : max(0, 1 - t / TempiChat.decodifica), ritira: nil)          // prima che arrivi la riga non si vede: resta ferma
-        case .svuota(let t0):
-            let p = min(1, max(0, (ora.timeIntervalSince(t0) - TempiChat.avvioSvuota(fondo: cornice.rett.maxY, altezza: regia.altezza)) / TempiChat.svuotaRiga))
-            return (rimescola: min(1, p * 2.2), ritira: p)
-        case .normale, .nascosta, .carica:
-            return (rimescola: 0, ritira: nil)
-        }
     }
 }
 
-/// Lo svuotamento: il messaggio si ritira verso sinistra dietro una riga verticale. Senza `quanto` non taglia e non disegna niente.
-private struct Ritirata: ViewModifier {
-    let quanto: Double?
+/// All'avvio una riga scorsa via si disegna dopo la stampa (RegiaChat.piuSu). Sta fuori dalla riga: accendendosi non fa rimisurare la chat.
+private struct ScorsaVia: ViewModifier {
+    let regia: RegiaChat
+    let id: UUID
+    @State private var spenta = false
     func body(content: Content) -> some View {
-        let e = quanto.map { TempiChat.morbido($0) } ?? 0
         content
-            .clipShape(TaglioRiga(quanto: e, attivo: quanto != nil))
-            .overlay(alignment: .leading) {
-                if let p = quanto {
-                    GeometryReader { g in
-                        Rectangle().fill(Color.ciano).frame(width: 2).frame(maxHeight: .infinity)
-                            .shadow(color: .ciano, radius: 6)
-                            .offset(x: g.size.width * (1 - e) - 1)
-                            .opacity(p > 0 && p < 1 ? 1 : 0)
-                    }
+            .opacity(spenta ? 0 : 1)
+            .onReceive(regia.$soloUltimi) { si in
+                guard let attesa = regia.piuSu[id], spenta != si else { return }
+                if si { spenta = true; return }
+                Task { @MainActor in
+                    try? await Task.sleep(for: .seconds(attesa))
+                    spenta = false
                 }
             }
+    }
+}
+
+/// Lo svuotamento: il messaggio si ritira verso sinistra dietro una riga verticale. Senza `tempo` non taglia e non disegna niente.
+private struct Ritirata: ViewModifier {
+    let tempo: TempoRiga?
+    func body(content: Content) -> some View {
+        TimelineView(.animation(minimumInterval: nil, paused: tempo == nil)) { ctx in
+            let quanto = tempo?.momento(ctx.date).ritira
+            let e = quanto.map { TempiChat.morbido($0) } ?? 0
+            content
+                .clipShape(TaglioRiga(quanto: e, attivo: quanto != nil))
+                .overlay(alignment: .leading) {
+                    if let p = quanto {
+                        GeometryReader { g in
+                            Rectangle().fill(Color.ciano).frame(width: 2).frame(maxHeight: .infinity)
+                                .shadow(color: .ciano, radius: 6)
+                                .offset(x: g.size.width * (1 - e) - 1)
+                                .opacity(p > 0 && p < 1 ? 1 : 0)
+                        }
+                    }
+                }
+        }
     }
 }
 
@@ -241,7 +266,7 @@ struct RigaChat: View {
     let jarvis: Jarvis
 
     var body: some View { let _ = RegistaTocco.conta("RigaChat");
-        RigaAnimata(regia: regia, id: m.id) { q in RigaMessaggio(m: m, rimescola: q) }
+        RigaAnimata(regia: regia, id: m.id, contenuto: RigaMessaggio(m: m))
             .modifier(ScivolaVia(attivo: { [regia] in regia.fase == .normale }) {                             // 13.9 (16): via dallo schermo
                 withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.22)) { jarvis.togliDalloSchermo(m.id) }
             })
