@@ -224,3 +224,34 @@
 878.0634 E {"aperto":true,"nome":"OPERATIONS","prova":"cerchio-apre","q":0.59999999999999998}
 879.1490 E {"aperto":true,"nome":"OPERATIONS","prova":"cerchio-apre","q":0.94999999999999996}
 880.2409 E {"aperto":false,"nome":"OPERATIONS","prova":"cerchio-apre","q":1.1000000000000001}
+890.0762 E {"nome":"OPERATIONS","prova":"cerchio-icone","r":84,"sbagli":["Briefing 0,0: niente"]}
+891.7611 E {"aperte":4,"d":4,"nome":"OPERATIONS","prova":"cerchio-scivolo","su":4}
+893.4311 E {"aperte":4,"d":5,"nome":"OPERATIONS","prova":"cerchio-scivolo","su":4}
+895.1175 E {"aperte":4,"d":6,"nome":"OPERATIONS","prova":"cerchio-scivolo","su":4}
+896.7593 E {"aperte":4,"d":7,"nome":"OPERATIONS","prova":"cerchio-scivolo","su":4}
+898.4458 E {"aperte":4,"d":8,"nome":"OPERATIONS","prova":"cerchio-scivolo","su":4}
+900.1113 E {"aperte":2,"d":10,"nome":"OPERATIONS","prova":"cerchio-scivolo","su":4}
+902.0435 E {"aperte":0,"d":12,"nome":"OPERATIONS","prova":"cerchio-scivolo","su":4}
+902.4771 E {"aperto":true,"nome":"PERCEPTION","prova":"cerchio-apre","q":0}
+903.5889 E {"aperto":true,"nome":"PERCEPTION","prova":"cerchio-apre","q":0.59999999999999998}
+904.6487 E {"aperto":true,"nome":"PERCEPTION","prova":"cerchio-apre","q":0.94999999999999996}
+905.7139 E {"aperto":false,"nome":"PERCEPTION","prova":"cerchio-apre","q":1.1000000000000001}
+915.3707 E {"nome":"PERCEPTION","prova":"cerchio-icone","r":84,"sbagli":["Occhi 0,0: niente"]}
+917.2112 E {"aperte":4,"d":4,"nome":"PERCEPTION","prova":"cerchio-scivolo","su":4}
+919.0869 E {"aperte":4,"d":5,"nome":"PERCEPTION","prova":"cerchio-scivolo","su":4}
+920.9223 E {"aperte":4,"d":6,"nome":"PERCEPTION","prova":"cerchio-scivolo","su":4}
+922.5784 E {"aperte":4,"d":7,"nome":"PERCEPTION","prova":"cerchio-scivolo","su":4}
+924.2235 E {"aperte":4,"d":8,"nome":"PERCEPTION","prova":"cerchio-scivolo","su":4}
+925.9140 E {"aperte":2,"d":10,"nome":"PERCEPTION","prova":"cerchio-scivolo","su":4}
+927.7983 E {"aperte":0,"d":12,"nome":"PERCEPTION","prova":"cerchio-scivolo","su":4}
+928.2156 E {"aperto":true,"nome":"ENGINEERING","prova":"cerchio-apre","q":0}
+929.3283 E {"aperto":true,"nome":"ENGINEERING","prova":"cerchio-apre","q":0.59999999999999998}
+930.4146 E {"aperto":true,"nome":"ENGINEERING","prova":"cerchio-apre","q":0.94999999999999996}
+931.5140 E {"aperto":false,"nome":"ENGINEERING","prova":"cerchio-apre","q":1.1000000000000001}
+943.8985 E {"nome":"ENGINEERING","prova":"cerchio-icone","r":84,"sbagli":["Ricordi 0,0: niente"]}
+945.6673 E {"aperte":4,"d":4,"nome":"ENGINEERING","prova":"cerchio-scivolo","su":4}
+947.4073 E {"aperte":4,"d":5,"nome":"ENGINEERING","prova":"cerchio-scivolo","su":4}
+949.2839 E {"aperte":4,"d":6,"nome":"ENGINEERING","prova":"cerchio-scivolo","su":4}
+951.0157 E {"aperte":4,"d":7,"nome":"ENGINEERING","prova":"cerchio-scivolo","su":4}
+952.7512 E {"aperte":4,"d":8,"nome":"ENGINEERING","prova":"cerchio-scivolo","su":4}
+954.4705 E {"aperte":1,"d":10,"nome":"ENGINEERING","prova":"cerchio-scivolo","su":4}
