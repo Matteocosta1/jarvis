@@ -1,0 +1,40 @@
+452.0050 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+452.1560 F 121
+452.2546 F 70
+452.5339 F 48
+452.9189 E {"chi":"RBDrawingView","colDito":true,"dove":"222,99 19×19","giro":0,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
+452.9528 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66665649414062, 329.0) dentro false foglio false stato 0
+452.9529 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (196.66665649414062, 329.0) dentro false foglio false stato 0
+452.9348 T giu 196.7 329.0 arrivato 452.9546
+452.9625 S lib1 dita1 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+453.0007 T su 196.7 329.0 arrivato 453.0180
+453.0180 M 0
+453.0199 P reattore
+453.0212 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+453.7177 E {"chi":"_UIShapeHitTestingView","colDito":true,"dove":"196,329","giro":0,"occupato":false,"ok":true,"presi":"reattore","prova":"reattorone","tastiera":false}
+454.4530 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (190.0, 785.0) dentro false foglio false stato 0
+454.4530 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (190.0, 785.0) dentro false foglio false stato 0
+454.4408 T giu 190.0 785.0 arrivato 454.4538
+454.5074 T su 190.0 785.0 arrivato 454.5179
+454.5179 M 0
+454.5483 F 48
+454.7680 F 220
+454.7680 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks1 si0 fa106,230
+454.9006 F 100
+454.9895 F 89
+455.0764 F 87
+455.1679 F 92
+455.3006 F 48
+455.9191 F 52
+456.0196 G fascia -1 riceve? accesa true spenta false rett (362.85, 118.16666666666666, 38.0, 106.18465914023201) dito (215.66665649414062, 99.0) dentro false foglio false stato 0
+456.0196 G fascia 1 riceve? accesa true spenta false rett (0.0, 262.0, 64.0, 230.0) dito (215.66665649414062, 99.0) dentro false foglio false stato 0
+456.0129 T giu 215.7 99.0 arrivato 456.0201
+456.0796 T su 215.7 99.0 arrivato 456.0842
+456.0842 M 0
+456.2508 F 165
+456.2507 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+456.3405 F 72
+456.4006 F 60
+456.4970 F 78
+456.7840 F 48
+457.3176 E {"chi":"RBDrawingView","colDito":true,"dove":"215,99 19×19","giro":1,"occupato":false,"ok":true,"presi":"","prova":"reattorino","tastiera":true}
