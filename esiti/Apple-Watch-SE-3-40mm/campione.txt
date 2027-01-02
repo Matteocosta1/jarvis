@@ -1,0 +1,619 @@
+Analysis of sampling JarvisComplicazioneExtension (pid 27070) every 1 millisecond
+Process:         JarvisComplicazioneExtension [27070]
+Path:            /Users/USER/Library/Developer/CoreSimulator/Devices/E76A1619-17C3-4053-9183-4E2363CABAA7/data/Containers/Bundle/Application/73F9053A-9FA1-43C0-87C1-3451AC1ACA95/JarvisOrologio Watch App.app/PlugIns/JarvisComplicazioneExtension.appex/JarvisComplicazioneExtension
+Load Address:    0x104288000
+Identifier:      it.discosizer.jarvis.watchkitapp.JarvisComplicazione
+Version:         16.0 (1)
+Code Type:       ARM64
+Platform:        watchOS Simulator
+Parent Process:  launchd_sim [25871]
+Target Type:     live task (Roots Present)
+
+Date/Time:       2027-01-02 11:18:31.604 +0000
+Launch Time:     2027-01-02 11:11:44.560 +0000
+OS Version:      macOS 27.0.1 (26A434)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         13.5M
+Physical footprint (peak):  13.5M
+Idle exit:                  untracked
+----
+
+Call graph:
+    464 Thread_76558   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 464 start  (in dyld) + 6688  [0x104429e80]
+    +   464 start_sim  (in dyld_sim) + 20  [0x104574554]
+    +     464 NSExtensionMain  (in Foundation) + 172  [0x1805e5b68]
+    +       464 EXExtensionMain(_:_:)  (in ExtensionFoundation) + 2664  [0x196311d68]
+    +         464 ExtensionMain.start(with:)  (in ExtensionFoundation) + 536  [0x196312550]
+    +           464 _EXRunningExtension.start(with:)  (in ExtensionFoundation) + 132  [0x19631a920]
+    +             464 _EXRunningExtension.resume()  (in ExtensionFoundation) + 812  [0x19631bbc0]
+    +               464 +[BSServicesConfiguration activateXPCService]  (in BoardServices) + 60  [0x189f09bb8]
+    +                 464 xpc_bs_main  (in libxpc.dylib) + 12  [0x18a113938]
+    +                   464 _xpc_main  (in libxpc.dylib) + 68  [0x18a11397c]
+    +                     464 _xpc_objc_main  (in libxpc.dylib) + 332  [0x18a1111f4]
+    +                       464 -[NSRunLoop(NSRunLoop) run]  (in Foundation) + 60  [0x1805a5000]
+    +                         464 -[NSRunLoop(NSRunLoop) runMode:beforeDate:]  (in Foundation) + 208  [0x1805a4e34]
+    +                           464 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 496  [0x181fbe2a8]
+    +                             464 __CFRunLoopRun  (in CoreFoundation) + 1100  [0x181fc3304]
+    +                               464 __CFRunLoopServiceMachPort  (in CoreFoundation) + 156  [0x181fc4134]
+    +                                 464 mach_msg  (in libsystem_kernel.dylib) + 20  [0x1042bcedc]
+    +                                   464 mach_msg_overwrite  (in libsystem_kernel.dylib) + 484  [0x1042c4c58]
+    +                                     464 mach_msg2_internal  (in libsystem_kernel.dylib) + 72  [0x1042ce0e4]
+    +                                       464 mach_msg2_trap  (in libsystem_kernel.dylib) + 8  [0x1042bcb5c]
+    464 Thread_76568
+    + 464 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x104395a74]
+    464 Thread_76569
+    + 464 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x104395a74]
+    464 Thread_76572
+      464 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x104395a74]
+
+Total number in stack (recursive counted multiple, when >=5):
+
+Sort by top of stack, same collapsed (when >= 5):
+        start_wqthread  (in libsystem_pthread.dylib)        1392
+        mach_msg2_trap  (in libsystem_kernel.dylib)        464
+
+Binary Images:
+       0x104288000 -        0x10429310b +it.discosizer.jarvis.watchkitapp.JarvisComplicazione (16.0 - 1) <82A93F3E-FBDA-32B7-8896-106EFB665294> /Users/*/Library/Developer/CoreSimulator/Devices/E76A1619-17C3-4053-9183-4E2363CABAA7/data/Containers/Bundle/Application/73F9053A-9FA1-43C0-87C1-3451AC1ACA95/JarvisOrologio Watch App.app/PlugIns/JarvisComplicazioneExtension.appex/JarvisComplicazioneExtension
+       0x1042bc000 -        0x1042f83fb  libsystem_kernel.dylib (13432.1.9) <B07862D0-C2DE-3AED-898C-88190E38064E> /usr/lib/system/libsystem_kernel.dylib
+       0x104368000 -        0x104371273  libsystem_platform.dylib (402.0.1.0.1) <284A4CD2-A934-3BA7-9277-47F5EF53D245> /usr/lib/system/libsystem_platform.dylib
+       0x104394000 -        0x1043a02cb  libsystem_pthread.dylib (553.0.1) <08833BEC-E49C-31B7-85FD-6EF2BAC2B425> /usr/lib/system/libsystem_pthread.dylib
+       0x1043f8000 -        0x1044b76e3  dyld (1.0.0 - 27062) <D341DDCB-7969-3A9C-8E03-0CF4751398A9> /usr/lib/dyld
+       0x104564000 -        0x1045bcf2b +dyld_sim (27061.3) <D42D1A4C-8C23-325C-B7B8-EB6DE94C36B1> /Volumes/*/dyld_sim
+       0x104b30000 -        0x104b3803f +libobjc-trampolines.dylib (973.1) <2965FCE4-E48F-3DC1-B924-F1B0090D8E4A> /Volumes/*/libobjc-trampolines.dylib
+       0x180068000 -        0x1800a2adb +libobjc.A.dylib (973.1) <D0C062C2-95AE-372B-9ED0-AACDA93A95E1> /Volumes/*/libobjc.A.dylib
+       0x1800a3000 -        0x1800a3e6f +libobjcMsgSend.dylib (973.1) <A8E9DCC7-A326-313A-8F9E-4376C0E0F792> /Volumes/*/libobjcMsgSend.dylib
+       0x1800a4000 -        0x1800c32fb +libdyld.dylib (27061.3) <76A8B79C-4340-3B9C-A3BD-D5F335BA897F> /Volumes/*/libdyld.dylib
+       0x1800c4000 -        0x1800e1e5f +libswiftPrespecialized.dylib (0) <489A5D49-A8FB-3AC4-BE22-39A6B81D7F6E> /Volumes/*/libswiftPrespecialized.dylib
+       0x1804a2000 -        0x1815392e1 +Foundation (5027.0.69) <B5DE620C-B4B5-3F1E-B823-81067F7CE63D> /Volumes/*/Foundation.framework/Foundation
+       0x18153a000 -        0x18172ae33 +CoreServices (1517.0.1) <3BB1EB9E-1319-32DF-8FB3-1B442DA69A53> /Volumes/*/CoreServices.framework/CoreServices
+       0x18172b000 -        0x181bdb990 +libswiftCore.dylib (6.4.0 - 6.4.0.31.5) <0D85972C-9DB0-3487-BF36-FF657975E16A> /Volumes/*/libswiftCore.dylib
+       0x181bdc000 -        0x181f2a507 +CFNetwork (3896.100.1.4.1) <8AD9488D-F3FA-31E6-BD41-1B784DC1EB88> /Volumes/*/CFNetwork.framework/CFNetwork
+       0x181f2b000 -        0x18223ff47 +CoreFoundation (5027.0.69) <8B025FFD-BA14-38E1-9EAC-6D659A2512A2> /Volumes/*/CoreFoundation.framework/CoreFoundation
+       0x182240000 -        0x1822be4eb +libsystem_c.dylib (1786.0.3) <D3747CC1-9BD9-37CE-BE6F-F1B6C59FE4D7> /Volumes/*/libsystem_c.dylib
+       0x1822bf000 -        0x18281efdb +IDSFoundation (2003.100.1.4.1) <A9D63971-25E1-3BB3-9212-1FE9C0B1E9A2> /Volumes/*/IDSFoundation.framework/IDSFoundation
+       0x18281f000 -        0x182f6ca7f +CoreGraphics (2049) <9381269B-6DBD-343B-99D0-4D8F4C0429D9> /Volumes/*/CoreGraphics.framework/CoreGraphics
+       0x182f6d000 -        0x182f9e92f +libAccessibility.dylib (3240) <1ABB96B6-976B-32D8-A312-A174A9015388> /Volumes/*/libAccessibility.dylib
+       0x182f9f000 -        0x18303cc9f +BackBoardServices (877) <530D14A3-DB65-3CD3-8C5B-8FE685334852> /Volumes/*/BackBoardServices.framework/BackBoardServices
+       0x18303d000 -        0x1833836ef +QuartzCore (1223.0.14.1) <5B9AEEB9-AE06-3485-9937-11EE05083AD6> /Volumes/*/QuartzCore.framework/QuartzCore
+       0x183384000 -        0x18347c99b +CoreNLP (371) <797ACE47-C9FA-3A99-8726-29727EBFE187> /Volumes/*/CoreNLP.framework/CoreNLP
+       0x18347d000 -        0x18366f04f +CoreText (904) <36BE0FBC-93BE-3DB6-A560-FFBFD150ACCF> /Volumes/*/CoreText.framework/CoreText
+       0x183670000 -        0x1836ee68b +SystemConfiguration (1446) <6AA4C00F-129C-36E2-ACA9-56812BBE1814> /Volumes/*/SystemConfiguration.framework/SystemConfiguration
+       0x1836ef000 -        0x184b71f47 +Network (6681.4.1) <4C1F42BC-33A3-3ECF-9179-F617FFA71A43> /Volumes/*/Network.framework/Network
+       0x184b72000 -        0x184e277f3 +libicucore.A.dylib (78132) <DE25E6DB-A003-391D-B3DE-C6DF675DD3E1> /Volumes/*/libicucore.A.dylib
+       0x184e28000 -        0x184e8b05b +libswift_Concurrency.dylib (6.4.0 - 6.4.0.31.5) <C1A5341A-C415-3307-8880-7F557BD30434> /Volumes/*/libswift_Concurrency.dylib
+       0x184e8c000 -        0x184ed0c57 +libdispatch.dylib (1605.0.2) <D6DA4E6A-0E11-3641-872A-27C153BA8743> /Volumes/*/libdispatch.dylib
+       0x184ed1000 -        0x184f21f3f +RunningBoardServices (1080) <206ED033-3646-35B2-A742-A4174AF4110D> /Volumes/*/RunningBoardServices.framework/RunningBoardServices
+       0x184f22000 -        0x184f68ea7 +libsystem_malloc.dylib (886.0.8) <59123C6E-FCA7-3FDF-B266-0DAB73458C12> /Volumes/*/libsystem_malloc.dylib
+       0x184f69000 -        0x184fbde1f +IMFoundation (1138.100.1) <A2C75F16-1DE2-36BF-B197-8DED34CCE3AB> /Volumes/*/IMFoundation.framework/IMFoundation
+       0x184fbe000 -        0x1851a6823 +IDS (2003.100.1.4.1) <569AC83A-D577-378C-8174-CE0F97E25C01> /Volumes/*/IDS.framework/IDS
+       0x1851a7000 -        0x18536a797 +Security (62460.4.1) <52D0C854-A012-30E5-80C6-36B4A9D09814> /Volumes/*/Security.framework/Security
+       0x18536b000 -        0x18541b42f +Combine (3023) <6EF588DA-05FB-368B-AE00-E2E7F1E9D775> /Volumes/*/Combine.framework/Combine
+       0x18541c000 -        0x18554c393 +CoreUtils (900.58) <272C8FCB-0733-31AF-8462-75E409A6F046> /Volumes/*/CoreUtils.framework/CoreUtils
+       0x18554d000 -        0x185589577 +AppSupport (2672) <2B3FCEB0-4F54-3E31-B25A-A876E9B01766> /Volumes/*/AppSupport.framework/AppSupport
+       0x18558a000 -        0x18593a4d7 +CoreData (1629) <277A0571-7D29-3838-831B-B0C3261C3926> /Volumes/*/CoreData.framework/CoreData
+       0x18593b000 -        0x1859a8f2b +libswift_StringProcessing.dylib (6.4.0 - 6.4.0.31.5) <A0C8BDE8-5B83-38D3-AC8D-13A5B622A336> /Volumes/*/libswift_StringProcessing.dylib
+       0x1859a9000 -        0x185a72ecb +BaseBoard (827) <F6512E60-2E00-394D-982C-3689A1E05911> /Volumes/*/BaseBoard.framework/BaseBoard
+       0x185a73000 -        0x185b00997 +libc++.1.dylib (2200.27) <48C19119-3C5A-3A98-B884-6CEDD2334B43> /Volumes/*/libc++.1.dylib
+       0x185b01000 -        0x185d21deb +CoreTelephony (13487.1.3) <F381C563-594E-30B7-8350-2963C28E5740> /Volumes/*/CoreTelephony.framework/CoreTelephony
+       0x185d22000 -        0x185d5713f +CoreAnalytics (569.0.5) <488792CE-0E79-3B9E-8159-D0F1E1C6060D> /Volumes/*/CoreAnalytics.framework/CoreAnalytics
+       0x185d58000 -        0x1860b5d63 +AudioToolboxCore (1638.104) <021E2806-390A-3857-BE8B-C7EAF1F33759> /Volumes/*/AudioToolboxCore.framework/AudioToolboxCore
+       0x1860b6000 -        0x18656bb8f +BiomeStreams (250.0.0.1) <8A1FFDFF-B802-34DE-91C8-0E18EC45177C> /Volumes/*/BiomeStreams.framework/BiomeStreams
+       0x18656c000 -        0x186d4f2a3 +BiomeLibrary (436.6) <C74067AF-E6D9-363B-948A-F2389BEAE55C> /Volumes/*/BiomeLibrary.framework/BiomeLibrary
+       0x186d50000 -        0x186deffff +IOKit (100288.0.9) <3F491048-4F5F-37DB-8A80-E1FB1130D97A> /Volumes/*/IOKit.framework/Versions/A/IOKit
+       0x186df0000 -        0x186e1445b +libsystem_info.dylib (603) <22B8F6DC-64C4-366E-8EA6-983F48F20393> /Volumes/*/libsystem_info.dylib
+       0x186e15000 -        0x186e3d67b +CommonUtilities (302.100.1) <274A388E-D98F-3BD5-AA7A-63C066670B24> /Volumes/*/CommonUtilities.framework/CommonUtilities
+       0x186e3e000 -        0x186e5b653 +libsystem_trace.dylib (1966.4.1) <DE26F706-C37F-32ED-AF0B-65B1B9C46830> /Volumes/*/libsystem_trace.dylib
+       0x186e5c000 -        0x186f0c737 +FrontBoardServices (1153) <A459793F-7E82-3440-A340-051AA5A6A0E4> /Volumes/*/FrontBoardServices.framework/FrontBoardServices
+       0x186f0d000 -        0x186f41a47 +CoreServicesStore (1517.0.1) <058F4807-12EA-3F84-A072-B86F01316906> /Volumes/*/CoreServicesStore.framework/CoreServicesStore
+       0x186f42000 -        0x187041a53 +ManagedConfiguration (2483.4.5) <C0BD5398-2CB5-31AD-9C06-2284CF283951> /Volumes/*/ManagedConfiguration.framework/ManagedConfiguration
+       0x187042000 -        0x1871f61e3 +CoreMedia (3350.77.3.3) <EBE9D4F8-4A0C-3D6B-8AED-F9AE1FF5E8F2> /Volumes/*/CoreMedia.framework/CoreMedia
+       0x1871f7000 -        0x187240497 +libMobileGestalt.dylib (1622.0.5) <18135551-A9DD-34E0-83B1-65D94C6AFC91> /Volumes/*/libMobileGestalt.dylib
+       0x187241000 -        0x18729b663 +OSAnalytics (1056.0.22) <3E065618-BF50-3276-B52A-51CF4AE4BFF9> /Volumes/*/OSAnalytics.framework/OSAnalytics
+       0x18729c000 -        0x1879707bb +MIL (3600.16.1) <D32188F7-98E1-3AC7-9D13-881FEC5D8C8B> /Volumes/*/MIL.framework/MIL
+       0x187971000 -        0x18797ca5b +MallocStackLogging (64578.100.1) <B65C4877-2DCE-3E37-9125-D33A9FBF21D7> /Volumes/*/MallocStackLogging.framework/MallocStackLogging
+       0x18797d000 -        0x187ed0563 +ImageIO (2851) <A605268C-F7EF-33BB-8CA9-A9E086FCB6F4> /Volumes/*/ImageIO.framework/ImageIO
+       0x187ed1000 -        0x187ee526f +libswiftDispatch.dylib (1605.0.2) <8A061400-A88D-30FC-AA46-3C684D1511E7> /Volumes/*/libswiftDispatch.dylib
+       0x187ee6000 -        0x187f6a587 +Trial (511) <D2E75327-67FD-31F6-BD19-FF03DF007367> /Volumes/*/Trial.framework/Trial
+       0x187f6b000 -        0x1883d133f +VideoToolbox (3350.77.3.3) <7EA3170E-7A45-3A20-8D65-91F2E0CAB7E4> /Volumes/*/VideoToolbox.framework/VideoToolbox
+       0x1883d2000 -        0x1883d5127 +libswiftObjectiveC.dylib (973.1) <E8A3F935-BC94-3FB8-AFBE-B7586D471FF0> /Volumes/*/libswiftObjectiveC.dylib
+       0x1883d6000 -        0x1883ef79f +libsystem_networkextension.dylib (2340.0.0.0.4) <8CBCC886-6E0B-3E62-BD0A-C1F1AE470610> /Volumes/*/libsystem_networkextension.dylib
+       0x1883f0000 -        0x1885a36ab +libsqlite3.dylib (406) <36B708E5-9E50-3E2B-8D00-C1BF34A6ED86> /Volumes/*/libsqlite3.dylib
+       0x1885a4000 -        0x1885dda43 +DMCUtilities (113.4.5) <7442BDA4-0386-3685-B187-7B71A0FBBDE9> /Volumes/*/DMCUtilities.framework/DMCUtilities
+       0x1885de000 -        0x1885f5073 +UserManagement (490.0.3) <05689717-74B3-38A3-A105-0B95EEFFBABB> /Volumes/*/UserManagement.framework/UserManagement
+       0x1885f6000 -        0x1887c77fb +Metal (382.5.2) <149E2950-EDCC-3AE2-9B14-7576E542063A> /Volumes/*/Metal.framework/Metal
+       0x1887c8000 -        0x18888246b +MobileAsset (2215.0.20) <8D389538-7935-3604-8CE0-F2FE7FDE304D> /Volumes/*/MobileAsset.framework/MobileAsset
+       0x188883000 -        0x1888bed9f +UserNotifications (720) <E9FA5623-F6FD-3827-A196-1AB1D6857CB7> /Volumes/*/UserNotifications.framework/UserNotifications
+       0x1888bf000 -        0x1889587f3 +SpringBoardServices (4636) <052A9C84-B7BD-3919-9620-D40E9A803B67> /Volumes/*/SpringBoardServices.framework/SpringBoardServices
+       0x188959000 -        0x1889e2a87 +InstalledContentLibrary (1674) <62E61B00-6B39-38B2-9D3E-A5DA3BBA4B9D> /Volumes/*/InstalledContentLibrary.framework/InstalledContentLibrary
+       0x1889e3000 -        0x188a4b26f +Accounts (1123) <6648C2EC-31D5-350C-A966-21BDAC2A22F2> /Volumes/*/Accounts.framework/Accounts
+       0x188a4c000 -        0x188a63f1f +libc++abi.dylib (2200.27) <C42D7F0D-8C93-3337-9D72-5DDA0549A192> /Volumes/*/libc++abi.dylib
+       0x188a64000 -        0x188ad15e3 +MediaServices (4026.130.1) <ADBF7F76-ADDE-3133-BA5F-23ADD1701E46> /Volumes/*/MediaServices.framework/MediaServices
+       0x188ad2000 -        0x188ada6cb +MediaExperience (360.75.3.1) <6BF0448E-926C-3461-B940-C3D305E5A05B> /Volumes/*/MediaExperience.framework/MediaExperience
+       0x188adb000 -        0x188af4be3 +TCC (913) <AF72EE39-CCA5-3F5C-8F4C-9329DEE39F34> /Volumes/*/TCC.framework/TCC
+       0x188b0c000 -        0x188b186f7 +libsystem_notify.dylib (368) <A4AEA7EE-F96E-33D8-9800-EB7C13567D4F> /Volumes/*/libsystem_notify.dylib
+       0x188b19000 -        0x188c59487 +CoreSymbolication (64578.82.1) <8D30717E-162B-3850-9C44-2F21A31ACAF7> /Volumes/*/CoreSymbolication.framework/CoreSymbolication
+       0x188c5a000 -        0x188d3b06b +Symbolication (64578.100.1) <43D0B03F-1458-3CF6-83D6-15B6B523F457> /Volumes/*/Symbolication.framework/Symbolication
+       0x188d3c000 -        0x188d77147 +CoreAutoLayout (35) <D2FA93CB-42CE-3AF6-8074-D213A05533F0> /Volumes/*/CoreAutoLayout.framework/CoreAutoLayout
+       0x188d78000 -        0x188d827ff +AssertionServices (1080) <7143685A-D0EB-35A1-AF99-2917038106DA> /Volumes/*/AssertionServices.framework/AssertionServices
+       0x188d83000 -        0x188d94e1f +IOSurface (402.6) <90D38AA4-EFF4-3E33-8E9D-0DF18460EE81> /Volumes/*/IOSurface.framework/IOSurface
+       0x188d95000 -        0x18969a117 +libBNNS.dylib (2212.4.1) <916FC57F-37B4-371F-A78B-EE7D91CC5EC6> /Volumes/*/Accelerate.framework/Frameworks/vecLib.framework/libBNNS.dylib
+       0x18969b000 -        0x1896ca623 +CoreServicesInternal (609) <2182F3D6-1EEB-3E3E-85B0-B9DBED7F8468> /Volumes/*/CoreServicesInternal.framework/CoreServicesInternal
+       0x1896fb000 -        0x18974c24b +FTServices (2003.100.1.4.1) <32E48E09-850E-35BD-86C8-7A4F64A7AC5A> /Volumes/*/FTServices.framework/FTServices
+       0x18974d000 -        0x18974f687 +libsystem_coreservices.dylib (203) <2DF66612-AD08-3581-8CC5-5CB344A506F3> /Volumes/*/libsystem_coreservices.dylib
+       0x189750000 -        0x189876b03 +CoreUI (1010) <E28AE47D-A48A-3F38-854E-1833AA990C67> /Volumes/*/CoreUI.framework/CoreUI
+       0x189877000 -        0x18988986b +MediaAccessibility (238) <EDEE709D-4B8D-3745-9481-3D7DC88A70D8> /Volumes/*/MediaAccessibility.framework/MediaAccessibility
+       0x18988a000 -        0x189a1b6bb +ColorSync (3929) <3F0E97E3-E63F-3E10-810A-410DA2A83815> /Volumes/*/ColorSync.framework/ColorSync
+       0x189a1c000 -        0x189a23cfb +GraphicsServices (9127.0.78) <F68F79B3-CAA7-34AA-ADAB-CA4844840B87> /Volumes/*/GraphicsServices.framework/GraphicsServices
+       0x189a24000 -        0x189aa86cb +libswift_RegexParser.dylib (6.4.0 - 6.4.0.31.5) <4EFCCC0C-F8CF-3519-8DF7-34505FCC13DE> /Volumes/*/libswift_RegexParser.dylib
+       0x189aa9000 -        0x189aca70b +PersistentConnection (562.100.1) <40E54C43-0468-3FB8-9BCE-6A3E39173357> /Volumes/*/PersistentConnection.framework/PersistentConnection
+       0x189acb000 -        0x189b0efaf +BiomeFoundation (250.0.0.1) <5B6E59CE-4B64-3405-85DC-3D75BFA08FBA> /Volumes/*/BiomeFoundation.framework/BiomeFoundation
+       0x189b0f000 -        0x189b22893 +BiomeDSL (250.0.0.1) <3B99610C-7E99-33DB-A6F4-DDCE5F8BC0FB> /Volumes/*/BiomeDSL.framework/BiomeDSL
+       0x189b23000 -        0x189b3d3d7 +libswiftos.dylib (1090) <9874A2CE-2808-3633-8FB0-D6C34445C74E> /Volumes/*/libswiftos.dylib
+       0x189b3e000 -        0x189b57ccb +StreamingZip (257) <7E791B97-5A89-30D4-B123-9D9BA3076B40> /Volumes/*/StreamingZip.framework/StreamingZip
+       0x189b58000 -        0x189b5e487 +OSAServicesClient (1056.0.22) <D94C5B9D-74A2-38A2-A235-B138C7B6B1D9> /Volumes/*/OSAServicesClient.framework/OSAServicesClient
+       0x189b5f000 -        0x189b61ea3 +libsystem_featureflags.dylib (108) <33B4C91D-1576-3AC8-9FF2-6B6602B9CD12> /Volumes/*/libsystem_featureflags.dylib
+       0x189b64000 -        0x189bafbbf +BiomePubSub (250.0.0.1) <E873DB55-F668-3F23-816A-21B9804D2F54> /Volumes/*/BiomePubSub.framework/BiomePubSub
+       0x189bb0000 -        0x189c953cb +InternalSwiftProtobuf (22) <037769FD-62A1-3797-801A-E9986036DDD7> /Volumes/*/InternalSwiftProtobuf.framework/InternalSwiftProtobuf
+       0x189c96000 -        0x189d6178b +libboringssl.dylib (583) <64B3D9AD-CE6B-349B-BBC5-1C490A3236B0> /Volumes/*/libboringssl.dylib
+       0x189d62000 -        0x189dc543b +CoreVideo (758.27) <C5F58051-F904-3CE0-9789-16364408BFB8> /Volumes/*/CoreVideo.framework/CoreVideo
+       0x189dc6000 -        0x189dfe6f7 +libsystem_containermanager.dylib (833.0.8.0.1) <7CD22EC4-0357-35FF-AED8-64C5FC641BCF> /Volumes/*/libsystem_containermanager.dylib
+       0x189dff000 -        0x189e4547b +libTelephonyUtilDynamic.dylib (6567) <92C70C8F-8646-3CFA-BB55-CB1414465A9B> /Volumes/*/libTelephonyUtilDynamic.dylib
+       0x189e46000 -        0x189e9f707 +MessageSecurity (341.0.17) <6633D084-5607-329E-94FB-ED5F7C04F4CB> /Volumes/*/MessageSecurity.framework/MessageSecurity
+       0x189ea0000 -        0x189eb68cb +libsystem_asl.dylib (409) <FC5135EB-C069-3254-9029-B0BF5DC2815F> /Volumes/*/libsystem_asl.dylib
+       0x189eb7000 -        0x189eb94ab +FontServices (169) <CF0F250A-C67F-3049-A869-049ED187F347> /Volumes/*/FontServices.framework/FontServices
+       0x189eba000 -        0x189ecc2cf +UniformTypeIdentifiers (919.0.1.101) <74686D8B-B4BF-393F-981E-87BE3847189D> /Volumes/*/UniformTypeIdentifiers.framework/UniformTypeIdentifiers
+       0x189ecd000 -        0x189ee37e7 +ProtocolBuffer (325.40.6.4.1) <CE95CCF0-AB1B-3DAA-AF21-7379E03302DF> /Volumes/*/ProtocolBuffer.framework/ProtocolBuffer
+       0x189ee4000 -        0x189f7dfdf +BoardServices (827) <562C7ABA-84C2-3E59-9237-CCA246392ADC> /Volumes/*/BoardServices.framework/BoardServices
+       0x189f7e000 -        0x189fef5e7 +ProactiveSupport (423.0.1) <1ED4A1CB-778B-3EE5-8795-F76BD5EF77A9> /Volumes/*/ProactiveSupport.framework/ProactiveSupport
+       0x189ff0000 -        0x18a0e452b +libarchive.2.dylib (182.0.1) <EACC7A44-F001-39C6-B6E8-66448FBEC1F1> /Volumes/*/libarchive.2.dylib
+       0x18a0e5000 -        0x18a0ef4cf +libcopyfile.dylib (260.0.3) <F194C781-24CF-3540-BCDA-9464C73B615D> /Volumes/*/libcopyfile.dylib
+       0x18a0f0000 -        0x18a0f3527 +libcompiler_rt.dylib (103.4) <2A73054A-D0BF-319B-8123-010DA6EB037E> /Volumes/*/libcompiler_rt.dylib
+       0x18a0f4000 -        0x18a13ae2b +libxpc.dylib (3298.0.28) <425E608A-3271-3881-AFB5-E8F09D3FC456> /Volumes/*/libxpc.dylib
+       0x18a13b000 -        0x18a14362b +libsystem_dnssd.dylib (3111.0.5.0.1) <23598261-D126-30EF-963E-8329BC5DA577> /Volumes/*/libsystem_dnssd.dylib
+       0x18a145000 -        0x18a15154f +libcommonCrypto.dylib (600041) <49550EBC-6B9F-38ED-A4F6-C20C6C1496CC> /Volumes/*/libcommonCrypto.dylib
+       0x18a152000 -        0x18a15a283 +libunwind.dylib (2200.5) <B5AD1D5A-59E9-32D4-B9D5-E59A0C8DA8BE> /Volumes/*/libunwind.dylib
+       0x18a15c000 -        0x18a160d1b +libsystem_sandbox.dylib (3051.0.52) <01283C96-AA99-3BAE-A033-F3D3606A639E> /Volumes/*/libsystem_sandbox.dylib
+       0x18a161000 -        0x18a16932b +libsystem_darwin.dylib (1786.0.3) <33661379-88A2-3D83-8860-E5DA3769EC01> /Volumes/*/libsystem_darwin.dylib
+       0x18a16a000 -        0x18a16d4a7 +libsystem_configuration.dylib (1446) <DB63B55D-AB57-356F-AB6B-F7D5AF26A860> /Volumes/*/libsystem_configuration.dylib
+       0x18a16e000 -        0x18a1ab71f +libsystem_m.dylib (3326.0.1) <104B52FE-C467-3992-A25F-61F81CFD02AF> /Volumes/*/libsystem_m.dylib
+       0x18a1ac000 -        0x18a1b7637 +libSystem.B.dylib (1359) <6F9791CC-81C3-336C-B996-6D829FD205B6> /Volumes/*/libSystem.B.dylib
+       0x18a1b8000 -        0x18a1bac3f +libsystem_blocks.dylib (98) <7618C69F-1F61-3E42-AD93-F8C791F4E4F8> /Volumes/*/libsystem_blocks.dylib
+       0x18a1bb000 -        0x18a26afab +libcorecrypto.dylib (2109.0.22) <0C019059-8768-3C4B-9992-92DB650AB53C> /Volumes/*/libcorecrypto.dylib
+       0x18a26b000 -        0x18a27b6b3 +libbsm.0.dylib (91.0.1) <779414E5-2429-3B5B-AFA7-6074D1F31DBE> /Volumes/*/libbsm.0.dylib
+       0x18a27c000 -        0x18a282e8f +libiconv.2.dylib (121) <99E2D8EE-2967-35E9-A83A-50523B4D37D6> /Volumes/*/libiconv.2.dylib
+       0x18a283000 -        0x18a28cf67 +libCoreEntitlements.dylib (94) <243F629F-FE5E-3306-A83D-2B1CF635D230> /Volumes/*/libCoreEntitlements.dylib
+       0x18a28d000 -        0x18a29b9eb +libz.1.dylib (105) <436CE769-BB03-3FE7-A455-485D24DA76BE> /Volumes/*/libz.1.dylib
+       0x18a29c000 -        0x18a29e5bf +libswiftDarwin.dylib (428.0.10) <18F7E998-D783-3071-8F52-28FE9DEABAEB> /Volumes/*/libswiftDarwin.dylib
+       0x18a29f000 -        0x18a37e7fb +libxml2.2.dylib (40.1) <0390B66F-8FB2-3224-86C6-6323C0ABE3D9> /Volumes/*/libxml2.2.dylib
+       0x18a37f000 -        0x18a38412b +libheimdal-asn1.dylib (725.0.12) <5D3237FF-AF4C-3627-939B-6F608676401B> /Volumes/*/libheimdal-asn1.dylib
+       0x18a385000 -        0x18a39bbf7 +libcoretls.dylib (189) <FC2BF7A6-8F54-3430-89A3-65441729AEE2> /Volumes/*/libcoretls.dylib
+       0x18a39c000 -        0x18a474ed7 +libcompression.dylib (212.0.1) <54C6A03A-7F5C-3478-B452-F7B1FFACC4DA> /Volumes/*/libcompression.dylib
+       0x18a475000 -        0x18a4928d3 +liblzma.5.dylib (21) <CADEAC93-E701-3CC4-86CD-B038FDAC58ED> /Volumes/*/liblzma.5.dylib
+       0x18a493000 -        0x18a49f197 +libbz2.1.0.dylib (49) <9B396FA8-A90A-3007-BEEC-02D1D8B3455E> /Volumes/*/libbz2.1.0.dylib
+       0x18a4a0000 -        0x18a4a5193 +libswiftCoreFoundation.dylib (2412) <B3D9EBD4-DC3E-3631-B13A-E490B682EDA7> /Volumes/*/libswiftCoreFoundation.dylib
+       0x18a4a6000 -        0x18a4a731b +liblangid.dylib (140) <A22333E2-AA32-379F-A36D-EF1136B957AD> /Volumes/*/liblangid.dylib
+       0x18a4b9000 -        0x18a4d0e97 +libapple_nghttp2.dylib (42) <F949BAB6-290D-309E-83AA-6D8DE2CE59A4> /Volumes/*/libapple_nghttp2.dylib
+       0x18a4d1000 -        0x18a50fafb +libswiftXPC.dylib (167.0.2) <67DBA299-F2C1-3E8D-9E4A-656E954025F1> /Volumes/*/libswiftXPC.dylib
+       0x18a510000 -        0x18a5312c3 +AppleSauce (17.7) <081F425B-264E-31DA-8241-490C4D61AF5B> /Volumes/*/AppleSauce.framework/AppleSauce
+       0x18a532000 -        0x18a5353e3 +libutil.dylib (76) <B8C71B24-0EE2-3654-ADA5-1780DCAFBB6F> /Volumes/*/libutil.dylib
+       0x18a536000 -        0x18a539747 +MobileSystemServices (24) <3E79A92B-E92F-3952-80D9-AEB542CF3391> /Volumes/*/MobileSystemServices.framework/MobileSystemServices
+       0x18a53a000 -        0x18a5407cf +libCoreFSCache.dylib (404) <1CF8C7E2-5B90-3ECF-B298-74477E2B5A91> /Volumes/*/OpenGLES.framework/libCoreFSCache.dylib
+       0x18a541000 -        0x18a541f27 +AggregateDictionary (443) <89DEFA7C-BBF0-383C-A428-7AAC815D4B76> /Volumes/*/AggregateDictionary.framework/AggregateDictionary
+       0x18a542000 -        0x18a6ac537 +libSparse.dylib (196.0.1) <E71685BE-26AB-36BC-8413-248C3725B0F9> /Volumes/*/Accelerate.framework/Frameworks/vecLib.framework/libSparse.dylib
+       0x18a6ad000 -        0x18a91bd5b +libFontParser.dylib (460) <156B093A-393F-324E-8C0F-33BF11AAEAFF> /Volumes/*/FontServices.framework/libFontParser.dylib
+       0x18a91c000 -        0x18aaf5e7b +libBLAS.dylib (1617) <2E77C353-8959-3776-BA1A-A65CAEA60A7A> /Volumes/*/Accelerate.framework/Frameworks/vecLib.framework/libBLAS.dylib
+       0x18aaf6000 -        0x18b9def63 +libLAPACK.dylib (1617) <294A23A8-04A2-3BEB-BC85-061C5E67FB07> /Volumes/*/Accelerate.framework/Frameworks/vecLib.framework/libLAPACK.dylib
+       0x18b9df000 -        0x18ba79337 +libSparseBLAS.dylib (196.0.1) <A3F86952-7EAE-3483-8DA5-A34B058C840D> /Volumes/*/Accelerate.framework/Frameworks/vecLib.framework/libSparseBLAS.dylib
+       0x18ba7a000 -        0x18bb5259f +libvDSP.dylib (1155) <F6108B3E-459D-3E61-8E5E-A5BC5FF0840E> /Volumes/*/Accelerate.framework/Frameworks/vecLib.framework/libvDSP.dylib
+       0x18bb53000 -        0x18bb66817 +libLinearAlgebra.dylib (1617) <5AB66AE2-F4EB-3363-9A1A-4FA714885D7E> /Volumes/*/Accelerate.framework/Frameworks/vecLib.framework/libLinearAlgebra.dylib
+       0x18bb67000 -        0x18bba93ef +AppleJPEG (246) <1112014F-CE9F-317E-B043-20E9E9C0CFD8> /Volumes/*/AppleJPEG.framework/AppleJPEG
+       0x18bbaa000 -        0x18bbc3c3f +libexpat.1.dylib (47) <981ED418-B903-374D-B6C0-9F95D3C9E5CA> /Volumes/*/libexpat.1.dylib
+       0x18bbc4000 -        0x18bc48f47 +libate.dylib (3.0.11) <F0064373-2CA5-3F58-9069-91787660CB6C> /Volumes/*/libate.dylib
+       0x18bc49000 -        0x18c0063e3 +vImage (650.0.1) <613999CC-C074-35B6-A3FE-45AC9B624FAF> /Volumes/*/Accelerate.framework/Frameworks/vImage.framework/vImage
+       0x18c007000 -        0x18c00d393 +libcupolicy.dylib (13487.1.3) <9AEC177C-520F-3221-975E-7CF5C3F74500> /Volumes/*/libcupolicy.dylib
+       0x18c00e000 -        0x18c0a555f +libAppleArchive.dylib (469) <9FC1121D-4CBC-376A-82B9-98547CFCAE78> /Volumes/*/libAppleArchive.dylib
+       0x18c0a6000 -        0x18c0a781f +libCTGreenTeaLogger.dylib (13487.1.3) <EBEFC53A-DECB-3533-9E23-D9D59B5A7EC9> /Volumes/*/libCTGreenTeaLogger.dylib
+       0x18c0a8000 -        0x18c0b25db +perfdata (135.0.1) <0541D0F2-0022-38C8-9A36-32BBCD480102> /Volumes/*/perfdata.framework/perfdata
+       0x18c0b3000 -        0x18c123497 +Bom (279.2) <27C3E952-5BB2-3DD0-B114-BC6DA4711C3B> /Volumes/*/Bom.framework/Bom
+       0x18c15a000 -        0x18c18f7cf +OTSVG (904) <60CB0477-E24F-302B-8637-45DD2D10B5F3> /Volumes/*/OTSVG.framework/OTSVG
+       0x18c190000 -        0x18c19c87b +libperfcheck.dylib (46) <B468AC1F-C65D-3D4B-B7FD-4191C22DA9FA> /Volumes/*/libperfcheck.dylib
+       0x18c19d000 -        0x18c2031f3 +libParallelCompression.dylib (469) <4FECDDCC-E9F5-3605-A81D-736E0DDA6771> /Volumes/*/libParallelCompression.dylib
+       0x18c204000 -        0x18c2086e3 +libGSFont.dylib (169) <25D2C3E7-0C38-3CD9-95FD-873490F48C14> /Volumes/*/FontServices.framework/libGSFont.dylib
+       0x18c209000 -        0x18c20b1c3 +CaptiveNetwork (542.0.0.0.1) <5FE62467-A601-323C-A905-05859CBAE2D0> /Volumes/*/CaptiveNetwork.framework/CaptiveNetwork
+       0x18c20c000 -        0x18c21b643 +FeatureFlagsSupport (108) <C9297E2F-6A19-3138-80EE-D0A42065F326> /Volumes/*/FeatureFlagsSupport.framework/FeatureFlagsSupport
+       0x18c21c000 -        0x18c22994b +CorePhoneNumbers (153.100.1.4.3) <1E93AB29-1B2C-3FB5-8FBD-F11A968DD032> /Volumes/*/CorePhoneNumbers.framework/CorePhoneNumbers
+       0x18c22a000 -        0x18c29fc87 +LoggingSupport (1966.4.1) <2414C475-2170-35D6-899F-4457A2D2AB4B> /Volumes/*/LoggingSupport.framework/LoggingSupport
+       0x18c2a0000 -        0x18c2a18a3 +libswiftOSLog.dylib (10) <942522DC-1ABF-3E8B-99EE-F31ABB04947C> /Volumes/*/libswiftOSLog.dylib
+       0x18c2a2000 -        0x18c2a9d9f +CoreTime (340.0.14) <FBD5D8D8-3B2B-3347-80F3-FBE1AB9EA208> /Volumes/*/CoreTime.framework/CoreTime
+       0x18c2aa000 -        0x18c2b77d3 +OSLog (1966.4.1) <D224BEC3-DDE9-3622-95A7-0C19668182E9> /Volumes/*/OSLog.framework/OSLog
+       0x18c2b8000 -        0x18c2c044b +libTLE.dylib (94) <18EAA877-1B9A-3D45-9F97-4300EADD8169> /Volumes/*/libTLE.dylib
+       0x18c2c1000 -        0x18c2c847b +IdleTimerServices (41) <AEA4294A-986E-3D69-8A6E-F7E7F1B55153> /Volumes/*/IdleTimerServices.framework/IdleTimerServices
+       0x18c2c9000 -        0x18c361cb3 +SignpostSupport (203) <1258C108-94CA-3D49-AD29-74C86FE75191> /Volumes/*/SignpostSupport.framework/SignpostSupport
+       0x18c362000 -        0x18c36d517 +AppServerSupport (3298.0.28) <E9DA190A-A3D6-38F2-9E19-F9BEA8EE13A3> /Volumes/*/AppServerSupport.framework/AppServerSupport
+       0x18c36e000 -        0x18c37654b +libGFXShared.dylib (24.0.2) <2162684A-ACB4-3B19-9886-C5B808613429> /Volumes/*/OpenGLES.framework/libGFXShared.dylib
+       0x18c380000 -        0x18c3b82df +libGLImage.dylib (24.0.2) <FF33370A-B245-3C33-965D-57CBBE792E3A> /Volumes/*/OpenGLES.framework/libGLImage.dylib
+       0x18c3b9000 -        0x18c3c64cf +OpenGLES (24.0.2) <926AC35E-3449-3480-8305-ADA78B59E6DD> /Volumes/*/OpenGLES.framework/OpenGLES
+       0x18c3c7000 -        0x18c3c974f +libCVMSPluginSupport.dylib (24.0.2) <C23433D8-C428-36F7-9E46-36F115178C24> /Volumes/*/OpenGLES.framework/libCVMSPluginSupport.dylib
+       0x18c3ca000 -        0x18c3d501b +DataMigration (2858) <0D414A94-6510-302B-9668-2814D942A219> /Volumes/*/DataMigration.framework/DataMigration
+       0x18c3d6000 -        0x18c3dbf5f +libapp_launch_measurement.dylib (32) <920CA6A8-215F-3105-B514-9A93D6900CE5> /Volumes/*/libapp_launch_measurement.dylib
+       0x18c3dc000 -        0x18c3dccf7 +SignpostMetrics (203) <89BB353F-8619-3B15-979C-F1810FC02EC1> /Volumes/*/SignpostMetrics.framework/SignpostMetrics
+       0x18c3dd000 -        0x18c3df397 +libAudioStatistics.dylib (300) <CE602F0D-0B6B-3A64-A8D5-009929C56858> /Volumes/*/libAudioStatistics.dylib
+       0x18c3e0000 -        0x18c821c23 +CoreAudio (482.102) <D034241C-A55C-3D9F-BE2C-A72C9C30B622> /Volumes/*/CoreAudio.framework/CoreAudio
+       0x18c822000 -        0x18c849757 +caulk (247) <434FEA58-83C9-3A1A-83AD-E52BF1F74397> /Volumes/*/caulk.framework/caulk
+       0x18c84a000 -        0x18c8fb78b +CoreMIDI (333) <05231BAC-3062-3042-844E-5217D72A11DF> /Volumes/*/CoreMIDI.framework/CoreMIDI
+       0x18c8fc000 -        0x18c90dc27 +CMCaptureCore (764.24.1) <2E96C58C-742F-3ED5-A1AB-F30942BF316A> /Volumes/*/CMCaptureCore.framework/CMCaptureCore
+       0x18c90e000 -        0x18c915be3 +DEPClientLibrary (113.4.5) <513387D9-B251-33B9-9849-350D6427D222> /Volumes/*/DEPClientLibrary.framework/DEPClientLibrary
+       0x18c916000 -        0x18c938d87 +MDMClientLibrary (113.4.5) <5143ECDB-413F-34AD-BFDE-0056DA11FFC8> /Volumes/*/MDMClientLibrary.framework/MDMClientLibrary
+       0x18c939000 -        0x18cc3f87b +InternationalSupport (124) <D29F6031-6089-3EF3-B023-8451FABE3157> /Volumes/*/InternationalSupport.framework/InternationalSupport
+       0x18cc40000 -        0x18d16cc37 +CoreImage (1667) <ED22B51F-1AE3-3D21-B94A-C2F56C4F3B24> /Volumes/*/CoreImage.framework/CoreImage
+       0x18d16d000 -        0x18d17e8b7 +Engram (1138.100.1) <CDA7A018-F548-329C-A6C3-8007FFAE31D2> /Volumes/*/Engram.framework/Engram
+       0x18d17f000 -        0x18d17f5f7 +FTAWD (1138.100.1) <34DCCF4E-15E8-3B02-8DAE-5A13FE642EB4> /Volumes/*/FTAWD.framework/FTAWD
+       0x18d180000 -        0x18d1806e7 +Marco (1138.100.1) <2DB7A106-DD2C-3C92-AC60-B735FE91C06F> /Volumes/*/Marco.framework/Marco
+       0x18d181000 -        0x18d197323 +libswiftsimd.dylib (25) <CF275710-24C4-3A25-A113-B6021EE06056> /Volumes/*/libswiftsimd.dylib
+       0x18d198000 -        0x18d1a76e3 +SoftwareUpdateCoreConnect (2718.0.18) <98CE3082-5602-3B5C-B512-C1030D73D3A5> /Volumes/*/SoftwareUpdateCoreConnect.framework/SoftwareUpdateCoreConnect
+       0x18d1a8000 -        0x18d1f2767 +SoftwareUpdateCoreSupport (2718.0.18) <3006A363-1B9F-3A55-A3B4-3D7AB64929DF> /Volumes/*/SoftwareUpdateCoreSupport.framework/SoftwareUpdateCoreSupport
+       0x18d1f3000 -        0x18d22bf2b +CoreSVG (362) <55463B8A-32FF-391C-9646-EA3977C7C29A> /Volumes/*/CoreSVG.framework/CoreSVG
+       0x18d22c000 -        0x18d2bdb67 +TextureIO (3.10.12) <6D4D93CB-1085-3CE4-A756-51A78D4ACFCE> /Volumes/*/TextureIO.framework/TextureIO
+       0x18d2be000 -        0x18d31208f +IconFoundation (792.100) <261A6B66-4712-31CC-B40C-5BE61D04461B> /Volumes/*/IconFoundation.framework/IconFoundation
+       0x18d313000 -        0x18d31f2fb +libswiftUniformTypeIdentifiers.dylib (919.0.1.101) <4A69A975-E9AA-30AB-97EC-0FE4CA9B7D53> /Volumes/*/libswiftUniformTypeIdentifiers.dylib
+       0x18d320000 -        0x18d376a97 +libmecab.dylib (1159) <06B25E8A-7427-3D46-9E88-BB7737D51BD9> /Volumes/*/libmecab.dylib
+       0x18d377000 -        0x18d3a444f +libCRFSuite.dylib (55) <88115CA5-937B-3CB8-A68B-B4CCE7317EEC> /Volumes/*/libCRFSuite.dylib
+       0x18d3a5000 -        0x18d3a7213 +libgermantok.dylib (31) <D4E143BB-B765-3AD2-8953-AA60C75B2866> /Volumes/*/libgermantok.dylib
+       0x18d3a8000 -        0x18d3ad003 +BiomeSync (250.0.0.1) <4647B2A8-EAF0-33C8-A089-8F12AB5678C8> /Volumes/*/BiomeSync.framework/BiomeSync
+       0x18d3ae000 -        0x18d3e22fb +BiomeStorage (250.0.0.1) <7499B4CA-0B50-3EE0-B42E-BAC978489630> /Volumes/*/BiomeStorage.framework/BiomeStorage
+       0x18d3e3000 -        0x18d3fa3eb +AppleFlatBuffers (18) <8E5BAC17-E129-3875-8978-21B1627F2423> /Volumes/*/AppleFlatBuffers.framework/AppleFlatBuffers
+       0x18d3fb000 -        0x18d46518b +TrialProto (511) <D97FD320-62A7-393E-951D-FFBB4598FF7C> /Volumes/*/TrialProto.framework/TrialProto
+       0x18d466000 -        0x18d514c07 +libswiftAccelerate.dylib (82) <35B3DA8D-C3B7-30FE-A32D-8CFDC81BDFC4> /Volumes/*/libswiftAccelerate.dylib
+       0x18d515000 -        0x18d51a90f +LinguisticData (687) <33EC96A2-4A35-3472-B952-3200EDF46504> /Volumes/*/LinguisticData.framework/LinguisticData
+       0x18d51b000 -        0x18d61ee23 +Lexicon (216) <1434AC3D-F5A3-3E3B-8C23-61258C056B66> /Volumes/*/Lexicon.framework/Lexicon
+       0x18d61f000 -        0x18d63ab67 +libswiftSystem.dylib (5027.0.67) <E1C555FC-0534-38D7-9D23-E75E73B407D2> /Volumes/*/libswiftSystem.dylib
+       0x18d63b000 -        0x18d6a5733 +libusrtcp.dylib (6681.4.1) <5ECABB92-3026-3332-9883-C41136816BA3> /Volumes/*/libusrtcp.dylib
+       0x18d6be000 -        0x18d6cc5a7 +libswiftDistributed.dylib (6.4.0 - 6.4.0.31.5) <BFC6F9D4-DF96-38FE-800D-ADF1D1457DB0> /Volumes/*/libswiftDistributed.dylib
+       0x18d6cd000 -        0x18d6d4543 +libswiftRegexBuilder.dylib (6.4.0 - 6.4.0.31.5) <3A423792-84CC-3A4A-8516-5E2497E5C56A> /Volumes/*/libswiftRegexBuilder.dylib
+       0x18d6d5000 -        0x18d7b4b77 +libquic.dylib (6681.4.1) <97D85DCC-95D4-3178-8416-C5CB20418A8F> /Volumes/*/libquic.dylib
+       0x18d7b5000 -        0x18df21877 +IntelligencePlatformLibrary (436.6) <D03928F0-72A4-3BE5-B79F-BB2C1F4B5D7A> /Volumes/*/IntelligencePlatformLibrary.framework/IntelligencePlatformLibrary
+       0x18df22000 -        0x18e03da9b +CollectionsInternal (5027.0.64) <D4DEAB0E-46B1-3C05-9E6A-741246997CF2> /Volumes/*/CollectionsInternal.framework/CollectionsInternal
+       0x18e03e000 -        0x18e0a183f +libGSFontCache.dylib (354) <CE344BB9-6ACC-39DE-BD41-562A09C30DC2> /Volumes/*/FontServices.framework/libGSFontCache.dylib
+       0x18e0a2000 -        0x18e0a35df +libcoretls_cfhelpers.dylib (189) <10D418E5-8866-3FD9-BB1B-3AB5B5595992> /Volumes/*/libcoretls_cfhelpers.dylib
+       0x18e0a4000 -        0x18e0ca74f +CoreUtilsExtras (900.58) <5772462E-438A-3816-9E09-86D1AB9F875D> /Volumes/*/CoreUtilsExtras.framework/CoreUtilsExtras
+       0x18e0cb000 -        0x18e0cfd17 +libcache.dylib (95) <C3D9C392-7045-3E98-B3C4-123250E4903C> /Volumes/*/libcache.dylib
+       0x18e0d0000 -        0x18e0e1c3b +RuntimeInternal (5027.0.64) <FA3131E7-8701-367F-A3ED-6F6F5134D5DD> /Volumes/*/RuntimeInternal.framework/RuntimeInternal
+       0x18e0e2000 -        0x18e0e239f +Accelerate (1155) <6FBCA9A2-8444-3A76-9404-AD0B4AADE495> /Volumes/*/Accelerate.framework/Accelerate
+       0x18e0e3000 -        0x18e0e39ff +FeatureFlags (108) <C8A2447C-725B-3A5B-ADCA-099A9B53895A> /Volumes/*/FeatureFlags.framework/FeatureFlags
+       0x18e0e4000 -        0x18e0eb98b +ReflectionInternal (5027.0.64) <E7AE205B-6D3B-3083-B974-4AA70C30B2B2> /Volumes/*/ReflectionInternal.framework/ReflectionInternal
+       0x18e0f4000 -        0x18e0f4b57 +libcharset.1.dylib (121) <5937E591-2740-32BE-BDFA-94F44CB02D4F> /Volumes/*/libcharset.1.dylib
+       0x18e0f5000 -        0x18e0f83c7 +libmacho.dylib (27061.3) <1501D1A0-5217-3993-B40E-03C2E4EDEF36> /Volumes/*/libmacho.dylib
+       0x18e0f9000 -        0x18e0fb933 +libremovefile.dylib (96) <A9EA057E-8B1F-3E81-AB4E-A6D1551F1154> /Volumes/*/libremovefile.dylib
+       0x18e0fc000 -        0x18e1104df +libswiftObservation.dylib (6.4.0 - 6.4.0.31.5) <9A098752-5E38-3F0E-BCC7-4A187E8C18B6> /Volumes/*/libswiftObservation.dylib
+       0x18e111000 -        0x18e1118db +SoftLinking (72) <FDA94446-6B98-319B-A3E1-201283CAB994> /Volumes/*/SoftLinking.framework/SoftLinking
+       0x18e112000 -        0x18e116ad7 +libsystem_collections.dylib (1786.0.3) <149793E2-64CC-3458-8E6D-875AB442F9A3> /Volumes/*/libsystem_collections.dylib
+       0x18e117000 -        0x18e11e547 +libThaiTokenizer.dylib (28) <C225F448-CE26-31A3-AC31-F3228EF89F09> /Volumes/*/libThaiTokenizer.dylib
+       0x18e11f000 -        0x18e132e03 +AudioAnalytics (300) <EC416017-B501-3F75-9DB3-F129722C4832> /Volumes/*/AudioAnalytics.framework/AudioAnalytics
+       0x18e133000 -        0x18e18c423 +libvMisc.dylib (1155) <ABD0CB37-B6BE-352B-AE88-180AC6DC4100> /Volumes/*/Accelerate.framework/Frameworks/vecLib.framework/libvMisc.dylib
+       0x18e18d000 -        0x18e18d3c7 +MobileCoreServices (1517.0.1) <ACF1205C-D22D-3FD1-8352-DAE907346F2A> /Volumes/*/MobileCoreServices.framework/MobileCoreServices
+       0x18e18e000 -        0x18e192113 +libQuadrature.dylib (10) <EAC081D6-50F1-3ADD-84B7-C21D6BC9D4E1> /Volumes/*/Accelerate.framework/Frameworks/vecLib.framework/libQuadrature.dylib
+       0x18e193000 -        0x18e19373f +vecLib (1155) <802B9891-5CE1-307C-96C8-A6E393014BB0> /Volumes/*/Accelerate.framework/Frameworks/vecLib.framework/vecLib
+       0x18e194000 -        0x18e25efbb +CascadeSets (250.0.0.1) <01A12F5A-F8AD-370C-97EC-E4354C2BA020> /Volumes/*/CascadeSets.framework/CascadeSets
+       0x18e25f000 -        0x18e2a6ce3 +ParsingInternal (5027.0.64) <BDAB9126-9D4F-39C4-9DBD-90EE412EEF5B> /Volumes/*/ParsingInternal.framework/ParsingInternal
+       0x18e2a7000 -        0x18e2de40b +PoirotSQLite (3600.35.1) <4AD2709E-6D08-3500-A774-5BD0E91296D4> /Volumes/*/PoirotSQLite.framework/PoirotSQLite
+       0x18e2df000 -        0x18e3583cf +PoirotSchematizer (3600.35.1) <40AD1169-840F-3BF7-9939-66A112E54C6A> /Volumes/*/PoirotSchematizer.framework/PoirotSchematizer
+       0x18e359000 -        0x18e359639 +libswift_Builtin_float.dylib (6.4.0.31.5) <7936B1F5-681F-36EA-9BB3-E8748C8244DD> /Volumes/*/libswift_Builtin_float.dylib
+       0x18e35f000 -        0x18e35f392 +libswiftsys_time.dylib (428.0.10) <8758A87C-63F3-3950-B6D8-E72C403CD960> /Volumes/*/libswiftsys_time.dylib
+       0x18e361000 -        0x18e36d07f +libsystem_eligibility.dylib (446.4.3) <D7BE8C59-D079-37FC-A7A9-54CD013D9535> /Volumes/*/libsystem_eligibility.dylib
+       0x18e36e000 -        0x18e376fd3 +libsystem_sanitizers.dylib (32) <F0CC43CF-E3FE-37FD-89E5-33931DBBF495> /Volumes/*/libsystem_sanitizers.dylib
+       0x18e377000 -        0x18e3d41b3 +NanoRegistry (1075.1.4) <9B3AFC63-D59F-311D-AAC1-09F86521A414> /Volumes/*/NanoRegistry.framework/NanoRegistry
+       0x18e3d5000 -        0x18e3f9f37 +ApplePushService (1168.100.1) <A4CB1789-5E10-33C9-A44D-368976376BC9> /Volumes/*/ApplePushService.framework/ApplePushService
+       0x18e3fa000 -        0x18e427c5f +PlugInKit (513) <D688C3EC-6E56-327E-A00C-C9B42B137DA3> /Volumes/*/PlugInKit.framework/PlugInKit
+       0x18e464000 -        0x18e46bcdf +SharedUtils (2319.0.63) <93E3FBCC-8200-3008-B738-0D1F0F313D21> /Volumes/*/LocalAuthentication.framework/Support/SharedUtils.framework/SharedUtils
+       0x18e46c000 -        0x18e4b850f +CryptoTokenKit (878.0.13) <E1AF26DC-F10D-37EB-BD1A-A34B351002A0> /Volumes/*/CryptoTokenKit.framework/CryptoTokenKit
+       0x18e4b9000 -        0x18e4d5aa3 +LocalAuthentication (2319.0.63) <91B0EB0A-279D-300A-8042-EEB3F5D5F97C> /Volumes/*/LocalAuthentication.framework/LocalAuthentication
+       0x18e4d6000 -        0x18e4dca4b +PushKit (111.100.1) <FACF9FC5-B5F7-303D-9AF9-82BD1B53F9A7> /Volumes/*/PushKit.framework/PushKit
+       0x18e6a9000 -        0x18e78323f +LocalAuthenticationCore (2319.0.63) <D22234F6-BECB-3AE5-A7A3-754C09CC2D17> /Volumes/*/LocalAuthenticationCore.framework/LocalAuthenticationCore
+       0x18e784000 -        0x18eb30f13 +CloudKit (2710.120) <B246D74E-7DFF-3B62-B7F1-73F5F08205D6> /Volumes/*/CloudKit.framework/CloudKit
+       0x18eb31000 -        0x18ebe7403 +CarouselServices (1115.0.111) <BC449A60-D5B7-3AD6-9BBA-1F3A62BD7CEB> /Volumes/*/CarouselServices.framework/CarouselServices
+       0x18ebe8000 -        0x18f59311b +Espresso (3600.56.2) <00460914-EFC3-33D3-937B-B1209A11AE02> /Volumes/*/Espresso.framework/Espresso
+       0x18f594000 -        0x18fab4407 +Intents (4016.0.51.1.302) <0D79AC8B-0CAA-3D4E-8F2F-E57A7839E4BB> /Volumes/*/Intents.framework/Intents
+       0x18fab5000 -        0x18fc7058f +CoreDuet (1971) <2B0083E1-170B-3C34-B400-3415852C5168> /Volumes/*/CoreDuet.framework/CoreDuet
+       0x18fc71000 -        0x192a795ab +GeoServices (2075.40.6.12.13) <DF4C111B-E2E5-3503-94D3-FBC15C7FA643> /Volumes/*/GeoServices.framework/GeoServices
+       0x192a7a000 -        0x192cfaea7 +CoreLocation (3185.0.6.1.6) <D5B18E42-68D5-30C8-B49A-8B7EF08D7030> /Volumes/*/CoreLocation.framework/CoreLocation
+       0x192cfb000 -        0x1933e1983 +MediaToolbox (3350.77.3.3) <9FA4C4AB-4705-3283-ADAF-C3E042AFB479> /Volumes/*/MediaToolbox.framework/MediaToolbox
+       0x1938de000 -        0x193a4addb +AudioToolbox (1638.104) <698D289B-079A-322D-AB11-8F71C4704C53> /Volumes/*/AudioToolbox.framework/AudioToolbox
+       0x193a8a000 -        0x193aae2af +RTCReporting (190.11) <73B936C1-D858-3015-8705-8279ACB6C455> /Volumes/*/RTCReporting.framework/RTCReporting
+       0x193aaf000 -        0x193c8f8ef +AVFCore (2450.77.3.1) <2F9BDED5-D0A8-307D-83A3-0E4AABFDB1C5> /Volumes/*/AVFCore.framework/AVFCore
+       0x193c90000 -        0x19402cf73 +CoreMotion (3185.0.6.1.6) <2901FDA3-F76C-3BC1-B850-77D687925291> /Volumes/*/CoreMotion.framework/CoreMotion
+       0x19402d000 -        0x1941d6367 +TelephonyUtilities (1620.100.1.4.1) <F5E8186E-3355-3F56-A211-04BBFA2F1086> /Volumes/*/TelephonyUtilities.framework/TelephonyUtilities
+       0x1941d7000 -        0x194227d8b +AudioSession (449.107) <C1A31030-4945-3399-B0ED-A54E5F839AF4> /Volumes/*/AudioSession.framework/AudioSession
+       0x194228000 -        0x194361afb +AVFAudio (794.106) <6641F6B1-FE47-3E4A-8120-BAEBBFA4A707> /Volumes/*/AVFAudio.framework/AVFAudio
+       0x194362000 -        0x1945fdd73 +NetworkExtension (2340.0.0.0.4) <3012BEE1-3140-32F0-A607-B59301A9A92E> /Volumes/*/NetworkExtension.framework/NetworkExtension
+       0x1945fe000 -        0x194633b7f +BacklightServices (6.0.42) <5A0FDA97-7F37-3556-AF9E-DB5C4EFCBEF9> /Volumes/*/BacklightServices.framework/BacklightServices
+       0x194634000 -        0x19497baab +Sharing (2130.10.2.4.1) <C65333F9-F0A8-383C-B018-E734615235B4> /Volumes/*/Sharing.framework/Sharing
+       0x19497c000 -        0x194a29c97 +ContactsFoundation (1427.100.1) <47592483-A0F2-32A6-96B5-EC7A27B8AA16> /Volumes/*/ContactsFoundation.framework/ContactsFoundation
+       0x194a2a000 -        0x194c2281b +Contacts (3844.100.1) <F46CFBAE-50B6-3EB2-A03D-4E6CBB318EE5> /Volumes/*/Contacts.framework/Contacts
+       0x194c23000 -        0x194e1cb6f +AppleAccount (1068.2.1) <D1742B87-B0AD-3F09-A0A5-BF44BA40EBBF> /Volumes/*/AppleAccount.framework/AppleAccount
+       0x194e1d000 -        0x194fe5c83 +AuthKit (559) <5C822F18-7B2C-3578-99D1-91AB234FE329> /Volumes/*/AuthKit.framework/AuthKit
+       0x194fe6000 -        0x19503ac93 +DoNotDisturb (511) <84E9497D-8851-3DE6-9D50-0A3B9F9568C2> /Volumes/*/DoNotDisturb.framework/DoNotDisturb
+       0x19503b000 -        0x195140113 +CoreBluetooth (2700.51) <6ADE0975-6058-3971-AF54-A5A6564B02B5> /Volumes/*/CoreBluetooth.framework/CoreBluetooth
+       0x195141000 -        0x1951c3f03 +ProtectedCloudStorage (1303.0.6) <10BB18C6-8A41-3925-95C5-8D9B1C83A505> /Volumes/*/ProtectedCloudStorage.framework/ProtectedCloudStorage
+       0x1951c4000 -        0x195259263 +CryptoKit (383.4.1) <19C40D9F-6F77-34B0-AFE5-B13E80D39FED> /Volumes/*/CryptoKit.framework/CryptoKit
+       0x19525a000 -        0x195271ea3 +AAAFoundation (117) <AB19876A-C3F0-359C-8CB3-DD94080FAD83> /Volumes/*/AAAFoundation.framework/AAAFoundation
+       0x195272000 -        0x1952a7e93 +MobileBluetooth (2700.51) <D82815DA-BA64-310A-96D6-281F0C57D39D> /Volumes/*/MobileBluetooth.framework/MobileBluetooth
+       0x1952af000 -        0x1953a440f +Rapport (751.100.3) <E101885B-9155-3338-9DD1-33B3A8F22FD3> /Volumes/*/Rapport.framework/Rapport
+       0x1953a5000 -        0x1954268d3 +IconServices (792.100) <B79EE014-3BFF-3186-A8F7-9A7BCB7377EA> /Volumes/*/IconServices.framework/IconServices
+       0x195427000 -        0x195447bbf +PrototypeTools (164) <44CE2682-1F95-3CA6-9CDC-B12C0F8FC23B> /Volumes/*/PrototypeTools.framework/PrototypeTools
+       0x195448000 -        0x195476a4b +LocationSupport (3185.0.6.1.6) <CFC88322-7085-36C5-8785-78CA8AB3554A> /Volumes/*/LocationSupport.framework/LocationSupport
+       0x195477000 -        0x1954aa003 +DataAccessExpress (2708) <BB5EE2CB-1D30-3C0B-BA17-C9D69D5468C8> /Volumes/*/DataAccessExpress.framework/DataAccessExpress
+       0x1954c3000 -        0x1954c9ab7 +NanoPreferencesSync (332) <F633754B-2DE7-3A25-AE0C-CA645E7B9F5F> /Volumes/*/NanoPreferencesSync.framework/NanoPreferencesSync
+       0x1954ca000 -        0x195538c5b +CallKit (1403.100.1) <B2C76712-34DE-37EF-AFBE-1B7CD69CCE7E> /Volumes/*/CallKit.framework/CallKit
+       0x195539000 -        0x1955392ff +libswiftCoreMedia.dylib (3350.77.3.3) <7160820C-C6DB-341B-A059-D29CACF2F641> /Volumes/*/libswiftCoreMedia.dylib
+       0x19553a000 -        0x19573e697 +CMPhoto (488.24.1) <D6DDEAEC-AD9E-3E1E-A1CB-8CE97D51C064> /Volumes/*/CMPhoto.framework/CMPhoto
+       0x1957ea000 -        0x195894bd7 +AddressBookLegacy (12877.100.1) <E0A6A1D6-679D-3B13-9F14-B7E86726107D> /Volumes/*/AddressBookLegacy.framework/AddressBookLegacy
+       0x195895000 -        0x195895e3f +PhoneNumbers (153.100.1.4.3) <225D6A0A-B5FE-3989-B469-3EE5C1C15765> /Volumes/*/PhoneNumbers.framework/PhoneNumbers
+       0x195896000 -        0x1958d4c8f +libSessionUtility.dylib (449.107) <3308D2BD-1C0F-3FB1-B98B-0B0BE902BD29> /Volumes/*/AudioSession.framework/libSessionUtility.dylib
+       0x1958d5000 -        0x19590f747 +libncurses.5.4.dylib (81) <1AF647AF-2408-3BC4-BD3A-9ED97447F083> /Volumes/*/libncurses.5.4.dylib
+       0x195910000 -        0x1959147ab +GeoServicesCore (2075.40.6.12.13) <4E361C9A-E48E-31DA-9BF0-5A913C3AF6BD> /Volumes/*/GeoServicesCore.framework/GeoServicesCore
+       0x195916000 -        0x195919093 +CryptoKitCBridging (383.4.1) <5D0D7696-B51A-3940-90C6-9AAAC03A1840> /Volumes/*/CryptoKitCBridging.framework/CryptoKitCBridging
+       0x19591a000 -        0x195ade4af +AppleJPEGXL (24) <E2EB17A2-D3F6-3F73-B13E-C9A1039E6A12> /Volumes/*/AppleJPEGXL.framework/AppleJPEGXL
+       0x195adf000 -        0x195af7917 +MLCompilerServices (3600.11.1) <229AC5DC-DB7C-3129-B2A0-51A45D416B57> /Volumes/*/MLCompilerServices.framework/MLCompilerServices
+       0x195af8000 -        0x195b4a8bf +MLCompilerRuntime (3600.11.1) <8DF0DC9F-599E-35F0-8DC6-A717F8934D27> /Volumes/*/MLCompilerRuntime.framework/MLCompilerRuntime
+       0x195b4b000 -        0x195b55d7b +AppleIDAuthSupport (115.0.1) <C6D2C638-CC5D-3494-8B75-263F258BB0F4> /Volumes/*/AppleIDAuthSupport.framework/AppleIDAuthSupport
+       0x195b56000 -        0x195b7045b +HID (2360.4.2) <3410632A-11FE-3402-B584-E178F911A47D> /Volumes/*/HID.framework/HID
+       0x195b71000 -        0x195c890df +Quagga (234) <668E8949-D018-3DC3-89EF-5312E498564B> /Volumes/*/Quagga.framework/Quagga
+       0x195c8a000 -        0x195d13beb +CMCapture (764.24.1) <0E392027-AAFF-31B3-979C-9F20EBD15DC3> /Volumes/*/CMCapture.framework/CMCapture
+       0x195d14000 -        0x195d5b4ef +CMImaging (764.24.1) <E80E6192-CBE0-3E89-BBD5-56F9B87DF3CE> /Volumes/*/CMImaging.framework/CMImaging
+       0x195d5c000 -        0x195d70637 +AVFCapture (764.24.1) <DF13ADD8-AE4D-321C-B393-E02268D8DB11> /Volumes/*/AVFCapture.framework/AVFCapture
+       0x195d71000 -        0x195d7693f +libswiftCompression.dylib (18) <B54CF683-5F3F-39B2-B89C-4C4C621D0BFD> /Volumes/*/libswiftCompression.dylib
+       0x195d77000 -        0x195d7751f +AVFoundation (2450.77.3.1) <95CCB198-314C-30CB-B79A-C2840B93844C> /Volumes/*/AVFoundation.framework/AVFoundation
+       0x195d78000 -        0x195d81217 +MobileIcons (792.100) <16907B9B-0CD5-3157-9986-C895A508D1FE> /Volumes/*/MobileIcons.framework/MobileIcons
+       0x195d82000 -        0x195d8d50b +AppleIDSSOAuthentication (116) <A9B195CA-E9DB-3C1E-9CC3-DFF11614B01C> /Volumes/*/AppleIDSSOAuthentication.framework/AppleIDSSOAuthentication
+       0x195d8e000 -        0x195d95327 +libswiftCoreAudio.dylib (482.102) <3EC64642-5A2D-3340-8625-ED6902E6B498> /Volumes/*/libswiftCoreAudio.dylib
+       0x195d96000 -        0x195dcc7ca +libswiftAVFoundation.dylib (2450.77.3.1) <BD4B55B7-21EE-3ABB-A983-2B33D6E1F728> /Volumes/*/libswiftAVFoundation.dylib
+       0x195dcd000 -        0x195dea62f +libswiftCoreLocation.dylib (57) <6400D575-6894-366E-95CB-B698070F06ED> /Volumes/*/libswiftCoreLocation.dylib
+       0x195deb000 -        0x195e18be3 +OctagonTrust (62460.4.1) <FA0E6F76-DF10-386F-ABA1-183CF19333B6> /Volumes/*/OctagonTrust.framework/OctagonTrust
+       0x195e19000 -        0x195e3182f +SecurityFoundation (55294.0.2) <1BC8C7C9-75BD-3A27-A536-FA39F81622B1> /Volumes/*/SecurityFoundation.framework/SecurityFoundation
+       0x195e32000 -        0x195e6d86f +C2 (2700.112) <DA79A72B-6046-3ABC-BA35-36FB60A69FDE> /Volumes/*/C2.framework/C2
+       0x195e6e000 -        0x195e7a32f +IntentsFoundation (4016.0.51.1.302) <A3C83187-F172-3E42-97BE-9DBD51DBFD48> /Volumes/*/IntentsFoundation.framework/IntentsFoundation
+       0x195e7b000 -        0x195e7c2b7 +CoreDuetDaemonProtocol (1971) <5FBE8E5F-EB51-3771-865B-C2C17C131388> /Volumes/*/CoreDuetDaemonProtocol.framework/CoreDuetDaemonProtocol
+       0x195e7d000 -        0x195e97fff +libresolv.9.dylib (96) <A2C08266-42E9-3C4A-964A-0F00E0992CD1> /Volumes/*/libresolv.9.dylib
+       0x195e98000 -        0x195e9fdcf +URLFormatting (313) <E46BF403-D1D1-392B-8F20-9331FB73DD4C> /Volumes/*/URLFormatting.framework/URLFormatting
+       0x195ea0000 -        0x195ea517b +NanoPairedSync (197) <1E56E121-711C-33B1-ABF7-0CA12C6ADD52> /Volumes/*/NanoPairedSync.framework/NanoPairedSync
+       0x195ea6000 -        0x195edd01b +iCalendar (1178) <7AC9229E-4C23-3C4E-A88B-EE8474E21ED2> /Volumes/*/iCalendar.framework/iCalendar
+       0x195ede000 -        0x195f13bfb +DataDetectorsCore (847) <1DE3E881-E7C9-3BFE-907F-4CF9102F3D14> /Volumes/*/DataDetectorsCore.framework/DataDetectorsCore
+       0x195f14000 -        0x195f170db +ContactsMetrics (28.100.2) <7374EEAB-0E7E-3184-8513-1A0A415670DD> /Volumes/*/ContactsMetrics.framework/ContactsMetrics
+       0x195f18000 -        0x195f191ef +Haptics (37) <A87DFF6E-C280-3E3E-A643-DC2487286FA7> /Volumes/*/Haptics.framework/Haptics
+       0x195f1a000 -        0x195f1bbf7 +AOPHaptics (1087.0.5) <55885464-F9F4-3BB8-A416-BF417DC70E87> /Volumes/*/AOPHaptics.framework/AOPHaptics
+       0x195f1c000 -        0x195f32df3 +CellularPlanManager (13487.1.3) <FE9831E4-75B5-351E-928D-EAE9C938ACEA> /Volumes/*/CellularPlanManager.framework/CellularPlanManager
+       0x195f33000 -        0x195f61e6f +vCard (3844.100.1) <992CDE1D-E03D-3423-B56F-7384FB3921C1> /Volumes/*/vCard.framework/vCard
+       0x195f62000 -        0x195f75633 +BluetoothManager (2700.51) <285D3EFB-7B7E-3B2F-AFB1-2C6A84DEC226> /Volumes/*/BluetoothManager.framework/BluetoothManager
+       0x195f76000 -        0x195f86483 +SystemWake (827) <AE96A4F6-7915-3E27-B2CF-18A67538CF55> /Volumes/*/SystemWake.framework/SystemWake
+       0x195f87000 -        0x1960435b3 +CryptoKitPrivate (383.4.1) <1D125885-E807-3425-87FA-8BFF0B98611A> /Volumes/*/CryptoKitPrivate.framework/CryptoKitPrivate
+       0x196044000 -        0x196086e63 +libnetworkextension.dylib (2340.0.0.0.4) <9C2DD5FA-80A3-3CB8-9009-4C145C90FDE2> /Volumes/*/libnetworkextension.dylib
+       0x196087000 -        0x19608c8df +CommunicationsFilter (196.100.1) <EAA38C2A-0B5F-31B8-97DF-89EAD304C3FF> /Volumes/*/CommunicationsFilter.framework/CommunicationsFilter
+       0x19608d000 -        0x19609454f +libswiftIntents.dylib (12) <9D3D4F07-29DF-3E1C-973A-60F569AC7099> /Volumes/*/libswiftIntents.dylib
+       0x196095000 -        0x196111f4b +MetadataUtilities (2459) <A3C8A57C-4743-3E1E-A39C-7A73A638B0B8> /Volumes/*/MetadataUtilities.framework/MetadataUtilities
+       0x196112000 -        0x19621bc17 +CoreSpotlight (2459) <7837A2FB-8892-380A-B242-4840E3E946BB> /Volumes/*/CoreSpotlight.framework/CoreSpotlight
+       0x19621c000 -        0x196223b4f +IMTransferServices (1138.100.1) <DFC2C010-B714-3B15-AF17-0992CA682385> /Volumes/*/IMTransferServices.framework/IMTransferServices
+       0x196224000 -        0x196228a9b +IncomingCallFilter (196.100.1) <A135FCBD-1571-381A-B286-1B9C6C672277> /Volumes/*/IncomingCallFilter.framework/IncomingCallFilter
+       0x196244000 -        0x19628154f +LocalStatusKit (154.100.1) <77261CDD-D3D0-30F0-BBFC-B7D79BD18265> /Volumes/*/LocalStatusKit.framework/LocalStatusKit
+       0x196282000 -        0x196297cdb +RegulatoryDomain (73) <95F49F8A-4852-39D6-8C46-09A6683A7F0D> /Volumes/*/RegulatoryDomain.framework/RegulatoryDomain
+       0x1962b9000 -        0x1962e3fb7 +PairedDeviceRegistry (1075.1.4) <B681241F-08A1-3127-BDA1-DF06EF76A41B> /Volumes/*/PairedDeviceRegistry.framework/PairedDeviceRegistry
+       0x1962e4000 -        0x196400717 +ExtensionFoundation (289.2) <87EB7B56-AF0A-364A-A578-B948C4BDCCEC> /Volumes/*/ExtensionFoundation.framework/ExtensionFoundation
+       0x19644d000 -        0x19645ce7b +Categories (58.0.1) <D90B3DF7-3568-30CC-88BB-D82849E0911E> /Volumes/*/Categories.framework/Categories
+       0x1965c3000 -        0x1967675cb +TextInput (3567) <C4FB6A4A-7942-3CA6-B7D1-A42844B32824> /Volumes/*/TextInput.framework/TextInput
+       0x196929000 -        0x196b32ab3 +AssistantServices (3600.68.61.12.9) <09FCA935-5C53-31B8-BF66-6166DDDEF53C> /Volumes/*/AssistantServices.framework/AssistantServices
+       0x196b33000 -        0x196c5ac83 +AXCoreUtilities (3240) <D6998EFB-01CC-322F-9C4E-CB51428CA8B8> /Volumes/*/AXCoreUtilities.framework/AXCoreUtilities
+       0x196c5b000 -        0x196fb7f77 +MediaRemote (4026.130.1) <EDC4AB47-6E83-3D2D-8CF4-1F9E464B26E6> /Volumes/*/MediaRemote.framework/MediaRemote
+       0x196fb8000 -        0x197eb4c5b +SiriInstrumentation (3600.85.1) <18B35130-70FD-3293-8F0E-70C819FCE970> /Volumes/*/SiriInstrumentation.framework/SiriInstrumentation
+       0x197eb5000 -        0x1980a662b +SiriTTSService (3600.123.2.12.2) <4F8AA603-065C-35AE-92F7-964012AD473F> /Volumes/*/SiriTTSService.framework/SiriTTSService
+       0x1980a7000 -        0x19812bc23 +SAObjects (3600.27.2) <136DCB93-B777-3758-BA3C-86470C5610DC> /Volumes/*/SAObjects.framework/SAObjects
+       0x1983ab000 -        0x1983ec673 +CacheDelete (904.0.7) <A396D01D-28D6-33AC-8D96-2AEC67E78C15> /Volumes/*/CacheDelete.framework/CacheDelete
+       0x1983ed000 -        0x198591e7f +Montreal (188) <D8EAAB01-10CC-398C-8ED6-F277EEE03356> /Volumes/*/Montreal.framework/Montreal
+       0x198592000 -        0x19859a0f7 +CoreBrightness (2300.4.2) <07246F1B-512B-3239-8179-A1E92D9766BC> /Volumes/*/CoreBrightness.framework/CoreBrightness
+       0x19864d000 -        0x198fa5367 +SiriTTS (3600.83.1) <22D859C1-6D43-3C4F-95B3-1C7303915D30> /Volumes/*/SiriTTS.framework/SiriTTS
+       0x198fa6000 -        0x199bbfa03 +EmbeddedAcousticRecognition (3600.73.1) <6E2919D8-F278-3179-B845-B8CCCB2C21FF> /Volumes/*/EmbeddedAcousticRecognition.framework/EmbeddedAcousticRecognition
+       0x199bc0000 -        0x199d5368f +LanguageModeling (449.2) <602C24D9-5119-373C-9469-94310C8708F7> /Volumes/*/LanguageModeling.framework/LanguageModeling
+       0x199d54000 -        0x19a175e43 +CoreML (3600.25.2) <EB17B815-B84A-369C-8BA4-852B208AC25A> /Volumes/*/CoreML.framework/CoreML
+       0x19a282000 -        0x19a386cbf +SiriAnalytics (3600.85.1) <92C546EF-FC85-3ACE-B8F7-0353FEF1B3EF> /Volumes/*/SiriAnalytics.framework/SiriAnalytics
+       0x19a887000 -        0x19a8a6d4f +VoiceServices (3600.12.2) <A19F8B2D-9942-3A13-B872-69DD4CD3B246> /Volumes/*/VoiceServices.framework/VoiceServices
+       0x19a8a7000 -        0x19a8a82cb +Celestial (3350.77.3.3) <CBA36A5A-8DD1-32EE-B5F9-DF7823F1EE01> /Volumes/*/Celestial.framework/Celestial
+       0x19a8a9000 -        0x19a8d967f +CoreEmoji (284) <AC96F854-B7BA-320D-8832-521E02FF1BA7> /Volumes/*/CoreEmoji.framework/CoreEmoji
+       0x19a8da000 -        0x19a90541b +RemoteTextInput (179) <EC4CDD03-F8AA-300B-9BDE-2D95CEA42353> /Volumes/*/RemoteTextInput.framework/RemoteTextInput
+       0x19a906000 -        0x19a97a683 +MLAssetIO (3600.25.2) <C36D18E5-2619-380A-AB8A-FB05AD78FB05> /Volumes/*/MLAssetIO.framework/MLAssetIO
+       0x19a97b000 -        0x19a9ee423 +EmojiFoundation (284) <3DE33995-175D-3A3C-8FF7-A52B94208C3F> /Volumes/*/EmojiFoundation.framework/EmojiFoundation
+       0x19a9ef000 -        0x19aa0070f +libcmph.dylib (9) <8FEBAFEC-662E-3AB2-BB05-58D9FA657947> /Volumes/*/libcmph.dylib
+       0x19aa01000 -        0x19aa63dc7 +NaturalLanguage (185) <B10166CA-9BA0-3C21-AFDA-57F584619E7D> /Volumes/*/NaturalLanguage.framework/NaturalLanguage
+       0x19aa64000 -        0x19aa6ac07 +libswiftNaturalLanguage.dylib (4.3) <C4FE694E-54FD-3B4E-A260-01D1FF712288> /Volumes/*/libswiftNaturalLanguage.dylib
+       0x19aa6b000 -        0x19aa87c2f +libedit.3.dylib (65) <E1D57886-086A-31D0-B65A-E2E498A92B7B> /Volumes/*/libedit.3.dylib
+       0x19aa88000 -        0x19aaac0c3 +FeedbackLogger (3600.56.26.12.1) <1A7F4752-12B6-3ABA-8A3A-DAF092CF46BD> /Volumes/*/FeedbackLogger.framework/FeedbackLogger
+       0x19aaad000 -        0x19aaef9e7 +Osprey (3500.5.1) <CD9D5B07-AB0A-3AF0-B95F-51DD863B24F9> /Volumes/*/Osprey.framework/Osprey
+       0x19aafc000 -        0x19ab02f63 +SiriPowerInstrumentation (3500.3.1) <8630CADC-5435-32E9-A64C-D7217E4FAB8B> /Volumes/*/SiriPowerInstrumentation.framework/SiriPowerInstrumentation
+       0x19ab03000 -        0x19ab9f75f +UnifiedAssetFramework (3600.77.1) <3C42D3F6-103B-38EA-92BF-6BA59C636FB3> /Volumes/*/UnifiedAssetFramework.framework/UnifiedAssetFramework
+       0x19aba0000 -        0x19aef533b +SDAPI (19) <DE1ED18C-A1E6-3273-9A7B-DED18AEDC462> /Volumes/*/SDAPI.framework/SDAPI
+       0x19aef6000 -        0x19af1df03 +AttentionAwareness (265.0.3) <A4E99B01-1278-38F1-82C6-FD949638E845> /Volumes/*/AttentionAwareness.framework/AttentionAwareness
+       0x19af1e000 -        0x19af5cfd7 +AttributeGraph (8.0.76) <821DA3E4-4236-3863-8672-DF858BCA1463> /Volumes/*/AttributeGraph.framework/AttributeGraph
+       0x19b60d000 -        0x19b60f567 +libAXSafeCategoryBundle.dylib (3240) <2C61F7D3-1573-3B13-970C-AC54922BADE5> /Volumes/*/libAXSafeCategoryBundle.dylib
+       0x19be50000 -        0x19be8d1c3 +SiriCrossDeviceArbitration (3600.49.15) <3723C826-B4E8-32FD-8F6E-D58B97FF58AB> /Volumes/*/SiriCrossDeviceArbitration.framework/SiriCrossDeviceArbitration
+       0x19be8f000 -        0x19beeaf37 +SiriCrossDeviceArbitrationFeedback (3600.49.15) <4D6D8042-3C80-3BFD-B05D-64FAB4FEADAD> /Volumes/*/SiriCrossDeviceArbitrationFeedback.framework/SiriCrossDeviceArbitrationFeedback
+       0x19beeb000 -        0x19befa8bf +AtomicsInternal (5027.0.64) <8358AB4F-BF3E-3E44-B9FA-BAE566ADBA7C> /Volumes/*/AtomicsInternal.framework/AtomicsInternal
+       0x19befb000 -        0x19bf15077 +libCGInterfaces.dylib (650.0.1) <187422EB-4B1A-35C9-A1E9-B67625DDF0DB> /Volumes/*/Accelerate.framework/Frameworks/vImage.framework/Libraries/libCGInterfaces.dylib
+       0x19bf16000 -        0x19bf8764f +Dendrite (6.7) <634C68EE-12CE-341A-A987-D552413593EB> /Volumes/*/Dendrite.framework/Dendrite
+       0x19bf88000 -        0x19c0cfc4b +GRDBInternal (19) <F60CD9EB-4D4C-3A05-9529-3E7AA3B67289> /Volumes/*/GRDBInternal.framework/GRDBInternal
+       0x19c0d0000 -        0x19c1081ff +GenerativeFunctions (291.6.0.2.101) <D49D4E94-5E03-3A2F-A85D-593585C38A1E> /Volumes/*/GenerativeFunctions.framework/GenerativeFunctions
+       0x19c109000 -        0x19c18c3d3 +GenerativeFunctionsFoundation (291.6.0.2.101) <E0F77C46-F184-3DBF-87EA-8AAE5FA4F62F> /Volumes/*/GenerativeFunctionsFoundation.framework/GenerativeFunctionsFoundation
+       0x19c18d000 -        0x19c1deaaf +GenerativeFunctionsInstrumentation (291.6.0.2.101) <163B404E-AE7C-3679-8528-51C862FB2656> /Volumes/*/GenerativeFunctionsInstrumentation.framework/GenerativeFunctionsInstrumentation
+       0x19c1df000 -        0x19c2a28bf +GenerativeModels (291.6.0.2.101) <7417F116-FADB-3108-9FE5-7AE2CEA0A4DB> /Volumes/*/GenerativeModels.framework/GenerativeModels
+       0x19c2a3000 -        0x19c305e2f +GenerativeModelsFoundation (291.6.0.2.101) <C980B461-CD04-302B-9FBB-A35C36572479> /Volumes/*/GenerativeModelsFoundation.framework/GenerativeModelsFoundation
+       0x19c306000 -        0x19c733857 +ModelCatalog (302.5.0.1) <05048512-5589-3586-8347-DA7692BFF831> /Volumes/*/ModelCatalog.framework/ModelCatalog
+       0x19c734000 -        0x19c86fae3 +ModelManagerServices (703.0.33) <C6411D13-2A99-3EB2-85DF-933FB4C98115> /Volumes/*/ModelManagerServices.framework/ModelManagerServices
+       0x19c870000 -        0x19c892f2b +ProactiveDaemonSupport (3600.156.4.503.2) <3EC92789-0421-35C8-BC1C-6AF14C80F569> /Volumes/*/ProactiveDaemonSupport.framework/ProactiveDaemonSupport
+       0x19c893000 -        0x19ca1ff1b +PromptKit (291.6.0.2.101) <2DDD51B0-0B3C-35F4-854F-B2842938E01F> /Volumes/*/PromptKit.framework/PromptKit
+       0x19ca20000 -        0x19cb1c487 +SensitiveContentAnalysisML (165.2.200) <429F5D58-478C-3FEC-88F2-84593A3110DC> /Volumes/*/SensitiveContentAnalysisML.framework/SensitiveContentAnalysisML
+       0x19cb1d000 -        0x19cc4b5b3 +TokenGeneration (301.6.0.2.101) <7F2B13FE-30AF-3321-97EA-8281CFB6ACBA> /Volumes/*/TokenGeneration.framework/TokenGeneration
+       0x19cc4c000 -        0x19cf339c3 +TokenGenerationCore (301.6.0.2.101) <E082F3EE-60F2-3173-8575-958192419EE9> /Volumes/*/TokenGenerationCore.framework/TokenGenerationCore
+       0x19cf34000 -        0x19cfc2b1b +VectorSearch (53) <38BEFCAE-7EC5-382C-B7D2-034DA211A848> /Volumes/*/VectorSearch.framework/VectorSearch
+       0x19cfc3000 -        0x19cfd4ab7 +libswiftSynchronization.dylib (6.4.0 - 6.4.0.31.5) <F34F8DBE-BAD7-3E42-A344-BC336CB79137> /Volumes/*/libswiftSynchronization.dylib
+       0x19cfd5000 -        0x19d109e3b +UIFoundation (1056) <1048E868-7B74-3A57-824A-4E96A1DF054B> /Volumes/*/UIFoundation.framework/UIFoundation
+       0x19da64000 -        0x19dbc5593 +LinkMetadata (301.0.51.1.302) <8E2432E5-1009-3E84-9503-7B3D9C8B01A3> /Volumes/*/LinkMetadata.framework/LinkMetadata
+       0x19dea4000 -        0x19e02cdb7 +LinkServices (301.0.51.1.302) <CEB4FA47-7AA8-3C9F-ABA8-01746EDDECE7> /Volumes/*/LinkServices.framework/LinkServices
+       0x19e02d000 -        0x19e04c30b +IntlPreferences (496) <2CF11870-58FF-3CB4-B66E-0B2AF47C3DFF> /Volumes/*/IntlPreferences.framework/IntlPreferences
+       0x19e2f3000 -        0x19e36216f +AAAFoundationSwift (117) <5954ADC7-692F-3377-8903-E9A15E51D771> /Volumes/*/AAAFoundationSwift.framework/AAAFoundationSwift
+       0x19e363000 -        0x19e3b7523 +ToneLibrary (675) <5E48A1F8-AC2E-3097-9925-12490A9292C9> /Volumes/*/ToneLibrary.framework/ToneLibrary
+       0x19e3b8000 -        0x19e3d1c23 +IntentsCore (4016.0.51.1.302) <A14CF52C-584B-3F67-97B8-7F756CEE0F33> /Volumes/*/IntentsCore.framework/IntentsCore
+       0x19e3d2000 -        0x19e829d03 +AppIntents (301.0.51.1.302) <0794029D-E1DB-3720-81C9-DC153DB63350> /Volumes/*/AppIntents.framework/AppIntents
+       0x19e82a000 -        0x19e85c42b +CoreTransferable (8.0.39) <01E1CE23-806A-3986-9F27-F789C2F5B450> /Volumes/*/CoreTransferable.framework/CoreTransferable
+       0x19e8c6000 -        0x19e8d82b7 +DiagnosticRequest (469) <4F46B093-B4B2-3F1D-B2E8-C3EF3886387E> /Volumes/*/DiagnosticRequest.framework/DiagnosticRequest
+       0x19e9c2000 -        0x19ea345e7 +Heimdal (725.0.12) <1A7B96AE-B8A8-3B9E-8411-A1D0DF011449> /Volumes/*/Heimdal.framework/Heimdal
+       0x19ea35000 -        0x19ea624f3 +GSS (725.0.12) <BAA9C588-BA88-3349-B6CC-6A8BF55F6E1D> /Volumes/*/GSS.framework/GSS
+       0x19eadd000 -        0x19eae45af +CommonAuth (725.0.12) <142DC6A1-CFB7-380D-8525-CE2A05A4A63D> /Volumes/*/CommonAuth.framework/CommonAuth
+       0x19eb31000 -        0x19eb3b143 +SessionFoundation (312) <C2A95A58-EC93-3977-A984-D87C26433542> /Volumes/*/SessionFoundation.framework/SessionFoundation
+       0x19eb3c000 -        0x19ec011ff +ActivityKit (312) <45728473-2E6D-3BBD-AD58-0FE4A430239F> /Volumes/*/ActivityKit.framework/ActivityKit
+       0x19ec34000 -        0x19ec80fbf +StatusKit (154.100.1) <0F91B6AB-87EA-36D7-A65A-A52E7711C457> /Volumes/*/StatusKit.framework/StatusKit
+       0x19ec9a000 -        0x19ec9c57f +AvailabilityKit (154.100.1) <547394AF-DE6E-3918-8E6E-34C091266905> /Volumes/*/AvailabilityKit.framework/AvailabilityKit
+       0x19ef19000 -        0x19f03a99b +UIIntelligenceSupport (9127.0.84) <C7926F73-7E8A-39A3-81F0-3F21C3080ECB> /Volumes/*/UIIntelligenceSupport.framework/UIIntelligenceSupport
+       0x19f04d000 -        0x19f5fd443 +HealthKit (7027.0.72.3.5) <E35214F2-F88A-3CEB-B67B-F9CA14B2FC3D> /Volumes/*/HealthKit.framework/HealthKit
+       0x19f5fe000 -        0x19f67035f +Sleep (7027.0.72.3.5) <2AFB6F56-E16E-3530-808A-8F4008DFC5A1> /Volumes/*/Sleep.framework/Sleep
+       0x19f671000 -        0x19fa375ff +Coherence (240) <4902E990-FA30-3BD3-8CFA-251F769044F1> /Volumes/*/Coherence.framework/Coherence
+       0x19fa38000 -        0x19fa615c3 +libxslt.1.dylib (22) <29BCAE6E-53D8-33F9-9729-6688BF8FA642> /Volumes/*/libxslt.1.dylib
+       0x19fa62000 -        0x19fa81ff7 +NetAppsUtilities (108) <DE1432D3-5886-3E6D-859A-8CDC25014638> /Volumes/*/NetAppsUtilities.framework/NetAppsUtilities
+       0x19fa82000 -        0x19fabc9ef +SleepHealth (7027.0.72.3.5) <9C160611-19DB-364D-B5AE-C7D5354B3314> /Volumes/*/SleepHealth.framework/SleepHealth
+       0x19fb0a000 -        0x1a18a2331 +UIKitCore (9127.0.84.1.302) <67AE6083-648C-3F0D-975B-17B63C08E322> /Volumes/*/UIKitCore.framework/UIKitCore
+       0x1a18a3000 -        0x1a1aba99b +PepperUICore (2003.0.43) <58F705E0-D3F8-3AFC-95D0-89BDA1554777> /Volumes/*/PepperUICore.framework/PepperUICore
+       0x1a1abb000 -        0x1a1ad71fb +Accessibility (587) <492660CD-F77E-336A-8B98-034E806D4AEB> /Volumes/*/Accessibility.framework/Accessibility
+       0x1a1ad8000 -        0x1a1c532b3 +RenderBox (8.0.84) <37076BAB-47A3-3FBE-AA9D-97F378C65878> /Volumes/*/RenderBox.framework/RenderBox
+       0x1a1c54000 -        0x1a1c8fdc7 +WatchGesturesUI (256) <C9B4B2CE-F1CF-3E40-80E1-BA87943FA28B> /Volumes/*/WatchGesturesUI.framework/WatchGesturesUI
+       0x1a1c90000 -        0x1a1cbb00f +UIKitServices (9127.0.84.1.302) <4696E537-7060-3898-924B-A417653F94A3> /Volumes/*/UIKitServices.framework/UIKitServices
+       0x1a211d000 -        0x1a21ba287 +FrontBoard (1153) <D6D0623B-4249-3DFB-8AF5-B4BA52AEC997> /Volumes/*/FrontBoard.framework/FrontBoard
+       0x1a21bb000 -        0x1a22499a7 +CarouselUIServices (1115.0.111) <3AF0AAFE-A8B9-3A68-AEBC-3071CD5BCF33> /Volumes/*/CarouselUIServices.framework/CarouselUIServices
+       0x1a224a000 -        0x1a3f065af +JavaScriptCore (625.1.29.12.2) <0284B7A8-F2DE-3702-94CF-C8FA149758E2> /Volumes/*/JavaScriptCore.framework/JavaScriptCore
+       0x1a3f07000 -        0x1a744d1c7 +WebCore (625.1.29.12.2) <4D02749A-9B9F-3573-854B-83BAFAE21C08> /Volumes/*/WebCore.framework/WebCore
+       0x1a744e000 -        0x1a7471c53 +BaseBoardUI (827) <1B77B8A0-F8D4-36B9-800E-A669E48A200A> /Volumes/*/BaseBoardUI.framework/BaseBoardUI
+       0x1a7472000 -        0x1a750583f +BulletinBoard (955) <47938B53-45EE-3396-B962-29A59578AD63> /Volumes/*/BulletinBoard.framework/BulletinBoard
+       0x1a7506000 -        0x1a7543b93 +WatchGestures (256) <8D01EF2F-CC8D-3F6A-ADF5-4CD259E04D46> /Volumes/*/WatchGestures.framework/WatchGestures
+       0x1a764f000 -        0x1a77123bb +ShareSheet (2130.10.2.4.1) <6032E54B-C71C-3219-A2C4-EDD2FF0CED98> /Volumes/*/ShareSheet.framework/ShareSheet
+       0x1a7713000 -        0x1a78b232b +WebKitLegacy (625.1.29.12.2) <33A5151D-42BC-3501-8823-F90952C8D75E> /Volumes/*/WebKitLegacy.framework/WebKitLegacy
+       0x1a78b3000 -        0x1a78b6fb7 +XCTTargetBootstrap (25207.2) <53A4A014-F334-37EF-A020-F00F6B67F1F1> /Volumes/*/XCTTargetBootstrap.framework/XCTTargetBootstrap
+       0x1a78b7000 -        0x1a78f7173 +PhysicsKit (43.0.1) <7BF60913-5B13-3430-9D21-E4C5D8D21A5C> /Volumes/*/PhysicsKit.framework/PhysicsKit
+       0x1a78f8000 -        0x1a79151d3 +CollectionViewCore (9127.0.84.1.302) <5BC95E47-8DD6-3E5F-85F3-3A3985ACD2C8> /Volumes/*/CollectionViewCore.framework/CollectionViewCore
+       0x1a7916000 -        0x1a7c169e3 +libANGLE-shared.dylib (625.1.29.12.2) <5C28FC3F-AD13-357F-A646-5B3080071854> /Volumes/*/WebCore.framework/Frameworks/libANGLE-shared.dylib
+       0x1a7c17000 -        0x1a7e6be93 +WebGPU (625.1.29.12.2) <2F874DF5-F62F-321B-A7ED-F7CE2C02AD74> /Volumes/*/WebGPU.framework/WebGPU
+       0x1a7e6c000 -        0x1a7e77b5b +PrintKitUI (96.3) <9DCA6D20-D871-3112-9BCD-180598DC8F0C> /Volumes/*/PrintKitUI.framework/PrintKitUI
+       0x1a7e78000 -        0x1a7e8b4a3 +DeveloperToolsSupport (24.0.24) <7CA6DD6D-7D4D-3DE4-89CC-E7AB9725E2D5> /Volumes/*/DeveloperToolsSupport.framework/DeveloperToolsSupport
+       0x1a7e8c000 -        0x1a7ea7023 +CoreMaterial (226) <8DC78B4E-8729-32FC-99C1-7DF40346C291> /Volumes/*/CoreMaterial.framework/CoreMaterial
+       0x1a7ea8000 -        0x1a7eb793b +WatchQuickActionsServices (198) <10612D0B-9630-37CA-A772-CE78B0B17A21> /Volumes/*/WatchQuickActionsServices.framework/WatchQuickActionsServices
+       0x1a7ed1000 -        0x1a7f5280b +SFSymbols (204) <AF4B29F2-97D9-3030-AA1C-3EA3F26264B0> /Volumes/*/SFSymbols.framework/SFSymbols
+       0x1a7f53000 -        0x1a7f69bcb +RecapPerformanceTesting (56) <C96C0215-0BBE-3378-8AEA-C69396AD3F81> /Volumes/*/RecapPerformanceTesting.framework/RecapPerformanceTesting
+       0x1a8073000 -        0x1a8093c57 +DiagnosticExtensions (148.1) <C262A644-3017-3577-8CA0-8833E3CDC619> /Volumes/*/DiagnosticExtensions.framework/DiagnosticExtensions
+       0x1a8094000 -        0x1a80c9b17 +KeychainCircle (62460.4.1) <3CFB825E-134C-31DB-8591-8E7417391CDF> /Volumes/*/KeychainCircle.framework/KeychainCircle
+       0x1a80ca000 -        0x1a810343b +CloudServices (747.0.6) <4F08FE5B-A69C-382C-813E-67902A96B14F> /Volumes/*/CloudServices.framework/CloudServices
+       0x1a8328000 -        0x1a833452b +BiometricKit (577) <2C883FB9-2F48-321F-8F8A-7CB18566B45C> /Volumes/*/BiometricKit.framework/BiometricKit
+       0x1a8337000 -        0x1a8337467 +UIKit (9127.0.84.1.302) <07AADB82-03AC-3EC3-B154-C00742AA5A58> /Volumes/*/UIKit.framework/UIKit
+       0x1a8338000 -        0x1a8348a23 +Symbols (204) <E05F9DF6-2E84-32A6-937C-121DC34D03C4> /Volumes/*/Symbols.framework/Symbols
+       0x1a8349000 -        0x1a912804b +SwiftUICore (8.0.84.1.301) <24120A1F-4CEE-3B5F-85B7-E0220F3D2C4A> /Volumes/*/SwiftUICore.framework/SwiftUICore
+       0x1a9129000 -        0x1a914858b +CarouselUIElements (43.0.27) <364E69A6-2B2E-3A3D-8B6A-515ECFA6A305> /Volumes/*/CarouselUIElements.framework/CarouselUIElements
+       0x1a9149000 -        0x1a92dcd8f +ReplicatorEngine (176) <C7D1DADE-6CDC-3EE0-B35A-D6C14B071356> /Volumes/*/ReplicatorEngine.framework/ReplicatorEngine
+       0x1a92dd000 -        0x1a93f4d4b +ReplicatorServices (176) <F508644B-0E67-3E9A-812D-036770EAA093> /Volumes/*/ReplicatorServices.framework/ReplicatorServices
+       0x1a9436000 -        0x1a9443fab +WatchNotifications (48.0.21) <32CC0E33-92F2-33D2-AAEB-D9B8C0B81F95> /Volumes/*/WatchNotifications.framework/WatchNotifications
+       0x1a9444000 -        0x1a94d914f +CoreUtilsSwift (900.58) <11C935AF-328F-3CFD-A42D-2E4D97B7C9D8> /Volumes/*/CoreUtilsSwift.framework/CoreUtilsSwift
+       0x1a962b000 -        0x1a967e71b +UserActivity (630) <11C8705E-FA80-3C88-A4EF-F008D753A15E> /Volumes/*/UserActivity.framework/UserActivity
+       0x1a9aee000 -        0x1a9c6c047 +SwiftData (180) <72115456-1A33-34A4-AD27-77B95942C080> /Volumes/*/SwiftData.framework/SwiftData
+       0x1a9cef000 -        0x1aa7d632b +SwiftUI (8.0.84.1.301) <40B1E83A-16CC-37B4-87F9-96F355C9C8AE> /Volumes/*/SwiftUI.framework/SwiftUI
+       0x1aa7d7000 -        0x1aa8fb253 +ChronoServices (749) <80C8F755-B198-3C92-9C9C-E725905C2533> /Volumes/*/ChronoServices.framework/ChronoServices
+       0x1ab016000 -        0x1ab13dc73 +WatchKit (2003.0.14) <1900DF71-E38B-3C16-8F2C-4BBCC17C7558> /Volumes/*/WatchKit.framework/WatchKit
+       0x1ab13e000 -        0x1ab1cad6b +ClockKit (2483.523.6) <1048901E-221B-38DD-AB85-87F9C39FC9FD> /Volumes/*/ClockKit.framework/ClockKit
+       0x1ab61b000 -        0x1ab6974eb +WatchNotificationsUIKit (48.0.21) <EBAB5857-032A-3F83-BDA3-010722C2DD21> /Volumes/*/WatchNotificationsUIKit.framework/WatchNotificationsUIKit
+       0x1acd17000 -        0x1ad11a24f +SceneKit (612) <24243B9C-4CFA-3CFA-9F26-FB052005D780> /Volumes/*/SceneKit.framework/SceneKit
+       0x1af7d1000 -        0x1af8353c3 +SystemStatus (286.502.1) <FBB50CC3-BAB5-3445-B091-F5596AE110D5> /Volumes/*/SystemStatus.framework/SystemStatus
+       0x1af836000 -        0x1af852fd3 +CarouselPlugins (1115.0.111) <799DA518-AB64-372D-9365-5CBCF54C2A96> /Volumes/*/CarouselPlugins.framework/CarouselPlugins
+       0x1af853000 -        0x1af87922f +SystemStatusServer (286.502.1) <6D3B55DA-5CEA-3072-9FC7-2D6DF98651C3> /Volumes/*/SystemStatusServer.framework/SystemStatusServer
+       0x1af87a000 -        0x1af87ac43 +WatchNotificationsUI (48.0.21) <BAB89B72-8785-3680-A0BF-CC790C233A00> /Volumes/*/WatchNotificationsUI.framework/WatchNotificationsUI
+       0x1af87b000 -        0x1af938f5f +BacklightServicesHost (6.0.42) <6A7673A8-1FA2-382F-A47F-CE093897401F> /Volumes/*/BacklightServicesHost.framework/BacklightServicesHost
+       0x1af939000 -        0x1af96c123 +SplashBoard (320) <97740AE7-E0B3-3F76-A1C1-B0A1F4158F15> /Volumes/*/SplashBoard.framework/SplashBoard
+       0x1af9b3000 -        0x1af9ca71f +MetalKit (174.4) <9D203666-C5CE-33ED-B18B-40976961BE66> /Volumes/*/MetalKit.framework/MetalKit
+       0x1af9cb000 -        0x1b0156b7f +ModelIO (271.1.2) <40EE72A4-0425-3E97-A46E-EAE528EC82EF> /Volumes/*/ModelIO.framework/ModelIO
+       0x1b0157000 -        0x1b0158613 +libswiftWatchKit.dylib (9) <E41FA130-D134-3672-9F5C-852A46EC7010> /Volumes/*/libswiftWatchKit.dylib
+       0x1b0159000 -        0x1b015c087 +libswiftSceneKit.dylib (1.2) <AAFF28E8-8FCE-369D-A51A-405DECE1C819> /Volumes/*/libswiftSceneKit.dylib
+       0x1b07c2000 -        0x1b07f3d13 +libtidy.A.dylib (21) <DC7D8954-FC11-321C-852F-DA3E69173F5C> /Volumes/*/libtidy.A.dylib
+       0x1b19b7000 -        0x1b1a2434b +libswiftSpatial.dylib (113) <921BE772-2899-322F-B1F3-30FE28AB0DF0> /Volumes/*/libswiftSpatial.dylib
+       0x1b1a2c000 -        0x1b1a2c31f +libSpatial.dylib (113) <ABF911D7-2DD1-374D-A294-1AB398AD2536> /Volumes/*/libSpatial.dylib
+       0x1b2553000 -        0x1b2721f73 +CallHistory (153.100.1.4.3) <9B4C28F0-BFF8-3EA5-8659-70EA22F1BD02> /Volumes/*/CallHistory.framework/CallHistory
+       0x1b2ddd000 -        0x1b2dfc11f +libswiftSwiftOnoneSupport.dylib (6.4.0 - 6.4.0.31.5) <475AF513-A232-36A7-BB1B-EF422CDF7693> /Volumes/*/libswiftSwiftOnoneSupport.dylib
+       0x1b3f40000 -        0x1b415aeb7 +WidgetKit (749) <F2E6FED5-B2A7-37B9-92F3-1369C6AA8FD2> /Volumes/*/WidgetKit.framework/WidgetKit
+       0x1b57d5000 -        0x1b5829bcf +ComplicationDisplay (2483.523.6) <A45165B4-4156-3B3C-AC5E-C25F2098EFAD> /Volumes/*/ComplicationDisplay.framework/ComplicationDisplay
+       0x1b5835000 -        0x1b5899cc3 +ClockKitUI (2483.523.6) <50CD19E3-851E-3B49-BB34-64388822AA66> /Volumes/*/ClockKitUI.framework/ClockKitUI
+       0x1b704d000 -        0x1b710ad23 +SiriUICore (3600.9.2) <7A396C07-BEB1-3616-B4A1-323A7EB7ABDD> /Volumes/*/SiriUICore.framework/SiriUICore
+       0x1bba2e000 -        0x1bba635b7 +ExtensionKit (289.2) <2CFAB000-57AD-3361-A070-5FAD0BB45F7A> /Volumes/*/ExtensionKit.framework/ExtensionKit
+       0x1bc7eb000 -        0x1bc7ed6f7 +OAuth (32) <050EB7A2-F993-3617-98BE-8792EA692EAC> /Volumes/*/OAuth.framework/OAuth
+       0x1be3d8000 -        0x1be4dece7 +TabularData (55) <2D31F1BB-685C-3418-A635-1B63685D5D47> /Volumes/*/TabularData.framework/TabularData
+       0x1beb7b000 -        0x1bec1692b +AccountsDaemon (1123) <67D4BD60-F7E8-3B1B-9CB0-2FE7F1FEF0F6> /Volumes/*/AccountsDaemon.framework/AccountsDaemon
+       0x1c2bbb000 -        0x1c2be4e5b +libcmark-gfm.dylib (1.29.0.19) <5B163E65-5F22-3464-B61B-00C671A4E232> /Volumes/*/libcmark-gfm.dylib
+       0x1c5fd5000 -        0x1c608da37 +SonicFoundation (26130.26.31.301) <2F261D0C-D426-3082-9DE4-2BC6949791DF> /Volumes/*/SonicFoundation.framework/SonicFoundation
+       0x1cdcf2000 -        0x1cdd1a66b +DataDetection (847) <360781A6-2D1D-3C75-A8BA-0D7760C18257> /Volumes/*/DataDetection.framework/DataDetection
+       0x1ce641000 -        0x1ce694aeb +CloudAsset (2710.120) <F9EBFF4C-386B-3491-9F84-389A706A392E> /Volumes/*/CloudAsset.framework/CloudAsset
+       0x1d23a4000 -        0x1d23d91a7 +DMCEnrollmentLibrary (113.4.5) <C41FD6DF-B701-3D89-8D8D-E465F792E539> /Volumes/*/DMCEnrollmentLibrary.framework/DMCEnrollmentLibrary
+       0x1d454f000 -        0x1d4559163 +SignpostCollection (203) <89466A54-80CA-34B9-B88C-D447B09AE17B> /Volumes/*/SignpostCollection.framework/SignpostCollection
+       0x1d4673000 -        0x1d4697c73 +_LocationEssentials (3185.0.6.1.6) <C7791A2E-A265-3B32-86A9-43D766087631> /Volumes/*/_LocationEssentials.framework/_LocationEssentials
+       0x1d490e000 -        0x1d491ca33 +AppIntentsTypeSupport (301.0.51.1.302) <B07503FE-3B56-34A5-9DE3-767DBFC5051A> /Volumes/*/AppIntentsTypeSupport.framework/AppIntentsTypeSupport
+       0x1d4f64000 -        0x1d4f6bcef +GeoToolbox (34.40.6.12.12) <F8518ECF-25E3-3234-9729-CBD32C4B4404> /Volumes/*/GeoToolbox.framework/GeoToolbox
+       0x1d4fe9000 -        0x1d50460d3 +MediaIntents (3600.22.15) <ACB5CB70-8EF8-364B-A902-AE0500E6C137> /Volumes/*/MediaIntents.framework/MediaIntents
+       0x1d6112000 -        0x1d611f17b +RelevanceKit (217.12) <659B57AE-9E85-3100-9656-6B8E7424BEC0> /Volumes/*/RelevanceKit.framework/RelevanceKit
+       0x1d89a8000 -        0x1d8a62aef +AnimationKit (9127.0.84.1.302) <DCD8D74E-4032-3996-BCCC-C06A30007368> /Volumes/*/AnimationKit.framework/AnimationKit
+       0x1d8a69000 -        0x1d8afc9e7 +AppIntentSchemas (3502.0.51.1.302) <35B41921-99C6-3402-8AD5-0FAC97EFEE58> /Volumes/*/AppIntentSchemas.framework/AppIntentSchemas
+       0x1d8f1f000 -        0x1d8fa052f +AppleIntelligenceReporting (232.4.1) <ED33E44D-88A1-3797-83E9-74A74D4E71A0> /Volumes/*/AppleIntelligenceReporting.framework/AppleIntelligenceReporting
+       0x1d966a000 -        0x1d96d8be3 +ArgumentParserInternal (1.3.6) <34926A42-B638-3D42-845E-669890EF4657> /Volumes/*/ArgumentParserInternal.framework/ArgumentParserInternal
+       0x1d97ec000 -        0x1d98653cf +AsyncAlgorithmsInternal (5027.0.64) <585E4FB9-46E8-3753-8C72-AF34A35FDFF6> /Volumes/*/AsyncAlgorithmsInternal.framework/AsyncAlgorithmsInternal
+       0x1d99a1000 -        0x1d99a656f +AutoUnlock (2130.10.2.4.1) <9E625682-6CA1-3291-B7B9-245F5F8B22E4> /Volumes/*/AutoUnlock.framework/AutoUnlock
+       0x1d9b2e000 -        0x1d9b61e9b +AVRouting (360.75.3.1) <557AB71D-9B3F-3C73-9724-C3168DD64BD9> /Volumes/*/AVRouting.framework/AVRouting
+       0x1d9f37000 -        0x1d9f3dc67 +CallsUtilities (153.100.1.4.3) <504CCF95-4A67-39E9-AF3E-8AE755210174> /Volumes/*/CallsUtilities.framework/CallsUtilities
+       0x1d9f3e000 -        0x1d9f57683 +CallsXPC (153.100.1.4.3) <5F0B9656-4597-368A-A3D6-CCD47E36EBEC> /Volumes/*/CallsXPC.framework/CallsXPC
+       0x1d9fe9000 -        0x1da0290c3 +CampoServices (73.0.24.302) <EB91A6D9-B3C5-32C3-8DE7-187BA86FF3B9> /Volumes/*/CampoServices.framework/CampoServices
+       0x1da5c1000 -        0x1da63d49b +CloudCoreInternal (18) <3411714D-47BE-3923-9C1B-B39B5ECA2D91> /Volumes/*/CloudCoreInternal.framework/CloudCoreInternal
+       0x1da668000 -        0x1da669c23 +CMCaptureDevice (764.24.1) <0E140CDE-86A9-344E-BC2A-4316CB4C0F8A> /Volumes/*/CMCaptureDevice.framework/CMCaptureDevice
+       0x1db057000 -        0x1db2649b7 +DesignLibrary (8.0.84.1.302) <F6CBB4DE-AEBB-3CCD-94D6-551CD7DAD009> /Volumes/*/DesignLibrary.framework/DesignLibrary
+       0x1db45d000 -        0x1db46595f +Dormancy (27.0.60) <BCFF851D-07C6-39D9-85D6-A750EF3BABE8> /Volumes/*/Dormancy.framework/Dormancy
+       0x1db466000 -        0x1db498cdf +DormancyCore (27.0.60) <9219DCF1-DB28-383C-8E3F-B66BA079887D> /Volumes/*/DormancyCore.framework/DormancyCore
+       0x1db881000 -        0x1db881fef +FaceTimeNameUtility (1620.100.1.4.1) <7EF1D577-FE01-3EBB-BAFF-B3F42EDB9B2B> /Volumes/*/FaceTimeNameUtility.framework/FaceTimeNameUtility
+       0x1dcdfd000 -        0x1dced0ad7 +GenerativeAgents (291.6.0.2.101) <DCF0BF04-49E8-3E2D-8FD9-5F833A51C10A> /Volumes/*/GenerativeAgents.framework/GenerativeAgents
+       0x1dd03a000 -        0x1dd4bfe27 +Gestures (9127.0.84) <4ED19211-6A6B-3F52-B8E8-28DDA8EFAF22> /Volumes/*/Gestures.framework/Gestures
+       0x1df625000 -        0x1df62ae1f +libGPUCompilerUtils.dylib (32023.921.4) <AD1E81C4-ADF6-358E-A900-04A9274ADECE> /Volumes/*/GPUCompiler.framework/Versions/32023/Libraries/libGPUCompilerUtils.dylib
+       0x1df62b000 -        0x1df66a1a7 +libllvm-flatbuffers.dylib (32023.921.4) <DA3F689F-8A46-3E09-96CB-1E63DF4E4FED> /Volumes/*/GPUCompiler.framework/Versions/32023/Libraries/libllvm-flatbuffers.dylib
+       0x1e1b27000 -        0x1e1be9ddb +HealthOrchestration (7027.0.72.3.5) <6CFA4A08-EDE7-3EDA-9E16-2BE3AEAD2AAF> /Volumes/*/HealthOrchestration.framework/HealthOrchestration
+       0x1e1c70000 -        0x1e1c80143 +HealthUtilities (7027.0.72.3.5) <0648FA92-73FD-3BA9-A794-F4D56B8FE404> /Volumes/*/HealthUtilities.framework/HealthUtilities
+       0x1e31fa000 -        0x1e329d05b +IconRendering (120) <AB6254D6-2A5D-3AD5-B41A-56933E1D81B9> /Volumes/*/IconRendering.framework/IconRendering
+       0x1e32a4000 -        0x1e32ab34b +IDSSimulatorSupport (34.100.2) <B38A2113-FE93-3C9E-955F-534BEF5B1FCE> /Volumes/*/IDSSimulatorSupport.framework/IDSSimulatorSupport
+       0x1ff3d5000 -        0x1ff3dc4a7 +IOKitten (500.2) <2513DB5A-BC57-3EFD-8848-64C005B9B031> /Volumes/*/IOKitten.framework/IOKitten
+       0x1ff799000 -        0x1ff7b2747 +LocalAuthenticationCredentialServices (2319.0.63) <73D6CADC-CFE8-38F7-AB6E-99354E2886C0> /Volumes/*/LocalAuthenticationCredentialServices.framework/LocalAuthenticationCredentialServices
+       0x1ff8e5000 -        0x1ff8e8d4f +LocationLogEncryption (3185.0.6.1.6) <4976D25B-581C-306B-BD3D-F585D2918323> /Volumes/*/LocationLogEncryption.framework/LocationLogEncryption
+       0x1ffc23000 -        0x1ffc2979b +MarketplaceIntents (3600.22.15) <B5C178DE-C379-352A-9137-01C736EE072F> /Volumes/*/MarketplaceIntents.framework/MarketplaceIntents
+       0x201e68000 -        0x202268fdb +ODIE (3600.83.2.12.1) <5FF2FB9E-AB6A-350C-AB33-D8B06499F84C> /Volumes/*/ODIE.framework/ODIE
+       0x202b99000 -        0x202bbf1d7 +OSEligibility (446.4.3) <6BAC835A-FB1D-3619-AA63-1EB435E9FCF6> /Volumes/*/OSEligibility.framework/OSEligibility
+       0x202dd1000 -        0x202dfda3f +PoirotUDFs (3600.35.1) <BF8F62F1-1AB6-36D7-845B-9570F657A6F5> /Volumes/*/PoirotUDFs.framework/PoirotUDFs
+       0x203437000 -        0x20345e71b +ReplicatorDependencies (176) <30886410-762E-374C-852E-4F543A83B8B4> /Volumes/*/ReplicatorDependencies.framework/ReplicatorDependencies
+       0x203538000 -        0x203574b5f +SaltUICore (2003.0.43) <EECA8ACF-EE5C-3BE3-82D7-F09CFF67C9E0> /Volumes/*/SaltUICore.framework/SaltUICore
+       0x203575000 -        0x2035a354f +SceneHosting (38) <608EA799-69A3-3FE6-839C-4DE138E7F669> /Volumes/*/SceneHosting.framework/SceneHosting
+       0x2035a4000 -        0x2035a5e4f +SchemaTypesCore (3600.85.1) <736D069E-AA15-383A-8C29-DEC3C41198BE> /Volumes/*/SchemaTypesCore.framework/SchemaTypesCore
+       0x2038b5000 -        0x203906bdf +SentencePieceInternal (70) <D81BFE78-1122-30F4-86C9-BB7636DFB068> /Volumes/*/SentencePieceInternal.framework/SentencePieceInternal
+       0x204009000 -        0x2040181b3 +SharingCore (2130.10.2.4.1) <D92FD060-1CF5-3DD2-AFC8-4951F96885A0> /Volumes/*/SharingCore.framework/SharingCore
+       0x2041e3000 -        0x2041e991b +SimFramebufferClient (1087) <2035DF36-20F7-3EF4-8352-8B13D7B485C4> /Volumes/*/SimFramebufferClient.framework/SimFramebufferClient
+       0x2041ea000 -        0x2041ed973 +SimulatorClient (819) <71BB1EA1-8A9A-32DF-86F9-A42EBC464247> /Volumes/*/SimulatorClient.framework/SimulatorClient
+       0x206446000 -        0x20656f0bf +SpeechEngine (3600.85.2) <3A705FB8-8954-3B4F-998D-490CD28619A1> /Volumes/*/SpeechEngine.framework/SpeechEngine
+       0x206d7b000 -        0x206e5e987 +TextAnimationSupport (8.0.31) <59E221AC-4045-325D-8361-277D2F41890B> /Volumes/*/TextAnimationSupport.framework/TextAnimationSupport
+       0x2089f6000 -        0x208a6a077 +TimeSync (1501.6) <90C200A0-C9EC-3272-AB24-0106E4EF77F2> /Volumes/*/TimeSync.framework/TimeSync
+       0x208fd6000 -        0x208fd7e33 +UpdateCycle (9080) <5A74A460-46DD-3C0B-8089-EAECCDD80887> /Volumes/*/UpdateCycle.framework/UpdateCycle
+       0x209942000 -        0x2099a121f +XPCDistributed (167.0.2) <5EAD2F96-BFB7-3D22-8A77-1E389753975B> /Volumes/*/XPCDistributed.framework/XPCDistributed
+       0x2099e2000 -        0x2099e4d07 +UIUtilities (9127.0.84.1.302) <3B87E906-2C91-34CA-BC75-B57586C39BF6> /Volumes/*/UIUtilities.framework/UIUtilities
+       0x20a1bc000 -        0x20a1d4eab +libhvf.dylib (14) <1014F047-3034-3465-AA9B-D7370F0BBF5F> /Volumes/*/libhvf.dylib
+       0x20a20b000 -        0x20a20d78f +libswift_DarwinFoundation1.dylib (428.0.10) <99417E3B-6361-34DC-BAE9-109AF979C30D> /Volumes/*/libswift_DarwinFoundation1.dylib
+       0x20a20e000 -        0x20a20ec73 +libswift_DarwinFoundation2.dylib (428.0.10) <A94C6B0B-6441-325E-B7A6-9AED84C32761> /Volumes/*/libswift_DarwinFoundation2.dylib
+       0x20a20f000 -        0x20a20f71b +libswift_DarwinFoundation3.dylib (428.0.10) <BD6A6005-D64E-3207-8D1E-2C7D59141ADC> /Volumes/*/libswift_DarwinFoundation3.dylib
+       0x20a212000 -        0x20a22518f +libswiftCoreAudio_Private.dylib (482.102) <462C7FDE-D9F1-3D40-9D38-23896D1150F7> /Volumes/*/libswiftCoreAudio_Private.dylib
+       0x20a227000 -        0x20a22730f +libswiftCoreGraphics.dylib (17) <6B580E99-86E2-3A38-9730-024BEF98B595> /Volumes/*/libswiftCoreGraphics.dylib
+       0x20a22b000 -        0x20a22b39f +libswiftFoundation.dylib (2000) <12A205D5-520C-3CF3-BB19-37B047CA87F3> /Volumes/*/libswiftFoundation.dylib
+       0x20a460000 -        0x20a461683 +libsystem_sim_kernel.dylib (271) <1617931C-2AB2-3DD6-93F7-E76026AC88AA> /Volumes/*/libsystem_sim_kernel.dylib
+       0x20a462000 -        0x20a462497 +libsystem_sim_kernel_host.dylib (271) <7951CDBA-87F0-3593-80DF-C69514EF790A> /Volumes/*/libsystem_sim_kernel_host.dylib
+       0x20a463000 -        0x20a466d4f +libsystem_sim_platform.dylib (271) <9CD8CEB7-B275-3327-92AF-5D811491BD13> /Volumes/*/libsystem_sim_platform.dylib
+       0x20a467000 -        0x20a46749f +libsystem_sim_platform_host.dylib (271) <38814486-5276-3359-87A8-2F1C079C645A> /Volumes/*/libsystem_sim_platform_host.dylib
+       0x20a468000 -        0x20a4688bb +libsystem_sim_pthread.dylib (271) <4DD18DB5-338C-301C-BCED-9246E546C3BC> /Volumes/*/libsystem_sim_pthread.dylib
+       0x20a469000 -        0x20a46949f +libsystem_sim_pthread_host.dylib (271) <BA3DF882-4F8B-36E0-A74A-0CAC05008CB3> /Volumes/*/libsystem_sim_pthread_host.dylib
+       0x20a46a000 -        0x20a46aa67 +libsystem_trial.dylib (511) <236791AF-A02C-3849-9B44-ADB6891F0D16> /Volumes/*/libsystem_trial.dylib
