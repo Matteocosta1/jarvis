@@ -73,3 +73,43 @@
 582.1707 E {"avvio":false,"caso":"swipe","giro":2,"manca":0.40000000000000002,"mini":0,"ok":true,"prova":"tabavvio","su":true}
 586.0184 E {"avvio":false,"caso":"voce","giro":2,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":true}
 589.8787 E {"avvio":false,"caso":"interrotta","giro":2,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":false}
+592.9074 E {"avvio":true,"caso":"viva dopo","giro":2,"manca":0,"mini":38,"ok":true,"prova":"tabavvio","su":true}
+597.1177 E {"avvio":false,"caso":"viva prima","giro":2,"manca":0,"mini":0,"ok":true,"prova":"tabavvio","su":false}
+597.1190 I finita tabavvio in 104.4 s, fotogrammi 7664
+597.1191 I prova tab
+611.5701 E {"prova":"tab-bassa","rett":[10,425,125,150],"tasti":[84,454.5,44,11]}
+612.1977 E {"davanti":"-","dx":0,"dy":0,"fatto":"chiudi","prova":"tab-bassa-tasti","tasto":"chiudi"}
+613.6621 E {"davanti":"-","dx":0,"dy":-8,"fatto":"chiudi","prova":"tab-bassa-tasti","tasto":"chiudi"}
+615.1526 R dita mai arrivate (1)
+617.3810 E {"davanti":"-","dx":0,"dy":-12,"fatto":"chiudi","prova":"tab-bassa-tasti","tasto":"chiudi"}
+618.6198 E {"davanti":"-","dx":0,"dy":-16,"fatto":"chiudi","prova":"tab-bassa-tasti","tasto":"chiudi"}
+619.7196 E {"davanti":"-","dx":0,"dy":8,"fatto":"chiudi","prova":"tab-bassa-tasti","tasto":"chiudi"}
+620.9935 E {"davanti":"Costi","dx":0,"dy":12,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"chiudi"}
+623.1286 E {"davanti":"Costi","dx":0,"dy":16,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"chiudi"}
+625.2413 E {"davanti":"-","dx":-6,"dy":0,"fatto":"chiudi","prova":"tab-bassa-tasti","tasto":"chiudi"}
+626.5629 E {"davanti":"-","dx":6,"dy":0,"fatto":"chiudi","prova":"tab-bassa-tasti","tasto":"chiudi"}
+627.8765 E {"davanti":"-","dx":-9,"dy":0,"fatto":"chiudi","prova":"tab-bassa-tasti","tasto":"chiudi"}
+628.9650 E {"davanti":"-","dx":9,"dy":0,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"chiudi"}
+630.1029 E {"davanti":"-","dx":0,"dy":0,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"riduci"}
+631.1913 E {"davanti":"-","dx":0,"dy":-8,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"riduci"}
+632.1916 E {"davanti":"-","dx":0,"dy":-12,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"riduci"}
+633.1639 E {"davanti":"-","dx":0,"dy":-16,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"riduci"}
+634.1923 E {"davanti":"-","dx":0,"dy":8,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"riduci"}
+635.1844 E {"davanti":"-","dx":0,"dy":12,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"riduci"}
+635.7978 E {"davanti":"-","dx":0,"dy":16,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"riduci"}
+636.4170 E {"davanti":"-","dx":-6,"dy":0,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"riduci"}
+637.3708 E {"davanti":"-","dx":6,"dy":0,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"riduci"}
+638.3580 E {"davanti":"-","dx":-9,"dy":0,"fatto":"chiudi","prova":"tab-bassa-tasti","tasto":"riduci"}
+639.5589 E {"davanti":"-","dx":9,"dy":0,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"riduci"}
+640.9190 E {"davanti":"-","dx":0,"dy":0,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"apri"}
+641.9182 E {"davanti":"-","dx":0,"dy":-8,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"apri"}
+642.9439 E {"davanti":"-","dx":0,"dy":-12,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"apri"}
+643.9189 E {"davanti":"-","dx":0,"dy":-16,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"apri"}
+644.8940 E {"davanti":"-","dx":0,"dy":8,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"apri"}
+645.8753 E {"davanti":"-","dx":0,"dy":12,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"apri"}
+646.8662 E {"davanti":"-","dx":0,"dy":16,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"apri"}
+647.8588 E {"davanti":"-","dx":-6,"dy":0,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"apri"}
+649.2197 E {"davanti":"-","dx":6,"dy":0,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"apri"}
+650.1976 E {"davanti":"-","dx":-9,"dy":0,"fatto":"riduci","prova":"tab-bassa-tasti","tasto":"apri"}
+651.5734 E {"davanti":"-","dx":9,"dy":0,"fatto":"apri","prova":"tab-bassa-tasti","tasto":"apri"}
+652.5718 E {"apre":"Costi","d":0,"prova":"tab-bassa-carta","su":true}

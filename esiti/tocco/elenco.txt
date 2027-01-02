@@ -1,14 +1,18 @@
-total 2912
-drwxr-xr-x  13 runner  wheel     416 Jan  2 15:34 .
+total 4112
+drwxr-xr-x  17 runner  wheel     544 Jan  2 15:35 .
 drwxrwxrwt  21 root    wheel     672 Jan  2 15:30 ..
+-rw-r--r--   1 runner  wheel       3 Jan  2 15:34 bloccato.txt
 -rw-r--r--   1 runner  wheel    8797 Jan  2 15:32 censimento-reattorino.json
+-rw-r--r--   1 runner  wheel   18205 Jan  2 15:34 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel  189768 Jan  2 15:32 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  168841 Jan  2 15:32 foto-reattorino-codice.jpg
 -rw-r--r--   1 runner  wheel  168424 Jan  2 15:32 foto-reattorino-dito.jpg
+-rw-r--r--   1 runner  wheel  243465 Jan  2 15:35 foto-sordo-1.jpg
+-rw-r--r--   1 runner  wheel  212260 Jan  2 15:34 foto-tab-bassa.jpg
 -rw-r--r--   1 runner  wheel  211594 Jan  2 15:33 foto-tabavvio-corre.jpg
 -rw-r--r--   1 runner  wheel  205408 Jan  2 15:33 foto-tabavvio-nata.jpg
 -rw-r--r--   1 runner  wheel  201846 Jan  2 15:33 foto-tabavvio-sua.jpg
 -rw-r--r--   1 runner  wheel  168517 Jan  2 15:32 foto-tastiera.jpg
 -rw-r--r--   1 runner  wheel      48 Jan  2 15:26 prove.txt
 -rw-r--r--   1 runner  wheel     610 Jan  2 15:32 robot.log
--rw-r--r--   1 runner  wheel  132486 Jan  2 15:34 spia.log
+-rw-r--r--   1 runner  wheel  238893 Jan  2 15:35 spia.log
