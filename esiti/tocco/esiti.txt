@@ -81,3 +81,4 @@
 928.3168 V iOS: le voci sono cambiate
 929.6326 V iOS: le voci sono cambiate
 943.9224 R robot muto al comando 1
+966.2604 I fine
