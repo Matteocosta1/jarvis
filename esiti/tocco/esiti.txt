@@ -65,3 +65,19 @@
 693.1578 E {"buchi":[[276,34]],"buco":34,"cosa":"chiude Meteo 1","durata":618,"filo_ms_s":375,"fotogrammi":37,"max":16.98,"medio":6.4400000000000004,"ok":true,"p95":13.82,"persi_ms":17,"prova":"fluido","reattore":15,"reattore_buco":112,"tutto_ms_s":503}
 698.0400 E {"buchi":[[94,204],[299,622],[921,249],[1205,111],[1316,44],[1360,30]],"buco":622,"cosa":"apre Spesa 1","durata":1296,"filo_ms_s":698,"fotogrammi":9,"max":492.39999999999998,"medio":113.14,"ok":true,"p95":492.39999999999998,"persi_ms":1161,"prova":"fluido","reattore":26,"reattore_buco":133,"tutto_ms_s":1134}
 700.6608 E {"buchi":[[641,33]],"buco":33,"cosa":"chiude Spesa 1","durata":765,"filo_ms_s":206,"fotogrammi":46,"max":19.780000000000001,"medio":3.52,"ok":true,"p95":4.5499999999999998,"persi_ms":16,"prova":"fluido","reattore":29,"reattore_buco":49,"tutto_ms_s":348}
+705.2908 E {"buchi":[[83,260],[363,150],[513,134],[648,38],[687,48],[735,50],[786,44],[831,45],[876,84],[961,231],[1193,38],[1231,111]],"buco":260,"cosa":"apre Posta 1","durata":1260,"filo_ms_s":668,"fotogrammi":14,"max":214.19,"medio":64.840000000000003,"ok":true,"p95":214.19,"persi_ms":1041,"prova":"fluido","reattore":23,"reattore_buco":102,"tutto_ms_s":1149}
+707.7243 E {"buchi":[[172,40],[213,34],[247,78],[325,47],[373,186],[559,110],[670,83],[754,33],[787,77]],"buco":186,"cosa":"chiude Posta 1","durata":714,"filo_ms_s":139,"fotogrammi":11,"max":16.050000000000001,"medio":9.9800000000000004,"ok":true,"p95":16.050000000000001,"persi_ms":542,"prova":"fluido","reattore":12,"reattore_buco":171,"tutto_ms_s":397}
+712.3670 E {"buchi":[[86,199],[286,524],[835,41],[877,26],[953,34],[1019,33],[1052,111],[1163,38],[1202,44]],"buco":524,"cosa":"apre Impostazioni 1","durata":1234,"filo_ms_s":710,"fotogrammi":20,"max":405.35000000000002,"medio":46.149999999999999,"ok":true,"p95":405.35000000000002,"persi_ms":905,"prova":"fluido","reattore":37,"reattore_buco":123,"tutto_ms_s":1150}
+714.9738 E {"buchi":[[152,41]],"buco":41,"cosa":"chiude Impostazioni 1","durata":742,"filo_ms_s":242,"fotogrammi":44,"max":36.789999999999999,"medio":4.1799999999999997,"ok":true,"p95":5.0499999999999998,"persi_ms":24,"prova":"fluido","reattore":26,"reattore_buco":83,"tutto_ms_s":376}
+719.5109 E {"buchi":[[72,204],[349,51],[483,53],[537,28],[583,53],[637,146],[783,170],[953,135],[1115,36],[1165,39],[1204,28],[1232,32]],"buco":204,"cosa":"apre Diario 1","durata":1277,"filo_ms_s":591,"fotogrammi":28,"max":171.16,"medio":27.98,"ok":true,"p95":103.09,"persi_ms":810,"prova":"fluido","reattore":20,"reattore_buco":179,"tutto_ms_s":980}
+721.6193 E {"buchi":[[185,56],[242,51],[293,79],[372,29],[402,33],[459,43],[519,37],[585,30],[615,38],[676,30],[736,37],[845,34]],"buco":79,"cosa":"chiude Diario 1","durata":736,"filo_ms_s":269,"fotogrammi":23,"max":14.58,"medio":9.0299999999999994,"ok":true,"p95":13.199999999999999,"persi_ms":348,"prova":"fluido","reattore":23,"reattore_buco":100,"tutto_ms_s":540}
+726.2658 E {"buchi":[[88,198],[287,202],[490,243],[733,97],[831,82],[913,269],[1183,180]],"buco":269,"cosa":"apre Vitals 1","durata":1275,"filo_ms_s":557,"fotogrammi":8,"max":170.25,"medio":101.61,"ok":true,"p95":170.25,"persi_ms":1158,"prova":"fluido","reattore":28,"reattore_buco":101,"tutto_ms_s":1105}
+728.6574 E {"buchi":[[208,36],[260,94],[355,56],[411,55],[467,126],[593,115],[709,101],[811,46]],"buco":126,"cosa":"chiude Vitals 1","durata":649,"filo_ms_s":442,"fotogrammi":10,"max":42.289999999999999,"medio":31.899999999999999,"ok":true,"p95":42.289999999999999,"persi_ms":500,"prova":"fluido","reattore":13,"reattore_buco":128,"tutto_ms_s":773}
+729.0637 I misure finite
+736.9468 V voci chieste
+740.9897 I fluido, lancio 3
+741.7149 V iOS: le voci sono cambiate
+741.7510 V voci arrivate in 4804 ms
+741.9101 V iOS: le voci sono cambiate
+744.4649 V iOS: le voci sono cambiate
+788.3805 I fine
