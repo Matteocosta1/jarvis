@@ -1,5 +1,5 @@
-total 10600
-drwxr-xr-x  21 runner  wheel      672 Jan  2 13:38 .
+total 11440
+drwxr-xr-x  23 runner  wheel      736 Jan  2 13:40 .
 drwxrwxrwt  21 root    wheel      672 Jan  2 13:25 ..
 -rw-r--r--   1 runner  wheel   189700 Jan  2 13:26 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel   189818 Jan  2 13:26 foto-scimmia-1-0.jpg
@@ -12,11 +12,13 @@ drwxrwxrwt  21 root    wheel      672 Jan  2 13:25 ..
 -rw-r--r--   1 runner  wheel   189818 Jan  2 13:35 foto-scimmia-2-33.jpg
 -rw-r--r--   1 runner  wheel   241681 Jan  2 13:37 foto-scimmia-3-10.jpg
 -rw-r--r--   1 runner  wheel   160875 Jan  2 13:37 foto-scimmia-3-13.jpg
+-rw-r--r--   1 runner  wheel   181157 Jan  2 13:38 foto-scimmia-3-21.jpg
 -rw-r--r--   1 runner  wheel   225107 Jan  2 13:36 foto-scimmia-3-7.jpg
 -rw-r--r--   1 runner  wheel   259868 Jan  2 13:37 foto-scimmia-3-9.jpg
 -rw-r--r--   1 runner  wheel   214987 Jan  2 13:27 foto-sordo-1.jpg
 -rw-r--r--   1 runner  wheel   188484 Jan  2 13:36 foto-sordo-2.jpg
 -rw-r--r--   1 runner  wheel   173261 Jan  2 13:36 foto-sordo-3.jpg
+-rw-r--r--   1 runner  wheel   243460 Jan  2 13:38 foto-sordo-4.jpg
 -rw-r--r--   1 runner  wheel       38 Jan  2 13:21 prove.txt
--rw-r--r--   1 runner  wheel      610 Jan  2 13:26 robot.log
--rw-r--r--   1 runner  wheel  1179870 Jan  2 13:38 spia.log
+-rw-r--r--   1 runner  wheel      752 Jan  2 13:38 robot.log
+-rw-r--r--   1 runner  wheel  1296372 Jan  2 13:40 spia.log
