@@ -297,16 +297,16 @@ private struct Anello: View {
     var body: some View {
         ZStack {
             TaccheAnello()
-            if percento > 0 { ArcoAnello(quanto: min(100, percento) / 100).stroke(AvvioOlografico.chiaro, lineWidth: 2.2) }
+            if percento > 0 { ArcoAnello(quanto: min(100, percento) / 100, raggio: AvvioOlo.raggio).stroke(AvvioOlografico.chiaro, lineWidth: 2.2) }
         }
     }
 }
 
 private struct ArcoAnello: Shape {
-    let quanto: Double
+    let quanto: Double, raggio: CGFloat
     func path(in r: CGRect) -> Path {
         var arco = Path()
-        arco.addArc(center: CGPoint(x: r.midX, y: r.midY), radius: AvvioOlo.raggio, startAngle: .degrees(-90), endAngle: .degrees(-90 + 360 * quanto), clockwise: false)
+        arco.addArc(center: CGPoint(x: r.midX, y: r.midY), radius: raggio, startAngle: .degrees(-90), endAngle: .degrees(-90 + 360 * quanto), clockwise: false)
         return arco
     }
 }

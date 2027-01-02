@@ -132,6 +132,9 @@ private struct MenuSistemi: View {
             }
             .frame(height: 20)
             .padding(.horizontal, 12)
+            .padding(.top, 7)
+            .contentShape(Rectangle())
+            .onTapGesture { }                                               // il titolo non fa niente: se no iOS dà il tocco alla voce più vicina (GitHub)
             ForEach(Array(Self.voci.enumerated()), id: \.offset) { i, v in
                 voce(v.scheda, v.nome)
                     .overlay(alignment: .top) { if i > 0 { luce(0.3, 0.04).padding(.leading, 46).padding(.trailing, 12) } }
@@ -140,7 +143,6 @@ private struct MenuSistemi: View {
                     .animation(.timingCurve(0.25, 0.1, 0.25, 1, duration: 0.3).delay(0.03 * Double(i)), value: entra)
             }
         }
-        .padding(.top, 7)
         .padding(.bottom, 6)
         .frame(width: 236)
         .background {
