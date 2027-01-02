@@ -1,4 +1,4 @@
-total 8976
+total 9104
 drwxr-xr-x  22 runner  wheel     704 Jan  2 14:24 .
 drwxrwxrwt  21 root    wheel     672 Jan  2 14:25 ..
 -rw-r--r--   1 runner  wheel   66508 Jan  2 14:24 controllo-blocchi.txt
@@ -19,5 +19,5 @@ drwxrwxrwt  21 root    wheel     672 Jan  2 14:25 ..
 -rw-r--r--   1 runner  wheel  241244 Jan  2 14:16 foto-sordo-1.jpg
 -rw-r--r--   1 runner  wheel  146447 Jan  2 14:20 foto-sordo-2.jpg
 -rw-r--r--   1 runner  wheel      34 Jan  2 14:14 prove.txt
--rw-r--r--   1 runner  wheel     929 Jan  2 14:26 robot.log
--rw-r--r--   1 runner  wheel  983380 Jan  2 14:26 spia.log
+-rw-r--r--   1 runner  wheel     977 Jan  2 14:27 robot.log
+-rw-r--r--   1 runner  wheel  999187 Jan  2 14:28 spia.log
