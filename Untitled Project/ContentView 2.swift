@@ -316,7 +316,7 @@ struct ContentView: View {
             // schermo grande (il Mac, un iPad in orizzontale): la stessa interfaccia dell'iPhone, centrata,
             // con il reattore che cresce con la finestra e la conversazione sotto, più stretta e al centro
             let alto = g.size.height + g.safeAreaInsets.bottom      // l'altezza vera, anche con la tastiera aperta
-            let mac = ProcessInfo.processInfo.isiOSAppOnMac
+            let mac = ProcessInfo.processInfo.isiOSAppOnMac || RegistaTocco.fintoMac
             let grande = mac || (g.size.width >= 900 && g.size.width > alto * 1.15)
             // la conversazione: più bassa, così il reattore prende quasi tutto lo schermo; sul Mac anche il testo è più grande
             let zc: CGFloat = mac ? 1.25 : 1

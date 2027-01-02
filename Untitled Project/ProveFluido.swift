@@ -90,6 +90,9 @@ extension RegistaTocco {
     nonisolated static func luce(_ t: Double) { chiaveLuci.lock(); luci.append(t); chiaveLuci.unlock() }
     nonisolated static func luciFra(_ a: Double, _ b: Double) -> [Double] { chiaveLuci.lock(); defer { chiaveLuci.unlock() }; return luci.filter { $0 >= a && $0 <= b } }
     private static var segno: URL { cartella.appendingPathComponent("lancio.txt") }
+    /// 2 gen 2027 · «fluidogrande»: fotografie sullo schermo grande (iPhone 16 Pro Max, iPad in orizzontale) e, al terzo lancio, la misura del Mac sull'iPad.
+    static let grandi: Bool = ((try? String(contentsOf: cartella.appendingPathComponent("prove.txt"), encoding: .utf8)) ?? "").contains("fluidogrande")
+    static let fintoMac: Bool = acceso && grandi && lancio == 3
     static var lancio: Int { Int((try? String(contentsOf: segno, encoding: .utf8)) ?? "") ?? 1 }
 
     /// Ogni tela (Canvas) che si ridisegna, col suo nome.
@@ -238,6 +241,7 @@ extension RegistaTocco {
 
     /// Tutto il giro: al posto di `giro()`.
     func giroFluido() async {
+        if Self.grandi { await giroGrande(); return }
         segna("I", "fluido, lancio \(Self.lancio)")
         switch Self.lancio {
         case 1:
@@ -328,7 +332,58 @@ extension RegistaTocco {
         }
     }
 
-    private func fotografie() async {
+    /// Lo schermo grande: l'avvio e la casa fotografati, e il tasto della vista sulla riga della fase, che si tocca.
+    private func giroGrande() async {
+        let pad = UIDevice.current.userInterfaceIdiom == .pad
+        segna("I", "fluidogrande, lancio \(Self.lancio)\(Self.fintoMac ? ", come sul Mac" : "")")
+        if Self.lancio == 1 {
+            await dormi(3)
+            await comanda(["avvisi": 1], attesa: 60)
+            await dormi(17)
+            await comanda(["avvisi": 1], attesa: 60)
+            semina()
+            await rilancia(2)
+        }
+        await fotografie(Self.fintoMac ? "mac-" : "")
+        await vistaGrande(Self.fintoMac ? "mac" : (pad ? "ipad" : "telefono"))
+        if Self.lancio == 2, pad { await rilancia(3) }
+        segna("I", "fine")
+        scarica()
+        try? Data("fine".utf8).write(to: Self.cartella.appendingPathComponent("fine.txt"))
+    }
+    private func vistaGrande(_ dove: String) async {
+        guard let g = ganci else { return }
+        let schermo = FasciaAlta.finestra?.bounds ?? .zero
+        /// Il tasto come lo vede iOS: un pulsante che si chiama «Vista a …».
+        func tasto(_ quale: String) async -> CGRect? {
+            await comanda(["censimento": "vista-\(dove)-\(quale)"], attesa: 60)
+            let f = Self.cartella.appendingPathComponent("censimento-vista-\(dove)-\(quale).json")
+            guard let d = try? Data(contentsOf: f), let v = try? JSONSerialization.jsonObject(with: d) as? [[String: Any]] else { return nil }
+            for e in v where (e["n"] as? String)?.hasPrefix("Vista a ") == true {
+                guard let r = (e["f"] as? [NSNumber])?.map({ $0.doubleValue }), r.count == 4, r[2] > 10 else { continue }
+                return CGRect(x: r[0], y: r[1], width: r[2], height: r[3])
+            }
+            return nil
+        }
+        _ = g.palco.comando(.icone)
+        await dormi(1.2)
+        for (quale, meta) in [("icone", 1.0), ("cerchi", 0.0)] {
+            let t = await tasto(quale), riga = Pagine.condivisa.fase
+            await comanda(["foto": "vista-\(dove)-\(quale)"])
+            guard let t else { esito("vista-grande", ["ok": false, "dove": dove, "quale": quale, "errore": "tasto non trovato", "schermo": [Double(schermo.width), Double(schermo.height)]]); continue }
+            await comanda(["tappa": [Double(t.midX), Double(t.midY)]], attesa: 30)
+            await dormi(0.25)
+            let cambiata = g.palco.fisica.metaVista == meta
+            await dormi(1.4)
+            esito("vista-grande", ["ok": abs(Double(t.midY - riga.midY)) < 2 && cambiata, "dove": dove, "quale": quale, "tasto": Self.quadro(t), "scritta": Self.quadro(riga),
+                                   "scarto": Double(t.midY - riga.midY), "cambia": cambiata, "schermo": [Double(schermo.width), Double(schermo.height)]])
+        }
+        _ = g.palco.comando(.icone)
+        await dormi(1)
+        await comanda(["foto": "vista-\(dove)-fine"])
+    }
+
+    private func fotografie(_ prima: String = "") async {
         guard let g = ganci else { return }
         let t0 = CACurrentMediaTime()
         for (n, q) in [("avvio-1", 1.2), ("avvio-2", 2.2), ("avvio-3", 3.0), ("avvio-3b", 3.4), ("avvio-3c", 3.8), ("avvio-4", 4.3), ("avvio-4b", 4.6), ("avvio-4c", 4.9), ("avvio-5", 5.6),
@@ -336,29 +391,29 @@ extension RegistaTocco {
                        ("avvio-16b", 16.4), ("avvio-18", 18.5)] {
             let manca = t0 + q - CACurrentMediaTime()
             if manca > 0 { await dormi(manca) }
-            await comanda(["foto": n])
+            await comanda(["foto": prima + n])
         }
         await dormi(3)
         await comanda(["avvisi": 1], attesa: 60)
-        for (n, f) in [("attesa", Fase.attesa), ("ascolto", .ascolto), ("elaboro", .elaboro), ("parlo", .parlo)] { g.jarvis.fase = f; await dormi(2); await comanda(["foto": "casa-" + n]) }
+        for (n, f) in [("attesa", Fase.attesa), ("ascolto", .ascolto), ("elaboro", .elaboro), ("parlo", .parlo)] { g.jarvis.fase = f; await dormi(2); await comanda(["foto": prima + "casa-" + n]) }
         g.jarvis.fase = .attesa
         await dormi(1)
         g.dock.mostra(3)
         await dormi(0.7)
-        await comanda(["foto": "rullo"])
+        await comanda(["foto": prima + "rullo"])
         g.dock.lascia()
         await dormi(1)
         g.jarvis.repartoRichiesto = .sistemi
         await dormi(1.5)
-        await comanda(["foto": "sistemi"])
+        await comanda(["foto": prima + "sistemi"])
         g.chiudiSezioni()
         await dormi(1)
         g.scrivi(true)
         await dormi(1.5)
-        await comanda(["foto": "tastiera"])
+        await comanda(["foto": prima + "tastiera"])
         g.scrivi(false)
         await dormi(1.5)
-        await comanda(["foto": "fine"])
+        await comanda(["foto": prima + "fine"])
     }
 
     /// 2 gen 2027: la tab dell'avvio è pronta, invisibile, 1,8 secondi prima di nascere. In quel tempo: da sola nasce al suo istante; lo swipe dal bordo e la voce

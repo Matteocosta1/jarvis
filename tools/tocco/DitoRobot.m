@@ -172,6 +172,9 @@ static void scorri(id<XCUIElementSnapshot> n, int livello, NSMutableArray *righe
     // gli orari come a Milano (i Mac di GitHub sono a Londra); con l'app compilata per trovare fili e memoria gli errori finiscono qui, e l'app va avanti
     _app.launchEnvironment = @{@"TZ": @"Europe/Rome", @"TSAN_OPTIONS": @"log_path=/tmp/tocco/controllo-fili:verbosity=1:halt_on_error=0:report_signal_unsafe=0",
                                @"ASAN_OPTIONS": @"log_path=/tmp/tocco/controllo-memoria:verbosity=1:halt_on_error=0:detect_container_overflow=0"};
+    if ([quali hasPrefix:@"fluidogrande"] && UIDevice.currentDevice.userInterfaceIdiom == UIUserInterfaceIdiomPad) {
+        XCUIDevice.sharedDevice.orientation = UIDeviceOrientationLandscapeLeft; [NSThread sleepForTimeInterval:2]; segna(@"in orizzontale");
+    }
     segna(@"lancio l'app");
     [_app launch];
     segna(@"app lanciata");
@@ -280,6 +283,11 @@ static void scorri(id<XCUIElementSnapshot> n, int livello, NSMutableArray *righe
                 [XCUIDevice.sharedDevice pressButton:XCUIDeviceButtonHome];
                 [NSThread sleepForTimeInterval:[c[@"casa"] doubleValue]];
                 [_app activate];
+                esito = @"fatto";
+            }
+            else if (c[@"tappa"]) {                 // un tocco in un punto dell'app, anche in orizzontale
+                NSArray *q = c[@"tappa"];
+                [[[_app coordinateWithNormalizedOffset:CGVectorMake(0, 0)] coordinateWithOffset:CGVectorMake([q[0] doubleValue], [q[1] doubleValue])] tap];
                 esito = @"fatto";
             }
             else if (c[@"foto"]) {
