@@ -74,3 +74,10 @@
 858.3797 E {"buchi":[[163,811],[974,333]],"buco":811,"cosa":"apre Vitals 1","durata":1144,"filo_ms_s":403,"fotogrammi":3,"max":326.17000000000002,"medio":230.81999999999999,"ok":true,"p95":326.17000000000002,"persi_ms":1111,"prova":"fluido","reattore":35,"reattore_buco":150,"tutto_ms_s":998}
 862.4590 E {"cosa":"chiude Vitals 1","fotogrammi":2,"ok":false,"prova":"fluido"}
 863.4314 I misure finite
+925.3411 V voci chieste
+927.7142 I fluido, lancio 3
+928.1290 V iOS: le voci sono cambiate
+928.1627 V voci arrivate in 2821 ms
+928.3168 V iOS: le voci sono cambiate
+929.6326 V iOS: le voci sono cambiate
+943.9224 R robot muto al comando 1
