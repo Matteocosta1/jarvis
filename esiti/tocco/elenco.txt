@@ -1,4 +1,10 @@
-total 8
-drwxr-xr-x   3 runner  wheel   96 Jan  2 18:04 .
-drwxrwxrwt  18 root    wheel  576 Jan  2 18:04 ..
--rw-r--r--   1 runner  wheel    7 Jan  2 18:04 prove.txt
+total 944
+drwxr-xr-x   9 runner  wheel     288 Jan  2 18:06 .
+drwxrwxrwt  18 root    wheel     576 Jan  2 18:04 ..
+-rw-r--r--   1 runner  wheel       3 Jan  2 18:05 bloccato.txt
+-rw-r--r--   1 runner  wheel      14 Jan  2 18:06 cmd-3.json
+-rw-r--r--   1 runner  wheel    7834 Jan  2 18:05 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel       1 Jan  2 18:06 lancio.txt
+-rw-r--r--   1 runner  wheel       7 Jan  2 18:04 prove.txt
+-rw-r--r--   1 runner  wheel     633 Jan  2 18:06 robot.log
+-rw-r--r--   1 runner  wheel  442356 Jan  2 18:06 spia.log
