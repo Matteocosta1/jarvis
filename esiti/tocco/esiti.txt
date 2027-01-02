@@ -61,3 +61,44 @@
 488.9332 E {"davanti":"Serata","ok":true,"ologramma":false,"prova":"olo","sezione":"serata"}
 505.2029 E {"davanti":"Musica","gesti":"app","gira":"90:90 -120:-194 70:77","male":0,"ok":true,"pagina":false,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"","sezione":"musica","tocchi":""}
 523.2192 E {"davanti":"Telefono","gesti":"app","gira":"90:110 -120:-703 70:79","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:248 700:246 2600:247","sezione":"telefono","tocchi":"0→0 0→0 0→0"}
+536.9001 E {"davanti":"Workshop","gesti":"app","gira":"90:90 -120:-254 70:74","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:228 700:217 2600:220","sezione":"app","tocchi":""}
+537.6340 I finita olo in 223.9 s, fotogrammi 9835
+537.6345 I prova tendina
+538.3117 E {"aperta":false,"corsa":90,"dove":"titolo","durata":0.10000000000000001,"preso":[],"prova":"tendina"}
+539.0445 E {"aperta":false,"corsa":160,"dove":"titolo","durata":0.25,"preso":[],"prova":"tendina"}
+540.2035 E {"aperta":true,"corsa":240,"dove":"titolo","durata":0.40000000000000002,"preso":[],"prova":"tendina"}
+540.7554 E {"aperta":false,"corsa":40,"dove":"titolo","durata":0.059999999999999998,"preso":[],"prova":"tendina"}
+541.3902 E {"aperta":false,"corsa":90,"dove":"reattore","durata":0.10000000000000001,"preso":[],"prova":"tendina"}
+542.0945 E {"aperta":false,"corsa":160,"dove":"reattore","durata":0.25,"preso":[],"prova":"tendina"}
+543.0289 E {"aperta":true,"corsa":240,"dove":"reattore","durata":0.40000000000000002,"preso":[],"prova":"tendina"}
+543.8881 E {"aperta":false,"corsa":40,"dove":"reattore","durata":0.059999999999999998,"preso":[],"prova":"tendina"}
+544.4500 E {"aperta":false,"corsa":90,"dove":"testi","durata":0.10000000000000001,"preso":[],"prova":"tendina"}
+545.1798 E {"aperta":false,"corsa":160,"dove":"testi","durata":0.25,"preso":[],"prova":"tendina"}
+546.0985 E {"aperta":true,"corsa":240,"dove":"testi","durata":0.40000000000000002,"preso":[],"prova":"tendina"}
+546.9237 E {"aperta":false,"corsa":40,"dove":"testi","durata":0.059999999999999998,"preso":[],"prova":"tendina"}
+547.5057 E {"aperta":false,"corsa":90,"dove":"anello","durata":0.10000000000000001,"preso":[],"prova":"tendina"}
+548.2320 E {"aperta":false,"corsa":160,"dove":"anello","durata":0.25,"preso":[],"prova":"tendina"}
+549.1911 E {"aperta":true,"corsa":240,"dove":"anello","durata":0.40000000000000002,"preso":[],"prova":"tendina"}
+549.7679 E {"aperta":false,"corsa":40,"dove":"anello","durata":0.059999999999999998,"preso":[],"prova":"tendina"}
+553.7590 I finita tendina in 16.1 s, fotogrammi 10392
+553.7597 I prova pila
+559.5192 E {"apre":true,"d":0,"modo":"sfoglio","prova":"pila-tocco"}
+560.0556 E {"apre":false,"d":4,"modo":"normale","prova":"pila-tocco"}
+561.6781 E {"apre":true,"d":7,"modo":"sfoglio","prova":"pila-tocco"}
+562.1763 E {"apre":false,"d":8,"modo":"normale","prova":"pila-tocco"}
+563.7803 E {"apre":true,"d":9,"modo":"sfoglio","prova":"pila-tocco"}
+564.3128 E {"apre":false,"d":10,"modo":"normale","prova":"pila-tocco"}
+566.0511 E {"apre":false,"d":12,"modo":"sfoglio","prova":"pila-tocco"}
+567.0637 E {"giro":0,"poi":"normale","prima":"sfoglio","prova":"pila-campo","tastiera":false}
+570.5912 E {"giro":1,"poi":"normale","prima":"sfoglio","prova":"pila-campo","tastiera":false}
+574.1997 E {"giro":2,"poi":"normale","prima":"sfoglio","prova":"pila-campo","tastiera":false}
+578.2793 E {"chi":"torna","davanti":"Costi","durante":"normale","giro":0,"poi":"normale","prima":"tira","prova":"tocco-dietro","tastiera":false}
+581.9123 E {"chi":"torna","davanti":"Costi","durante":"tira","giro":1,"poi":"normale","prima":"tira","prova":"tocco-dietro","tastiera":false}
+585.7240 E {"chi":"torna","davanti":"Costi","durante":"tira","giro":2,"poi":"normale","prima":"tira","prova":"tocco-dietro","tastiera":false}
+589.3892 E {"chi":"torna","davanti":"Costi","durante":"tira","giro":3,"poi":"normale","prima":"tira","prova":"tocco-dietro","tastiera":false}
+593.5741 E {"chi":"forma","davanti":"Costi","durante":"tira","giro":0,"poi":"sfoglio","prima":"tira","prova":"tocco-dietro","tastiera":false}
+598.3178 E {"chi":"forma","davanti":"Costi","durante":"tira","giro":1,"poi":"sfoglio","prima":"tira","prova":"tocco-dietro","tastiera":false}
+603.0214 E {"chi":"forma","davanti":"Costi","durante":"tira","giro":2,"poi":"sfoglio","prima":"tira","prova":"tocco-dietro","tastiera":false}
+607.7741 E {"chi":"forma","davanti":"Costi","durante":"tira","giro":3,"poi":"sfoglio","prima":"tira","prova":"tocco-dietro","tastiera":false}
+611.7273 E {"chi":"bordo","davanti":"Meteo","durante":"normale","giro":0,"poi":"normale","prima":"bordo","prova":"tocco-dietro","tastiera":false}
+615.0792 E {"chi":"bordo","davanti":"Meteo","durante":"normale","giro":1,"poi":"normale","prima":"bordo","prova":"tocco-dietro","tastiera":false}

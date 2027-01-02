@@ -1,40 +1,40 @@
-527.8006 F 82
-527.8967 F 79
-527.9840 F 55
-528.0749 F 70
-528.1974 F 79
-528.3416 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66665649414062, 262.0) dentro false foglio false stato 0
-528.3419 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 262.0) dentro false foglio false stato 0
-528.2270 T giu 196.7 262.0 arrivato 528.3904
-528.3990 F 180
-528.3603 T su 198.3 92.0 arrivato 528.4221
-528.4222 M 2
-528.4868 F 88
-528.5951 F 76
-528.6906 F 69
-528.8113 F 61
-529.6149 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (106.33332824707031, 301.0) dentro false foglio false stato 0
-529.6152 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (106.33332824707031, 301.0) dentro false foglio false stato 0
-529.5832 T giu 106.3 301.0 arrivato 529.6219
-529.6269 F 52
-529.8867 F 49
-529.9165 T su 108.3 131.0 arrivato 529.9620
-529.9620 M 12
-530.0464 F 54
-530.2173 F 81
-530.3340 F 94
-530.4223 F 71
-530.6006 F 65
-530.6839 F 66
-530.8005 F 60
-530.8714 F 53
-530.9505 F 48
-531.3005 F 132
-531.4127 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (286.6666564941406, 236.0) dentro false foglio false stato 0
-531.4129 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (286.6666564941406, 236.0) dentro false foglio false stato 0
-531.3243 T giu 286.7 236.0 arrivato 531.4172
-531.4225 F 104
-531.4576 T su 288.7 66.0 arrivato 531.4784
-531.4784 M 3
-531.4795 F 57
-531.6119 F 132
+610.5743 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.0, 786.0) dentro false foglio false stato 0
+610.5745 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.0, 786.0) dentro false foglio false stato 0
+610.5360 T giu 196.0 786.0 arrivato 610.5757
+610.6027 T su 196.0 786.0 arrivato 610.8018
+610.8019 M 0
+610.8021 F 225
+610.8021 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n3 accMeteo navbordo bor-1.00 P2.00 riv0.00 ks0 si0 fa105,230
+610.8379 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n3 accMeteo navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
+611.2186 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n3 accMeteo navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
+611.4475 F 46
+611.7273 E {"chi":"bordo","davanti":"Meteo","durante":"normale","giro":0,"poi":"normale","prima":"bordo","prova":"tocco-dietro","tastiera":false}
+611.8459 F 127
+611.8459 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n3 accCosti navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
+612.2505 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n3 accCosti navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
+612.4847 F 49
+613.4860 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (389.0, 430.0) dentro false foglio false stato 0
+613.4863 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (389.0, 430.0) dentro false foglio false stato 0
+613.4731 T giu 389.0 430.0 arrivato 613.4871
+613.5180 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n3 accCosti navbordo bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
+613.5563 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n3 accCosti navbordo bor-0.09 P2.00 riv0.00 ks0 si0 fa105,0
+613.6034 F 47
+613.6034 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n3 accCosti navbordo bor-0.32 P2.00 riv0.00 ks0 si0 fa105,0
+613.6319 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n3 accCosti navbordo bor-0.46 P2.00 riv0.00 ks0 si0 fa105,0
+613.6398 T su 199.0 430.0 arrivato 613.6570
+613.6570 M 7
+613.6724 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n3 accCosti navbordo bor-1.00 P2.00 riv0.00 ks0 si0 fa105,0
+614.1217 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (196.0, 786.0) dentro false foglio false stato 0
+614.1219 G fascia 1 riceve? accesa false spenta false rett (0.0, 385.0, 64.0, 230.0) dito (196.0, 786.0) dentro false foglio false stato 0
+613.9009 T giu 196.0 786.0 arrivato 614.1232
+613.9676 T su 196.0 786.0 arrivato 614.1240
+614.1240 M 0
+614.1246 F 230
+614.1246 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n3 accMeteo navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
+614.5505 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMeteo n3 accMeteo navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
+614.7848 F 58
+615.0792 E {"chi":"bordo","davanti":"Meteo","durante":"normale","giro":1,"poi":"normale","prima":"bordo","prova":"tocco-dietro","tastiera":false}
+615.2312 F 162
+615.2312 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n3 accCosti navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,230
+615.6174 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezCosti n3 accCosti navnormale bor0.00 P2.00 riv0.00 ks0 si0 fa105,0
+615.9014 F 51
