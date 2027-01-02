@@ -1,40 +1,40 @@
-1160.4672 F 160
-1160.6508 F 116
-1160.7039 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (383.0, 157.3333282470703) dentro false foglio false stato 0
-1160.7040 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (383.0, 157.3333282470703) dentro false foglio false stato 0
-1160.6714 T giu 383.0 157.3 arrivato 1160.7073
-1160.7093 F 58
-1160.7381 T su 383.0 157.3 arrivato 1160.7516
-1160.7518 M 0
-1160.7538 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
-1160.9946 F 94
-1161.1505 F 57
-1161.2680 F 49
-1161.3840 F 48
-1161.5564 E {"conClick":0,"dx":11,"dy":0,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
-1161.5791 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al10 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
-1161.6929 F 74
-1161.8178 F 50
-1162.2203 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (372.0, 141.3333282470703) dentro false foglio false stato 0
-1162.2203 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (372.0, 141.3333282470703) dentro false foglio false stato 0
-1162.2053 T giu 372.0 141.3 arrivato 1162.2222
-1162.2719 T su 372.0 141.3 arrivato 1162.2854
-1162.2854 M 0
-1162.2875 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
-1163.0727 E {"conClick":0,"dx":0,"dy":-16,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
-1163.0915 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al10 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
-1163.6371 F 140
-1163.7255 F 88
-1163.7528 G fascia -1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (372.0, 170.3333282470703) dentro false foglio false stato 0
-1163.7528 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (372.0, 170.3333282470703) dentro false foglio false stato 0
-1163.7474 T giu 372.0 170.3 arrivato 1163.7550
-1163.8140 T su 372.0 170.3 arrivato 1163.8346
-1163.8346 M 0
-1163.8369 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al11 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa0,230
-1163.9304 F 61
-1164.0928 F 103
-1164.2173 F 125
-1164.2709 F 54
-1164.4035 F 102
-1164.4556 F 52
-1164.6738 E {"conClick":0,"dx":0,"dy":13,"fatto":"apri","leggeri":1,"prova":"tasti-alta","tasto":"apri"}
+1211.6246 F 74
+1212.3128 E {"conClick":0,"dove":"reattore piccolo","dx":0,"leggeri":1,"prova":"tocco-leggero","rett":[212.90000000000001,89.299999999999997,19.5,19.5],"tastiera":false}
+1212.3508 F 45
+1213.4173 F 258
+1213.4173 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks1 si0 fa106,230
+1213.5382 F 87
+1213.6061 F 68
+1213.6838 F 78
+1213.7450 F 61
+1214.8495 F 99
+1214.9838 F 133
+1215.0539 G fascia -1 riceve? accesa true spenta false rett (362.85, 118.16666666666666, 38.0, 106.18465914023201) dito (230.66665649414062, 99.0) dentro false foglio false stato 0
+1215.0539 G fascia 1 riceve? accesa true spenta false rett (0.0, 262.0, 64.0, 230.0) dito (230.66665649414062, 99.0) dentro false foglio false stato 0
+1215.0425 T giu 230.7 99.0 arrivato 1215.0543
+1215.1092 T su 230.7 99.0 arrivato 1215.1177
+1215.1178 M 0
+1215.2673 F 149
+1215.2672 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1215.3931 F 108
+1216.4009 E {"conClick":0,"dove":"reattore piccolo","dx":8,"leggeri":1,"prova":"tocco-leggero","rett":[212.90000000000001,89.299999999999997,19.5,19.5],"tastiera":false}
+1217.4174 F 200
+1217.4174 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1217.6339 F 216
+1219.5142 F 64
+1219.6339 F 108
+1219.7201 G fascia -1 riceve? accesa true spenta false rett (359.8500000000001, 119.16666666666666, 38.0, 105.18465914023201) dito (30.333328247070312, 75.66665649414062) dentro false foglio false stato 0
+1219.7202 G fascia 1 riceve? accesa true spenta false rett (0.0, 385.0, 64.0, 230.0) dito (30.333328247070312, 75.66665649414062) dentro false foglio false stato 0
+1219.7065 T giu 30.3 75.7 arrivato 1219.7212
+1219.7732 T su 30.3 75.7 arrivato 1219.7883
+1219.7884 M 0
+1220.1635 F 370
+1220.1635 B 317 libswiftCore.dylib`swift_release < SwiftUICore`objectdestroy.14Tm < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < SwiftUICore`objectdestroy.14Tm < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < SwiftUICore`objectdestroy.14Tm < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < SwiftUICore`objectdestroy.14Tm < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < SwiftUICore`objectdestroy.14Tm < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < SwiftUICore`objectdestroy.14Tm < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < SwiftUICore`objectdestroy.14Tm < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < SwiftUICore`objectdestroy.14Tm < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < SwiftUICore`objectdestroy.14Tm < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < SwiftUICore`objectdestroy.14Tm < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < SwiftUICore`objectdestroy.14Tm < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < SwiftUICore`objectdestroy.14Tm < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < SwiftUICore`objectdestroy.14Tm < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < SwiftUICore`objectdestroy.14Tm < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < SwiftUICore`objectdestroy.12Tm < libswiftCore.dylib`_swift_release_dealloc < libswiftCore.dylib`_ZN5swift9RefCountsINS_13RefCountBitsTILNS_19RefCountInlinednessE1EEEE15doDecrementSlowILNS_13PerformDeinitE1EEEbS3_j < SwiftUICore`__swift_assign_boxed_opaque_existential_1 < SwiftUICore`$s7SwiftUI19DynamicViewListItemVwca < SwiftUICore`$s7SwiftUI19DynamicViewListItemVWOf < SwiftUICore`$s7SwiftUI20DynamicContainerInfoV11updateItems33_E7D4CD2D59FB8C77D6C7E9C534464C17LL18disableTransitionsSb7changed_Sb8hasDepthtSb_tFy4ItemQzXEfU_AA0C17LayoutViewAdaptorV_Tg5 < SwiftUICore`$s7SwiftUI24DynamicLayoutViewAdaptorV11foreachItem5items_yAA0E4List_p_yAA0cejH0VXEtFSbAA01_eJ8_SublistVXEfU_ < SwiftUICore`$s7SwiftUI14_ViewList_NodeO13applySublists4from5style9transform2toSbSiz_AA01_cD14_IteratorStyleVAA01_cD17_SublistTransformVzSbAA01_cd1_N0VXEtF < SwiftUICore`$s7SwiftUI14_ViewList_NodeO13applySublists4from5style9transform2toSbSiz_AA01_cD14_IteratorStyleVAA01_cD17_SublistTransformVzSbAA01_cd1_N0VXEtFSbSiz_AjcLztXEfU_TATm < SwiftUICore`$s7SwiftUI12BaseViewList33_E479C0E92CDD045BAF2EF653123E2E0BLLV10applyNodes4from5style4list9transform2toSbSiz_AA01_dE14_IteratorStyleV14AttributeGraph0W0VyAA0dE0_pGSgAA01_dE17_SublistTransformVzSbSiz_AlA01_dE5_NodeOATztXEtF < SwiftUICore`$s7SwiftUI16ModifiedViewList33_E479C0E92CDD045BAF2EF653123E2E0BLLV10applyNodes4from5style4list9transform2toSbSiz_AA01_dE14_IteratorStyleV14AttributeGraph0W0VyAA0dE0_pGSgAA01_dE17_SublistTransformVzSbSiz_AlA01_dE5_NodeOATztXEtF < SwiftUICore`$s7SwiftUI16ModifiedViewList33_E479C0E92CDD045BAF2EF653123E2E0BLLV10applyNodes4from5style4list9transform2toSbSiz_AA01_dE14_IteratorStyleV14AttributeGraph0W0VyAA0dE0_pGSgAA01_dE17_SublistTransformVzSbSiz_AlA01_dE5_NodeOATztXEtF < SwiftUICore`$s7SwiftUI16ModifiedViewList33_E479C0E92CDD045BAF2EF653123E2E0BLLV10applyNodes4from5style4list9transform2toSbSiz_AA01_dE14_IteratorStyleV14AttributeGraph0W0VyAA0dE0_pGSgAA01_dE17_SublistTransformVzSbSiz_AlA01_dE5_NodeOATztXEtF < SwiftUICore`$s7SwiftUI16ModifiedViewList33_E479C0E92CDD045BAF2EF653123E2E0BLLV10applyNodes4from5style4list9transform2toSbSiz_AA01_dE14_IteratorStyleV14AttributeGraph0W0VyAA0dE0_pGSgAA01_dE17_SublistTransformVzSbSiz_AlA01_dE5_NodeOATztXEtF < SwiftUICore`$s7SwiftUI16ModifiedViewList33_E479C0E92CDD045BAF2EF653123E2E0BLLV10applyNodes4from5style4list9transform2toSbSiz_AA01_dE14_IteratorStyleV14AttributeGraph0W0VyAA0dE0_pGSgAA01_dE17_SublistTransformVzSbSiz_AlA01_dE5_NodeOATztXEtF < SwiftUICore`$s7SwiftUI16ModifiedViewList33_E479C0E92CDD045BAF2EF653123E2E0BLLV10applyNodes4from5style4list9transform2toSbSiz_AA01_dE14_IteratorStyleV14AttributeGraph0W0VyAA0dE0_pGSgAA01_dE17_SublistTransformVzSbSiz_AlA01_dE5_NodeOATztXEtF < SwiftUICore`$s7SwiftUI16ModifiedViewList33_E479C0E92CDD045BAF2EF653123E2E0BLLV10applyNodes4from5style4list9transform2toSbSiz_AA01_dE14_IteratorStyleV14AttributeGraph0W0VyAA0dE0_pGSgAA01_dE17_SublistTransformVzSbSiz_AlA01_dE5_NodeOATztXEtF < SwiftUICore`$s7SwiftUI16ModifiedViewList33_E479C0E92CDD045BAF2EF653123E2E0BLLV10applyNodes4from5style4list9transform2toSbSiz_AA01_dE14_IteratorStyleV14AttributeGraph0W0VyAA0dE0_pGSgAA01_dE17_SublistTransformVzSbSiz_AlA01_dE5_NodeOATztXEtF < SwiftUICore`$s7SwiftUI16ModifiedViewList33_E479C0E92CDD045BAF2EF653123E2E0BLLV10applyNodes4from5style4list9transform2toSbSiz_AA01_dE14_IteratorStyleV14AttributeGraph0W0VyAA0dE0_pGSgAA01_dE17_SublistTransformVzSbSiz_AlA01_dE5_NodeOATztXEtF < SwiftUICore`$s7SwiftUI16ModifiedViewList33_E479C0E92CDD045BAF2EF653123E2E0BLLV10applyNodes4from5style4list9transform2toSbSiz_AA01_dE14_IteratorStyleV14AttributeGraph0W0VyAA0dE0_pGSgAA01_dE17_SublistTransformVzSbSiz_AlA01_dE5_NodeOATztXEtF
+1220.1634 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa113,242
+1222.1381 F 54
+1223.6637 E {"conClick":0,"dove":"Apri la pagina","leggeri":1,"prova":"tocco-leggero","rett":[8,53.700000000000003,44.700000000000003,44]}
+1223.8006 F 119
+1223.8006 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+1224.2712 I finita tasti in 124.1 s, fotogrammi 35499
+1224.2722 I fine
+1224.2840 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
