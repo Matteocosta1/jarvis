@@ -1,0 +1,2 @@
+   |                                                                                                                            `- error: property 'identifier' is not available due to missing import of defining module 'AVFAudio' [#MemberImportVisibility]
+/Users/runner/work/jarvis/jarvis/Untitled Project/ProveVoci.swift:33:124: error: property 'identifier' is not available due to missing import of defining module 'AVFAudio' [#MemberImportVisibility]
