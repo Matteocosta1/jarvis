@@ -9,6 +9,55 @@ import UIKit
 // prove tengono fermi reattore e sfondo) e si conta, a ogni fotogramma, quanto ha lavorato il filo dello schermo e quanto è rimasto fermo.
 //  · primo lancio: permessi di iOS e 60 messaggi in chat; secondo lancio: l'avvio vero, misurato; poi casa, fasi, rullo, menu e sezioni; terzo lancio: le fotografie.
 
+/// Il filo principale fotografato 250 volte al secondo: da qui si vede chi lavora, pezzo per pezzo, anche quando non si ferma.
+nonisolated final class Campioni: @unchecked Sendable {
+    static let solo = Campioni()
+    private let coda = DispatchQueue(label: "banco.campioni", qos: .userInteractive)
+    private var orologio: (any DispatchSourceTimer)?
+    private var visti: [(t: Double, pila: [UInt])] = []
+
+    func parti() {
+        let t = DispatchSource.makeTimerSource(queue: coda)
+        t.schedule(deadline: .now(), repeating: 0.004)
+        t.setEventHandler { [self] in
+            var dove = [UInt](repeating: 0, count: 90)
+            let n = Int(guardia_guarda(&dove, 90))
+            if n > 0, visti.count < 60_000 { visti.append((t: CACurrentMediaTime(), pila: Array(dove.prefix(n)))) }
+        }
+        t.resume()
+        orologio = t
+    }
+    /// Ferma e racconta: «N numero nome» per ogni funzione, «Q» e i numeri della pila (0 da solo: il filo aspettava).
+    func ferma() -> [(tipo: String, testo: String, t: Double)] {
+        coda.sync { orologio?.cancel(); orologio = nil }
+        var numeri: [UInt: Int] = [:], nomi: [String: Int] = [:], fermo: Set<Int> = [], giro: Set<Int> = []
+        var fuori: [(tipo: String, testo: String, t: Double)] = []
+        for v in visti {
+            var p: [Int] = []
+            for a in v.pila {
+                if let k = numeri[a] { p.append(k); continue }
+                var b = [CChar](repeating: 0, count: 400)
+                guardia_nome(a, &b, 400)
+                let nome = String(cString: b)
+                let k: Int
+                if let c = nomi[nome] { k = c } else {
+                    k = nomi.count + 1
+                    nomi[nome] = k
+                    fuori.append((tipo: "N", testo: "\(k) \(nome)", t: v.t))
+                    if nome.hasSuffix("mach_msg2_trap") { fermo.insert(k) }
+                    if nome.contains("__CFRunLoopServiceMachPort") { giro.insert(k) }
+                }
+                numeri[a] = k
+                p.append(k)
+            }
+            let aspetta = p.first.map { fermo.contains($0) } == true && p.prefix(8).contains { giro.contains($0) }
+            fuori.append((tipo: "Q", testo: aspetta ? "0" : p.map(String.init).joined(separator: " "), t: v.t))
+        }
+        visti = []
+        return fuori
+    }
+}
+
 extension RegistaTocco {
     /// Disegna tutto com'è sul telefono.
     static let vero: Bool = ((try? String(contentsOf: cartella.appendingPathComponent("prove.txt"), encoding: .utf8)) ?? "").contains("fluido")
@@ -112,10 +161,13 @@ extension RegistaTocco {
 
     private func avvioMisurato() async {
         let t0 = CACurrentMediaTime()
+        Campioni.solo.parti()
         while CACurrentMediaTime() - t0 < 40, ganci?.jarvis.avvioInCorso != false { await dormi(0.1) }
         let fine = CACurrentMediaTime()
         await dormi(2.5)
-        riassunto("avvio intero", t0, CACurrentMediaTime(), ["finito": Int((fine - t0) * 1000)])
+        riassunto("avvio intero", t0, CACurrentMediaTime(), ["finito": Int((fine - t0) * 1000), "zero": t0])
+        for r in Campioni.solo.ferma() { segna(r.tipo, r.testo, r.t) }
+        scarica()
         for (nome, da, a) in [("avvio: reattore e corona", 0.0, 3.1), ("avvio: chat che carica", 3.1, 3.8), ("avvio: chat che si stampa", 3.8, 5.2), ("avvio: voce, niente di nuovo", 5.2, 10.2),
                               ("avvio: ologrammi e tab", 10.2, 16.6), ("avvio: fine", 16.6, 21.0)] { riassunto(nome, t0 + da, t0 + a) }
     }
