@@ -360,5 +360,75 @@ extension RegistaTocco {
         await dormi(1.5)
         await comanda(["foto": "fine"])
     }
+
+    /// 2 gen 2027: la tab dell'avvio è pronta, invisibile, 1,8 secondi prima di nascere. In quel tempo: da sola nasce al suo istante; lo swipe dal bordo e la voce
+    /// aprono la Sua; l'avvio interrotto la toglie; se alla partenza c'era una sezione davanti e poi no nasce lo stesso, e al contrario non nasce.
+    func provaTabAvvio() async {
+        let p = Pagine.condivisa, carte = Pagine.carteAvvio, icone: [String] = carte.map { Pagine.iconeAvvio[$0] ?? "square.grid.2x2" }
+        func parti(_ fra: Double, vivo: @escaping () -> Bool = { true }) -> Double {
+            p.avvio(zero: Date().addingTimeInterval(fra - AvvioOlo.importing), nomi: carte, icone: icone, vivo: vivo)
+            return CACurrentMediaTime() + fra
+        }
+        func finoA(_ t: Double) async { let m = t - CACurrentMediaTime(); if m > 0 { await dormi(m) } }
+        func dillo(_ caso: String, _ ok: Bool, _ giro: Int, _ manca: Double = 0) {
+            esito("tabavvio", ["caso": caso, "ok": ok, "giro": giro, "manca": manca, "su": p.su, "avvio": p.avvio != nil, "mini": p.miniAvvio.count])
+        }
+        for giro in 0..<3 {
+            await pulito()
+            var n = parti(2.6)
+            await finoA(n - 1.2)
+            dillo("pronta", !p.su && p.avvio != nil && p.miniAvvio.count > 30, giro)
+            await finoA(n - 0.12)
+            dillo("non ancora", !p.su && p.avvio != nil, giro)
+            await finoA(n + 0.3)
+            dillo("nata", p.su && p.avvio != nil, giro)
+            if giro == 0 { await comanda(["foto": "tabavvio-nata"]); await finoA(n + 1.2); await comanda(["foto": "tabavvio-corre"]) }
+            p.interrompiAvvio()
+            await dormi(1.2)
+            dillo("finita", !p.su && p.avvio == nil && p.miniAvvio.isEmpty, giro)
+            for manca in [1.5, 1.0, 0.6, 0.4] {
+                await pulito()
+                await dormi(0.4)
+                n = parti(2.6)
+                await finoA(n - manca)
+                await dita([Self.strada(CGPoint(x: 2, y: 500), CGPoint(x: 92, y: 500), durata: 0.2)])
+                await dormi(0.1)
+                let subito = p.su && p.avvio == nil
+                await finoA(n + 0.5)
+                dillo("swipe", subito && p.su && p.avvio == nil && p.miniAvvio.isEmpty, giro, manca)
+                if giro == 0, manca == 1.0 { await comanda(["foto": "tabavvio-sua"]) }
+            }
+            await pulito()
+            await dormi(0.4)
+            n = parti(2.6)
+            await finoA(n - 1)
+            p.apri(davanti: 0)
+            await finoA(n + 0.5)
+            dillo("voce", p.su && p.avvio == nil && p.miniAvvio.isEmpty, giro)
+            await pulito()
+            await dormi(0.4)
+            n = parti(2.6)
+            await finoA(n - 1)
+            p.interrompiAvvio()
+            await finoA(n + 0.5)
+            dillo("interrotta", !p.su && p.avvio == nil && p.miniAvvio.isEmpty, giro)
+            var viva = false
+            n = parti(2.6, vivo: { viva })
+            await finoA(n - 1)
+            let prima = p.avvio == nil
+            viva = true
+            await finoA(n + 0.4)
+            dillo("viva dopo", prima && p.su && p.avvio != nil, giro)
+            p.interrompiAvvio()
+            await dormi(1.2)
+            n = parti(2.6, vivo: { viva })
+            await finoA(n - 0.6)
+            let pronta = p.avvio != nil
+            viva = false
+            await finoA(n + 0.4)
+            dillo("viva prima", pronta && !p.su && p.avvio == nil && p.miniAvvio.isEmpty, giro)
+        }
+        await pulito()
+    }
 }
 #endif
