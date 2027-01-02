@@ -1,6 +1,7 @@
-total 7944
-drwxr-xr-x  25 runner  wheel     800 Jan  2 14:37 .
+total 7952
+drwxr-xr-x  26 runner  wheel     832 Jan  2 14:38 .
 drwxrwxrwt  25 root    wheel     800 Jan  2 14:35 ..
+-rw-r--r--   1 runner  wheel      12 Jan  2 14:38 cmd-241.json
 -rw-r--r--   1 runner  wheel   18527 Jan  2 14:34 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel  189697 Jan  2 14:28 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  263646 Jan  2 14:29 foto-sordo-1.jpg
@@ -23,4 +24,4 @@ drwxrwxrwt  25 root    wheel     800 Jan  2 14:35 ..
 -rw-r--r--   1 runner  wheel  192241 Jan  2 14:31 foto-tocca-wiretap.jpg
 -rw-r--r--   1 runner  wheel      25 Jan  2 14:21 prove.txt
 -rw-r--r--   1 runner  wheel    1046 Jan  2 14:36 robot.log
--rw-r--r--   1 runner  wheel  353171 Jan  2 14:37 spia.log
+-rw-r--r--   1 runner  wheel  371794 Jan  2 14:38 spia.log
