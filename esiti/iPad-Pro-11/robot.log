@@ -1,0 +1,17 @@
+1404.513 neutro XCUIApplicationProcess waitForQuiescenceIncludingAnimationsIdle:isPreEvent: v24@0:8B16B20
+1404.535 neutro XCUIApplicationProcess waitForQuiescenceIncludingAnimationsIdle:usingActivity:isPreEvent: v28@0:8B16B20B24
+1404.543 neutro XCUIApplication _waitForQuiescence v16@0:8
+1404.557 neutro XCUIApplication _waitForQuiescenceAsPreEvent: v20@0:8B16
+1404.589 neutro XCAXClient_iOS waitForQuiescenceOnAllForegroundApplicationsAsPreEvent: v20@0:8B16
+1404.596 neutralizzati 5
+1406.657 in orizzontale
+1406.657 lancio l'app
+1417.152 app lanciata
+1448.684 rilancio l'app
+1494.544 app rilanciata
+1522.274 rilancio l'app
+1536.314 app rilanciata
+1583.230 puntatore: il dispositivo lo ha? 1 · strada del mouse 1 · orientamento 3
+1583.246 strade: .cxx_destruct _addPointerEvent: containsMoveEvent description deviceID dragWithButton:toPoint:atOffset:duration: encodeWithCoder: eventStream firstEventAfterOffset: firstEventAtOffset: gestureSwipeWithDeltaVector:atOffset:duration: hash immutable index initForEventStream:frame:speed: initForMouseEvents initForMouseEventsAtLocation: initForMouseEventsWithDeviceID:atLocation: initForTextInput initForTouchAtPoint:offset: initForTouchBarAtPoint:offset: initWithCoder: initialMouseLocation isEqual: lastEventBeforeOffset: liftUpAtOffset: maximumOffset moveMouseToPoint:atOffset:duration: moveToPoint:atOffset: pathType pointerEvents pressButton:atOffset:clickCount: pressDownAtOffset: pressDownWithPressure:atOffset: pressDownWithPressure:stage:phase:atOffset: releaseButton:atOffset:clickCount: scrollAtPoint:byLines:atOffset: scrollWithDeltaVector:atOffset:duration: setDeviceID: setImmutable: setIndex: setModifiers:mergeWithCurrentModifierFlags:atOffset: speedFactor targetFrame typeKey:modifiers:atOffset: typeText:atOffset:typingSpeed:shouldRedact:
+1701.450 fine
+1701.450 eseguiti 23 comandi in 284 s

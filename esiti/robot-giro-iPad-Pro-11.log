@@ -1,0 +1,186 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project robot/Dito.xcodeproj -scheme Dito -destination id=7F4CC51B-E4DC-48AE-97E4-1022CCC39E03 -derivedDataPath ddRobot
+
+2027-01-02 17:30:09.646 xcodebuild[14245:49542] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2027-01-02 17:30:18.298921+0000 Dito-Runner[15200:51635] [Default] Running tests...
+2027-01-02 17:30:18.529989+0000 Dito-Runner[15200:51635] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2027-01-02 17:30:38.363.
+Test Suite 'Dito.xctest' started at 2027-01-02 17:30:38.370.
+Test Suite 'DitoRobot' started at 2027-01-02 17:30:38.371.
+Test Case '-[DitoRobot testRobot]' started.
+    t =     0.05s Start Test at 2027-01-02 17:30:38.416
+    t =     1.28s Set Up
+objc[15200]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.Q5DvCr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108358310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.Q5DvCr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10838c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.44s Setting device orientation to Landscape Left
+    t =     1.47s     Device orientation changed to Landscape Left
+    t =     3.48s Open it.discosizer.jarvis
+    t =     3.49s     Launch it.discosizer.jarvis
+    t =     3.50s         Interface orientation changed to Landscape Right
+    t =     4.06s         Setting up automation session
+    t =    23.95s Waiting 1.5s for Alert (First Match) to exist
+    t =    25.12s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    25.12s         Checking existence of `Alert (First Match)`
+    t =    25.83s             Requesting snapshot of accessibility hierarchy for app with pid 11716
+    t =    25.84s         Capturing element debug description
+    t =    25.84s     Checking existence of `Alert (First Match)`
+    t =    25.96s         Requesting snapshot of accessibility hierarchy for app with pid 11716
+    t =    26.38s Collecting debug information to assist test failure triage
+    t =    26.38s     Requesting snapshot of accessibility hierarchy for app with pid 11716
+    t =    43.80s Waiting 1.5s for Alert (First Match) to exist
+    t =    44.88s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    44.88s         Checking existence of `Alert (First Match)`
+    t =    44.89s             Requesting snapshot of accessibility hierarchy for app with pid 11716
+    t =    44.97s         Capturing element debug description
+    t =    45.31s     Checking existence of `Alert (First Match)`
+    t =    45.31s         Requesting snapshot of accessibility hierarchy for app with pid 11716
+    t =    45.37s Collecting debug information to assist test failure triage
+    t =    45.38s     Requesting snapshot of accessibility hierarchy for app with pid 11716
+    t =    45.50s Terminate it.discosizer.jarvis:16096
+    t =    52.03s Open it.discosizer.jarvis
+    t =    52.03s     Launch it.discosizer.jarvis
+    t =    90.10s         Setting up automation session
+    t =   119.10s Terminate it.discosizer.jarvis:16203
+    t =   123.91s Open it.discosizer.jarvis
+    t =   123.92s     Launch it.discosizer.jarvis
+    t =   126.92s         Setting up automation session
+    t =   136.74s Waiting 1.5s for Alert (First Match) to exist
+    t =   137.82s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   137.83s         Checking existence of `Alert (First Match)`
+    t =   137.83s             Requesting snapshot of accessibility hierarchy for app with pid 11716
+    t =   138.14s         Capturing element debug description
+    t =   138.31s     Checking existence of `Alert (First Match)`
+    t =   138.31s         Requesting snapshot of accessibility hierarchy for app with pid 11716
+    t =   138.68s Collecting debug information to assist test failure triage
+    t =   138.68s     Requesting snapshot of accessibility hierarchy for app with pid 11716
+    t =   157.92s Find the Application 'it.discosizer.jarvis'
+    t =   159.83s Tap Application 'it.discosizer.jarvis'[0.00, 0.00] -> (750.3, 471.5)
+    t =   159.83s     Find the Application 'it.discosizer.jarvis'
+    t =   160.18s     Check for interrupting elements affecting "Jarvis" Application
+    t =   160.68s         Requesting snapshot of accessibility hierarchy for app with pid 11716
+    t =   160.77s         Find: Descendants matching predicate identifier == "NotificationShortLookView" OR elementType == 7
+    t =   160.77s     Synthesize event
+    t =   160.78s         Find the Application 'it.discosizer.jarvis'
+    t =   161.01s         Find the Application 'it.discosizer.jarvis'
+    t =   161.27s         Find the Application 'it.discosizer.jarvis'
+    t =   165.44s Find the Application 'it.discosizer.jarvis'
+    t =   167.29s Tap Application 'it.discosizer.jarvis'[0.00, 0.00] -> (750.3, 523.7)
+    t =   167.29s     Find the Application 'it.discosizer.jarvis'
+    t =   167.60s     Check for interrupting elements affecting "Jarvis" Application
+    t =   167.99s         Requesting snapshot of accessibility hierarchy for app with pid 11716
+    t =   168.08s         Find: Descendants matching predicate identifier == "NotificationShortLookView" OR elementType == 7
+    t =   168.09s     Synthesize event
+    t =   168.20s         Find the Application 'it.discosizer.jarvis'
+    t =   168.54s         Find the Application 'it.discosizer.jarvis'
+    t =   168.91s         Find the Application 'it.discosizer.jarvis'
+    t =   173.09s Hover over Application 'it.discosizer.jarvis'[0.00, 0.00] -> (605.0, 417.0)
+    t =   173.09s     Find the Application 'it.discosizer.jarvis'
+    t =   173.41s     Check for interrupting elements affecting "Jarvis" Application
+    t =   173.66s         Requesting snapshot of accessibility hierarchy for app with pid 11716
+    t =   173.72s         Find: Descendants matching predicate identifier == "NotificationShortLookView" OR elementType == 7
+    t =   173.72s     Synthesize event
+    t =   173.73s         Find the Application 'it.discosizer.jarvis'
+    t =   174.01s         Find the Application 'it.discosizer.jarvis'
+    t =   174.33s         Find the Application 'it.discosizer.jarvis'
+    t =   186.59s Hover over Application 'it.discosizer.jarvis'[0.00, 0.00] -> (1075.5, 73.2)
+    t =   186.59s     Find the Application 'it.discosizer.jarvis'
+    t =   186.93s     Check for interrupting elements affecting "Jarvis" Application
+    t =   187.22s         Requesting snapshot of accessibility hierarchy for app with pid 11716
+    t =   187.30s         Find: Descendants matching predicate identifier == "NotificationShortLookView" OR elementType == 7
+    t =   187.31s     Synthesize event
+    t =   187.33s         Find the Application 'it.discosizer.jarvis'
+    t =   187.62s         Find the Application 'it.discosizer.jarvis'
+    t =   187.97s         Find the Application 'it.discosizer.jarvis'
+    t =   200.88s Hover over Application 'it.discosizer.jarvis'[0.00, 0.00] -> (1107.5, 122.0)
+    t =   200.88s     Find the Application 'it.discosizer.jarvis'
+    t =   201.19s     Check for interrupting elements affecting "Jarvis" Application
+    t =   201.55s         Requesting snapshot of accessibility hierarchy for app with pid 11716
+    t =   201.64s         Find: Descendants matching predicate identifier == "NotificationShortLookView" OR elementType == 7
+    t =   201.64s     Synthesize event
+    t =   201.65s         Find the Application 'it.discosizer.jarvis'
+    t =   201.92s         Find the Application 'it.discosizer.jarvis'
+    t =   202.20s         Find the Application 'it.discosizer.jarvis'
+    t =   215.69s Hover over Application 'it.discosizer.jarvis'[0.00, 0.00] -> (605.0, 417.0)
+    t =   215.69s     Find the Application 'it.discosizer.jarvis'
+    t =   215.98s     Check for interrupting elements affecting "Jarvis" Application
+    t =   216.23s         Requesting snapshot of accessibility hierarchy for app with pid 11716
+    t =   216.28s         Find: Descendants matching predicate identifier == "NotificationShortLookView" OR elementType == 7
+    t =   216.28s     Synthesize event
+    t =   216.29s         Find the Application 'it.discosizer.jarvis'
+    t =   216.50s         Find the Application 'it.discosizer.jarvis'
+    t =   216.74s         Find the Application 'it.discosizer.jarvis'
+    t =   228.98s Hover over Application 'it.discosizer.jarvis'[0.00, 0.00] -> (605.0, 417.0)
+    t =   228.98s     Find the Application 'it.discosizer.jarvis'
+    t =   229.23s     Check for interrupting elements affecting "Jarvis" Application
+    t =   229.51s         Requesting snapshot of accessibility hierarchy for app with pid 11716
+    t =   229.58s         Find: Descendants matching predicate identifier == "NotificationShortLookView" OR elementType == 7
+    t =   229.59s     Synthesize event
+    t =   229.59s         Find the Application 'it.discosizer.jarvis'
+    t =   229.85s         Find the Application 'it.discosizer.jarvis'
+    t =   230.10s         Find the Application 'it.discosizer.jarvis'
+    t =   242.14s Hover over Application 'it.discosizer.jarvis'[0.00, 0.00] -> (1075.5, 73.2)
+    t =   242.14s     Find the Application 'it.discosizer.jarvis'
+    t =   242.41s     Check for interrupting elements affecting "Jarvis" Application
+    t =   242.68s         Requesting snapshot of accessibility hierarchy for app with pid 11716
+    t =   242.74s         Find: Descendants matching predicate identifier == "NotificationShortLookView" OR elementType == 7
+    t =   242.74s     Synthesize event
+    t =   242.75s         Find the Application 'it.discosizer.jarvis'
+    t =   243.04s         Find the Application 'it.discosizer.jarvis'
+    t =   243.35s         Find the Application 'it.discosizer.jarvis'
+    t =   255.42s Hover over Application 'it.discosizer.jarvis'[0.00, 0.00] -> (1107.5, 122.0)
+    t =   255.42s     Find the Application 'it.discosizer.jarvis'
+    t =   255.72s     Check for interrupting elements affecting "Jarvis" Application
+    t =   256.04s         Requesting snapshot of accessibility hierarchy for app with pid 11716
+    t =   256.14s         Find: Descendants matching predicate identifier == "NotificationShortLookView" OR elementType == 7
+    t =   256.15s     Synthesize event
+    t =   256.16s         Find the Application 'it.discosizer.jarvis'
+    t =   256.40s         Find the Application 'it.discosizer.jarvis'
+    t =   256.68s         Find the Application 'it.discosizer.jarvis'
+    t =   269.50s Hover over Application 'it.discosizer.jarvis'[0.00, 0.00] -> (605.0, 417.0)
+    t =   269.50s     Find the Application 'it.discosizer.jarvis'
+    t =   269.91s     Check for interrupting elements affecting "Jarvis" Application
+    t =   270.28s         Requesting snapshot of accessibility hierarchy for app with pid 11716
+    t =   270.38s         Find: Descendants matching predicate identifier == "NotificationShortLookView" OR elementType == 7
+    t =   270.39s     Synthesize event
+    t =   270.41s         Find the Application 'it.discosizer.jarvis'
+    t =   270.69s         Find the Application 'it.discosizer.jarvis'
+    t =   270.94s         Find the Application 'it.discosizer.jarvis'
+    t =   284.73s Tap Application 'it.discosizer.jarvis'[0.00, 0.00] -> (1107.5, 122.0)
+    t =   284.73s     Find the Application 'it.discosizer.jarvis'
+    t =   285.09s     Check for interrupting elements affecting "Jarvis" Application
+    t =   285.39s         Requesting snapshot of accessibility hierarchy for app with pid 11716
+    t =   285.48s         Find: Descendants matching predicate identifier == "NotificationShortLookView" OR elementType == 7
+    t =   285.49s     Synthesize event
+    t =   285.50s         Find the Application 'it.discosizer.jarvis'
+    t =   285.78s         Find the Application 'it.discosizer.jarvis'
+    t =   286.01s         Find the Application 'it.discosizer.jarvis'
+    t =   294.26s Tap Application 'it.discosizer.jarvis'[0.00, 0.00] -> (605.0, 600.5)
+    t =   294.26s     Find the Application 'it.discosizer.jarvis'
+    t =   294.57s     Check for interrupting elements affecting "Jarvis" Application
+    t =   294.82s         Requesting snapshot of accessibility hierarchy for app with pid 11716
+    t =   294.88s         Find: Descendants matching predicate identifier == "NotificationShortLookView" OR elementType == 7
+    t =   294.90s     Synthesize event
+    t =   294.91s         Find the Application 'it.discosizer.jarvis'
+    t =   295.16s         Find the Application 'it.discosizer.jarvis'
+    t =   295.39s         Find the Application 'it.discosizer.jarvis'
+    t =   298.82s Tear Down
+Test Case '-[DitoRobot testRobot]' passed (315.315 seconds).
+Test Suite 'DitoRobot' passed at 2027-01-02 17:35:53.732.
+	 Executed 1 test, with 0 failures (0 unexpected) in 315.315 (315.362) seconds
+Test Suite 'Dito.xctest' passed at 2027-01-02 17:35:53.745.
+	 Executed 1 test, with 0 failures (0 unexpected) in 315.315 (315.375) seconds
+Test Suite 'All tests' passed at 2027-01-02 17:35:53.747.
+	 Executed 1 test, with 0 failures (0 unexpected) in 315.315 (315.384) seconds
+2027-01-02 17:35:56.270 xcodebuild[14245:49542] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2027-01-02 17:35:56.326 xcodebuild[14245:49542] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2027-01-02 17:35:56.458 xcodebuild[14245:49542] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2027-01-02 17:35:57.585 xcodebuild[14245:49542] [MT] IDETestOperationsObserverDebug: 349.928 elapsed -- Testing started completed.
+2027-01-02 17:35:57.585 xcodebuild[14245:49542] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-02 17:35:57.585 xcodebuild[14245:49542] [MT] IDETestOperationsObserverDebug: 349.928 sec, +349.928 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/jarvis/jarvis/ddRobot/Logs/Test/Test-Dito-2027.01.02_17-30-06-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
