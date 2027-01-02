@@ -1,40 +1,40 @@
-766.8841 F 83
-767.0053 F 55
-767.1339 F 98
-767.2931 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (71.0, 133.0) dentro false foglio false stato 0
-767.2935 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (71.0, 133.0) dentro false foglio false stato 0
-767.2473 T giu 71.0 133.0 arrivato 767.3043
-767.3061 F 56
-767.4237 T annullato 71.0 133.0 arrivato 767.4349
-768.4338 F 82
-768.4999 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"11,113 119×40","fermo":55,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"lidar","tasto":"INTERNO","tipo":9,"tolte":0}
-768.9197 F 101
-769.0212 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (196.66665649414062, 133.0) dentro false foglio false stato 0
-769.0215 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (196.66665649414062, 133.0) dentro false foglio false stato 0
-769.0104 T giu 196.7 133.0 arrivato 769.0236
-769.0771 T su 196.7 133.0 arrivato 769.0854
-769.0855 M 0
-769.0881 P tick
-769.1804 F 90
-770.1701 F 70
-771.2016 F 51
-771.2409 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"136,113 119×40","fermo":89,"foglio":"","fuori":false,"nuove":10,"ok":true,"prova":"tocca","rumori":1,"sez":"lidar","tasto":"ESTERNO","tipo":9,"tolte":9}
-771.4762 F 92
-771.4762 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-771.9488 F 48
-772.0465 F 98
-772.0465 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezLiDAR n1 accLiDAR navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
-772.3078 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezLiDAR n1 accLiDAR navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
-772.6189 F 52
-772.6673 F 48
-772.7545 F 87
-774.6848 F 51
-774.7758 F 74
-774.9071 G fascia -1 riceve? accesa true spenta false rett (360.0, 119.16666666666666, 38.0, 105.18465914023201) dito (322.0, 133.0) dentro false foglio false stato 0
-774.9073 G fascia 1 riceve? accesa false spenta false rett (0.0, 0.0, 0.0, 0.0) dito (322.0, 133.0) dentro false foglio false stato 0
-774.8926 T giu 322.0 133.0 arrivato 774.9107
-774.9592 T su 322.0 133.0 arrivato 774.9687
-774.9687 M 0
-774.9697 P tick
-775.0245 F 54
-776.1673 F 50
+860.0338 F 98
+860.0338 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+860.6890 F 120
+860.7966 F 108
+860.9026 F 106
+861.0076 F 105
+861.1127 F 105
+861.6471 F 178
+861.6471 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 accEmail navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+861.7627 F 62
+861.8517 F 50
+861.9204 F 52
+862.0395 F 54
+862.1023 F 63
+862.1023 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezEmail n1 accEmail navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+862.2505 F 82
+862.3479 F 97
+862.4005 F 53
+862.6811 F 64
+863.2816 E {"ok":true,"poi-max":178,"poi-su":169,"poi-tot":754,"prima-max":266,"prima-su":258,"prima-tot":1085,"prova":"apertura","sez":"email"}
+863.4556 F 51
+863.7640 F 79
+864.8410 F 56
+865.4460 F 161
+865.4460 S lib1 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sez- n0 acc navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+866.1242 F 107
+866.2310 F 107
+866.3399 F 109
+866.4449 F 105
+866.5506 F 106
+867.0581 F 240
+867.0581 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 accMessaggi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,230
+867.3973 F 339
+867.5883 F 100
+867.6672 F 79
+867.7857 F 119
+867.7857 B 333 SwiftUICore`? < SwiftUICore`$s7SwiftUI23InterpolatedDisplayList33_7377A3587909D054D379011E12826F37LLV11updateValueyyFAA18ResolvedStyledTextC_Tg5 < SwiftUICore`$s14AttributeGraph0A0VyACyxGqd__c5ValueQyd__RszAA12StatefulRuleRd__lufcADSPyqd__GXEfU_ySv_So11AGAttributeatcyXEfU_ySv_AJtcfu_7SwiftUI11DisplayListV_AK012InterpolatediJ033_7377A3587909D054D379011E12826F37LLVyAK18ResolvedStyledTextCGTt1g5 < AttributeGraph`_ZN2AG5Graph11UpdateStack6updateEv < AttributeGraph`_ZN2AG5Graph16update_attributeENS_4data3ptrINS_4NodeEEEj < AttributeGraph`_ZN2AG8Subgraph6updateEj < SwiftUICore`$s7SwiftUI9GraphHostC14runTransaction_2do2idyAA0F0VSg_yyXEs6UInt32VSgtF03$s7a3UI9cD97C17flushTransactionsyyFyycAA16AsyncTransaction33_F9F204BD2F8DB167A76F17F3FB1B3335LLVYbcfu_yycfu0_AA0pF001_rstuvwxyZ5B3335LLVTf1ncnn_nTf4nnng_nTm < SwiftUICore`$s7SwiftUI9GraphHostC17flushTransactionsyyF < SwiftUI`$s7SwiftUI14_UIHostingViewC14_renderForTest8intervalySd_tFyAA9GraphHostCXEfU_ < SwiftUICore`$s7SwiftUI17ViewGraphDelegatePAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlFqd__AA0cD0CXEfU_TA < SwiftUICore`$s7SwiftUI16ViewRendererHostPAAE06updateC5Graph4bodyqd__qd__AA0cG0CXE_tlF < SwiftUICore`$s7SwiftUI17ViewGraphDelegatePAAE06updateD04bodyqd__qd__AA0D4HostCXE_tlF < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_yyXEfU_ < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_yyXEfU_TA < SwiftUICore`$s7SwiftUI6UpdateO6ensureyxxyKXEKlFZxyKXEfU_ < SwiftUICore`$s7SwiftUI6UpdateO6ensureyxxyKXEKlFZ < SwiftUI`$s7SwiftUI14_UIHostingViewC16beginTransactionyyFyycfU_yycfU_TA < SwiftUICore`$sIg_Ieg_TR < SwiftUICore`$sSo9NSRunLoopC7SwiftUIE11addObserveryyyycFZySo05CFRunbF3RefaSg_So0gB8ActivityVSvSgtcfU_Tf4ddd_n < CoreFoundation`__CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__ < CoreFoundation`__CFRunLoopDoObservers < CoreFoundation`__CFRunLoopRun < CoreFoundation`CFRunLoopRunSpecific < GraphicsServices`GSEventRunModal < UIKitCore`-[UIApplication _run] < UIKitCore`UIApplicationMain < SwiftUI`$s7SwiftUI17KitRendererCommon33_ACC2C5639A7D76F611E170E831FCA491LLys5NeverOyXlXpFAESpySpys4Int8VGSgGXEfU_ < SwiftUI`$s7SwiftUI6runAppys5NeverOxAA0D0RzlF < SwiftUI`$s7SwiftUI3AppPAAE4mainyyFZ < Untitled Project`main < 0x1067c53d4 < 0x1068b6b98
+867.9585 F 173
+867.9585 S lib0 dita0 prem-1 att0 v0.00 m0.00 fu1 pr1.00 e0.00,0.00,0.00,0.00,0.00 rv0 rs-1 rg0.00 dx- dt0 ds-1 te0 tt0.00 ba0000 bo0.00 al01 as1.00 sezMessaggi n1 accMessaggi navnormale bor0.00 P0.00 riv0.00 ks0 si0 fa105,0
+868.8673 F 115

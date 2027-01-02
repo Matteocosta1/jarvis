@@ -1,9 +1,8 @@
-total 7560
-drwxr-xr-x  27 runner  wheel     864 Jan  2 14:33 .
-drwxrwxrwt  23 root    wheel     736 Jan  2 14:33 ..
--rw-r--r--   1 runner  wheel       3 Jan  2 14:33 bloccato.txt
--rw-r--r--   1 runner  wheel      27 Jan  2 14:33 cmd-192.json
--rw-r--r--   1 runner  wheel   10038 Jan  2 14:33 controllo-blocchi.txt
+total 7696
+drwxr-xr-x  26 runner  wheel     832 Jan  2 14:34 .
+drwxrwxrwt  24 root    wheel     768 Jan  2 14:33 ..
+-rw-r--r--   1 runner  wheel       3 Jan  2 14:34 bloccato.txt
+-rw-r--r--   1 runner  wheel   18527 Jan  2 14:34 controllo-blocchi.txt
 -rw-r--r--   1 runner  wheel  189697 Jan  2 14:28 foto-inizio.jpg
 -rw-r--r--   1 runner  wheel  263646 Jan  2 14:29 foto-sordo-1.jpg
 -rw-r--r--   1 runner  wheel  113187 Jan  2 14:32 foto-tocca-allenatore-2.jpg
@@ -24,5 +23,5 @@ drwxrwxrwt  23 root    wheel     736 Jan  2 14:33 ..
 -rw-r--r--   1 runner  wheel  185214 Jan  2 14:28 foto-tocca-sonno.jpg
 -rw-r--r--   1 runner  wheel  192241 Jan  2 14:31 foto-tocca-wiretap.jpg
 -rw-r--r--   1 runner  wheel      25 Jan  2 14:21 prove.txt
--rw-r--r--   1 runner  wheel     695 Jan  2 14:32 robot.log
--rw-r--r--   1 runner  wheel  194688 Jan  2 14:33 spia.log
+-rw-r--r--   1 runner  wheel     800 Jan  2 14:34 robot.log
+-rw-r--r--   1 runner  wheel  256684 Jan  2 14:34 spia.log

@@ -75,3 +75,19 @@
 765.3101 E {"chieste":"","davanti":"LiDAR","ok":true,"prova":"tocca-sezione","reparto":"lidar"}
 768.4999 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"11,113 119×40","fermo":55,"foglio":"","fuori":false,"nuove":0,"ok":false,"prova":"tocca","rumori":0,"sez":"lidar","tasto":"INTERNO","tipo":9,"tolte":0}
 771.2409 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"136,113 119×40","fermo":89,"foglio":"","fuori":false,"nuove":10,"ok":true,"prova":"tocca","rumori":1,"sez":"lidar","tasto":"ESTERNO","tipo":9,"tolte":9}
+776.9563 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"262,113 119×40","fermo":53,"foglio":"","fuori":false,"nuove":9,"ok":true,"prova":"tocca","rumori":1,"sez":"lidar","tasto":"SETUP","tipo":9,"tolte":9}
+782.5149 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"11,147 119×40","fermo":47,"foglio":"","fuori":false,"nuove":9,"ok":true,"prova":"tocca","rumori":1,"sez":"lidar","tasto":"OGGETTO","tipo":9,"tolte":9}
+788.0068 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"136,147 119×40","fermo":57,"foglio":"","fuori":false,"nuove":12,"ok":true,"prova":"tocca","rumori":1,"sez":"lidar","tasto":"CORPO","tipo":9,"tolte":11}
+793.6570 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"262,147 119×40","fermo":83,"foglio":"","fuori":false,"nuove":20,"ok":true,"prova":"tocca","rumori":1,"sez":"lidar","tasto":"MISURA","tipo":9,"tolte":22}
+798.8034 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"11,185 182×41","fermo":23,"foglio":"","fuori":false,"nuove":0,"ok":true,"prova":"tocca","rumori":1,"sez":"lidar","tasto":"OLOGRAMMA","tipo":9,"tolte":0}
+800.2289 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"199,185 182×41","fermo":24,"foglio":"","fuori":false,"nuove":0,"ok":true,"prova":"tocca","rumori":1,"sez":"lidar","tasto":"TEXTURE","tipo":9,"tolte":0}
+801.6926 E {"arrivato":true,"chieste":0,"davanti":"LiDAR","detti":0,"dove":"11,714 371×36","fermo":109,"foglio":"","fuori":false,"nuove":7,"ok":true,"prova":"tocca","rumori":1,"sez":"lidar","tasto":"SCANSIONA","tipo":9,"tolte":35}
+805.1026 E {"ok":true,"prova":"tocca-finita","schermate":1,"sez":"lidar","tasti":9}
+809.2714 I finita tocca-4 in 341.4 s, fotogrammi 14378
+809.2716 I prova aperture
+816.1131 E {"ok":true,"poi-max":247,"poi-su":106,"poi-tot":648,"prima-max":586,"prima-su":889,"prima-tot":1262,"prova":"apertura","sez":"impostazioni"}
+824.4212 E {"ok":true,"poi-max":115,"poi-su":65,"poi-tot":329,"prima-max":204,"prima-su":207,"prima-tot":357,"prova":"apertura","sez":"meteo"}
+832.8588 E {"ok":true,"poi-max":227,"poi-su":96,"poi-tot":853,"prima-max":597,"prima-su":346,"prima-tot":1217,"prova":"apertura","sez":"spesa"}
+841.4611 E {"ok":true,"poi-max":134,"poi-su":211,"poi-tot":876,"prima-max":173,"prima-su":144,"prima-tot":736,"prova":"apertura","sez":"costi"}
+852.6284 E {"ok":true,"poi-max":125,"poi-su":150,"poi-tot":367,"prima-max":2489,"prima-su":2445,"prima-tot":2715,"prova":"apertura","sez":"briefing"}
+863.2816 E {"ok":true,"poi-max":178,"poi-su":169,"poi-tot":754,"prima-max":266,"prima-su":258,"prima-tot":1085,"prova":"apertura","sez":"email"}
