@@ -1,0 +1,234 @@
+274.7084 V voci chieste
+279.1387 I regista partito
+279.3946 V iOS: le voci sono cambiate
+279.4074 V voci arrivate in 4699 ms
+280.6722 V iOS: le voci sono cambiate
+283.6634 V iOS: le voci sono cambiate
+288.6365 E {"angoli":[2.3561944901923448,2.5446900494077322,2.7331856086231197,2.9216811678385071,3.1101767270538945,3.2986722862692819,3.7384952577718527,3.9269908169872401,4.1154863762026279,4.3039819354180153,4.4924774946334027,4.9323004661359739,5.1207960253513614,5.3092915845667488,5.4977871437821362,5.6862827029975236,6.1261056745000948,6.3146012337154822,6.5030967929308696,6.691592352146257,6.8800879113616444,7.0685834705770318,7.476990515543708,7.6654860747590954,7.8539816339744828,8.0424771931898711,8.2309727524052576],"bassa":[10,425,117,150],"chat":[611.5,754],"corona":[-4.8500000000000227,143.16666666666666,402.70000000000016,372],"dock":[209.66666666666666,83,172.33333333333329,34.333333333333329],"fasciaAlta":[359.85000000000008,119.16666666666666,38,105.18465914023201],"fasciaPagine":[0,385,64,230],"fila":[220.66666666666666,242.66666666666666,264.5,286.33333333333331,308.66666666666663,330.33333333333337,350.16666666666663,370.83333333333326],"lato":372,"nomi":["Diario","Confidente","Vitals","Sonno","Cuore","Trainer","Briefing","Meteo","Email","Messaggi","Spesa","Occhi","Cucina","Scanner","Shazam","Foto","Ricordi","Interprete","Browser","Serata","Telefono","LiDAR","Sentinella","Profiler","Wiretap","Satellite","Bea"],"prova":"geometria","schermo":[393,852],"sicura":[59,34],"sottoIcone":117.16666666666666}
+289.0944 I prova chat
+290.0633 E {"alto":611.5,"basso":754,"centro-palco":329.16666666666663,"prova":"chat"}
+290.6798 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":10,"y":625.5}
+291.4591 E {"prova":"chat-scorre","punti":-207.33333333333348,"ruota":false,"tab":false,"tira":0,"x":10,"y":682.75}
+292.1779 E {"prova":"chat-scorre","punti":-199,"ruota":false,"tab":false,"tira":0,"x":10,"y":740}
+292.8938 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":30,"y":625.5}
+293.6660 E {"prova":"chat-scorre","punti":-199.33333333333348,"ruota":false,"tab":false,"tira":0,"x":30,"y":682.75}
+294.3892 E {"prova":"chat-scorre","punti":-196.66666666666674,"ruota":false,"tab":false,"tira":0,"x":30,"y":740}
+295.1138 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":60,"y":625.5}
+295.8355 E {"prova":"chat-scorre","punti":-193.66666666666674,"ruota":false,"tab":false,"tira":0,"x":60,"y":682.75}
+296.5421 E {"prova":"chat-scorre","punti":-197,"ruota":false,"tab":false,"tira":0,"x":60,"y":740}
+297.2676 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":196,"y":625.5}
+298.0615 E {"prova":"chat-scorre","punti":-140.33333333333348,"ruota":false,"tab":false,"tira":0,"x":196,"y":682.75}
+298.7898 E {"prova":"chat-scorre","punti":-196.66666666666674,"ruota":false,"tab":false,"tira":0,"x":196,"y":740}
+299.5191 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":330,"y":625.5}
+300.2896 E {"prova":"chat-scorre","punti":-193.66666666666674,"ruota":false,"tab":false,"tira":0,"x":330,"y":682.75}
+301.0079 E {"prova":"chat-scorre","punti":-201.66666666666674,"ruota":false,"tab":false,"tira":0,"x":330,"y":740}
+301.7259 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":370,"y":625.5}
+302.4452 E {"prova":"chat-scorre","punti":-141.33333333333348,"ruota":false,"tab":false,"tira":0,"x":370,"y":682.75}
+303.1732 E {"prova":"chat-scorre","punti":-196.66666666666674,"ruota":false,"tab":false,"tira":0,"x":370,"y":740}
+303.8907 E {"prova":"chat-scorre","punti":0,"ruota":false,"tab":false,"tira":0,"x":385,"y":625.5}
+304.6054 E {"prova":"chat-scorre","punti":-193.66666666666674,"ruota":false,"tab":false,"tira":0,"x":385,"y":682.75}
+305.3193 E {"prova":"chat-scorre","punti":-196.66666666666674,"ruota":false,"tab":false,"tira":0,"x":385,"y":740}
+305.7237 I finita chat in 16.6 s, fotogrammi 1337
+305.7238 I prova tastiera
+307.4569 E {"fila":[245.16666666666666,264.16666666666663,283.16666666666663,302.16666666666663,321.66666666666663,340.5,357.5,375.33333333333326],"posto":[235.66666666666666,82,149.33333333333329,34.333333333333329],"prova":"tastiera-dock"}
+307.9285 E {"i":0,"ingrandita":0,"prova":"tastiera-dock-tocco"}
+308.6010 E {"i":1,"ingrandita":1,"prova":"tastiera-dock-tocco"}
+309.3024 E {"i":2,"ingrandita":2,"prova":"tastiera-dock-tocco"}
+310.0216 E {"i":3,"ingrandita":3,"prova":"tastiera-dock-tocco"}
+310.7560 E {"i":4,"ingrandita":4,"prova":"tastiera-dock-tocco"}
+311.4758 E {"i":5,"ingrandita":5,"prova":"tastiera-dock-tocco"}
+312.1891 E {"i":6,"ingrandita":6,"prova":"tastiera-dock-tocco"}
+312.8859 E {"i":7,"ingrandita":7,"prova":"tastiera-dock-tocco"}
+313.7158 I finita tastiera in 8.0 s, fotogrammi 1634
+313.7168 I prova olo
+325.7254 E {"davanti":"Email","gesti":"app","gira":"90:118 -120:-231 70:77","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:196 700:195 2600:195","sezione":"email","tocchi":""}
+341.7393 E {"davanti":"Messaggi","gesti":"app","gira":"90:109 -120:-248 70:68","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:198 700:196 2600:197","sezione":"messaggi","tocchi":""}
+357.2285 E {"davanti":"Confidente","gesti":"app","gira":"90:109 -120:-204 70:71","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[11,185.33333333333331,370.66666666666663,250],"resta":true,"scorre":"1900:197 700:197 2600:200","sezione":"confidente","tocchi":"1→1 1→1 1→1"}
+364.3796 E {"davanti":"Meteo","ok":true,"ologramma":false,"prova":"olo","sezione":"meteo"}
+373.6545 E {"davanti":"Spesa","gesti":"app","gira":"90:105 -120:-213 70:70","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[31,130,330.66666666666663,280],"resta":true,"scorre":"","sezione":"spesa","tocchi":""}
+377.7407 E {"davanti":"Costi","ok":true,"ologramma":false,"prova":"olo","sezione":"costi"}
+393.0914 E {"davanti":"Bea","gesti":"app","gira":"90:108 -120:-190 70:75","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[31,130,330.66666666666663,480],"resta":true,"scorre":"1900:696 700:341 2600:589","sezione":"bea","tocchi":"100→100 100→100 100→100"}
+408.2765 E {"davanti":"Interprete","gesti":"app","gira":"90:103 -120:-228 70:63","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,250],"resta":true,"scorre":"1900:64 700:64 2600:65","sezione":"interprete","tocchi":"11→11 11→11 11→11"}
+417.6950 E {"davanti":"Obiettivi","gesti":"app","gira":"90:113 -120:-231 70:77","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"","sezione":"obiettivi","tocchi":""}
+427.0625 E {"davanti":"Cuore","gesti":"app","gira":"90:117 -120:-209 70:79","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"","sezione":"cuore","tocchi":""}
+437.1573 E {"davanti":"Sonno","gesti":"app","gira":"90:115 -120:-228 70:74","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,280],"resta":true,"scorre":"","sezione":"sonno","tocchi":""}
+452.4592 E {"davanti":"Vitals","gesti":"app","gira":"90:122 -120:-251 70:69","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[11,119,370.66666666666663,260],"resta":true,"scorre":"1900:485 700:290 2600:475","sezione":"vitals","tocchi":"0→0 0→0 0→0"}
+456.4865 E {"davanti":"GitHub","ok":true,"ologramma":false,"prova":"olo","sezione":"github"}
+460.5645 E {"davanti":"Supabase","ok":true,"ologramma":false,"prova":"olo","sezione":"supabase"}
+464.6524 E {"davanti":"Archivio","ok":true,"ologramma":false,"prova":"olo","sezione":"archivio"}
+480.5250 E {"davanti":"EDITH","gesti":"app","gira":"90:129 -120:-206 70:74","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:538 700:280 2600:807","sezione":"edith","tocchi":"1→1 1→1 1→1"}
+484.8590 E {"davanti":"Diario","ok":true,"ologramma":false,"prova":"olo","sezione":"diario"}
+488.9332 E {"davanti":"Serata","ok":true,"ologramma":false,"prova":"olo","sezione":"serata"}
+505.2029 E {"davanti":"Musica","gesti":"app","gira":"90:90 -120:-194 70:77","male":0,"ok":true,"pagina":false,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"","sezione":"musica","tocchi":""}
+523.2192 E {"davanti":"Telefono","gesti":"app","gira":"90:110 -120:-703 70:79","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:248 700:246 2600:247","sezione":"telefono","tocchi":"0→0 0→0 0→0"}
+536.9001 E {"davanti":"Workshop","gesti":"app","gira":"90:90 -120:-254 70:74","male":0,"ok":true,"pagina":true,"prova":"olo","quadro":[16,119,361,260],"resta":true,"scorre":"1900:228 700:217 2600:220","sezione":"app","tocchi":""}
+537.6340 I finita olo in 223.9 s, fotogrammi 9835
+537.6345 I prova tendina
+538.3117 E {"aperta":false,"corsa":90,"dove":"titolo","durata":0.10000000000000001,"preso":[],"prova":"tendina"}
+539.0445 E {"aperta":false,"corsa":160,"dove":"titolo","durata":0.25,"preso":[],"prova":"tendina"}
+540.2035 E {"aperta":true,"corsa":240,"dove":"titolo","durata":0.40000000000000002,"preso":[],"prova":"tendina"}
+540.7554 E {"aperta":false,"corsa":40,"dove":"titolo","durata":0.059999999999999998,"preso":[],"prova":"tendina"}
+541.3902 E {"aperta":false,"corsa":90,"dove":"reattore","durata":0.10000000000000001,"preso":[],"prova":"tendina"}
+542.0945 E {"aperta":false,"corsa":160,"dove":"reattore","durata":0.25,"preso":[],"prova":"tendina"}
+543.0289 E {"aperta":true,"corsa":240,"dove":"reattore","durata":0.40000000000000002,"preso":[],"prova":"tendina"}
+543.8881 E {"aperta":false,"corsa":40,"dove":"reattore","durata":0.059999999999999998,"preso":[],"prova":"tendina"}
+544.4500 E {"aperta":false,"corsa":90,"dove":"testi","durata":0.10000000000000001,"preso":[],"prova":"tendina"}
+545.1798 E {"aperta":false,"corsa":160,"dove":"testi","durata":0.25,"preso":[],"prova":"tendina"}
+546.0985 E {"aperta":true,"corsa":240,"dove":"testi","durata":0.40000000000000002,"preso":[],"prova":"tendina"}
+546.9237 E {"aperta":false,"corsa":40,"dove":"testi","durata":0.059999999999999998,"preso":[],"prova":"tendina"}
+547.5057 E {"aperta":false,"corsa":90,"dove":"anello","durata":0.10000000000000001,"preso":[],"prova":"tendina"}
+548.2320 E {"aperta":false,"corsa":160,"dove":"anello","durata":0.25,"preso":[],"prova":"tendina"}
+549.1911 E {"aperta":true,"corsa":240,"dove":"anello","durata":0.40000000000000002,"preso":[],"prova":"tendina"}
+549.7679 E {"aperta":false,"corsa":40,"dove":"anello","durata":0.059999999999999998,"preso":[],"prova":"tendina"}
+553.7590 I finita tendina in 16.1 s, fotogrammi 10392
+553.7597 I prova pila
+559.5192 E {"apre":true,"d":0,"modo":"sfoglio","prova":"pila-tocco"}
+560.0556 E {"apre":false,"d":4,"modo":"normale","prova":"pila-tocco"}
+561.6781 E {"apre":true,"d":7,"modo":"sfoglio","prova":"pila-tocco"}
+562.1763 E {"apre":false,"d":8,"modo":"normale","prova":"pila-tocco"}
+563.7803 E {"apre":true,"d":9,"modo":"sfoglio","prova":"pila-tocco"}
+564.3128 E {"apre":false,"d":10,"modo":"normale","prova":"pila-tocco"}
+566.0511 E {"apre":false,"d":12,"modo":"sfoglio","prova":"pila-tocco"}
+567.0637 E {"giro":0,"poi":"normale","prima":"sfoglio","prova":"pila-campo","tastiera":false}
+570.5912 E {"giro":1,"poi":"normale","prima":"sfoglio","prova":"pila-campo","tastiera":false}
+574.1997 E {"giro":2,"poi":"normale","prima":"sfoglio","prova":"pila-campo","tastiera":false}
+578.2793 E {"chi":"torna","davanti":"Costi","durante":"normale","giro":0,"poi":"normale","prima":"tira","prova":"tocco-dietro","tastiera":false}
+581.9123 E {"chi":"torna","davanti":"Costi","durante":"tira","giro":1,"poi":"normale","prima":"tira","prova":"tocco-dietro","tastiera":false}
+585.7240 E {"chi":"torna","davanti":"Costi","durante":"tira","giro":2,"poi":"normale","prima":"tira","prova":"tocco-dietro","tastiera":false}
+589.3892 E {"chi":"torna","davanti":"Costi","durante":"tira","giro":3,"poi":"normale","prima":"tira","prova":"tocco-dietro","tastiera":false}
+593.5741 E {"chi":"forma","davanti":"Costi","durante":"tira","giro":0,"poi":"sfoglio","prima":"tira","prova":"tocco-dietro","tastiera":false}
+598.3178 E {"chi":"forma","davanti":"Costi","durante":"tira","giro":1,"poi":"sfoglio","prima":"tira","prova":"tocco-dietro","tastiera":false}
+603.0214 E {"chi":"forma","davanti":"Costi","durante":"tira","giro":2,"poi":"sfoglio","prima":"tira","prova":"tocco-dietro","tastiera":false}
+607.7741 E {"chi":"forma","davanti":"Costi","durante":"tira","giro":3,"poi":"sfoglio","prima":"tira","prova":"tocco-dietro","tastiera":false}
+611.7273 E {"chi":"bordo","davanti":"Meteo","durante":"normale","giro":0,"poi":"normale","prima":"bordo","prova":"tocco-dietro","tastiera":false}
+615.0792 E {"chi":"bordo","davanti":"Meteo","durante":"normale","giro":1,"poi":"normale","prima":"bordo","prova":"tocco-dietro","tastiera":false}
+618.4528 E {"chi":"bordo","davanti":"Meteo","durante":"normale","giro":2,"poi":"normale","prima":"bordo","prova":"tocco-dietro","tastiera":false}
+621.8222 E {"chi":"bordo","davanti":"Meteo","durante":"normale","giro":3,"poi":"normale","prima":"bordo","prova":"tocco-dietro","tastiera":false}
+622.4296 E {"corsa":60,"davanti":"Meteo","durata":0.10000000000000001,"poi":"tira","prova":"su-dal-basso","subito":"tira"}
+623.2060 E {"corsa":60,"davanti":"Meteo","durata":0.059999999999999998,"poi":"normale","prova":"su-dal-basso","subito":"normale"}
+624.5089 E {"corsa":80,"davanti":"Meteo","durata":0.080000000000000002,"poi":"aggancio","prova":"su-dal-basso","subito":"aggancio"}
+625.4372 E {"corsa":120,"davanti":"-","durata":0.12,"poi":"normale","prova":"su-dal-basso","subito":"normale"}
+628.1346 E {"corsa":120,"davanti":"-","durata":0.070000000000000007,"poi":"normale","prova":"su-dal-basso","subito":"aggancio"}
+630.9949 E {"corsa":200,"davanti":"-","durata":0.20000000000000001,"poi":"normale","prova":"su-dal-basso","subito":"aggancio"}
+633.4120 E {"corsa":260,"davanti":"Costi","durata":0.45000000000000001,"poi":"tira","prova":"su-dal-basso","subito":"tira"}
+635.5873 E {"corsa":200,"davanti":"-","durata":0.59999999999999998,"poi":"normale","prova":"su-dal-basso","subito":"aggancio"}
+637.7000 E {"corsa":90,"davanti":"Costi","durata":0.40000000000000002,"poi":"tira","prova":"su-dal-basso","subito":"tira"}
+638.5325 E {"corsa":30,"davanti":"Costi","durata":0.050000000000000003,"poi":"normale","prova":"su-dal-basso","subito":"normale"}
+639.0613 I finita pila in 85.3 s, fotogrammi 14115
+639.0617 I prova bordi
+640.4674 E {"fascia":[0,0,0,0],"gradi":0,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":1}
+641.7911 E {"fascia":[0,0,0,0],"gradi":25,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":1}
+642.7699 E {"fascia":[0,0,0,0],"gradi":-25,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":1}
+643.6748 E {"fascia":[0,0,0,0],"gradi":40,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":1}
+644.5987 E {"fascia":[0,0,0,0],"gradi":-40,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":1}
+645.4829 E {"fascia":[0,0,0,0],"gradi":50,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":1}
+646.4447 E {"fascia":[0,0,0,0],"gradi":-50,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":1}
+647.4842 E {"fascia":[0,0,0,0],"gradi":0,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":6}
+648.4678 E {"fascia":[0,0,0,0],"gradi":25,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":6}
+649.4490 E {"fascia":[0,0,0,0],"gradi":-25,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":6}
+650.4246 E {"fascia":[0,0,0,0],"gradi":40,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":6}
+651.4521 E {"fascia":[0,0,0,0],"gradi":-40,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":6}
+652.4077 E {"fascia":[0,0,0,0],"gradi":50,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":6}
+653.4138 E {"fascia":[0,0,0,0],"gradi":-50,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":6}
+654.3088 E {"fascia":[0,0,0,0],"gradi":0,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":14}
+655.2629 E {"fascia":[0,0,0,0],"gradi":25,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":14}
+656.2358 E {"fascia":[0,0,0,0],"gradi":-25,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":14}
+657.1453 E {"fascia":[0,0,0,0],"gradi":40,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":14}
+658.0949 E {"fascia":[0,0,0,0],"gradi":-40,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":14}
+659.0410 E {"fascia":[0,0,0,0],"gradi":50,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":14}
+660.0015 E {"fascia":[0,0,0,0],"gradi":-50,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":14}
+660.9225 E {"fascia":[0,0,0,0],"gradi":0,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":24}
+661.8883 E {"fascia":[0,0,0,0],"gradi":25,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":24}
+662.8099 E {"fascia":[0,0,0,0],"gradi":-25,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":24}
+663.7454 E {"fascia":[0,0,0,0],"gradi":40,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":24}
+664.6481 E {"fascia":[0,0,0,0],"gradi":-40,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":24}
+665.6020 E {"fascia":[0,0,0,0],"gradi":50,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":24}
+666.5788 E {"fascia":[0,0,0,0],"gradi":-50,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":24}
+667.4943 E {"fascia":[0,0,0,0],"gradi":0,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":36}
+668.4976 E {"fascia":[0,0,0,0],"gradi":25,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":36}
+669.4623 E {"fascia":[0,0,0,0],"gradi":-25,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":36}
+670.4657 E {"fascia":[0,0,0,0],"gradi":40,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":36}
+671.4171 E {"fascia":[0,0,0,0],"gradi":-40,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":36}
+672.3142 E {"fascia":[0,0,0,0],"gradi":50,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":36}
+673.2280 E {"fascia":[0,0,0,0],"gradi":-50,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":36}
+674.1371 E {"fascia":[0,0,0,0],"gradi":0,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":50}
+675.1532 E {"fascia":[0,0,0,0],"gradi":25,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":50}
+676.1705 E {"fascia":[0,0,0,0],"gradi":-25,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":50}
+677.1154 E {"fascia":[0,0,0,0],"gradi":40,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":50}
+678.0286 E {"fascia":[0,0,0,0],"gradi":-40,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":50}
+678.9823 E {"fascia":[0,0,0,0],"gradi":50,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":50}
+679.9016 E {"fascia":[0,0,0,0],"gradi":-50,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":50}
+680.8841 E {"fascia":[0,0,0,0],"gradi":0,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":62}
+681.8881 E {"fascia":[0,0,0,0],"gradi":25,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":62}
+682.8270 E {"fascia":[0,0,0,0],"gradi":-25,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":62}
+683.8520 E {"fascia":[0,0,0,0],"gradi":40,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":62}
+684.8870 E {"fascia":[0,0,0,0],"gradi":-40,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":62}
+685.8719 E {"fascia":[0,0,0,0],"gradi":50,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":62}
+686.8682 E {"fascia":[0,0,0,0],"gradi":-50,"prova":"bordo-sinistro","ruota":false,"tab":true,"tira":0,"x":62}
+689.6963 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"gradi":0,"prova":"bordo-destro","ruota":false,"tab":true,"tira":0,"x":1}
+691.1102 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"gradi":25,"prova":"bordo-destro","ruota":false,"tab":true,"tira":0,"x":1}
+692.1039 E {"fascia":[0,0,0,0],"gradi":-25,"prova":"bordo-destro","ruota":false,"tab":true,"tira":0,"x":1}
+693.1323 E {"fascia":[0,0,0,0],"gradi":40,"prova":"bordo-destro","ruota":false,"tab":true,"tira":0,"x":1}
+694.2281 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"gradi":-40,"prova":"bordo-destro","ruota":false,"tab":true,"tira":0,"x":1}
+695.3755 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"gradi":50,"prova":"bordo-destro","ruota":false,"tab":true,"tira":0,"x":1}
+696.7779 E {"fascia":[0,0,0,0],"gradi":-50,"prova":"bordo-destro","ruota":false,"tab":true,"tira":0,"x":1}
+697.9185 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"gradi":0,"prova":"bordo-destro","ruota":false,"tab":true,"tira":0,"x":6}
+698.9388 E {"fascia":[0,0,0,0],"gradi":25,"prova":"bordo-destro","ruota":false,"tab":true,"tira":0,"x":6}
+700.3427 E {"fascia":[0,0,0,0],"gradi":-25,"prova":"bordo-destro","ruota":false,"tab":true,"tira":0,"x":6}
+701.8404 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"gradi":40,"prova":"bordo-destro","ruota":false,"tab":true,"tira":0,"x":6}
+702.8336 E {"fascia":[0,0,0,0],"gradi":-40,"prova":"bordo-destro","ruota":false,"tab":true,"tira":0,"x":6}
+703.7511 E {"fascia":[0,0,0,0],"gradi":50,"prova":"bordo-destro","ruota":false,"tab":true,"tira":0,"x":6}
+704.6733 E {"fascia":[0,0,0,0],"gradi":-50,"prova":"bordo-destro","ruota":false,"tab":true,"tira":0,"x":6}
+705.6217 E {"fascia":[0,0,0,0],"gradi":0,"prova":"bordo-destro","ruota":false,"tab":true,"tira":0,"x":14}
+706.5531 E {"fascia":[0,0,0,0],"gradi":25,"prova":"bordo-destro","ruota":false,"tab":true,"tira":0,"x":14}
+707.5174 E {"fascia":[0,0,0,0],"gradi":-25,"prova":"bordo-destro","ruota":false,"tab":true,"tira":0,"x":14}
+708.4722 E {"fascia":[0,0,0,0],"gradi":40,"prova":"bordo-destro","ruota":false,"tab":true,"tira":0,"x":14}
+709.4764 E {"fascia":[0,0,0,0],"gradi":-40,"prova":"bordo-destro","ruota":false,"tab":true,"tira":0,"x":14}
+710.3947 E {"fascia":[0,0,0,0],"gradi":50,"prova":"bordo-destro","ruota":false,"tab":true,"tira":0,"x":14}
+711.3148 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"gradi":-50,"prova":"bordo-destro","ruota":false,"tab":true,"tira":0,"x":14}
+712.2715 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"gradi":0,"prova":"bordo-destro","ruota":false,"tab":true,"tira":0,"x":24}
+713.2800 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"gradi":25,"prova":"bordo-destro","ruota":false,"tab":true,"tira":0,"x":24}
+714.1783 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"gradi":-25,"prova":"bordo-destro","ruota":false,"tab":true,"tira":0,"x":24}
+715.1339 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"gradi":40,"prova":"bordo-destro","ruota":false,"tab":true,"tira":0,"x":24}
+716.0901 E {"fascia":[0,0,0,0],"gradi":-40,"prova":"bordo-destro","ruota":false,"tab":true,"tira":0,"x":24}
+717.0226 E {"fascia":[0,0,0,0],"gradi":50,"prova":"bordo-destro","ruota":false,"tab":true,"tira":0,"x":24}
+717.9939 E {"fascia":[0,0,0,0],"gradi":-50,"prova":"bordo-destro","ruota":false,"tab":true,"tira":0,"x":24}
+718.8896 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"gradi":0,"prova":"bordo-destro","ruota":false,"tab":false,"tira":0,"x":36}
+719.7864 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"gradi":25,"prova":"bordo-destro","ruota":false,"tab":false,"tira":0,"x":36}
+720.6622 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"gradi":-25,"prova":"bordo-destro","ruota":false,"tab":false,"tira":0,"x":36}
+721.5422 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"gradi":40,"prova":"bordo-destro","ruota":false,"tab":false,"tira":0,"x":36}
+722.8806 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"gradi":-40,"prova":"bordo-destro","ruota":false,"tab":false,"tira":0,"x":36}
+723.7721 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"gradi":50,"prova":"bordo-destro","ruota":false,"tab":false,"tira":0,"x":36}
+724.6768 E {"fascia":[359.85000000000008,119.16666666666666,38,105.18465914023201],"gradi":-50,"prova":"bordo-destro","ruota":false,"tab":false,"tira":0,"x":36}
+725.0441 I finita bordi in 86.0 s, fotogrammi 17099
+725.0443 I prova chiudi
+727.8621 E {"chiude":true,"dx":0,"dy":0,"prova":"chiudi","reparto":"costi","testata":103,"x":355,"y":81}
+729.9463 E {"chiude":true,"dx":0,"dy":-20,"prova":"chiudi","reparto":"costi","testata":103,"x":355,"y":61}
+732.0222 E {"chiude":true,"dx":0,"dy":-16,"prova":"chiudi","reparto":"costi","testata":103,"x":355,"y":65}
+734.1413 E {"chiude":true,"dx":0,"dy":-12,"prova":"chiudi","reparto":"costi","testata":103,"x":355,"y":69}
+736.2472 E {"chiude":true,"dx":0,"dy":-8,"prova":"chiudi","reparto":"costi","testata":103,"x":355,"y":73}
+738.3034 E {"chiude":true,"dx":0,"dy":8,"prova":"chiudi","reparto":"costi","testata":103,"x":355,"y":89}
+740.3812 E {"chiude":true,"dx":0,"dy":12,"prova":"chiudi","reparto":"costi","testata":103,"x":355,"y":93}
+742.4607 E {"chiude":true,"dx":0,"dy":16,"prova":"chiudi","reparto":"costi","testata":103,"x":355,"y":97}
+744.5420 E {"chiude":true,"dx":0,"dy":20,"prova":"chiudi","reparto":"costi","testata":103,"x":355,"y":101}
+746.6231 E {"chiude":false,"dx":-18,"dy":0,"prova":"chiudi","reparto":"costi","testata":103,"x":337,"y":81}
+747.5295 E {"chiude":false,"dx":-26,"dy":0,"prova":"chiudi","reparto":"costi","testata":103,"x":329,"y":81}
+748.4025 E {"chiude":true,"dx":12,"dy":0,"prova":"chiudi","reparto":"costi","testata":103,"x":367,"y":81}
+750.4868 E {"chiude":true,"dx":20,"dy":0,"prova":"chiudi","reparto":"costi","testata":103,"x":375,"y":81}
+752.5407 E {"chiude":false,"dx":28,"dy":0,"prova":"chiudi","reparto":"costi","testata":103,"x":383,"y":81}
+755.5798 E {"chiude":true,"dx":0,"dy":0,"prova":"chiudi","reparto":"meteo","testata":103,"x":355,"y":81}
+757.6518 E {"chiude":true,"dx":0,"dy":-20,"prova":"chiudi","reparto":"meteo","testata":103,"x":355,"y":61}
+759.7022 E {"chiude":true,"dx":0,"dy":-16,"prova":"chiudi","reparto":"meteo","testata":103,"x":355,"y":65}
+761.7833 E {"chiude":true,"dx":0,"dy":-12,"prova":"chiudi","reparto":"meteo","testata":103,"x":355,"y":69}
+763.8624 E {"chiude":true,"dx":0,"dy":-8,"prova":"chiudi","reparto":"meteo","testata":103,"x":355,"y":73}
+765.9405 E {"chiude":true,"dx":0,"dy":8,"prova":"chiudi","reparto":"meteo","testata":103,"x":355,"y":89}
+768.0228 E {"chiude":true,"dx":0,"dy":12,"prova":"chiudi","reparto":"meteo","testata":103,"x":355,"y":93}
+770.1024 E {"chiude":true,"dx":0,"dy":16,"prova":"chiudi","reparto":"meteo","testata":103,"x":355,"y":97}
+772.1591 E {"chiude":true,"dx":0,"dy":20,"prova":"chiudi","reparto":"meteo","testata":103,"x":355,"y":101}
+774.2505 E {"chiude":false,"dx":-18,"dy":0,"prova":"chiudi","reparto":"meteo","testata":103,"x":337,"y":81}
+775.1356 E {"chiude":false,"dx":-26,"dy":0,"prova":"chiudi","reparto":"meteo","testata":103,"x":329,"y":81}
+775.9816 E {"chiude":true,"dx":12,"dy":0,"prova":"chiudi","reparto":"meteo","testata":103,"x":367,"y":81}
+778.0856 E {"chiude":true,"dx":20,"dy":0,"prova":"chiudi","reparto":"meteo","testata":103,"x":375,"y":81}
+780.1718 E {"chiude":false,"dx":28,"dy":0,"prova":"chiudi","reparto":"meteo","testata":103,"x":383,"y":81}
+780.7801 I finita chiudi in 55.7 s, fotogrammi 19861
+780.7804 I fine
