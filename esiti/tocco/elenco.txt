@@ -1,8 +1,8 @@
 total 197152
-drwxr-xr-x   7 runner  wheel       224 Jan  2 05:35 .
-drwxrwxrwt  22 root    wheel       704 Jan  2 05:35 ..
--rw-r--r--   1 runner  wheel    142570 Jan  2 05:34 controllo-blocchi.txt
--rw-r--r--   1 runner  wheel         1 Jan  2 05:03 lancio.txt
--rw-r--r--   1 runner  wheel         7 Jan  2 05:01 prove.txt
--rw-r--r--   1 runner  wheel      2916 Jan  2 05:54 robot.log
--rw-r--r--   1 runner  wheel  98071275 Jan  2 05:54 spia.log
+drwxr-xr-x   7 runner  wheel        224 Jan  2 05:35 .
+drwxrwxrwt  22 root    wheel        704 Jan  2 05:35 ..
+-rw-r--r--   1 runner  wheel     142570 Jan  2 05:34 controllo-blocchi.txt
+-rw-r--r--   1 runner  wheel          1 Jan  2 05:03 lancio.txt
+-rw-r--r--   1 runner  wheel          7 Jan  2 05:01 prove.txt
+-rw-r--r--   1 runner  wheel       2963 Jan  2 05:55 robot.log
+-rw-r--r--   1 runner  wheel  100428238 Jan  2 05:55 spia.log
